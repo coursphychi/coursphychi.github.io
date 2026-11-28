@@ -52,6 +52,10 @@ td, th {
   <td style="border-top:none;"><a href="/act-chaufferettes.pdf"><b>Chaufferette</b></a>&nbsp;+&nbsp;<a href="/correcchaufferettes.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
   </tr>
   <tr>
+  <th rowspan="1 ">DS</th>
+  <td><a href="/biberon.pdf"><b>Biberon</b></a>&nbsp;+&nbsp;<a href="https://presentationssite.github.io/tspe/corrige-biberon/"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
+  </tr>
+  <tr>
   <th rowspan="1">Simulation</th>
   <td> <a href="https://www.hatier-clic.fr/miniliens/mie/2020/9782401061798/Simulateur_titrage_accueil/index.html"><b>Différents titrages simulés</b></a></td>
     </tr>
@@ -59,12 +63,6 @@ td, th {
   <th rowspan="1">Révisions 1<sup>re</sup></th>
   <td> <a href="../../1spe/titrage"><b>Titrage par oxydoréduction avec suivi colorimétrique</b></a></td>
 </tr>
-<!--
-<tr>
-  <th rowspan="1 ">DS</th>
-  <td><a href="/ds-titrage.pdf"><b>Chaufferette</b></a></td>
-  </tr>
-  -->
 </table>
 </div>
 
