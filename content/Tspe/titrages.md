@@ -53,7 +53,7 @@ td, th {
   </tr>
   <tr>
   <th rowspan="1 ">DS</th>
-  <td><a href="/biberon.pdf"><b>Biberon</b></a>&nbsp;+&nbsp;<a href="https://presentationssite.github.io/tspe/corrige-biberon/"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
+  <td><a href="/biberon.pdf"><b>Qualité d'un biberon</b></a>&nbsp;+&nbsp;<a href="https://presentationssite.github.io/tspe/corrige-biberon/"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
   </tr>
   <tr>
   <th rowspan="1">Simulation</th>
