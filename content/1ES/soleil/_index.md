@@ -46,7 +46,7 @@ page_css = "css/soleil-accueil.css"
 <h2><span class="num">02</span>Bilan radiatif terrestre</h2>
 
 <div class="sol-media">
-<video controls>
+<video controls preload="metadata" poster="/inclinaison-poster.jpg">
   <source src="/inclinaison.mp4" type="video/mp4">
 </video>
 </div>
@@ -60,7 +60,7 @@ page_css = "css/soleil-accueil.css"
 <p class="sol-note"><i class="fas fa-video"></i> Vidéo filmée à Pune, en Inde, le 13 Mai 2023 (source&nbsp;: <a href="https://x.com/i/status/1657420559335182336">संकेत</a>) + <a href="https://alokm.com/zsd.html">tracking du zéro shadow day</a> + <a href="https://www.skymarvels.com/infopages/vids/Earth%20-%20Sub-solar%20Point%20001.htm">tracking du point subsolaire</a>&nbsp;:</p>
 
 <div class="sol-media">
-<video width="800" controls>
+<video width="800" controls preload="metadata" poster="/noshadow-poster.jpg">
   <source src="/noshadow.mp4" type="video/mp4">
 </video>
 </div>
