@@ -85,12 +85,21 @@ draft = false
 </div>
 
 <details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Implication ou équivalence&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>À proprement parler, la 1<sup>re</sup> loi n'affirme que l'<b>implication</b> $\sum \vec{F}_\mathrm{ext} = \vec{0} \Rightarrow \text{MRU}$, alors que le principe d'inertie vu en seconde est une équivalence. La réciproque ($\text{MRU} \Rightarrow \sum \vec{F}_\mathrm{ext} = \vec{0}$) est apportée par la 2<sup>e</sup> loi.</p>
+<p class="nt-note">Pour le bac, on peut considérer que c'est une équivalence.</p>
+</div>
+</details>
+
+<details class="nt-d nt-plus">
 <summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">L'inertie à l'œuvre</span></summary>
 <div class="nt-d-body">
 <ul class="nt-facts">
 <li><a href="https://www.youtube.com/watch?v=wV2UTkkQ0Fg&t=15s" target="_blank" rel="noopener">Vidéo d'un crash-test</a>.</li>
 </ul>
 <p>Un objet posé ne se met pas en mouvement tout seul, et un objet lancé continue sur sa lancée&nbsp;: c'est ce qui rend dangereux un freinage brutal pour les passagers non attachés, qui continuent leur mouvement «&nbsp;sur leur lancée&nbsp;».</p>
+</div>
 </details>
 
 ## Deuxième loi de Newton {.nt-h2}
@@ -134,6 +143,7 @@ draft = false
 <div class="nt-d-body">
 <p>Dans un MRU, $\vec{a} = \vec{0}$, donc $\sum \vec{F}_\mathrm{ext} = \vec{0}$.</p>
 <p>On pourrait croire alors que la 2<sup>e</sup> loi rend la 1<sup>re</sup> inutile. Mais la 1<sup>re</sup> affirme surtout l'existence de référentiels galiléens, or la 2<sup>e</sup> n'est valide que dans ceux-ci&nbsp;!</p>
+<p>De plus, la 1<sup>re</sup> loi ne donne que l'implication $\sum \vec{F}_\mathrm{ext} = \vec{0} \Rightarrow \text{MRU}$&nbsp;: c'est la 2<sup>e</sup> qui apporte la réciproque, comme on vient de le voir.</p>
 </div>
 </details>
 
