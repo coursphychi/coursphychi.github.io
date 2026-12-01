@@ -1079,16 +1079,8 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
       /* graduations de profondeur, à droite */
       var stp = h > 60 ? 20 : (h > 25 ? 10 : 5);
       for (var d = 0; d <= h + 1e-9; d += stp) { var yy = yG + d / h * (bot - yG); c.strokeStyle = '#64748B'; c.lineWidth = 1; c.beginPath(); c.moveTo(wr + rimW + 4, yy); c.lineTo(wr + rimW + 11, yy); c.stroke(); txt(c, d + ' m', wr + rimW + 15, yy + 4, '#334155', '10.5px system-ui, sans-serif', 'left'); }
-      /* personne au bord, penchée au-dessus de la margelle, main au-dessus du milieu du puits */
-      var px = wl - rimW - 14, foot = yG - 2, hipY = foot - 30, lean = 0.5;   /* inclinaison du buste (rad) */
-      var shX = px + 24 * Math.sin(lean), shY = hipY - 24 * Math.cos(lean), hdX = px + 33 * Math.sin(lean), hdY = hipY - 33 * Math.cos(lean);
+      /* point de départ de la pierre : au-dessus du milieu du puits */
       var handX = cx, handY = yG - rimH - 8;
-      c.strokeStyle = '#334155'; c.lineWidth = 5; c.beginPath(); c.moveTo(px - 5, foot); c.lineTo(px - 1, hipY); c.lineTo(px + 3, foot); c.stroke();
-      c.save(); c.translate(px, hipY); c.rotate(lean); c.fillStyle = '#2A6BC4'; rr(c, -7, -26, 14, 30, 5); c.fill(); c.restore();
-      c.strokeStyle = '#1D4ED8'; c.lineWidth = 4.5; c.beginPath(); c.moveTo(shX, shY + 2); c.lineTo(handX - 3, handY - 1); c.stroke();
-      c.fillStyle = '#F2C9A5'; c.beginPath(); c.arc(handX - 2, handY - 1, 2.8, 0, 2 * Math.PI); c.fill();
-      c.beginPath(); c.arc(hdX + 2, hdY - 4, 7.5, 0, 2 * Math.PI); c.fill();
-      c.fillStyle = '#7C4A21'; c.beginPath(); c.arc(hdX + 2, hdY - 5.5, 7.8, Math.PI * 1.05 + lean, Math.PI * 1.95 + lean); c.fill();
       /* pierre (ou balle) : elle disparaît dans l'eau à l'impact */
       var y0s = handY + 7, ys = y0s + Math.min(st.z, h) / h * (bot - 6 - y0s);
       if (st.phase === 'chute' || st.phase === 'attente') { c.fillStyle = obj === 'pierre' ? '#D6D3D1' : '#FB923C'; c.strokeStyle = obj === 'pierre' ? '#57534E' : '#C2410C'; c.lineWidth = 1.2; c.beginPath(); c.ellipse(handX, ys, obj === 'pierre' ? 6.5 : 5.5, 5.5, 0, 0, 2 * Math.PI); c.fill(); c.stroke(); }
@@ -1105,7 +1097,7 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
         var zsnd = h - (st.t - st.tf) * CS, ysn = yG + Math.max(0, zsnd) / h * (bot - yG);
         c.strokeStyle = 'rgba(225,29,72,.7)'; c.lineWidth = 2; for (var r = 0; r < 3; r++) { c.beginPath(); c.arc(cx, ysn + r * 6 + 14, 16 - r * 3, Math.PI * 1.2, Math.PI * 1.8); c.stroke(); }
       }
-      if (st.phase === 'fini') { txt(c, '« plouf ! »', px + 6, hdY - 24, CF, '700 15px system-ui, sans-serif'); }
+      if (st.phase === 'fini') { txt(c, '« plouf ! »', cx, handY - 22, CF, '700 15px system-ui, sans-serif'); }
       /* chronomètre */
       var cw = 128, cxx = w - cw - 16;
       c.fillStyle = '#0B1220'; rr(c, cxx, 16, cw, 44, 9); c.fill();
