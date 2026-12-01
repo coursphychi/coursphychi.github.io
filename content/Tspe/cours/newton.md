@@ -196,7 +196,7 @@ draft = false
 </div>
 
 <details class="nt-d nt-plus">
-<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Pourquoi trois lois, et pas deux&nbsp;?</span></summary>
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Ce que chaque loi apporte</span></summary>
 <div class="nt-d-body">
 <p>Pour déduire la 3<sup>e</sup> loi de la 2<sup>e</sup>, il faudrait ajouter au moins une hypothèse globale&nbsp;: la conservation de la quantité de mouvement d'un système isolé dans son ensemble, ou l'homogénéité de l'espace (les lois de la physique sont les mêmes partout), d'après le théorème d'Emmy Noether.</p>
 <p>Les trois lois forment ainsi un triptyque minimal&nbsp;: <b>un cadre</b> (la 1<sup>re</sup> définit les référentiels galiléens), <b>un outil</b> (la 2<sup>e</sup> relie forces et mouvement) et <b>une symétrie</b> (la 3<sup>e</sup>). Supprimer l'une ou prétendre la déduire des deux autres ferait perdre soit la définition du référentiel, soit la conservation de la quantité de mouvement, deux piliers de la mécanique classique.</p>
