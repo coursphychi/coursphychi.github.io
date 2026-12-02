@@ -41,7 +41,7 @@ td, th {
   </tr>
      <tr>
   <th rowspan="1 ">Activité</th>
-  <td><a href="https://presentationssite.github.io/tspe/exopfd"><b>3 activités sur la 2<sup>e</sup> loi de Newton</b></a></td>
+  <td><a href="https://presentationssite.github.io/tspe/exopfd"><b>4 exos sur les lois de Newton</b></a></td>
   </tr>
    <tr>
 <th rowspan="4">Exercices</th>
