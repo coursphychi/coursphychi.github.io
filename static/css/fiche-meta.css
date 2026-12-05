@@ -26,7 +26,7 @@
 .fm-c-red    { --c: #E11D48; --bg: #FFF1F2; --c-ink: #BE123C; }
 
 /* ---------------------------------------------------------------- liens : jamais soulignés */
-.fm-page a, .fm-page a:hover, .fm-page a:focus { text-decoration: none !important; border-bottom: 0 !important; }
+.fm-page a, .fm-page a:hover, .fm-page a:focus { text-decoration: none !important; }
 .fm-page a, .fm-page a *, .fm-page a:hover, .fm-page a:hover * { background-image: none !important; }
 
 /* ---------------------------------------------------------------- bandeau */
@@ -40,7 +40,7 @@
   font-size: 2.1em !important; font-weight: 800 !important; line-height: 1.1 !important; color: #fff !important;
 }
 .fm-chips { margin: 0 !important; font-size: 1.02em; line-height: 1.6; }
-.fm-chip { font-weight: 700; color: #FDE68A; }
+.fm-chip { font-weight: 400; color: #FDE68A; }
 .fm-chip:not(:last-child)::after { content: "·"; display: inline-block; margin: 0 .6em; font-weight: 800; color: rgba(253, 230, 138, .65); }
 
 /* ---------------------------------------------------------------- étiquettes d'équation sous les formules */
@@ -132,7 +132,7 @@
 
 /* ---------------------------------------------------------------- retour */
 .fm-back { margin: 2.2em 0 1.5em !important; padding: 1.1em 0 .4em; border-top: 2px solid #E2E8F0; line-height: 1.6; }
-#body .fm-page .fm-back a { display: inline-flex !important; align-items: center; gap: .5em; padding: .4em 1.1em; line-height: 1.5; border-radius: 999px; border: 1.5px solid #2A6BC4; color: #2A6BC4 !important; font-weight: 700; background-color: #fff; }
+#body .fm-page .fm-back a { border-bottom: 1.5px solid #2A6BC4 !important; display: inline-flex !important; align-items: center; gap: .5em; padding: .4em 1.1em; line-height: 1.5; border-radius: 999px; border: 1.5px solid #2A6BC4; color: #2A6BC4 !important; font-weight: 700; background-color: #fff; }
 #body .fm-page .fm-back a:hover { background-color: #EEF5FE; }
 
 /* ---------------------------------------------------------------- étroit */

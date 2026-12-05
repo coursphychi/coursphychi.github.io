@@ -96,7 +96,7 @@
 #body .cl-page .cl-cat.cl-wide li a.highlight, #body .cl-page .cl-cat.cl-wide li a { padding-left: 2.1rem; }
 
 /* liens jamais soulignés */
-:root:has(.cl-page) #body-inner a, :root:has(.cl-page) #body-inner a:hover { text-decoration: none !important; border-bottom: 0 !important; }
+:root:has(.cl-page) #body-inner a, :root:has(.cl-page) #body-inner a:hover { text-decoration: none !important; }
 /* le thème dessine le soulignement des liens avec un dégradé d'arrière-plan, y compris sur les éléments internes (span) */
 :root:has(.cl-page) #body-inner a, :root:has(.cl-page) #body-inner a *, :root:has(.cl-page) #body-inner a:hover, :root:has(.cl-page) #body-inner a:hover * { background-image: none !important; text-shadow: none !important; }
 
