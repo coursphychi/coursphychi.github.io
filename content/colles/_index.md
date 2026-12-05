@@ -103,8 +103,10 @@ details[open] > summary:first-of-type {
 {{< youtube-plus id="bpvzvnsjjDE" ratio="16x9" width="100%" shadow=true rounded=true loading="lazy" >}}
 {{< youtube-plus id="fUNvIVBX2kQ" ratio="16x9" width="100%" shadow=true rounded=true loading="lazy" >}}
 {{< youtube-plus id="EdRzfn3ctK8" ratio="16x9" width="100%" shadow=true rounded=true loading="lazy" >}}
-<div class="cl-tiktok"><iframe src="https://www.tiktok.com/player/v1/7505716261985275144?description=0&music_info=0&rel=0" title="Vidéo TikTok @pinkpencilmath" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe></div>
 </div>
+
+<div class="cl-tiktok"><iframe src="https://www.tiktok.com/player/v1/7505716261985275144?embed_from=oembed&music_info=1&description=1" title="Vidéo TikTok @pinkpencilmath" width="325" height="578" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<p class="cl-tiktok-lien"><a href="https://www.tiktok.com/@pinkpencilmath/video/7505716261985275144" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Si la vidéo ne démarre pas, l'ouvrir sur TikTok</a></p>
 
 <details>
 <summary id="correcsum">Réponse</summary>

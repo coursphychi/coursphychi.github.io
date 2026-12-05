@@ -27,6 +27,7 @@
 
 /* ---------------------------------------------------------------- liens : jamais soulignés */
 .fm-page a, .fm-page a:hover, .fm-page a:focus { text-decoration: none !important; border-bottom: 0 !important; }
+.fm-page a, .fm-page a *, .fm-page a:hover, .fm-page a:hover * { background-image: none !important; }
 
 /* ---------------------------------------------------------------- bandeau */
 .fm-hero {
@@ -38,11 +39,9 @@
   margin: .1em 0 .45em !important; padding: 0 !important; border: 0 !important; text-align: left !important; text-transform: none !important;
   font-size: 2.1em !important; font-weight: 800 !important; line-height: 1.1 !important; color: #fff !important;
 }
-.fm-chips { display: flex; flex-wrap: wrap; gap: .4em .45em; margin: 0 !important; }
-.fm-chip {
-  display: inline-block; padding: .1em .8em; border-radius: 999px; font-size: .88em; font-weight: 700;
-  color: #5B3A00; background: #FDE68A; box-shadow: 0 1px 4px rgba(0, 0, 0, .18);
-}
+.fm-chips { margin: 0 !important; font-size: 1.02em; line-height: 1.6; }
+.fm-chip { font-weight: 700; color: #FDE68A; }
+.fm-chip:not(:last-child)::after { content: "·"; display: inline-block; margin: 0 .6em; font-weight: 800; color: rgba(253, 230, 138, .65); }
 
 /* ---------------------------------------------------------------- étiquettes d'équation sous les formules */
 .fm-fnote { margin: .5em 0 .2em !important; font-size: .9em; color: #DBEAFE; max-width: 44em; }
@@ -116,20 +115,25 @@
 .fm-nv { font-weight: 800; color: var(--navy, #12305A); font-size: 1.08em; line-height: 1.4; }
 .fm-nl { margin-top: .15em !important; font-size: .84em; color: #475569; line-height: 1.4; }
 
-/* ---------------------------------------------------------------- réflexes : si… je me demande… */
+/* ---------------------------------------------------------------- réflexes : situation → geste à avoir */
 .fm-reflex { display: flex; flex-direction: column; gap: 8px; margin: .9em 0 1.2em; }
-.fm-r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); border-radius: 12px; overflow: hidden; border: 1px solid #E2E8F0; }
+.fm-r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); border-radius: 12px; overflow: hidden; border: 1px solid #E2E8F0; }
 .fm-r p { margin: 0 !important; padding: .55em .9em; line-height: 1.55; }
-.fm-si { background: #FFF1F2; }
-.fm-qd { background: #ECFEFF; }
-.fm-tg { display: inline-block; margin-right: .55em; padding: 0 .6em; border-radius: 999px; font-size: .66em; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #fff; vertical-align: .12em; }
-.fm-si .fm-tg { background: #E11D48; }
-.fm-qd .fm-tg { background: #0E7490; }
+.fm-si { background: #F4F3FD; font-weight: 700; color: #4B3BB0; }
+.fm-si i { margin-right: .5em; color: #6B5BD2; }
+.fm-qd { background: #fff; }
+
+/* ---------------------------------------------------------------- exemples escamotables */
+.fm-page details.nt-d { margin: .7em 0; }
+.fm-page details.nt-d.nt-rep > summary .nt-tag i, .fm-page details.nt-d.nt-plus > summary .nt-tag i { margin-right: .4em; }
+.fm-page .nt-d-body ul { margin: .3em 0 .3em 1.2em !important; padding: 0 !important; }
+.fm-page .nt-d-body li { margin: .2em 0 !important; }
+.fm-exs { margin: .6em 0 1.2em; }
 
 /* ---------------------------------------------------------------- retour */
-.fm-back { margin: 2.2em 0 .5em !important; padding-top: 1em; border-top: 2px solid #E2E8F0; }
-.fm-page .fm-back a { display: inline-block; padding: .3em 1em; border-radius: 999px; border: 1.5px solid #2A6BC4; color: #2A6BC4 !important; font-weight: 700; background: #fff; }
-.fm-page .fm-back a:hover { background: #EEF5FE; }
+.fm-back { margin: 2.2em 0 1.5em !important; padding: 1.1em 0 .4em; border-top: 2px solid #E2E8F0; line-height: 1.6; }
+#body .fm-page .fm-back a { display: inline-flex !important; align-items: center; gap: .5em; padding: .4em 1.1em; line-height: 1.5; border-radius: 999px; border: 1.5px solid #2A6BC4; color: #2A6BC4 !important; font-weight: 700; background-color: #fff; }
+#body .fm-page .fm-back a:hover { background-color: #EEF5FE; }
 
 /* ---------------------------------------------------------------- étroit */
 @container (max-width: 640px) {
@@ -144,7 +148,7 @@
 
 /* ---------------------------------------------------------------- impression */
 @media print {
-  .nt-quizbar, .fm-back { display: none !important; }
+  .fm-back { display: none !important; }
   .nt-b, .fm-node, .fm-ch, .fm-r, .fm-panel, .fm-num, .nt-steps > li { break-inside: avoid; }
   .fm-hero, .fm-chip, .nt-f, .nt-b, .fm-node { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
