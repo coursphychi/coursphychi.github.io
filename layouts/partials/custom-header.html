@@ -49,6 +49,11 @@
 <script src="{{ .Params.js }}"></script>
 {{ end }}
 
+<!-- Scripts propres à une page : front matter  page_js = ["js/a.js", "js/b.js"]  (ou une simple chaîne), chargés en différé -->
+{{ with .Params.page_js }}{{ range (cond (reflect.IsSlice .) . (slice .)) }}
+<script defer src="{{ . | relURL }}"></script>
+{{ end }}{{ end }}
+
 <!-- Feuille de style propre à une page : front matter  page_css = "css/ma-page.css"  (chargée uniquement sur cette page) -->
 {{ with .Params.page_css }}
 <link rel="stylesheet" href="{{ . | relURL }}">
