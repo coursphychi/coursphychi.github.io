@@ -247,7 +247,7 @@ details.fm-d[open] > summary { border-bottom: 1px dashed color-mix(in srgb, var(
 details.fm-d > summary:focus-visible { outline: 2px solid var(--c); outline-offset: -2px; }
 .fm-dtag { flex: none; font-size: .7em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c-ink); white-space: nowrap; }
 .fm-dtag i { margin-right: .4em; color: var(--c); }
-.fm-dsum { font-weight: 600; line-height: 1.4; min-width: 0; }
+.fm-dsum { font-weight: 500; color: var(--c-ink); line-height: 1.4; min-width: 0; }
 .fm-dbody { padding: .3em 1em .75em; overflow-x: auto; background: var(--surf-soft); }
 .fm-dbody p { margin: .5em 0 !important; line-height: 1.65; }
 .fm-dbody b { color: var(--c-ink); }
