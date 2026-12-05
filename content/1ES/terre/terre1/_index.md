@@ -71,6 +71,9 @@ page_js = ["js/terre-geo.js", "js/terre-earth.js", "js/terre-hero.js"]
 <div class="ter-media">
 {{< youtube-plus id="j-n74K3VaYI" ratio="4x3" width="800" shadow="true" rounded="true" >}}
 </div>
+<ul class="ter-docs">
+<li><a href="/acteratosthene.pdf"><i class="fas fa-file-pdf"></i><span>Activité Ératosthène</span></a></li>
+</ul>
 <p>Notre ami platiste a raison de dire que le calcul d'Ératosthène ne prouve pas que la Terre est sphérique. Il trouve juste son rayon si elle l'était (et c'est déjà pas mal). Les résultats d'une théorie dépendent complètement du modèle dans lequel la théorie s'inscrit.</p>
 <p>À partir des mêmes observations (ombre à Alexandrie mais pas à Syène à midi au solstice d'été) mais des prémisses différentes (un modèle de Terre plate avec un petit Soleil flottant au-dessus), Anaxagore aboutissait ainsi deux siècles avant Ératosthène aux mêmes résultats numériques mais il leur donnait une signification bien différente&nbsp;; le Soleil serait situé, selon lui, à 6500 km de la Terre.</p>
 </section>

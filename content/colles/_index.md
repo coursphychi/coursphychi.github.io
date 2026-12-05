@@ -4,6 +4,7 @@ date = 2021-03-06T14:20:50+01:00
 weight = 6
 chapter = false
 hidden = false
+page_css = "css/colles.css"
 +++
 
 <style>
@@ -38,102 +39,56 @@ details[open] > summary:first-of-type {
 }
 </style>
 
+<div class="cl-page">
 
-# Colles de physique-chimie MP
-
-<div style="overflow-x: auto;">
-<table>
-   <tr>
-  <th rowspan="5 ">Mécanique (sup)</th>
-  <td style="border-bottom:none;"><a href="./clothoide"><b>Clothoïde</b></a></td>
-  </tr>
-  <tr>
- <td style="border-bottom:none;border-top:none;"><a href="./norton"><b>Dôme de Norton</b></a></td>
- </tr>
-   <tr>
- <td style="border-bottom:none;border-top:none;"><a href="./bohr"><b>Modèle de Bohr</b></a></td>
- </tr>
-   <tr>
- <td style="border-bottom:none;border-top:none;"><a href="./oeuf"><b>Œuf dur</b></a></td>
- </tr>
-  <tr>
- <td style="border-top:none;"><a href="./tsiolkovsky"><b>Équation de Tsiolkovsky</b></a></td>
- </tr>
-     <tr>
-  <th rowspan="1 ">Électrocinétique (sup)</th>
-  <td><a href="./eprom"><b> EEPROM </b></a></td>
-  </tr>
-       <tr>
-  <th rowspan="1 ">Optique géométrique (sup)</th>
-  <td><a href="./photocopieur"><b>Photocopieur</b></a></td>
-  </tr>
-   <tr>
-  <th rowspan="2 ">Frottements</th>
-  <td style="border-bottom:none;"><a href="./verre"><b>Verre et tonneau</b></a></td>
-  </tr>
-    <tr>
- <td style="border-top:none;"><a href="./balai"><b>Doigts et balai</b></a></td>
- </tr>
-    <tr>
-  <th rowspan="2 ">Réf non gal</th>
-  <td style="border-bottom:none;"><a href="./train"><b>Train et caisse</b></a></td>
-  </tr>
-    <tr>
- <td style="border-top:none;"><a href="./spaghetti"><b>Spaghettification</b></a></td>
- </tr>
-    <tr>
-  <th rowspan="1 ">Électrostatique</th>
-  <td><a href="./filetdeau_electro"><b>Filet d'eau</b></a></td>
-  </tr>
-      <tr>
-  <th rowspan="1 ">Onde dans cavité</th>
-  <td><a href="./cavite"><b> Deux plans puis un troisième</b></a></td>
-  </tr>
-      <tr>
-  <th rowspan="1 ">Transferts thermiques</th>
-  <td><a href="./laitcafe"><b> Lait dans le café </b></a></td>
-  </tr>
-  <tr>
-  <th rowspan="2 ">Thermochimie</th>
-  <td style="border-bottom:none;"><a href="./baleine"><b>Baleine</b></a></td>
-  </tr>
-    <tr>
- <td style="border-top:none;"><a href="./ethanol"><b>Éthanol</b></a></td>
- </tr>
-   <tr>
-  <th rowspan="1 ">Transversal</th>
-  <td><a href="./filetdeau"><b>Filet d'eau</b> (φ stat + E + conducteur)</a></td>
-  </tr>
-</table>
+<section class="cl-level cl-mp">
+<header class="cl-head"><span class="cl-badge">MP</span><div><h1>Colles de physique-chimie MP</h1></div></header>
+<h2 class="cl-sub">Fiches méta du colleur</h2>
+<p class="cl-lead">Une fiche par chapitre : vue d’ensemble, méthode en 6 temps, pièges, astuces et relances.</p>
+<div class="cl-fiches">
+<a class="cl-fiche c-blue" href="./fiche-electrostatique/"><i class="fas fa-bolt cl-ico"></i><span class="cl-t">Électrostatique</span><span class="cl-d">Gauss, potentiel, condensateur, dipôle, analogie gravitationnelle</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
+<a class="cl-fiche c-purple" href="./fiche-magnetostatique/"><i class="fas fa-magnet cl-ico"></i><span class="cl-t">Magnétostatique</span><span class="cl-d">Symétries de B, Ampère, dipôle, force de Laplace</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
+<a class="cl-fiche c-orange" href="./fiche-induction/"><i class="fas fa-rotate cl-ico"></i><span class="cl-t">Induction</span><span class="cl-d">Faraday–Lenz, L et M, énergie magnétique, conversion électromécanique</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
+<a class="cl-fiche c-green" href="./fiche-conduction/"><i class="fas fa-plug cl-ico"></i><span class="cl-t">Conduction électrique</span><span class="cl-d">Densité de courant, Ohm local, Joule, conservation de la charge</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
 </div>
+<h2 class="cl-sub">Sujets de colle</h2>
+<div class="cl-grid">
+<div class="cl-cat"><h3>Mécanique<span class="cl-tag">sup</span></h3><ul><li><a href="./clothoide">Clothoïde</a></li><li><a href="./norton">Dôme de Norton</a></li><li><a href="./bohr">Modèle de Bohr</a></li><li><a href="./oeuf">Œuf dur</a></li><li><a href="./tsiolkovsky">Équation de Tsiolkovsky</a></li></ul></div>
+<div class="cl-cat"><h3>Électrocinétique<span class="cl-tag">sup</span></h3><ul><li><a href="./eprom">EEPROM</a></li></ul></div>
+<div class="cl-cat"><h3>Optique géométrique<span class="cl-tag">sup</span></h3><ul><li><a href="./photocopieur">Photocopieur</a></li></ul></div>
+<div class="cl-cat"><h3>Frottements</h3><ul><li><a href="./verre">Verre et tonneau</a></li><li><a href="./balai">Doigts et balai</a></li></ul></div>
+<div class="cl-cat"><h3>Référentiels non galiléens</h3><ul><li><a href="./train">Train et caisse</a></li><li><a href="./spaghetti">Spaghettification</a></li></ul></div>
+<div class="cl-cat"><h3>Électrostatique</h3><ul><li><a href="./filetdeau_electro">Filet d’eau</a></li></ul></div>
+<div class="cl-cat"><h3>Onde dans une cavité</h3><ul><li><a href="./cavite">Deux plans puis un troisième</a></li></ul></div>
+<div class="cl-cat"><h3>Transferts thermiques</h3><ul><li><a href="./laitcafe">Lait dans le café</a></li></ul></div>
+<div class="cl-cat"><h3>Thermochimie</h3><ul><li><a href="./baleine">Baleine</a></li><li><a href="./ethanol">Éthanol</a></li></ul></div>
+<div class="cl-cat"><h3>Transversal</h3><ul><li><a href="./filetdeau">Filet d’eau (φ stat + E + conducteur)</a></li></ul></div>
+</div>
+</section>
 
-<br>
+<section class="cl-level cl-tsi">
+<header class="cl-head"><span class="cl-badge">TSI1</span><div><h1>Colles de physique-chimie TSI1</h1></div></header>
+<div class="cl-grid"><div class="cl-cat cl-wide"><h3>Sujets de colle<span class="cl-tag">dans l’ordre</span></h3><ul>
+<li><a href="./dimension" data-n="1">Analyse dimensionnelle</a></li>
+<li><a href="./onde" data-n="2">Onde</a></li>
+<li><a href="./refraction" data-n="3">Réfraction</a></li>
+<li><a href="./lentilles1" data-n="4">Lentilles : démonstrations</a></li>
+<li><a href="./lentilles2" data-n="5">Lentilles : modéliser le flou</a></li>
+<li><a href="./promenade" data-n="6">Promenade</a></li>
+<li><a href="./lanceballe" data-n="7">Lance-balle</a></li>
+<li><a href="./slinky" data-n="8">Slinky</a></li>
+<li><a href="./norton" data-n="9">Dôme de Norton</a></li>
+<li><a href="./bohr" data-n="10">Modèle de Bohr</a></li>
+<li><a href="./fronde" data-n="11">Fronde</a></li>
+<li><a href="./oeuf" data-n="12">Œuf dur</a></li>
+<li><a href="./oscillsolide" data-n="13">Oscillateur harmonique à frottement solide</a></li>
+<li><a href="./tremplins" data-n="14">Tremplins</a></li>
+<li><a href="./eprom" data-n="15">EEPROM</a></li>
+<li><a href="./respiration" data-n="16">Respiration</a></li>
+</ul></div></div>
+</section>
 
----
-
-# Colles de physique-chimie TSI1
-
-
-<!--![](/qrcodecolle.png)-->
-
-
-- #### [Analyse dimensionnelle](./dimension)
-- #### [Onde](./onde)
-- #### [Réfraction](./refraction)
-- #### [Lentilles : démonstrations](./lentilles1)
-- #### [Lentilles : modéliser le flou](./lentilles2)
-- #### [Promenade](./promenade)
-- #### [Lance-balle](./lanceballe)
-- #### [Slinky](./slinky)
-- #### [Dôme de Norton](./norton)
-- #### [Modèle de Bohr](./bohr)
-- #### [Fronde](./fronde)
-- #### [Œuf dur](./oeuf)
-- #### [Oscillateur harmonique à frottement solide](./oscillsolide)
-- #### [Tremplins](./tremplins)
-- #### [EEPROM](./eprom)
-- #### [Respiration](./respiration)
-
+</div>
 
 <br>
 

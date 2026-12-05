@@ -1,0 +1,96 @@
+/* ==================================================================
+   colles.css — page d'accueil « Colles » (MP et TSI1) : préfixe cl-
+   Chargée uniquement par content/colles/_index.md  (page_css = "css/colles.css").
+   Même palette que cours.css / fiche-meta.css ; MP en bleu marine, TSI1 en turquoise.
+
+   Composants
+   - .cl-level (.cl-mp | .cl-tsi)   un niveau, avec son bandeau .cl-head
+   - .cl-sub                         sous-titre de section
+   - .cl-fiches > a.cl-fiche         cartes « fiches méta » (c-blue c-purple c-orange c-green)
+   - .cl-grid  > .cl-cat             une carte par thème, avec la liste de ses sujets
+   ================================================================== */
+
+.cl-page { --ink: #1E293B; --muted: #64748B; --line: #E2E8F0; --navy: #12305A; --blue: #2A6BC4; --teal: #0E7490; container-type: inline-size; color: var(--ink); }
+/* le thème réserve 96 px de marge de chaque côté : on élargit la colonne pour les cartes */
+:root:has(.cl-page) #body .padding { padding: 2rem 1.6rem 3rem !important; }
+.cl-page { max-width: 1180px; margin-left: auto; margin-right: auto; }
+.cl-page *, .cl-page *::before, .cl-page *::after { box-sizing: border-box; }
+.cl-page p { margin: 0; }
+
+.cl-page .c-blue   { --c: #2A6BC4; --bg: #EEF5FE; }
+.cl-page .c-green  { --c: #047857; --bg: #ECFDF5; }
+.cl-page .c-orange { --c: #B45309; --bg: #FFFBEB; }
+.cl-page .c-purple { --c: #6B5BD2; --bg: #F4F3FD; }
+
+.cl-level { margin: 0 0 3rem; --acc: #2A6BC4; --acc-bg: #EEF5FE; --link: #2A6BC4; --grad: linear-gradient(135deg, #12305A 0%, #1F4E8F 55%, #2F7BD8 100%); }
+.cl-level.cl-tsi { --acc: #0E7490; --acc-bg: #ECFEFF; --link: #0E7490; --grad: linear-gradient(135deg, #0B4A5E 0%, #0E7490 55%, #22A6C8 100%); }
+
+/* ---------------------------------------------------------------- bandeau de niveau */
+.cl-head {
+  display: flex; align-items: center; gap: 1rem; margin: 0 0 1.4rem; padding: 1.1rem 1.5rem; border-radius: 16px;
+  color: #fff; background: var(--grad); box-shadow: 0 8px 24px rgba(18, 48, 90, .25);
+}
+.cl-badge {
+  flex: none; display: grid; place-items: center; min-width: 3.3rem; height: 3.3rem; padding: 0 .6rem; border-radius: 14px;
+  background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35); font-weight: 800; font-size: 1.15rem; letter-spacing: .04em;
+}
+.cl-page .cl-head h1 {
+  margin: 0 !important; padding: 0 !important; border: 0 !important; text-align: left !important; text-transform: none !important;
+  font-size: clamp(1.35rem, 3vw, 1.9rem) !important; font-weight: 800 !important; line-height: 1.15 !important; color: #fff !important;
+}
+.cl-head p { margin-top: .15rem; font-size: .92rem; color: #D6E6FB; }
+
+/* ---------------------------------------------------------------- sous-titres */
+.cl-page h2.cl-sub {
+  display: flex; align-items: center; gap: .55em; margin: 1.8rem 0 .5rem !important; padding: 0 0 0 .75em !important;
+  font-size: 1.25rem !important; font-weight: 800 !important; color: var(--navy) !important; text-transform: none !important; text-align: left !important;
+  border: 0 !important; border-left: 4px solid var(--acc) !important; line-height: 1.25 !important;
+}
+.cl-lead { margin: 0 0 1rem !important; color: var(--muted); font-size: .95rem; }
+
+/* ---------------------------------------------------------------- fiches méta (MP) */
+.cl-fiches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 .5rem; }
+@container (min-width: 860px) { .cl-fiches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (max-width: 480px) { .cl-fiches { grid-template-columns: minmax(0, 1fr); } }
+#body .cl-page a.cl-fiche {
+  position: relative !important; display: flex !important; flex-direction: column; gap: .2rem; padding: 1rem 1rem .9rem; border-radius: 14px; text-decoration: none !important;
+  background: var(--bg); border: 1px solid color-mix(in srgb, var(--c) 30%, #fff); border-top: 5px solid var(--c);
+  box-shadow: 0 2px 10px rgba(30, 41, 59, .06); color: var(--ink) !important; transition: transform .15s, box-shadow .15s;
+}
+#body .cl-page a.cl-fiche:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(30, 41, 59, .16); }
+.cl-fiche i.cl-ico {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: .35rem; border-radius: 12px;
+  color: #fff; background: var(--c); font-size: 1.1rem;
+}
+#body .cl-page a.cl-fiche .cl-t { display: block !important; font-size: 1.12rem; font-weight: 800; color: var(--c); line-height: 1.2; }
+#body .cl-page a.cl-fiche .cl-d { display: block !important; font-size: .86rem; color: #475569; line-height: 1.4; }
+#body .cl-page a.cl-fiche .cl-go { display: block !important; margin-top: auto; padding-top: .6rem; font-size: .84rem; font-weight: 800; color: var(--c); }
+.cl-fiche .cl-go i { transition: transform .15s; }
+.cl-fiche:hover .cl-go i { transform: translateX(4px); }
+
+/* ---------------------------------------------------------------- thèmes et sujets */
+.cl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: .9rem 0 0; align-items: start; }
+@container (min-width: 560px) { .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 900px) { .cl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cl-cat { border-radius: 12px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--acc); box-shadow: 0 2px 10px rgba(30, 41, 59, .05); overflow: hidden; }
+.cl-cat h3 {
+  display: flex; align-items: baseline; gap: .5rem; margin: 0 !important; padding: .55rem .9rem .35rem !important; border: 0 !important;
+  font-size: .98rem !important; font-weight: 800 !important; color: var(--navy) !important; text-transform: none !important; text-align: left !important; line-height: 1.25 !important;
+}
+.cl-tag { font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .05rem .5rem; border-radius: 999px; color: var(--acc); background: var(--acc-bg); }
+.cl-page .cl-cat ul { list-style: none !important; margin: 0 !important; padding: 0 0 .4rem !important; }
+.cl-page .cl-cat li { margin: 0 !important; padding: 0 !important; }
+.cl-page .cl-cat li a,
+#body .cl-page .cl-cat li a.highlight {
+  display: block !important; position: relative !important; padding: .32rem .9rem .32rem 1.7rem; font-weight: 600; font-size: .94rem; line-height: 1.35;
+  color: var(--link) !important; text-decoration: none !important; border-radius: 0; transition: background .12s;
+}
+.cl-cat li a::before { content: "▸"; position: absolute; left: .85rem; color: var(--acc); }
+#body .cl-page .cl-cat li a:hover { background: var(--acc-bg); }
+.cl-cat.cl-wide { grid-column: 1 / -1; }
+.cl-cat.cl-wide ul { columns: 1; }
+@container (min-width: 560px) { .cl-cat.cl-wide ul { columns: 2; } }
+@container (min-width: 900px) { .cl-cat.cl-wide ul { columns: 3; } }
+.cl-cat.cl-wide li { break-inside: avoid; }
+.cl-cat.cl-wide li a::before { content: attr(data-n); font-size: .78rem; font-weight: 800; color: var(--acc); left: .7rem; top: .42rem; }
+#body .cl-page .cl-cat.cl-wide li a.highlight, #body .cl-page .cl-cat.cl-wide li a { padding-left: 2.1rem; }

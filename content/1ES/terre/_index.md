@@ -26,10 +26,6 @@ page_js = ["js/terre-nasa.js"]
 <header class="ter-hero ter-hero-nasa">
 <div class="ter-hero-txt">
 <h1>La Terre, un astre singulier</h1>
-<p class="ter-sub">Forme et taille de la Terre, repérage, cartes, puis la Terre dans l'univers</p>
-<nav class="ter-actions">
-<a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/terre1/"><i class="fas fa-play"></i> Présentation<small>« Forme de la Terre » : animations interactives et QCM</small></a>
-</nav>
 </div>
 <div class="ter-nasa"><iframe src="https://solarsystem.nasa.gov/gltf_embed/2392" frameborder="0" scrolling="no" allowfullscreen title="Modèle 3D de la Terre (NASA) : on peut le faire tourner et zoomer"></iframe></div>
 </header>
