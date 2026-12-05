@@ -125,34 +125,43 @@
     }
   }
 
+  /** précalcul par pixel (indépendant de la longitude) : ligne de texture, éclairement, voile atmosphérique, décalage de longitude.
+      Mis en cache sur le tableau px tant que lat0 ne change pas : une rotation pure autour de l'axe ne coûte plus que le tirage des textures. */
+  function prepare(n, px, py, pz, sh, lat0) {
+    var p0 = lat0 * D2R, s0 = Math.sin(p0), c0 = Math.cos(p0), TH1 = TH / 180;
+    var P = { lat0: lat0, n: n, r0: new Int32Array(n), r1: new Int32Array(n), fy: new Float32Array(n), dl: new Float32Array(n), s: new Float32Array(n), at: new Float32Array(n) };
+    for (var m = 0; m < n; m++) {
+      var x = px[m], y = py[m], z = pz[m], sp = z * s0 + y * c0; if (sp > 1) sp = 1; else if (sp < -1) sp = -1;
+      var la = Math.asin(sp) / D2R, v = (90 - la) * TH1 - .5, y0 = Math.floor(v), fy = v - y0;
+      if (y0 < 0) y0 = 0; if (y0 > TH - 2) y0 = TH - 2;
+      P.r0[m] = y0 * TW; P.r1[m] = (y0 + 1) * TW; P.fy[m] = fy;
+      P.dl[m] = Math.atan2(x, z * c0 - y * s0) / D2R; P.s[m] = sh[m]; var lim = 1 - z; P.at[m] = lim * lim * .55;
+    }
+    return P;
+  }
+
   /** peint un globe orthographique ombré dans data (RGBA).  n pixels, px/py/pz coordonnées écran unitaires (z vers l'observateur),
       sh éclairement, idx indices de pixels ; lat0/lon0 : point sous le centre ; drift : décalage des nuages (°) */
   function render(n, px, py, pz, sh, idx, data, lat0, lon0, drift) {
     if (!tex) build();
-    var p0 = lat0 * D2R, s0 = Math.sin(p0), c0 = Math.cos(p0), dr = drift || 0, TW1 = TW / 360, TH1 = TH / 180;
+    var P = px._earthPrep;
+    if (!P || P.lat0 !== lat0 || P.n !== n) P = px._earthPrep = prepare(n, px, py, pz, sh, lat0);
+    var dr = drift || 0, TW1 = TW / 360, r0 = P.r0, r1 = P.r1, fyA = P.fy, dlA = P.dl, sA = P.s, atA = P.at;
     for (var m = 0; m < n; m++) {
-      var x = px[m], y = py[m], z = pz[m];
-      var sp = z * s0 + y * c0; if (sp > 1) sp = 1; else if (sp < -1) sp = -1;
-      var la = Math.asin(sp) / D2R, lo = lon0 + Math.atan2(x, z * c0 - y * s0) / D2R;
-      var u = (((lo + 540) % 360)) * TW1 - .5, v = (90 - la) * TH1 - .5;
-      var x0 = Math.floor(u), y0 = Math.floor(v), fx = u - x0, fy = v - y0;
-      x0 = ((x0 % TW) + TW) % TW; var x1 = (x0 + 1) % TW; if (y0 < 0) y0 = 0; if (y0 > TH - 2) y0 = TH - 2; var y1 = y0 + 1;
-      var a = (y0 * TW + x0) * 3, b = (y0 * TW + x1) * 3, c = (y1 * TW + x0) * 3, d = (y1 * TW + x1) * 3;
+      var lo = lon0 + dlA[m], u = (((lo + 540) % 360)) * TW1 - .5, x0 = Math.floor(u), fx = u - x0, fy = fyA[m];
+      x0 = ((x0 % TW) + TW) % TW; var x1 = (x0 + 1) % TW, ra = r0[m], rb = r1[m];
+      var a = (ra + x0) * 3, b = (ra + x1) * 3, c = (rb + x0) * 3, d = (rb + x1) * 3;
       var w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
       var r = tex[a] * w00 + tex[b] * w10 + tex[c] * w01 + tex[d] * w11, g = tex[a + 1] * w00 + tex[b + 1] * w10 + tex[c + 1] * w01 + tex[d + 1] * w11, bl = tex[a + 2] * w00 + tex[b + 2] * w10 + tex[c + 2] * w01 + tex[d + 2] * w11;
       var isOcean = bl > r * 1.35 + 10;
-      // nuages
       var uc = (((lo - dr + 540) % 360)) * TW1 - .5, xc = Math.floor(uc), fcx = uc - xc; xc = ((xc % TW) + TW) % TW; var xc1 = (xc + 1) % TW;
-      var ca = (cloud[y0 * TW + xc] * (1 - fcx) + cloud[y0 * TW + xc1] * fcx) * (1 - fy) + (cloud[y1 * TW + xc] * (1 - fcx) + cloud[y1 * TW + xc1] * fcx) * fy; ca = ca / 255 * .88;
-      var s = sh[m], o = idx[m] * 4;
-      // ombre portée des nuages (décalée vers le bas à droite)
-      var sd = ca * .22; r *= 1 - sd; g *= 1 - sd; bl *= 1 - sd;
-      r = r + (246 - r) * ca; g = g + (249 - g) * ca; bl = bl + (252 - bl) * ca;
-      var lim = 1 - z; // assombrissement/atmosphère au limbe
-      r = r * s; g = g * s; bl = bl * s;
-      if (isOcean && ca < .4) { var spec = s > .86 ? (s - .86) * 5.2 * (1 - ca * 2.2) : 0; if (spec > 0) { r += 120 * spec; g += 120 * spec; bl += 100 * spec; } }
-      // voile atmosphérique bleuté près du bord
-      var at = lim * lim * .55; r += (86 - r) * at * .55; g += (150 - g) * at * .55; bl += (235 - bl) * at * .5;
+      var ca = (cloud[ra + xc] * (1 - fcx) + cloud[ra + xc1] * fcx) * (1 - fy) + (cloud[rb + xc] * (1 - fcx) + cloud[rb + xc1] * fcx) * fy; ca = ca * .00345;
+      var s = sA[m], o = idx[m] * 4, sd = ca * .22;
+      r *= 1 - sd; g *= 1 - sd; bl *= 1 - sd;
+      r += (246 - r) * ca; g += (249 - g) * ca; bl += (252 - bl) * ca;
+      r *= s; g *= s; bl *= s;
+      if (isOcean && ca < .4 && s > .86) { var spec = (s - .86) * 5.2 * (1 - ca * 2.2); r += 120 * spec; g += 120 * spec; bl += 100 * spec; }
+      var at = atA[m]; r += (86 - r) * at * .55; g += (150 - g) * at * .55; bl += (235 - bl) * at * .5;
       data[o] = r; data[o + 1] = g; data[o + 2] = bl; data[o + 3] = 255;
     }
   }

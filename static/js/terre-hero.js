@@ -6,7 +6,7 @@
   function init() {
     var box = document.querySelector('.ter-globe');
     if (!box || !window.Soleil || !Soleil.geo) return;
-    var N = 460, cv = document.createElement('canvas'); cv.width = cv.height = N; box.appendChild(cv);
+    var N = 340, cv = document.createElement('canvas'); cv.width = cv.height = N; box.appendChild(cv);
     var g = cv.getContext('2d'), img = g.createImageData(N, N), d = img.data;
     var R = N * 0.44, cx = N / 2, cy = N / 2;
     var px = [], py = [], pz = [], sh = [], ix = [];
@@ -32,8 +32,8 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }, { threshold: 0 }).observe(box);
     (function tick(ms) {
       requestAnimationFrame(tick);
-      if (!vis || document.hidden || ms - last < 110) return;
-      lon += (ms - last) / 1000 * 5; last = ms; render(lon);
+      if (!vis || document.hidden || ms - last < 32) return;
+      lon += Math.min(.1, (ms - last) / 1000) * 5; last = ms; render(lon);
     })(0);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
