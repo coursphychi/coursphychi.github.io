@@ -41,6 +41,8 @@ figcaption {
 
 L'échelle des distances spatiales&nbsp;: comment les différentes distance astronomiques ont-elles été mesurées, de la taille de la Terre aux distances intergalactiques&nbsp;?
 
+<p style="text-align:center;font-size:25px"><a href="https://presentationssite.github.io/1es/terre2/">▶ Présentation « La Terre dans l'Univers »</a><br><small style="font-size:16px">Copernic, parallaxe, distances Terre-Lune, Terre-Soleil et Soleil-planètes (animations interactives et QCM)</small></p>
+
 <div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
 {{<youtube YdOXS_9_P4U>}}
 </div>
@@ -100,7 +102,7 @@ Vidéos sur les mouvements de la Terre et du Soleil :
 <br>
 <br>
 
-<p style="text-align:center;font-size:25px"><a href="https://presentationssite.github.io/1es/lune">Séance Lune</a></p>
+<p style="text-align:center;font-size:25px"><a href="https://presentationssite.github.io/1es/lune/">▶ Séance Lune</a><br><small style="font-size:16px">distance par laser, phases et face cachée (animations interactives et QCM)</small></p>
 
 <br>
 
