@@ -43,7 +43,7 @@ page_js = ["js/terre-geo.js", "js/terre-hero.js"]
 </section>
 
 <section class="ter-part ter-p1">
-<h2><span class="num">01</span>Horizon</h2>
+<h2><span class="num">01</span>Une sphère</h2>
 <figure>
 <img src="/eolienneshoriz.png" alt="Éoliennes en mer dont seule la partie haute dépasse de l'horizon">
 </figure>
@@ -57,6 +57,12 @@ page_js = ["js/terre-geo.js", "js/terre-hero.js"]
 </video>
 </div>
 <p class="ter-note"><i class="fas fa-water"></i> <a href="https://presentationssite.github.io/1es/mirages/">Quelques informations</a> sur les mirages.</p>
+<p class="ter-note"><i class="fas fa-moon"></i> Une des preuves de la rotondité rapportée par Aristote, l'ombre de la Terre pendant une éclipse de Lune, est bien illustrée sur la superposition de photos ci-dessous (le contraste et la luminosité ont été boostés sur l'image centrale).</p>
+<figure>
+<img src="/photeclipse.png" alt="Photo composite de l'éclipse lunaire du 8 novembre 2022">
+<figcaption>Photo composite de l'éclipse lunaire de 8 novembre 2022 (Andrew McCarthy).</figcaption>
+</figure>
+<p>Si cette preuve est compatible avec une Terre ronde mais plate, les deux autres (disparition derrière l'horizon et changement de l'élévation des étoiles en fonction de la latitude) imposent la sphéricité.</p>
 </section>
 
 <section class="ter-part ter-p2">
@@ -67,12 +73,6 @@ page_js = ["js/terre-geo.js", "js/terre-hero.js"]
 </div>
 <p>Notre ami platiste a raison de dire que le calcul d'Ératosthène ne prouve pas que la Terre est sphérique. Il trouve juste son rayon si elle l'était (et c'est déjà pas mal). Les résultats d'une théorie dépendent complètement du modèle dans lequel la théorie s'inscrit.</p>
 <p>À partir des mêmes observations (ombre à Alexandrie mais pas à Syène à midi au solstice d'été) mais des prémisses différentes (un modèle de Terre plate avec un petit Soleil flottant au-dessus), Anaxagore aboutissait ainsi deux siècles avant Ératosthène aux mêmes résultats numériques mais il leur donnait une signification bien différente&nbsp;; le Soleil serait situé, selon lui, à 6500 km de la Terre.</p>
-<p class="ter-note"><i class="fas fa-moon"></i> Une des preuves de la rotondité rapportée par Aristote, l'ombre de la Terre pendant une éclipse de Lune, est bien illustrée sur la superposition de photos ci-dessous (le contraste et la luminosité ont été boostés sur l'image centrale).</p>
-<figure>
-<img src="/photeclipse.png" alt="Photo composite de l'éclipse lunaire du 8 novembre 2022">
-<figcaption>Photo composite de l'éclipse lunaire de 8 novembre 2022 (Andrew McCarthy).</figcaption>
-</figure>
-<p>Si cette preuve est compatible avec une Terre ronde mais plate, les deux autres (disparition derrière l'horizon et changement de l'élévation des étoiles en fonction de la latitude) imposent la sphéricité.</p>
 </section>
 
 <section class="ter-part ter-p3">
