@@ -43,8 +43,8 @@ details[open] > summary:first-of-type {
 
 <section class="cl-level cl-mp">
 <header class="cl-head"><span class="cl-badge">MP</span><div><h1>Colles de physique-chimie MP</h1></div></header>
-<h2 class="cl-sub">Fiches méta du colleur</h2>
-<p class="cl-lead">Une fiche par chapitre : vue d’ensemble, méthode en 6 temps, pièges, astuces et relances.</p>
+<h2 class="cl-sub">Fiches de synthèse</h2>
+<p class="cl-lead">Une fiche par chapitre : vue d’ensemble, méthode, pièges, astuces et réflexes.</p>
 <div class="cl-fiches">
 <a class="cl-fiche c-blue" href="./fiche-electrostatique/"><i class="fas fa-bolt cl-ico"></i><span class="cl-t">Électrostatique</span><span class="cl-d">Gauss, potentiel, condensateur, dipôle, analogie gravitationnelle</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
 <a class="cl-fiche c-purple" href="./fiche-magnetostatique/"><i class="fas fa-magnet cl-ico"></i><span class="cl-t">Magnétostatique</span><span class="cl-d">Symétries de B, Ampère, dipôle, force de Laplace</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
@@ -96,45 +96,15 @@ details[open] > summary:first-of-type {
 
 # Petites énigmes
 
-<div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-{{<youtube KcaXS7rzMVQ>}}
+<div class="cl-videos">
+{{< youtube-plus id="KcaXS7rzMVQ" ratio="16x9" width="100%" shadow=true rounded=true loading="lazy" >}}
+{{< youtube-plus id="ovrA1HGisA4" ratio="16x9" width="100%" shadow=true rounded=true loading="lazy" >}}
+{{< youtube-plus id="RcSB5AmUTBk" ratio="16x9" width="100%" shadow=true rounded=true loading="lazy" >}}
+{{< youtube-plus id="bpvzvnsjjDE" ratio="16x9" width="100%" shadow=true rounded=true loading="lazy" >}}
+{{< youtube-plus id="fUNvIVBX2kQ" ratio="16x9" width="100%" shadow=true rounded=true loading="lazy" >}}
+{{< youtube-plus id="EdRzfn3ctK8" ratio="16x9" width="100%" shadow=true rounded=true loading="lazy" >}}
+<div class="cl-tiktok"><iframe src="https://www.tiktok.com/player/v1/7505716261985275144?description=0&music_info=0&rel=0" title="Vidéo TikTok @pinkpencilmath" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe></div>
 </div>
-
-<br>
-
-<div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-{{<youtube ovrA1HGisA4>}}
-</div>
-
-<br>
-
-<div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-{{<youtube RcSB5AmUTBk>}}
-</div>
-
-<br>
-
-<div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-{{<youtube bpvzvnsjjDE>}}
-</div>
-
-<br>
-
-<div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-{{<youtube fUNvIVBX2kQ>}}
-</div>
-
-<br>
-
-<div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-{{<youtube EdRzfn3ctK8>}}
-</div>
-
-
-
-<br>
-
-<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@pinkpencilmath/video/7505716261985275144" data-video-id="7505716261985275144" style="max-width: 605px;min-width: 325px;" > <section> <a target="_blank" title="@pinkpencilmath" href="https://www.tiktok.com/@pinkpencilmath?refer=embed">@pinkpencilmath</a> <p>What do you all think? Anyone want to do the math for this? </p> <a target="_blank" title="♬ Western Music: Arizona Dreaming - Piero Piccioni" href="https://www.tiktok.com/music/Western-Music-Arizona-Dreaming-6815712093161916417?refer=embed">♬ Western Music: Arizona Dreaming - Piero Piccioni</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
 
 <details>
 <summary id="correcsum">Réponse</summary>
