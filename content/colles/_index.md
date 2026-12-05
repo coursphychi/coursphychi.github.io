@@ -44,7 +44,7 @@ details[open] > summary:first-of-type {
 <section class="cl-level cl-mp">
 <header class="cl-head"><span class="cl-badge">MP</span><div><h1>Colles de physique-chimie MP</h1></div></header>
 <h2 class="cl-sub">Fiches de synthèse</h2>
-<p class="cl-lead">Une fiche par chapitre : vue d’ensemble, méthode, pièges, astuces et réflexes.</p>
+<p class="cl-lead">Une fiche par chapitre : vue d’ensemble, méthode, sujets de colle, pièges et réflexes.</p>
 <div class="cl-fiches">
 <a class="cl-fiche c-blue" href="./fiche-electrostatique/"><i class="fas fa-bolt cl-ico"></i><span class="cl-t">Électrostatique</span><span class="cl-d">Gauss, potentiel, condensateur, dipôle, analogie gravitationnelle</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
 <a class="cl-fiche c-purple" href="./fiche-magnetostatique/"><i class="fas fa-magnet cl-ico"></i><span class="cl-t">Magnétostatique</span><span class="cl-d">Symétries de B, Ampère, dipôle, force de Laplace</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
