@@ -96,7 +96,7 @@
 :root:has(.ter-accueil) #body .ter-accueil a { color: #6fd3ff; text-decoration: none; border-bottom: 1px solid rgba(111, 211, 255, .35); transition: color .2s, border-color .2s; }
 :root:has(.ter-accueil) #body .ter-accueil a { background-image: none; }
 :root:has(.ter-accueil) #body .ter-accueil a:hover { color: #fff; border-color: #fff; }
-:root:has(.ter-accueil) .ter-accueil img { max-width: 100%; margin: 0 auto; }
+:root:has(.ter-accueil) #body .ter-accueil img { max-width: 100%; margin: 0 auto; }
 
 /* héros : un globe qui tourne (dessiné par js/terre-hero.js ; repli en dégradé si le script ne se charge pas) */
 :root:has(.ter-accueil) .ter-hero { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 600px; padding: 70px 20px 50px; margin-bottom: 10px; isolation: isolate; }
@@ -153,10 +153,11 @@
 :root:has(.ter-accueil) .ter-p4 h2 .num { filter: url(#ter-o4) drop-shadow(0 0 12px #6fe3a0); }
 :root:has(.ter-accueil) .ter-p5 h2 .num { filter: url(#ter-o5) drop-shadow(0 0 12px #b69cff); }
 
-/* médias : cadres arrondis à halo */
-:root:has(.ter-accueil) .ter-media { margin: 0 auto 22px; max-width: 800px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 44px -8px var(--p), 0 12px 36px rgba(0, 0, 0, .5); border: 1px solid var(--ter-edge); line-height: 0; background: #05060f; }
-:root:has(.ter-accueil) .ter-media video,
-:root:has(.ter-accueil) .ter-media img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+/* médias : cadres arrondis à halo, ajustés au média (aucune bande sombre à côté ou autour de l'image ou de la vidéo) */
+:root:has(.ter-accueil) .ter-media { display: block; width: fit-content; max-width: min(100%, 800px); margin: 0 auto 22px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 44px -8px var(--p), 0 12px 36px rgba(0, 0, 0, .5); border: 1px solid var(--ter-edge); line-height: 0; background: none; }
+:root:has(.ter-accueil) #body .ter-media video,
+:root:has(.ter-accueil) #body .ter-media img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: 0; object-fit: contain; background: none; }
+:root:has(.ter-accueil) .ter-media video { min-width: min(100%, 240px); }
 :root:has(.ter-accueil) #body .ter-media a { display: block !important; border: 0; }
 :root:has(.ter-accueil) .ter-media .yt-plus { margin: 0 !important; }
 :root:has(.ter-accueil) .ter-media .ggb-wrapper { margin: 0 !important; max-width: none !important; background: #fff; }
@@ -202,12 +203,28 @@
 :root:has(.ter-accueil) .ter-intro { max-width: 760px; margin: 0 auto 1.4em; font-size: 1.05rem; text-align: left; color: #dfe4ff; }
 :root:has(.ter-accueil) .ter-part p, :root:has(.ter-accueil) .ter-part li { color: #e6eaff; }
 :root:has(.ter-accueil) .ter-part h3 { margin: 1.4em 0 .5em; font-size: 1.35rem; font-weight: 600; color: var(--p); text-transform: none; }
-:root:has(.ter-accueil) .ter-part figure { margin: 0 auto 22px; max-width: 800px; position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 0 44px -8px var(--p), 0 12px 36px rgba(0, 0, 0, .5); border: 1px solid var(--ter-edge); line-height: 0; }
-:root:has(.ter-accueil) .ter-part figure img { display: block; width: 100%; margin: 0; }
-:root:has(.ter-accueil) .ter-part figcaption { position: static; display: block; padding: .5em .9em; line-height: 1.3; font: italic .85rem 'Outfit', sans-serif; text-align: center; color: #c9d1f5; background: rgba(5, 7, 22, .85); }
-:root:has(.ter-accueil) .ter-nasa { margin: 0 auto 10px; max-width: 800px; border-radius: 16px; overflow: hidden; line-height: 0; border: 1px solid var(--ter-edge); box-shadow: 0 0 44px -8px var(--p), 0 12px 36px rgba(0, 0, 0, .5); }
-:root:has(.ter-accueil) .ter-nasa iframe { width: 100%; height: 450px; border: 0; }
+:root:has(.ter-accueil) .ter-part figure { margin: 0 auto 22px; width: fit-content; max-width: min(100%, 800px); position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 0 44px -8px var(--p), 0 12px 36px rgba(0, 0, 0, .5); border: 1px solid var(--ter-edge); line-height: 0; }
+:root:has(.ter-accueil) #body .ter-part figure img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; }
+:root:has(.ter-accueil) .ter-part figcaption { position: static; display: block; padding: .5em .9em; line-height: 1.3; font: italic .85rem 'Outfit', sans-serif; text-align: center; color: #c9d1f5; background: rgba(255, 255, 255, .07); }
+/* modèle 3D de la NASA : ni cadre ni fond. Le noir de l'iframe est neutralisé par le mode de fusion « screen »
+   (le noir ne change rien au fond de la page), et un masque radial adoucit les bords de la zone. */
+:root:has(.ter-accueil) .ter-hero-nasa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 0 10px; min-height: 0; padding: 30px 0 20px; text-align: left; isolation: auto; }
+:root:has(.ter-accueil) .ter-hero-nasa .ter-hero-txt { display: flex; flex-direction: column; align-items: flex-start; }
+:root:has(.ter-accueil) .ter-hero-nasa h1, :root:has(.ter-accueil) .ter-hero-nasa .ter-sub { max-width: none; text-align: left; }
+:root:has(.ter-accueil) .ter-hero-nasa .ter-sub { margin-right: 10px; }
+:root:has(.ter-accueil) #body .ter-hero-nasa .ter-btn-main { white-space: normal; border-radius: 30px; text-align: center; }
+:root:has(.ter-accueil) .ter-hero-nasa .ter-actions { align-items: flex-start; }
+:root:has(.ter-accueil) .ter-nasa { margin: 0; line-height: 0; background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+:root:has(.ter-accueil) .ter-nasa iframe { display: block; width: 100%; aspect-ratio: 1; height: auto; border: 0; background: transparent; color-scheme: dark; mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent 100%); mask-image: radial-gradient(closest-side, #000 86%, transparent 100%); }
 :root:has(.ter-accueil) .ter-sommaire { list-style: none; margin: .4em 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
 :root:has(.ter-accueil) .ter-sommaire li { margin: 0; padding: .2em .85em; border-radius: 99px; font-size: .95rem; border: 1px solid color-mix(in srgb, var(--p) 55%, transparent); background: color-mix(in srgb, var(--p) 14%, transparent); color: #fff; }
 :root:has(.ter-accueil) #body .ter-part h2 a { color: inherit; border: 0; -webkit-text-fill-color: transparent; }
 :root:has(.ter-accueil) .ter-big { display: flex; flex-direction: column; align-items: center; margin: 18px 0 8px; }
+
+@media (max-width: 860px) {
+  :root:has(.ter-accueil) .ter-hero-nasa { grid-template-columns: 1fr; padding: 20px 0 0; text-align: center; }
+  :root:has(.ter-accueil) .ter-hero-nasa .ter-hero-txt, :root:has(.ter-accueil) .ter-hero-nasa .ter-actions { align-items: center; }
+  :root:has(.ter-accueil) .ter-hero-nasa h1, :root:has(.ter-accueil) .ter-hero-nasa .ter-sub { text-align: center; margin-right: 0; }
+  :root:has(.ter-accueil) .ter-nasa { width: min(100%, 440px); margin: 6px auto 0; }
+}
