@@ -192,6 +192,7 @@
   :root:has(.ter-accueil) .ter-part h2 .num { font-size: 2.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  :root:has(.ter-accueil) .ter-nasa::before { animation: none; }
   :root:has(.ter-accueil) body::before,
 :root:has(.ter-accueil) body::after,
 :root:has(.ter-accueil) .ter-hero h1,
@@ -214,9 +215,20 @@
 :root:has(.ter-accueil) .ter-hero-nasa .ter-sub { margin-right: 10px; }
 :root:has(.ter-accueil) #body .ter-hero-nasa .ter-btn-main { white-space: normal; border-radius: 30px; text-align: center; }
 :root:has(.ter-accueil) .ter-hero-nasa .ter-actions { align-items: flex-start; }
-:root:has(.ter-accueil) .ter-nasa { margin: 0; line-height: 0; background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+:root:has(.ter-accueil) .ter-nasa { position: relative; margin: 0; line-height: 0; background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+/* halo de chargement : à la place du modèle tant que l'iframe (invisible) se met à la bonne taille */
+:root:has(.ter-accueil) .ter-nasa::before {
+  content: ""; position: absolute; inset: 14%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 36% 32%, rgba(143, 211, 255, .35), rgba(47, 134, 224, .22) 45%, rgba(10, 42, 112, .12) 75%, transparent 100%);
+  box-shadow: 0 0 70px 6px rgba(60, 150, 255, .22); animation: ter-breathe-s 3.2s ease-in-out infinite; transition: opacity 1.2s ease;
+}
+:root:has(.ter-accueil) .ter-nasa.ready::before { opacity: 0; }
+@keyframes ter-breathe-s { 0%, 100% { transform: scale(.96); } 50% { transform: scale(1.03); } }
+@keyframes ter-nasa-in { to { opacity: 1; } }
 :root:has(.ter-accueil) .ter-nasa iframe { display: block; width: 100%; aspect-ratio: 1; height: auto; border: 0; background: transparent; color-scheme: dark; mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent 100%); mask-image: radial-gradient(closest-side, #000 86%, transparent 100%); }
+  -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent 100%); mask-image: radial-gradient(closest-side, #000 86%, transparent 100%);
+  opacity: 0; transition: opacity 1.4s ease; animation: ter-nasa-in 1.4s ease 12s forwards; }
+:root:has(.ter-accueil) .ter-nasa.ready iframe { opacity: 1; animation: none; }
 :root:has(.ter-accueil) .ter-sommaire { list-style: none; margin: .4em 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
 :root:has(.ter-accueil) .ter-sommaire li { margin: 0; padding: .2em .85em; border-radius: 99px; font-size: .95rem; border: 1px solid color-mix(in srgb, var(--p) 55%, transparent); background: color-mix(in srgb, var(--p) 14%, transparent); color: #fff; }
 :root:has(.ter-accueil) #body .ter-part h2 a { color: inherit; border: 0; -webkit-text-fill-color: transparent; }

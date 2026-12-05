@@ -4,6 +4,7 @@ date = 2021-03-06T14:20:50+01:00
 weight = 3
 chapter = false
 page_css = "css/terre-accueil.css"
+page_js = ["js/terre-nasa.js"]
 +++
 
 <!--
@@ -30,7 +31,7 @@ page_css = "css/terre-accueil.css"
 <a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/terre1/"><i class="fas fa-play"></i> Présentation<small>« Forme de la Terre » : animations interactives et QCM</small></a>
 </nav>
 </div>
-<div class="ter-nasa"><iframe src="https://solarsystem.nasa.gov/gltf_embed/2392" frameborder="0" scrolling="no" allowfullscreen loading="lazy" title="Modèle 3D de la Terre (NASA) : on peut le faire tourner et zoomer"></iframe></div>
+<div class="ter-nasa"><iframe src="https://solarsystem.nasa.gov/gltf_embed/2392" frameborder="0" scrolling="no" allowfullscreen title="Modèle 3D de la Terre (NASA) : on peut le faire tourner et zoomer"></iframe></div>
 </header>
 
 
