@@ -18,6 +18,9 @@
 .fm-th-purple { --ac: #7C5CE0; --ac-d: #5B3DC0; --ac-bg: #F3EFFE; --ac2: #F472B6; }
 .fm-th-orange { --ac: #E0661F; --ac-d: #B8431F; --ac-bg: #FFF2EC; --ac2: #FBBF24; }
 .fm-th-green  { --ac: #2E9E7B; --ac-d: #1D6E55; --ac-bg: #EDF9F4; --ac2: #2DD4BF; }
+.fm-th-rose   { --ac: #D6457A; --ac-d: #A82B5C; --ac-bg: #FFF0F5; --ac2: #FB923C; }
+.fm-th-teal   { --ac: #0E9AA7; --ac-d: #0A6F79; --ac-bg: #EAF9FB; --ac2: #60A5FA; }
+.fm-th-indigo { --ac: #4F5BD5; --ac-d: #3540A8; --ac-bg: #EFF0FE; --ac2: #A78BFA; }
 
 .fm-c-blue   { --c: #2A6BC4; --c-ink: #1E4E9C; --c2: #38BDF8; --f1: #1E4E9C; --f2: #2F7BD8; }
 .fm-c-green  { --c: #2E9E7B; --c-ink: #1D6E55; --c2: #2DD4BF; --f1: #0B5E48; --f2: #238A69; }
