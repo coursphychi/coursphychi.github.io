@@ -14,6 +14,8 @@
   --ac: #2A6BC4; --ac-d: #1E4E9C; --ac-bg: #EEF5FE; --ac2: #38BDF8;
   --c: var(--ac); --c-ink: var(--ac-d); --c2: var(--ac2); }
 .fm-page *, .fm-page *::before, .fm-page *::after { box-sizing: border-box; }
+/* couleurs atténuées : un seul réglage (1 = couleurs d'origine, 0 = gris) */
+.fm-page { filter: saturate(.62); }
 .fm-th-blue   { --ac: #2A6BC4; --ac-d: #1E4E9C; --ac-bg: #EEF5FE; --ac2: #38BDF8; }
 .fm-th-purple { --ac: #7C5CE0; --ac-d: #5B3DC0; --ac-bg: #F3EFFE; --ac2: #F472B6; }
 .fm-th-orange { --ac: #E0661F; --ac-d: #B8431F; --ac-bg: #FFF2EC; --ac2: #FBBF24; }
