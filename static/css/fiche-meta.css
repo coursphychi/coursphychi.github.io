@@ -188,6 +188,7 @@ p.fm-res .fm-k { padding: .3em 1em; font-size: 1.06em; border-radius: 12px; }
 .fm-gbox > svg { display: block; width: 100%; height: 100%; margin: 0; }
 .fm-lb { position: absolute; white-space: nowrap; line-height: 1; text-shadow: 0 0 4px rgba(255, 255, 255, .85), 0 0 2px rgba(255, 255, 255, .85); font-size: max(12.5px, calc(var(--s) * 1cqw)); }
 .fm-lbb { font-weight: 700; }
+.fm-lb.fm-lbw { text-shadow: 0 1px 1px rgba(18, 48, 90, .35); }
 .fm-lbg { background: rgba(255, 255, 255, .88); padding: .1em .25em; border-radius: 4px; }
 .fm-lb mjx-container { margin: 0 !important; }
 .fm-cap { margin: .3em 0 .6em !important; text-align: center; font-size: .88em; color: var(--muted); }
