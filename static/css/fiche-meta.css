@@ -45,6 +45,8 @@
 /* liseré gris léger et ombre grise discrète (au lieu des contours et ombres colorés) */
 .fm-page :is(.fm-gfx, .fm-card, .fm-steps > li, .fm-panel, .fm-q, .fm-a, .fm-x, .fm-r, .fm-call, .fm-call-blue, .fm-twin, details.fm-d) { border: 1px solid var(--liseré); box-shadow: 0 2px 8px var(--ombre); }
 .fm-page :is(.fm-card, .fm-steps > li, .fm-panel, .fm-x, .fm-r):hover, .fm-page .fm-ch:hover .fm-a { box-shadow: 0 6px 18px var(--ombre-h); }
+/* questions de « Devant un exercice : quel outil ? » : cadre coloré (pastel) */
+.fm-page .fm-q { background: linear-gradient(135deg, color-mix(in srgb, var(--c) 18%, #fff), color-mix(in srgb, var(--c2) 13%, #fff)); border-color: color-mix(in srgb, var(--c) 38%, #fff); }
 .fm-page .fm-panel .fm-gfx { border: 0; box-shadow: none; }
 
 /* liens : jamais soulignés (le thème dessine un dégradé d'arrière-plan) */
