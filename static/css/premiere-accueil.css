@@ -66,3 +66,7 @@
 :root:has(.ter-accueil.prem) .ter-banner .ter-sub { margin-bottom: .9em; }
 :root:has(.ter-accueil.prem) .ter-banner .ter-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px; }
 :root:has(.ter-accueil.prem) .ter-banner:has(.ter-actions) { padding-bottom: 26px; }
+
+/* image sans cadre, intégrée directement dans la carte de la partie (figure.ter-nofr) */
+:root:has(.ter-accueil.prem) .ter-part figure.ter-nofr { overflow: visible; border: 0; border-radius: 0; box-shadow: none; background: none; max-width: 100%; }
+:root:has(.ter-accueil.prem) #body .ter-part figure.ter-nofr img { border-radius: 0; box-shadow: none; }

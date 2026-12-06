@@ -56,8 +56,8 @@ page_css = "css/premiere-accueil.css"
 <li><a href="/act-dechets.pdf"><i class="fas fa-file-pdf"></i><span>Activité déchets nucléaires</span></a></li>
 <li><a href="/act-traceurradio.pdf"><i class="fas fa-file-pdf"></i><span>Activité traceur radioactif</span></a></li>
 </ul>
-<figure style="margin-top:22px">
-<img src="/classifrad.png" alt="Classification des rayonnements radioactifs">
+<figure class="ter-nofr" style="margin-top:22px">
+<img src="/classifrad-sombre.png" alt="Classification des rayonnements radioactifs">
 </figure>
 <p>Vidéo de l'<a href="https://www.polytechnique.edu">école polytechnique</a> (l'X) sur l'histoire de la découverte de la radioactivité&nbsp;:</p>
 <div class="ter-media">
