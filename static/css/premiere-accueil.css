@@ -1,0 +1,58 @@
+/*
+ * Page d'accueil de la classe de première (1ES) : même identité sombre que les pages « La Terre »
+ * (terre-accueil.css, importée ci-dessous), avec une bannière photo et une grille de quatre chapitres.
+ * Chargée uniquement par la page qui déclare  page_css = "css/premiere-accueil.css" ; règles limitées au conteneur .ter-accueil.
+ */
+@import url('terre-accueil.css');
+
+:root:has(.ter-accueil.prem) .ter-accueil { max-width: 980px; }
+
+/* ---- bannière : la galaxie (panorama entier) fondue vers le fond sombre, titre qui chevauche le bas de la photo ---- */
+:root:has(.ter-accueil.prem) .ter-banner {
+  position: relative; overflow: hidden; min-height: 0; padding: 0 28px 34px; margin: 6px 0 34px;
+  display: flex; flex-direction: column; justify-content: flex-start; align-items: center; text-align: center;
+  border-radius: 28px; border: 1px solid var(--ter-edge); background: linear-gradient(160deg, rgba(16, 22, 58, .78), rgba(5, 7, 22, .86));
+  box-shadow: 0 0 80px -14px rgba(255, 140, 80, .45), 0 24px 60px rgba(0, 0, 0, .55);
+}
+:root:has(.ter-accueil.prem) #body .ter-banner > a:has(> img) { display: block; width: calc(100% + 56px); margin: 0 -28px; border: 0; pointer-events: none; } /* le thème enveloppe les images dans un lien */
+:root:has(.ter-accueil.prem) #body .ter-banner img {
+  display: block; width: 100% !important; max-width: none; height: auto !important; margin: 0; border-radius: 0; filter: saturate(1.12);
+  -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 100%); mask-image: linear-gradient(180deg, #000 52%, transparent 100%);
+}
+:root:has(.ter-accueil.prem) .ter-banner h1 { position: relative; max-width: 760px; margin-top: -64px; font-size: clamp(1.9rem, 5vw, 3rem); text-shadow: none; }
+:root:has(.ter-accueil.prem) .ter-banner .ter-sub { max-width: 560px; }
+
+/* ---- grille des chapitres ---- */
+:root:has(.ter-accueil.prem) .ter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+:root:has(.ter-accueil.prem) .ter-grid .ter-part {
+  position: relative; display: flex; flex-direction: column; margin: 0; padding: 26px 26px 24px; overflow: hidden;
+  transition: transform .25s ease, box-shadow .3s ease, border-color .3s ease;
+}
+:root:has(.ter-accueil.prem) .ter-grid .ter-part::before { /* halo de couleur en coin */
+  content: ""; position: absolute; right: -70px; top: -70px; width: 220px; height: 220px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--p) 38%, transparent), transparent 70%); opacity: .75; transition: opacity .3s;
+}
+:root:has(.ter-accueil.prem) .ter-grid .ter-part:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--p) 60%, transparent); box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 60px -6px var(--p); }
+:root:has(.ter-accueil.prem) .ter-grid .ter-part:hover::before { opacity: 1; }
+:root:has(.ter-accueil.prem) .ter-ico {
+  position: absolute; right: 22px; top: 22px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; font-size: 1.45rem;
+  color: var(--p); background: rgba(255, 255, 255, .06); border: 1.5px solid color-mix(in srgb, var(--p) 55%, transparent); box-shadow: 0 0 26px -4px var(--p);
+}
+:root:has(.ter-accueil.prem) .ter-grid .ter-part h2 { margin-bottom: .35em; padding-right: 66px; }
+:root:has(.ter-accueil.prem) #body .ter-grid .ter-part h2 a::after { content: ""; position: absolute; inset: 0; z-index: 2; } /* toute la carte est cliquable */
+:root:has(.ter-accueil.prem) .ter-lead { margin: 0 0 .9em; font-size: 1rem; line-height: 1.4; color: #c9d1f5; font-weight: 300; }
+:root:has(.ter-accueil.prem) .ter-grid .ter-sommaire { margin: 0 0 18px; flex: 1; align-content: flex-start; }
+:root:has(.ter-accueil.prem) .ter-grid .ter-sommaire li { font-size: .85rem; }
+:root:has(.ter-accueil.prem) .ter-grid .ter-actions { margin-top: auto; align-items: flex-start; }
+:root:has(.ter-accueil.prem) .ter-grid .ter-btn { position: relative !important; z-index: 3; font-size: .95rem; padding: .45em 1.2em; }
+
+@media (max-width: 760px) {
+  :root:has(.ter-accueil.prem) .ter-grid { grid-template-columns: 1fr; gap: 18px; }
+  :root:has(.ter-accueil.prem) .ter-banner { padding: 0 16px 28px; border-radius: 22px; }
+  :root:has(.ter-accueil.prem) #body .ter-banner > a:has(> img) { width: calc(100% + 32px); margin: 0 -16px; }
+  :root:has(.ter-accueil.prem) .ter-banner h1 { margin-top: -30px; }
+  :root:has(.ter-accueil.prem) .ter-grid .ter-part { padding: 22px 18px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.ter-accueil.prem) .ter-grid .ter-part { transition: none; }
+}
