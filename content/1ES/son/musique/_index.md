@@ -29,6 +29,9 @@ page_js = ["js/quintes.js"]
 </header>
 
 <nav class="ter-actions ter-pleine"><a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/son/"><i class="fas fa-play"></i> Présentation<small>animations interactives avec son</small></a></nav>
+<ul class="ter-docs" style="--p:#5cc8ff;margin-bottom:8px">
+<li><a href="/actcorde.pdf"><i class="fas fa-file-pdf"></i><span>Activité corde : longueur, tension et masse linéique</span></a></li>
+</ul>
 
 <section class="ter-part ter-p5">
 <h2><span class="num">01</span>Le cycle des quintes</h2>
