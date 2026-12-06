@@ -26,12 +26,15 @@ page_css = "css/premiere-accueil.css"
 <img src="/jameswebb.png" alt="Les falaises cosmiques de la nébuleuse de la Carène vues par le télescope spatial James Webb">
 <h1>Une longue histoire de la matière</h1>
 <p class="ter-sub">Origine des éléments, radioactivité et cristaux</p>
+<nav class="ter-actions">
+<a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/abondance"><i class="fas fa-play"></i> Présentation<small>Abondance et origine des éléments</small></a>
+<a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/radioact"><i class="fas fa-play"></i> Présentation<small>Radioactivité</small></a>
+</nav>
 </header>
 
 <section class="ter-part ter-p1">
 <h2><span class="num">01</span>Abondance et origine des éléments</h2>
 <ul class="ter-docs">
-<li><a href="https://presentationssite.github.io/1es/abondance"><i class="fas fa-play"></i><span>Présentation</span></a></li>
 <li><a href="/act-elements.pdf"><i class="fas fa-file-pdf"></i><span>Graphes d'abondance et classification périodique</span></a></li>
 </ul>
 <figure style="margin-top:22px">
@@ -50,7 +53,6 @@ page_css = "css/premiere-accueil.css"
 <section class="ter-part ter-p2">
 <h2><span class="num">02</span>Radioactivité</h2>
 <ul class="ter-docs">
-<li><a href="https://presentationssite.github.io/1es/radioact"><i class="fas fa-play"></i><span>Présentation</span></a></li>
 <li><a href="/act-dechets.pdf"><i class="fas fa-file-pdf"></i><span>Activité déchets nucléaires</span></a></li>
 <li><a href="/act-traceurradio.pdf"><i class="fas fa-file-pdf"></i><span>Activité traceur radioactif</span></a></li>
 </ul>

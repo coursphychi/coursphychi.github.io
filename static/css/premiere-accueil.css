@@ -61,3 +61,8 @@
 @media (prefers-reduced-motion: reduce) {
   :root:has(.ter-accueil.prem) .ter-grid .ter-part { transition: none; }
 }
+
+/* boutons d'action dans la bannière : en ligne, au plus près du sous-titre */
+:root:has(.ter-accueil.prem) .ter-banner .ter-sub { margin-bottom: .9em; }
+:root:has(.ter-accueil.prem) .ter-banner .ter-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px; }
+:root:has(.ter-accueil.prem) .ter-banner:has(.ter-actions) { padding-bottom: 26px; }
