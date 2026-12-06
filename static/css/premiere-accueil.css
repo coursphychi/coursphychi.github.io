@@ -78,3 +78,7 @@
 /* bouton de présentation pleine largeur dans une partie */
 :root:has(.ter-accueil.prem) .ter-actions.ter-pleine { display: block; margin: 0 0 22px; }
 :root:has(.ter-accueil.prem) #body .ter-actions.ter-pleine .ter-btn { display: flex !important; justify-content: center; width: 100%; box-sizing: border-box; }
+
+/* bannière plus basse, image recadrée et teintée (page « Son, musique et numérique ») */
+:root:has(.ter-accueil.prem) #body .ter-banner-court img { height: 250px !important; object-fit: cover; object-position: 30% 62%; filter: sepia(1) hue-rotate(185deg) saturate(2.4) brightness(.8); }
+:root:has(.ter-accueil.prem) .ter-banner-court h1 { margin-top: -56px; }

@@ -70,11 +70,11 @@ page_css = "css/premiere-accueil.css"
 
 <section class="ter-part ter-p5">
 <i class="fas fa-music ter-ico"></i>
-<h2><span class="num">04</span><a href="./son/">Son et musique</a></h2>
+<h2><span class="num">04</span><a href="./son/">Son, musique et numérique</a></h2>
 <p class="ter-lead">Un son, une information à coder</p>
 <ul class="ter-sommaire">
-<li>Phénomène vibratoire</li>
-<li>Gammes et consonance</li>
+<li>Sons purs et composés</li>
+<li>Harmoniques et consonance</li>
 <li>Numérisation</li>
 </ul>
 <nav class="ter-actions"><a class="ter-btn" href="./son/"><i class="fas fa-book-open"></i> Ouvrir le chapitre</a></nav>
