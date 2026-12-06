@@ -170,7 +170,7 @@ draft = false
 <div class="nt-lab" id="lab-chute">
 <p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Animation interactive</p>
 <p class="nt-lab-title">Un lancer en chute libre</p>
-<canvas style="height:320px;" aria-label="Trajectoire parabolique d'un objet lancé, avec ses vecteurs vitesse et accélération"></canvas>
+<canvas style="height:340px;" aria-label="Trajectoire parabolique d'un objet lancé, avec ses vecteurs vitesse et accélération"></canvas>
 <div class="nt-ctrls">
 <label class="nt-ctrl">Vitesse initiale $v_0$&nbsp;: <b class="out-v0"></b><input type="range" data-p="v0" min="1" max="15" step="0.1" value="10"></label>
 <label class="nt-ctrl">Angle $\alpha$&nbsp;: <b class="out-al"></b><input type="range" data-p="al" min="0" max="90" step="1" value="50"></label>
@@ -179,7 +179,7 @@ draft = false
 </div>
 <div class="nt-read" aria-live="polite"><span>portée = <b class="out-x"></b></span><span>hauteur maximale = <b class="out-z"></b></span><span>durée du vol = <b class="out-t"></b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="play"><i class="fa-solid fa-pause"></i>&nbsp; Pause</button></div>
-<p class="nt-note">Points espacés de 0,1&nbsp;s. Changez la masse&nbsp;: rien ne change&nbsp;!</p>
+<p class="nt-note">Points espacés de 0,1&nbsp;s (animation au ralenti). Les pointillés orange sont les composantes de $\vec{v}$&nbsp;: $v_x$ ne change jamais, $v_z$ diminue puis s'inverse. Changez la masse&nbsp;: le ballon grossit, mais rien d'autre ne change&nbsp;!</p>
 </div>
 
 <div class="nt-b nt-prop">
@@ -202,7 +202,7 @@ draft = false
 
 <div class="nt-b nt-ask">
 <p class="nt-tag"><i class="fa-solid fa-circle-question"></i>Exercice 1</p>
-<p>Une pierre est lâchée sans vitesse initiale au-dessus d'un puits. On mesure une durée $\Delta t = \pu{2 s}$ avant d'entendre "plouf".</p>
+<p>Une pierre est lâchée sans vitesse initiale au-dessus d'un puits. On mesure une durée $\Delta t = \pu{2 s}$ avant d'entendre «&nbsp;plouf&nbsp;».</p>
 <p>Si on néglige les frottements, quelle est la profondeur approximative du puits&nbsp;? Que peut-on supposer en réalité&nbsp;?</p>
 </div>
 
@@ -469,7 +469,7 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
 <p>On est censé trouver&nbsp;:</p>
 <p class="nt-center">$\mathrm{H'I}=-\dfrac{qEL}{mv_0^2}\left(\dfrac L2+D\right)$</p>
 <p class="nt-note">Le terme en facteur est bien sans dimension, car $qEL$ a la dimension d'une énergie (charge $\times$ champ $\times$ distance $=$ charge $\times$ tension $=$ énergie), et $mv_0^2$ aussi.</p>
-<p>A.N.&nbsp;: $\mathrm{H'I}=-\dfrac{(\pu{-4E-13 C})\times\pu{9E5 V*m-1}\times\pu{2E-2 m}}{\pu{2E-10 kg}\times (\pu{20 m*s-1})^2}\times\left(\dfrac{\pu{2E-2 m}}{2}+\pu{3E-2 m}\right) = \pu{4E-3 m}=\pu{4 mm}$.</p>
+<p>A.N.&nbsp;: $\mathrm{H'I}=-\dfrac{(\pu{-4E-13 C})\times\pu{9E5 V*m-1}\times\pu{2E-2 m}}{\pu{2E-10 kg}\times (\pu{20 m*s-1})^2}\times\left(\dfrac{\pu{2E-2 m}}{2}+\pu{3E-2 m}\right) = \pu{3,6E-3 m}=\pu{3,6 mm}$.</p>
 <p>Cette déviation paraît cohérente avec la taille des caractères imprimés sur les emballages.</p>
 </div>
 </details>
@@ -739,32 +739,120 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
     if (!root) { return; }
     var cv = $(root, 'canvas'), rV = $(root, '[data-p="v0"]'), rA = $(root, '[data-p="al"]'), rH = $(root, '[data-p="h"]'), rM = $(root, '[data-p="m"]'), btn = $(root, '[data-act="play"]');
     var oV = $(root, '.out-v0'), oA = $(root, '.out-al'), oH = $(root, '.out-h'), oM = $(root, '.out-m'), oX = $(root, '.out-x'), oZ = $(root, '.out-z'), oT = $(root, '.out-t'), S, t = 0;
+    /* flèche avec un fin liseré clair, pour rester lisible sur le quadrillage et la trajectoire */
+    function vec(c, x1, y1, x2, y2, color, w) {
+      arrow(c, x1, y1, x2, y2, 'rgba(255,255,255,.85)', w + 3.2);
+      arrow(c, x1, y1, x2, y2, color, w);
+    }
+    /* cote verticale (hauteur h) : deux petites flèches et un texte tourné */
+    function cote(c, x, y0, y1, s, sh) {
+      c.strokeStyle = '#64748B'; c.fillStyle = '#64748B'; c.lineWidth = 1; c.setLineDash([]);
+      c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke();
+      [[y0, -1], [y1, 1]].forEach(function (p) { c.beginPath(); c.moveTo(x, p[0]); c.lineTo(x - 3.5, p[0] + p[1] * 7); c.lineTo(x + 3.5, p[0] + p[1] * 7); c.closePath(); c.fill(); });
+      c.font = '600 11px system-ui, sans-serif';
+      if (c.measureText(s).width + 14 < y0 - y1) { c.save(); c.translate(x - 7, (y0 + y1) / 2); c.rotate(-Math.PI / 2); txt(c, s, 0, 0, '#475569', '600 11px system-ui, sans-serif'); c.restore(); }
+      else { txt(c, sh, x, y1 - 9, '#475569', '600 11px system-ui, sans-serif'); }   /* cote trop courte (téléphone) : simple « h » */
+    }
+    /* ballon de basket : dégradé, coutures qui tournent, reflet */
+    function ball(c, x, y, R, spin) {
+      var g = c.createRadialGradient(x - R * 0.35, y - R * 0.4, R * 0.1, x, y, R * 1.05);
+      g.addColorStop(0, '#FDBA74'); g.addColorStop(0.55, '#F97316'); g.addColorStop(1, '#C2410C');
+      c.save(); c.beginPath(); c.arc(x, y, R, 0, 2 * Math.PI); c.fillStyle = g; c.fill(); c.clip();
+      c.translate(x, y); c.rotate(spin); c.strokeStyle = 'rgba(67,20,7,.7)'; c.lineWidth = Math.max(1, R * 0.11); c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-R, 0); c.lineTo(R, 0); c.moveTo(0, -R); c.lineTo(0, R); c.stroke();
+      c.beginPath(); c.arc(-R * 1.6, 0, R * 1.05, -0.9, 0.9); c.moveTo(R * 1.6 - R * 1.05 * Math.cos(0.9), -R * 1.05 * Math.sin(0.9)); c.arc(R * 1.6, 0, R * 1.05, Math.PI - 0.9, Math.PI + 0.9); c.stroke();
+      c.restore();
+      c.beginPath(); c.arc(x, y, R, 0, 2 * Math.PI); c.strokeStyle = '#9A3412'; c.lineWidth = 1.2; c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(x - R * 0.38, y - R * 0.42, R * 0.22, R * 0.13, -0.7, 0, 2 * Math.PI); c.fill();
+    }
     function draw(dt) {
       if (!S) { return; }
-      var v0 = +rV.value, al = +rA.value * Math.PI / 180, h = +rH.value, tr = traj(v0, al, h);
-      oV.textContent = fr(v0, 1) + ' m\u00b7s\u207b\u00b9'; oA.textContent = Math.round(+rA.value) + '\u00b0'; oH.textContent = fr(h, 1) + ' m'; oM.textContent = fr(+rM.value, 1) + ' kg';
-      var zmax = h + (tr.vz > 0 ? tr.vz * tr.vz / (2 * G) : 0), xmax = tr.vx * tr.T;
-      oX.textContent = fr(xmax, 2) + ' m'; oZ.textContent = fr(zmax, 2) + ' m'; oT.textContent = fr(tr.T, 2) + ' s';
+      var v0 = +rV.value, al = +rA.value * Math.PI / 180, h = +rH.value, m = +rM.value, tr = traj(v0, al, h);
+      var Tvol = tr.T;
+      tr.T = Math.max(tr.T, 0.05);   /* lancer à l'horizontale depuis le sol : durée nulle, que l'on évite pour ne pas boucler à l'infini */
+      oV.textContent = fr(v0, 1) + ' m·s⁻¹'; oA.textContent = Math.round(+rA.value) + '°'; oH.textContent = fr(h, 1) + ' m'; oM.textContent = fr(m, 1) + ' kg';
+      var ta = tr.vz > 0 ? tr.vz / G : 0, zmax = h + (tr.vz > 0 ? tr.vz * tr.vz / (2 * G) : 0), xmax = tr.vx * tr.T;
+      oX.textContent = fr(tr.vx * Tvol, 2) + ' m'; oZ.textContent = fr(zmax, 2) + ' m'; oT.textContent = fr(Tvol, 2) + ' s';
       t += dt * 0.6; var tc = t % (tr.T + 1.0), ts = Math.min(tc, tr.T);
       /* cadrage adapté à la trajectoire (même échelle sur les deux axes) */
-      var c = S.ctx, w = S.w, hh = S.h, WX = Math.max(6, xmax * 1.12 + 1), WZ = Math.max(3, zmax * 1.25 + 0.5), k = Math.min((w - 40) / WX, (hh - 30) / WZ);
-      function X(x) { return 30 + x * k; }
-      function Y(z) { return hh - 27 - z * k; }
-      c.clearRect(0, 0, w, hh);
-      var yS = Y(0) + 7;   /* sol : un rayon de ballon sous la trajectoire du centre, pour que le ballon le touche sans s'y enfoncer */
-      c.fillStyle = '#F1F5F9'; c.fillRect(0, yS, w, hh - yS); c.strokeStyle = '#CBD5E1'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, yS + 0.5); c.lineTo(w, yS + 0.5); c.stroke();
-      c.strokeStyle = col('--muted'); c.lineWidth = 1;
-      var stp = WX > 30 ? 10 : (WX > 12 ? 5 : 1);
-      for (var gx = 0; gx <= WX; gx += stp) { c.strokeStyle = '#94A3B8'; c.beginPath(); c.moveTo(X(gx), yS); c.lineTo(X(gx), yS + 5); c.stroke(); txt(c, gx + ' m', X(gx), yS + 16, col('--muted'), '10px system-ui, sans-serif'); }
-      c.strokeStyle = 'rgba(42,107,196,.35)'; c.setLineDash([5, 4]); c.lineWidth = 1.5; c.beginPath();
-      for (var s = 0; s <= tr.T + 1e-9; s += tr.T / 120) { var p = tr.P(s); if (s === 0) { c.moveTo(X(p[0]), Y(p[1])); } else { c.lineTo(X(p[0]), Y(p[1])); } }
+      var c = S.ctx, w = S.w, hh = S.h, small = w < 460, X0 = small ? 54 : 76, R = 7 + 4 * Math.cbrt(m);   /* la taille du ballon suit (un peu) la masse : la trajectoire, elle, n'en dépend pas */
+      var WX = Math.max(6, xmax * 1.12 + 1), WZ = Math.max(3, zmax * 1.25 + 0.5), k = Math.min((w - X0 - 18) / WX, (hh - 38 - R) / WZ);
+      function X(x) { return X0 + x * k; }
+      function Y(z) { return hh - 30 - R - z * k; }
+      var yS = Y(0) + R;   /* sol : un rayon de ballon sous la trajectoire du centre, pour que le ballon le touche sans s'y enfoncer */
+      c.clearRect(0, 0, w, hh); c.setLineDash([]); c.lineCap = 'round'; c.lineJoin = 'round';
+      /* ciel et quadrillage au mètre (ou tous les 5 ou 10 m) */
+      var sky = c.createLinearGradient(0, 0, 0, yS); sky.addColorStop(0, '#DBEAFE'); sky.addColorStop(1, '#F0F9FF'); c.fillStyle = sky; c.fillRect(0, 0, w, yS);
+      function nice(px) { var a = [1, 2, 5, 10, 20, 50, 100]; for (var j = 0; j < a.length; j++) { if (a[j] * k >= px) { return a[j]; } } return 100; }
+      var stp = nice(46), stz = nice(36), gx, gz;   /* graduations jamais plus serrées que lisibles */
+      c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1;
+      for (gx = stp; gx <= WX; gx += stp) { c.beginPath(); c.moveTo(Math.round(X(gx)) + 0.5, 0); c.lineTo(Math.round(X(gx)) + 0.5, yS); c.stroke(); }
+      for (gz = stz; gz <= WZ; gz += stz) {
+        c.beginPath(); c.moveTo(0, Math.round(Y(gz)) + 0.5); c.lineTo(w, Math.round(Y(gz)) + 0.5); c.stroke();
+        txt(c, gz + ' m', w - 20, Y(gz) - 4, '#64748B', '600 10px system-ui, sans-serif');
+      }
+      /* sol : herbe, terre et graduations */
+      var gr = c.createLinearGradient(0, yS, 0, hh); gr.addColorStop(0, '#86D39B'); gr.addColorStop(1, '#6BBF84'); c.fillStyle = gr; c.fillRect(0, yS, w, hh - yS);
+      c.fillStyle = '#4FB06B'; c.fillRect(0, yS, w, 3);
+      for (gx = 0; gx <= WX; gx += stp) {
+        c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(gx), yS + 3); c.lineTo(X(gx), yS + 8); c.stroke();
+        c.font = '700 11px system-ui, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#14532D'; c.fillText(gx + ' m', X(gx), yS + 22);
+      }
+      /* muret de lancement (sa hauteur est h) et sa cote */
+      if (h > 0.05) {
+        var bw = small ? 30 : 46, top = Y(h) + R, bg = c.createLinearGradient(0, top, 0, yS); bg.addColorStop(0, '#CBD5E1'); bg.addColorStop(1, '#94A3B8');
+        c.fillStyle = bg; c.fillRect(X(0) - bw, top, bw, yS - top);
+        c.fillStyle = '#E2E8F0'; c.fillRect(X(0) - bw - 2, top - 3, bw + 2, 5);
+        c.strokeStyle = 'rgba(71,85,105,.28)'; c.lineWidth = 1;
+        for (var by2 = top + 12; by2 < yS - 3; by2 += 12) { c.beginPath(); c.moveTo(X(0) - bw, by2); c.lineTo(X(0), by2); c.stroke(); }
+        cote(c, X(0) - bw - 11, yS, top, 'h = ' + fr(h, 1) + ' m', 'h');
+      }
+      /* angle de tir */
+      var ar = Math.min(34, 8 + 3 * k);
+      if (+rA.value > 2) {
+        c.fillStyle = 'rgba(249,168,212,.5)'; c.beginPath(); c.moveTo(X(0), Y(h)); c.arc(X(0), Y(h), ar, -al, 0); c.closePath(); c.fill();
+        c.strokeStyle = CF; c.lineWidth = 1.4; c.beginPath(); c.arc(X(0), Y(h), ar, -al, 0); c.stroke();
+        c.font = 'italic 700 14px Georgia, serif'; c.textAlign = 'center'; c.fillStyle = CF; c.fillText('α', X(0) + (ar + 11) * Math.cos(al / 2), Y(h) - (ar + 11) * Math.sin(al / 2) + 5);
+      }
+      c.strokeStyle = 'rgba(100,116,139,.55)'; c.lineWidth = 1; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(X(0), Y(h)); c.lineTo(X(0) + ar + 18, Y(h)); c.stroke(); c.setLineDash([]);
+      /* trajectoire complète (pointillée, pâle) puis partie déjà parcourue (pleine) */
+      var s;
+      c.strokeStyle = 'rgba(42,107,196,.4)'; c.setLineDash([2, 5]); c.lineWidth = 2; c.beginPath();
+      for (s = 0; s <= tr.T + 1e-9; s += tr.T / 120) { var p = tr.P(s); if (s === 0) { c.moveTo(X(p[0]), Y(p[1])); } else { c.lineTo(X(p[0]), Y(p[1])); } }
       c.stroke(); c.setLineDash([]);
-      for (var s2 = 0; s2 <= ts + 1e-9; s2 += 0.1) { var q = tr.P(s2); c.fillStyle = 'rgba(42,107,196,.55)'; c.beginPath(); c.arc(X(q[0]), Y(q[1]), 2.8, 0, 2 * Math.PI); c.fill(); }
-      var P = tr.P(ts), px = X(P[0]), py = Y(P[1]), vz = tr.vz - G * ts;
-      c.fillStyle = '#F97316'; c.beginPath(); c.arc(px, py, 7, 0, 2 * Math.PI); c.fill();
-      var KV = 0.32 * k;
-      arrow(c, px, py, px + tr.vx * KV, py - vz * KV, CV, 2.8); vecLabel(c, 'v', px + tr.vx * KV + 10, py - vz * KV - 6, CV);
-      arrow(c, px, py, px, py + G * 0.12 * k, CA, 2.8); vecLabel(c, 'a', px + 14, py + G * 0.12 * k, CA);
+      c.strokeStyle = 'rgba(42,107,196,.8)'; c.lineWidth = 2.2; c.beginPath();
+      for (s = 0; s <= ts + 1e-9; s += tr.T / 120) { var pp = tr.P(Math.min(s, ts)); if (s === 0) { c.moveTo(X(pp[0]), Y(pp[1])); } else { c.lineTo(X(pp[0]), Y(pp[1])); } }
+      c.lineTo(X(tr.P(ts)[0]), Y(tr.P(ts)[1])); c.stroke();
+      /* sommet : repère et projection au sol, une fois atteint */
+      if (ta > 0.02 && ts >= ta) {
+        var ap = tr.P(ta);
+        c.strokeStyle = 'rgba(100,116,139,.6)'; c.lineWidth = 1; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(X(ap[0]), Y(ap[1])); c.lineTo(X(ap[0]), Y(0)); c.stroke(); c.setLineDash([]);
+        txt(c, 'sommet', X(ap[0]), Y(ap[1]) - 12, '#475569', '600 10.5px system-ui, sans-serif');
+      }
+      /* chronophotographie : un point tous les 0,1 s, repère daté régulièrement */
+      var ivl = tr.T > 3 ? 10 : (tr.T > 1 ? 5 : 2);
+      for (var i = 0; i * 0.1 <= ts + 1e-9; i++) {
+        var q = tr.P(i * 0.1), qx = X(q[0]), qy = Y(q[1]), mark = i > 0 && i % ivl === 0;
+        c.fillStyle = mark ? '#2A6BC4' : 'rgba(42,107,196,.7)'; c.beginPath(); c.arc(qx, qy, mark ? 3.8 : 2.7, 0, 2 * Math.PI); c.fill();
+        c.strokeStyle = '#fff'; c.lineWidth = 1.2; c.stroke();
+        if (mark && Math.abs(i * 0.1 - ta) > 0.3 && i * 0.1 < tr.T - 0.1) {
+          var vzq = tr.vz - G * i * 0.1, nl = Math.hypot(tr.vx, vzq) || 1;   /* étiquette du côté extérieur de la courbe : normale (-v_z, -v_x)/||v|| en coordonnées écran */
+          txt(c, fr(i * 0.1, 1) + ' s', qx - vzq / nl * 16, qy - tr.vx / nl * 16 + 4, '#2A6BC4', '700 10.5px system-ui, sans-serif');
+        }
+      }
+      /* ballon : ombre portée, vecteurs, ballon */
+      var P = tr.P(ts), px = X(P[0]), py = Y(P[1]), vz = tr.vz - G * ts, tcl = Math.min(1, P[1] / Math.max(zmax, 0.5));
+      c.fillStyle = 'rgba(20,83,45,' + (0.28 - 0.16 * tcl) + ')'; c.beginPath(); c.ellipse(px, yS + 3, R * (1.25 - 0.45 * tcl), R * 0.28, 0, 0, 2 * Math.PI); c.fill();
+      var vmax = Math.sqrt(tr.vx * tr.vx + Math.pow(tr.vz - G * Tvol, 2)), KV = Math.min(0.32 * k, 90 / Math.max(vmax, v0)), tx = px + tr.vx * KV, ty = py - vz * KV;
+      c.strokeStyle = 'rgba(217,119,6,.55)'; c.lineWidth = 1.4; c.setLineDash([4, 3]);   /* composantes de la vitesse : v_x constante, v_z qui s'inverse */
+      c.beginPath(); c.moveTo(px, py); c.lineTo(tx, py); c.lineTo(tx, ty); c.stroke(); c.setLineDash([]);
+      ball(c, px, py, R, ts * 5);
+      c.save(); c.beginPath(); c.rect(0, 0, w, yS); c.clip();   /* les flèches ne s'enfoncent pas dans le sol */
+      vec(c, px, py, tx, ty, CV, 3); vecLabel(c, 'v', tx + 12, ty - 6, CV);
+      vec(c, px, py, px, py + G * 0.12 * k, CA, 3); vecLabel(c, 'a', px + 14, py + G * 0.12 * k, CA);
+      c.restore();
+      /* point d'impact, une fois arrivé */
+      if (tc >= tr.T && xmax > 0.05) { c.strokeStyle = '#14532D'; c.lineWidth = 2; c.beginPath(); c.arc(X(xmax), yS + 3, 4, 0, 2 * Math.PI); c.stroke(); }
     }
     [rV, rA, rH, rM].forEach(function (r) { r.addEventListener('input', function () { t = 0; draw(0); }); });
     function setup() { S = canvasCtx(cv); draw(0); }
