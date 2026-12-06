@@ -26,9 +26,7 @@ page_css = "css/premiere-accueil.css"
 <img src="/galspir.jpg" alt="Galaxie spirale vue par le télescope spatial James Webb">
 <h1>Enseignement scientifique de première</h1>
 <p class="ter-sub">Des étoiles aux notes de musique : quatre thèmes du programme</p>
-<nav class="ter-actions">
-<a class="ter-btn ter-btn-main" href="https://www.education.gouv.fr/sites/default/files/ensel806_annexe.pdf"><i class="fas fa-file-pdf"></i> Programme officiel</a>
-</nav>
+<p class="ter-discret"><a href="https://www.education.gouv.fr/sites/default/files/ensel806_annexe.pdf"><i class="fas fa-file-pdf"></i> Programme officiel</a></p>
 </header>
 
 <div class="ter-grid">

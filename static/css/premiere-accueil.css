@@ -21,6 +21,11 @@
 }
 :root:has(.ter-accueil.prem) .ter-banner h1 { position: relative; max-width: 760px; margin-top: -64px; font-size: clamp(1.9rem, 5vw, 3rem); text-shadow: none; }
 :root:has(.ter-accueil.prem) .ter-banner .ter-sub { max-width: 560px; }
+/* lien discret (programme officiel) */
+:root:has(.ter-accueil.prem) .ter-discret { margin: -.5em 0 0; font-size: .82rem; }
+:root:has(.ter-accueil.prem) #body .ter-accueil .ter-discret a { color: #8c96c4; border-bottom: 1px dotted rgba(140, 150, 196, .5); }
+:root:has(.ter-accueil.prem) #body .ter-accueil .ter-discret a:hover { color: #c9d1f5; border-color: #c9d1f5; }
+:root:has(.ter-accueil.prem) .ter-discret i { margin-right: .35em; }
 
 /* ---- grille des chapitres ---- */
 :root:has(.ter-accueil.prem) .ter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
