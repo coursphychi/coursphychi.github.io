@@ -147,11 +147,10 @@
 }
 :root:has(.sol-accueil) .sol-part h2 .num {
   flex: none; font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--p); -webkit-text-fill-color: var(--p);
-  filter: drop-shadow(0 0 12px var(--p));
 }
-:root:has(.sol-accueil) .sol-p1 h2 .num { filter: url(#sol-o1) drop-shadow(0 0 12px #ffb938); }
-:root:has(.sol-accueil) .sol-p2 h2 .num { filter: url(#sol-o2) drop-shadow(0 0 12px #5cc8ff); }
-:root:has(.sol-accueil) .sol-p3 h2 .num { filter: url(#sol-o3) drop-shadow(0 0 12px #b69cff); }
+:root:has(.sol-accueil) .sol-p1 h2 .num { filter: url(#sol-o1); }
+:root:has(.sol-accueil) .sol-p2 h2 .num { filter: url(#sol-o2); }
+:root:has(.sol-accueil) .sol-p3 h2 .num { filter: url(#sol-o3); }
 
 /* médias : cadres arrondis à halo */
 :root:has(.sol-accueil) .sol-media { margin: 0 auto 22px; max-width: 800px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 44px -8px var(--p), 0 12px 36px rgba(0, 0, 0, .5); border: 1px solid var(--sol-edge); line-height: 0; background: #05060f; }
@@ -198,4 +197,15 @@
 :root:has(.sol-accueil) .sol-hero h1,
 :root:has(.sol-accueil) .sol-part h2,
 :root:has(.sol-accueil) .sol-photo img { animation: none; }
+}
+
+/* halo des numéros : ovale à dégradé radial qui s'estompe jusqu'à 0 % dans toutes les directions (aucun bord visible) ;
+   il est séparé du chiffre, car le filtre de contour (feMorphology) découpait le halo selon un rectangle */
+:root:has(.sol-accueil) .sol-part h2 { position: relative; isolation: isolate; }
+:root:has(.sol-accueil) .sol-part h2::before {
+  content: ""; position: absolute; left: -2.2rem; top: 50%; width: 7.8rem; height: 5.6rem; transform: translateY(-50%); z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--p) 30%, transparent) 0%, color-mix(in srgb, var(--p) 22%, transparent) 25%, color-mix(in srgb, var(--p) 10%, transparent) 55%, color-mix(in srgb, var(--p) 3%, transparent) 82%, transparent 100%);
+}
+@media (max-width: 760px) {
+  :root:has(.sol-accueil) .sol-part h2::before { left: -1.7rem; width: 6.2rem; height: 4.6rem; }
 }
