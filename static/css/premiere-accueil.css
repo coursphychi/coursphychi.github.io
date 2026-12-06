@@ -74,3 +74,7 @@
 /* bannière sans bouton ni lien : peu d'espace sous le sous-titre */
 :root:has(.ter-accueil.prem) .ter-banner:not(:has(.ter-actions, .ter-discret)) { padding-bottom: 22px; }
 :root:has(.ter-accueil.prem) .ter-banner:not(:has(.ter-actions, .ter-discret)) .ter-sub { margin-bottom: 0; }
+
+/* bouton de présentation pleine largeur dans une partie */
+:root:has(.ter-accueil.prem) .ter-actions.ter-pleine { display: block; margin: 0 0 22px; }
+:root:has(.ter-accueil.prem) #body .ter-actions.ter-pleine .ter-btn { display: flex !important; justify-content: center; width: 100%; box-sizing: border-box; }

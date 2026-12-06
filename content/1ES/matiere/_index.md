@@ -30,7 +30,7 @@ page_css = "css/premiere-accueil.css"
 
 <section class="ter-part ter-p1">
 <h2><span class="num">01</span>Abondance et origine des éléments</h2>
-<nav class="ter-actions" style="align-items:flex-start;margin:0 0 22px">
+<nav class="ter-actions ter-pleine">
 <a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/abondance"><i class="fas fa-play"></i> Présentation</a>
 </nav>
 <ul class="ter-docs">
@@ -51,7 +51,7 @@ page_css = "css/premiere-accueil.css"
 
 <section class="ter-part ter-p2">
 <h2><span class="num">02</span>Radioactivité</h2>
-<nav class="ter-actions" style="align-items:flex-start;margin:0 0 22px">
+<nav class="ter-actions ter-pleine">
 <a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/radioact"><i class="fas fa-play"></i> Présentation</a>
 </nav>
 <ul class="ter-docs">
