@@ -4,6 +4,7 @@ date = 2021-03-06T14:20:50+01:00
 weight = 5
 chapter = false
 page_css = "css/premiere-accueil.css"
+page_js = ["js/quintes.js"]
 +++
 
 <!--
@@ -27,17 +28,22 @@ page_css = "css/premiere-accueil.css"
 <p class="ter-sub">Qu'est-ce qui rend un son musical ?</p>
 </header>
 
+<nav class="ter-actions ter-pleine"><a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/son/"><i class="fas fa-play"></i> Présentation<small>animations interactives avec son</small></a></nav>
+
 <section class="ter-part ter-p5">
-<h2><span class="num">01</span>Pour aller plus loin dans la compréhension des gammes</h2>
-<nav class="ter-actions ter-pleine"><a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/son/"><i class="fas fa-play"></i> Présentation</a></nav>
+<h2><span class="num">01</span>Le cycle des quintes</h2>
+<p>Comment construire des notes à partir d'une seule&nbsp;? On monte d'une <b>quinte</b> (fréquence × 3/2), on ramène la note dans l'octave (÷ 2 si besoin), et on recommence.</p>
+<div id="quintes"></div>
+</section>
+
+<section class="ter-part ter-p4">
+<h2><span class="num">02</span>Pour aller plus loin</h2>
+<h3>Comprendre les gammes</h3>
 <p>Vidéo de David Louapre (ScienceEtonnante)&nbsp;:</p>
 <div class="ter-media">
 {{< youtube-plus id="cTYvCpLRwao" ratio="16x9" width="800" shadow=true rounded=true >}}
 </div>
-</section>
-
-<section class="ter-part ter-p4">
-<h2><span class="num">02</span>La gamme pentatonique est-elle universelle&nbsp;?</h2>
+<h3>La gamme pentatonique est-elle universelle&nbsp;?</h3>
 <p>Bobby McFerrin et le public du World Science Festival (2009)&nbsp;:</p>
 <div class="ter-media">
 {{< youtube-plus id="ne6tB2KiZuk" ratio="16x9" width="800" shadow=true rounded=true >}}
