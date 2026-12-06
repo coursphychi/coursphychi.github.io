@@ -33,14 +33,19 @@ page_js = ["js/quintes.js"]
 <li><a href="/actcorde.pdf"><i class="fas fa-file-pdf"></i><span>Activité corde : longueur, tension et masse linéique</span></a></li>
 </ul>
 
-<section class="ter-part ter-p5">
-<h2><span class="num">01</span>Le cycle des quintes</h2>
-<p>Comment construire des notes à partir d'une seule&nbsp;? On monte d'une <b>quinte</b> (fréquence × 3/2), on ramène la note dans l'octave (÷ 2 si besoin), et on recommence.</p>
-<div id="quintes"></div>
+<section class="ter-part ter-p1">
+<h2><span class="num">01</span>Décomposition en sinusoïdes</h2>
+<p>Tout son musical est périodique, et tout signal périodique est une somme de sinusoïdes&nbsp;:</p>
+<div class="ter-media">
+{{< youtube-plus id="UrBZsUBibtk" ratio="16x9" width="800" shadow=true rounded=true >}}
+</div>
 </section>
 
-<section class="ter-part ter-p4">
-<h2><span class="num">02</span>Pour aller plus loin</h2>
+<section class="ter-part ter-p5">
+<h2>Pour aller plus loin</h2>
+<h3>Le cycle des quintes</h3>
+<p>Comment construire des notes à partir d'une seule&nbsp;? On monte d'une <b>quinte</b> (fréquence × 3/2), on ramène la note dans l'octave (÷ 2 si besoin), et on recommence.</p>
+<div id="quintes"></div>
 <h3>Comprendre les gammes</h3>
 <p>Vidéo de David Louapre (ScienceEtonnante)&nbsp;:</p>
 <div class="ter-media">

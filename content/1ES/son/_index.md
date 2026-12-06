@@ -36,8 +36,7 @@ page_css = "css/premiere-accueil.css"
 <li>Consonance et battements</li>
 <li>Illusions auditives</li>
 </ul>
-<nav class="ter-actions ter-pleine" style="margin-top:18px"><a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/son/"><i class="fas fa-play"></i> Présentation<small>animations interactives avec son</small></a></nav>
-<nav class="ter-actions" style="margin-top:0;align-items:flex-start"><a class="ter-btn" href="./musique/"><i class="fas fa-book-open"></i> Ouvrir le chapitre</a></nav>
+<nav class="ter-actions" style="margin-top:18px;align-items:flex-start"><a class="ter-btn" href="./musique/"><i class="fas fa-book-open"></i> Ouvrir le chapitre</a></nav>
 </section>
 
 <section class="ter-part ter-p4">
