@@ -148,6 +148,24 @@ draft = false
 <p class="nt-f-math">$$\overrightarrow{\mathrm{OM}}(t)\begin{cases}x(t)=(v_0\cos\alpha)\,t\\y(t)=0\\z(t)=-\frac12 gt^2 + (v_0\sin\alpha)\,t + h\end{cases}$$</p>
 </div>
 
+<div class="nt-lab" id="lab-eqhor">
+<p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Animation interactive</p>
+<p class="nt-lab-title">Les équations horaires en graphes</p>
+<canvas style="height:420px;" aria-label="Deux graphes superposés : l'abscisse x(t), une droite, et la hauteur z(t), une parabole, en fonction du temps, avec un curseur de date et les tangentes aux courbes"></canvas>
+<label class="nt-ctrl">Date $t$&nbsp;: <b class="out-t"></b><input type="range" data-p="t" min="0" max="1000" step="1" value="0"></label>
+<div class="nt-ctrls">
+<label class="nt-ctrl">Vitesse initiale $v_0$&nbsp;: <b class="out-v0"></b><input type="range" data-p="v0" min="0" max="15" step="0.1" value="8"></label>
+<label class="nt-ctrl">Angle $\alpha$&nbsp;: <b class="out-al"></b><input type="range" data-p="al" min="0" max="90" step="1" value="55"></label>
+<label class="nt-ctrl">Hauteur initiale $h$&nbsp;: <b class="out-h"></b><input type="range" data-p="h" min="0" max="5" step="0.1" value="1.5"></label>
+</div>
+<div class="nt-read" aria-live="polite"><span>$x$ = <b class="out-x"></b></span><span>$z$ = <b class="out-z"></b></span><span>$v_x$ = <b class="out-vx"></b></span><span>$v_z$ = <b class="out-vz"></b></span></div>
+<div class="nt-btns">
+<label class="nt-check"><input type="checkbox" data-p="tan" checked> tangentes</label>
+<button type="button" class="nt-btn nt-btn-main" data-act="play"><i class="fa-solid fa-pause"></i>&nbsp; Pause</button>
+</div>
+<p class="nt-note">$x(t)$ est une fonction affine&nbsp;: sa tangente est la courbe elle-même, de pente constante $v_x=v_0\cos\alpha$. $z(t)$ est un polynôme du second degré&nbsp;: la pente de sa tangente est $v_z=-gt+v_0\sin\alpha$, positive à la montée, nulle au sommet, négative à la descente. Le curseur de date arrête l'animation et vous laisse remonter le temps.</p>
+</div>
+
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-list-check"></i>Méthode&nbsp;: obtenir l'équation de la trajectoire $z(x)$</p>
 <ol class="nt-steps">
@@ -857,6 +875,82 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
     [rV, rA, rH, rM].forEach(function (r) { r.addEventListener('input', function () { t = 0; draw(0); }); });
     function setup() { S = canvasCtx(cv); draw(0); }
     setup(); onResize(setup); loop(cv, btn, draw);
+  })();
+  /* ================= 3 bis. Les équations horaires en deux graphes ================= */
+  (function () {
+    var root = document.getElementById('lab-eqhor');
+    if (!root) { return; }
+    var cv = $(root, 'canvas'), rV = $(root, '[data-p="v0"]'), rA = $(root, '[data-p="al"]'), rH = $(root, '[data-p="h"]'), rT = $(root, '[data-p="t"]'), cT = $(root, '[data-p="tan"]'), btn = $(root, '[data-act="play"]');
+    var oV = $(root, '.out-v0'), oA = $(root, '.out-al'), oH = $(root, '.out-h'), oT = $(root, '.out-t'), oX = $(root, '.out-x'), oZ = $(root, '.out-z'), oVx = $(root, '.out-vx'), oVz = $(root, '.out-vz'), S, t = 0, st;
+    var CX = '#2A6BC4', CZ = '#0F9D8A';
+    function lancer() {
+      var v0 = +rV.value, al = +rA.value * Math.PI / 180, h = +rH.value, vx = v0 * Math.cos(al), vz0 = v0 * Math.sin(al);
+      var T = Math.max(0.05, (vz0 + Math.sqrt(vz0 * vz0 + 2 * G * h)) / G);
+      return { vx: vx, vz0: vz0, h: h, T: T, xmax: vx * T, zmax: h + (vz0 > 0 ? vz0 * vz0 / (2 * G) : 0) };
+    }
+    function pas(e, n) { var b = e / n, p = Math.pow(10, Math.floor(Math.log10(b))), u = b / p; return (u < 1.5 ? 1 : u < 3.5 ? 2 : u < 7.5 ? 5 : 10) * p; }
+    function nb(x, d) { return x.toFixed(d).replace('.', ','); }
+    function draw(dt) {
+      if (!S) { return; }
+      var P = lancer(), c = S.ctx, w = S.w, hh = S.h, small = w < 460;
+      oV.textContent = fr(+rV.value, 1) + ' m·s⁻¹'; oA.textContent = Math.round(+rA.value) + '°'; oH.textContent = fr(P.h, 1) + ' m';
+      if (dt > 0) { t += dt * 0.6; }
+      var tc = t % (P.T + 1.0), ts = Math.min(tc, P.T);
+      if (dt > 0) { rT.value = Math.round(ts / P.T * 1000); }
+      var xt = function (u) { return P.vx * u; }, zt = function (u) { return -0.5 * G * u * u + P.vz0 * u + P.h; };
+      var X1 = xt(ts), Z1 = zt(ts), vz = P.vz0 - G * ts;
+      oT.textContent = fr(ts, 2) + ' s'; oX.textContent = fr(X1, 2) + ' m'; oZ.textContent = fr(Z1, 2) + ' m'; oVx.textContent = fr(P.vx, 2) + ' m·s⁻¹'; oVz.textContent = fr(vz, 2) + ' m·s⁻¹';
+      /* deux graphes l'un sur l'autre, qui partagent l'axe des dates */
+      var ml = small ? 40 : 52, mr = 18, mt = 26, mb = 34, gap = 30, gh = (hh - mt - mb - gap) / 2, gw = w - ml - mr, TM = P.T * 1.06;
+      function GX(u) { return ml + gw * u / TM; }
+      c.clearRect(0, 0, w, hh); c.setLineDash([]); c.lineCap = 'round'; c.lineJoin = 'round';
+      var pt = pas(TM, small ? 4 : 6);
+      function graphe(g) {
+        function GY(v) { return g.y0 + gh * (1 - v / g.YM); }
+        var py = pas(g.YM, 3), u, v;
+        c.fillStyle = '#FFFFFF'; c.fillRect(ml, g.y0, gw, gh);
+        c.strokeStyle = '#E2E8F0'; c.lineWidth = 1;
+        for (u = 0; u <= TM + 1e-9; u += pt) { c.beginPath(); c.moveTo(GX(u), g.y0); c.lineTo(GX(u), g.y0 + gh); c.stroke(); if (g.bas && u > 1e-9) { txt(c, nb(u, pt < 1 ? 1 : 0), GX(u), g.y0 + gh + 14, '#64748B', '600 11px system-ui, sans-serif'); } }
+        for (v = 0; v <= g.YM + 1e-9; v += py) { c.beginPath(); c.moveTo(ml, GY(v)); c.lineTo(ml + gw, GY(v)); c.stroke(); if (v > 1e-9 && !(g.bas && P.h > 0.05 && Math.abs(v - P.h) < 0.4 * py)) { txt(c, nb(v, py < 1 ? 1 : 0), ml - 8, GY(v) + 4, '#64748B', '600 11px system-ui, sans-serif', 'right'); } }
+        c.strokeStyle = '#64748B'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(ml, g.y0 - 4); c.lineTo(ml, g.y0 + gh); c.lineTo(ml + gw + 4, g.y0 + gh); c.stroke();
+        c.fillStyle = '#64748B'; c.beginPath(); c.moveTo(ml, g.y0 - 9); c.lineTo(ml - 3.5, g.y0 - 2); c.lineTo(ml + 3.5, g.y0 - 2); c.fill();
+        c.beginPath(); c.moveTo(ml + gw + 9, g.y0 + gh); c.lineTo(ml + gw + 2, g.y0 + gh - 3.5); c.lineTo(ml + gw + 2, g.y0 + gh + 3.5); c.fill();
+        c.font = 'italic 700 16px Georgia, serif'; c.textAlign = 'left'; c.fillStyle = g.c; c.fillText(g.nom, ml + 8, g.y0 - 8);
+        c.font = '600 11px system-ui, sans-serif'; c.fillStyle = '#64748B'; c.fillText('(m)', ml + 8 + c.measureText(g.nom).width + 6, g.y0 - 8);
+        if (g.bas) { c.font = 'italic 700 15px Georgia, serif'; c.fillStyle = '#475569'; c.textAlign = 'right'; c.fillText('t (s)', ml + gw, g.y0 + gh + 30); }
+        /* courbe : complète (estompée), puis partie déjà parcourue */
+        c.save(); c.beginPath(); c.rect(ml, g.y0 - 3, gw, gh + 6); c.clip();
+        c.strokeStyle = g.c; c.lineWidth = 3; c.globalAlpha = 0.25; c.beginPath();
+        var i, n = 120;
+        for (i = 0; i <= n; i++) { u = P.T * i / n; if (i) { c.lineTo(GX(u), GY(g.f(u))); } else { c.moveTo(GX(u), GY(g.f(u))); } }
+        c.stroke(); c.globalAlpha = 1; c.lineWidth = 3.4; c.beginPath();
+        n = Math.max(2, Math.ceil(120 * ts / P.T));
+        for (i = 0; i <= n; i++) { u = ts * i / n; if (i) { c.lineTo(GX(u), GY(g.f(u))); } else { c.moveTo(GX(u), GY(g.f(u))); } }
+        c.stroke(); c.restore();
+        /* projection sur l'axe des ordonnées */
+        c.strokeStyle = g.c; c.globalAlpha = 0.6; c.lineWidth = 1.3; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(ml, GY(g.v)); c.lineTo(GX(ts), GY(g.v)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+        c.fillStyle = g.c; c.beginPath(); c.arc(ml, GY(g.v), 3.6, 0, 2 * Math.PI); c.fill();
+        /* tangente : sa pente est la composante de la vitesse */
+        if (cT.checked) {
+          var d = TM * 0.15; c.save(); c.beginPath(); c.rect(ml, g.y0 - 3, gw, gh + 6); c.clip();
+          c.strokeStyle = g.c; c.lineWidth = 2.2; c.beginPath(); c.moveTo(GX(ts - d), GY(g.v - g.pente * d)); c.lineTo(GX(ts + d), GY(g.v + g.pente * d)); c.stroke(); c.restore();
+        }
+        return GY;
+      }
+      var gH = { y0: mt, YM: Math.max(P.xmax, 0.5) * 1.12, f: xt, c: CX, nom: 'x', v: X1, pente: P.vx, bas: false };
+      var gB = { y0: mt + gh + gap, YM: Math.max(P.zmax, 0.5) * 1.12, f: zt, c: CZ, nom: 'z', v: Z1, pente: vz, bas: true };
+      var GYh = graphe(gH), GYb = graphe(gB);
+      if (P.h > 0.05) { c.strokeStyle = CZ; c.globalAlpha = 0.6; c.lineWidth = 1.3; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(ml, GYb(P.h)); c.lineTo(GX(P.T * 0.1), GYb(P.h)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; c.font = 'italic 700 15px Georgia, serif'; c.fillStyle = CZ; c.textAlign = 'right'; c.fillText('h', ml - 8, GYb(P.h) + 5); }
+      /* curseur de date : une verticale d'un graphe à l'autre */
+      c.strokeStyle = '#475569'; c.lineWidth = 1.4; c.setLineDash([6, 4]); c.beginPath(); c.moveTo(GX(ts), GYh(X1)); c.lineTo(GX(ts), GYb(0)); c.stroke(); c.setLineDash([]);
+      c.fillStyle = '#475569'; c.beginPath(); c.arc(GX(ts), GYb(0), 3.6, 0, 2 * Math.PI); c.fill();
+      [[GYh(X1), CX], [GYb(Z1), CZ]].forEach(function (q) { c.fillStyle = q[1]; c.beginPath(); c.arc(GX(ts), q[0], 6.5, 0, 2 * Math.PI); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); });
+    }
+    [rV, rA, rH].forEach(function (r) { r.addEventListener('input', function () { t = 0; rT.value = 0; draw(0); }); });
+    cT.addEventListener('change', function () { draw(0); });
+    rT.addEventListener('input', function () { var P = lancer(); st.playing = false; playLabel(btn, false); t = rT.value / 1000 * P.T; draw(0); });
+    function setup() { cv.style.height = (cv.clientWidth < 460 ? 380 : 420) + 'px'; S = canvasCtx(cv); draw(0); }
+    setup(); onResize(setup); st = loop(cv, btn, draw);
   })();
   /* ================= 4. Le service au volley ================= */
   (function () {
