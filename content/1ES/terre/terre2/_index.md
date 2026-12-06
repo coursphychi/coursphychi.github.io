@@ -82,10 +82,12 @@ page_js = ["js/terre-geo.js", "js/terre-earth.js", "js/terre-hero.js", "js/terre
 <ul class="ter-docs">
 <li><a href="https://presentationssite.github.io/1es/lune/"><i class="fas fa-moon"></i><span>Séance Lune : laser, phases et face cachée</span></a></li>
 </ul>
+<!--
 <p class="ter-note"><i class="fas fa-adjust"></i> Simulation des phases de la Lune&nbsp;:</p>
 <div class="ter-media" style="width:500px;aspect-ratio:500/520;max-width:100%">
 <iframe id="monProgramme" src="/programmes/phase.html" width="100%" height="100%" frameborder="0" allowfullscreen tabindex="0" style="display:block;width:100%;height:100%;border:0"></iframe>
 </div>
+-->
 <div style="width:500px;max-width:100%;margin:0 auto 22px">
 {{%x user="astropierre" id="1641167089384947720"%}}
 </div>
