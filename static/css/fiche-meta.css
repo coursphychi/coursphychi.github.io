@@ -91,9 +91,14 @@ p.fm-res .fm-k { padding: .3em 1em; font-size: 1.06em; border-radius: 12px; }
 /* ---------------------------------------------------------------- titres */
 .fm-page h2.fm-h2 {
   display: flex !important; align-items: center; gap: .6em; margin: 2.3em 0 .85em !important; padding: 0 0 .4em !important; text-align: left !important; text-transform: none !important;
-  font-size: 1.6em !important; font-weight: 800 !important; line-height: 1.2 !important; color: #1E4E9C !important; border: 0 !important;
+  font-size: 1.6em !important; font-weight: 800 !important; line-height: 1.2 !important; color: var(--ac-d) !important; border: 0 !important;
   border-bottom: 3px solid transparent !important; border-image: linear-gradient(to right, var(--ac), var(--ac2)) 1 !important;
 }
+/* une couleur par section : texte, soulignement et puce numérotée */
+.fm-page h2.fm-h2:nth-of-type(4n+1) { --ac: #2A6BC4; --ac-d: #1E4E9C; --ac2: #38BDF8; }
+.fm-page h2.fm-h2:nth-of-type(4n+2) { --ac: #2E9E7B; --ac-d: #1D6E55; --ac2: #2DD4BF; }
+.fm-page h2.fm-h2:nth-of-type(4n+3) { --ac: #E0661F; --ac-d: #B8431F; --ac2: #FBBF24; }
+.fm-page h2.fm-h2:nth-of-type(4n+4) { --ac: #7C5CE0; --ac-d: #5B3DC0; --ac2: #F472B6; }
 .fm-n { flex: none; display: grid; place-items: center; width: 1.75em; height: 1.75em; border-radius: 12px; font-size: .8em; color: var(--ac-d); border: 1.5px solid color-mix(in srgb, var(--ac) 40%, #fff);
   background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--ac) 28%, #fff), color-mix(in srgb, var(--ac2) 18%, #fff)); }
 .fm-page h3.fm-h3 {
