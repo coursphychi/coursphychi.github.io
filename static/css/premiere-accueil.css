@@ -70,3 +70,7 @@
 /* image sans cadre, intégrée directement dans la carte de la partie (figure.ter-nofr) */
 :root:has(.ter-accueil.prem) .ter-part figure.ter-nofr { overflow: visible; border: 0; border-radius: 0; box-shadow: none; background: none; max-width: 100%; }
 :root:has(.ter-accueil.prem) #body .ter-part figure.ter-nofr img { border-radius: 0; box-shadow: none; }
+
+/* bannière sans bouton ni lien : peu d'espace sous le sous-titre */
+:root:has(.ter-accueil.prem) .ter-banner:not(:has(.ter-actions, .ter-discret)) { padding-bottom: 22px; }
+:root:has(.ter-accueil.prem) .ter-banner:not(:has(.ter-actions, .ter-discret)) .ter-sub { margin-bottom: 0; }
