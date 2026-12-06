@@ -37,7 +37,7 @@ page_css = "css/premiere-accueil.css"
 <ul class="ter-docs">
 <li><a href="/act-elements.pdf"><i class="fas fa-file-pdf"></i><span>Graphes d'abondance et classification périodique</span></a></li>
 </ul>
-<figure style="margin-top:22px">
+<figure class="ter-nofr" style="margin-top:22px">
 <img src="/abondances.png" alt="Abondance des éléments chimiques dans l'Univers et sur Terre">
 </figure>
 <p>Vidéo du journal <i>Le Monde</i> sur la naissance de la théorie de la nucléosynthèse stellaire avec l'article B<sup>2</sup>FH (accent mis sur le rôle de Margaret Burbidge)&nbsp;:</p>
@@ -78,7 +78,7 @@ page_css = "css/premiere-accueil.css"
 <ul class="ter-docs">
 <li><a href="https://www.youtube.com/watch?v=1_zwLuNJ5Ck"><i class="fas fa-film"></i><span>Autre vidéo de chambre à brouillard (avec utilisation de sources radioactives)</span></a></li>
 </ul>
-<figure style="margin-top:22px">
+<figure class="ter-nofr" style="margin-top:22px">
 <img src="/geiger.png" alt="Compteur Geiger">
 </figure>
 <p class="ter-note"><i class="fas fa-volume-up"></i> Bruit d'un <a href="https://fr.wikipedia.org/wiki/Compteur_Geiger">compteur Geiger</a>&nbsp;:</p>
