@@ -30,11 +30,19 @@
 .fm-c-red    { --c: #E11D48; --c-ink: #BE123C; --c2: #FB923C; --f1: #9F1239; --f2: #E11D48; }
 
 /* surfaces pâles : halo de la couleur du bloc en haut à gauche, reflet de la teinte voisine en bas à droite */
-.fm-gfx, .fm-card, .fm-node, .fm-steps > li, .fm-panel, .fm-num, .fm-q, .fm-a, .fm-x, .fm-r, .fm-call-blue, .fm-twin, details.fm-d {
+.fm-node {
   --surf: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--c) 22%, #fff) 0%, transparent 60%),
           linear-gradient(135deg, color-mix(in srgb, var(--c) 11%, #fff), color-mix(in srgb, var(--c2) 17%, #fff));
   --surf-soft: linear-gradient(135deg, color-mix(in srgb, var(--c) 6%, #fff), color-mix(in srgb, var(--c2) 10%, #fff));
 }
+
+/* intérieur des cadres : gris très clair (restent en couleur : bandeau, « L'essentiel », vue d'ensemble, en-têtes, pastilles de formules, contours) */
+.fm-page { --gris: #F5F6F8; --gris-2: #EDEFF3; }
+.fm-gfx, .fm-card, .fm-steps > li, .fm-panel, .fm-num, .fm-q, .fm-a, .fm-x, .fm-r, .fm-call-blue, .fm-twin, details.fm-d {
+  --surf: var(--gris); --surf-soft: var(--gris);
+}
+.fm-page .fm-call, .fm-page .fm-qd, .fm-page .fm-twin > div:not(.fm-tw-h):not(.fm-tw-c) { background: var(--gris); }
+.fm-page .fm-trap { background: var(--gris-2); }
 
 /* liens : jamais soulignés (le thème dessine un dégradé d'arrière-plan) */
 .fm-page a, .fm-page a:hover, .fm-page a:focus { text-decoration: none !important; }
