@@ -37,7 +37,7 @@ td, th {
 <table>
      <tr>
   <th rowspan="1 ">TP</th>
-  <td><a href="/tp-viscosimetre.pdf"><b>Viscosimètre à chute de bille</b></a> + <a href="https://www.geogebra.org/m/aqga4vnd" target="_blank"><b style="color:#00AB8E"><i class="fa-solid fa-computer"></i></b></a><!-- + <a href="/corrtpvisco.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a>--></td>
+  <td><a href="/tp-viscosimetre.pdf"><b>Viscosimètre à chute de bille</b></a> + <a href="https://www.geogebra.org/m/aqga4vnd" target="_blank"><b style="color:#00AB8E"><i class="fa-solid fa-computer"></i></b></a> + <a href="/corrtpvisco.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
   </tr>
      <tr>
   <th rowspan="1 ">Activité</th>
