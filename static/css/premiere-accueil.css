@@ -78,3 +78,30 @@
 /* bouton de présentation pleine largeur dans une partie */
 :root:has(.ter-accueil.prem) .ter-actions.ter-pleine { display: block; margin: 0 0 22px; }
 :root:has(.ter-accueil.prem) #body .ter-actions.ter-pleine .ter-btn { display: flex !important; justify-content: center; width: 100%; box-sizing: border-box; }
+
+/* bannière plus basse, image recadrée et teintée (page « Son, musique et numérique ») */
+:root:has(.ter-accueil.prem) #body .ter-banner-court img { height: 250px !important; object-fit: cover; object-position: 30% 62%; filter: sepia(1) hue-rotate(185deg) saturate(2.4) brightness(.8); }
+:root:has(.ter-accueil.prem) .ter-banner-court h1 { margin-top: -56px; }
+
+/* animation « cycle des quintes » (js/quintes.js) */
+:root:has(.ter-accueil.prem) .qt-wrap { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; justify-content: center; }
+:root:has(.ter-accueil.prem) .qt-cv { display: block; max-width: 100%; flex: 0 0 auto; }
+:root:has(.ter-accueil.prem) .qt-side { flex: 1 1 280px; min-width: 260px; display: flex; flex-direction: column; gap: 10px; }
+:root:has(.ter-accueil.prem) .qt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+:root:has(.ter-accueil.prem) .qt button { font: 600 .92rem 'Outfit', sans-serif; color: #eef1ff; padding: .4em 1em; border-radius: 99px; background: rgba(255, 255, 255, .08); border: 1.5px solid rgba(255, 255, 255, .22); cursor: pointer; transition: background .2s, box-shadow .2s; }
+:root:has(.ter-accueil.prem) .qt button:hover { background: rgba(255, 255, 255, .16); }
+:root:has(.ter-accueil.prem) .qt button.on { color: #0a0c20; background: linear-gradient(90deg, #ffd166, #ffb36b); border-color: transparent; }
+:root:has(.ter-accueil.prem) .qt button.main { color: #0a0c20; background: linear-gradient(90deg, #a794ff, #ff6fb5); border-color: transparent; box-shadow: 0 0 22px -4px #b69cff; }
+:root:has(.ter-accueil.prem) .qt-sl { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: #c9d1f5; }
+:root:has(.ter-accueil.prem) .qt-sl input { flex: 1; accent-color: #b69cff; }
+:root:has(.ter-accueil.prem) .qt-msg { min-height: 4.4em; padding: .6em .9em; border-left: 4px solid #b69cff; border-radius: 0 12px 12px 0; background: linear-gradient(90deg, rgba(255, 255, 255, .07), transparent); font-size: .95rem; line-height: 1.4; }
+:root:has(.ter-accueil.prem) .qt-tab { width: 100%; border-collapse: collapse; font-size: .85rem; }
+:root:has(.ter-accueil.prem) .qt-tab th { text-align: left; color: #8c96c4; font-weight: 400; padding: 2px 8px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+:root:has(.ter-accueil.prem) #body .qt-tab, :root:has(.ter-accueil.prem) #body .qt-tab tr, :root:has(.ter-accueil.prem) #body .qt-tab thead, :root:has(.ter-accueil.prem) #body .qt-tab tbody, :root:has(.ter-accueil.prem) #body .qt-tab th, :root:has(.ter-accueil.prem) #body .qt-tab td { background: transparent !important; border-color: transparent; }
+:root:has(.ter-accueil.prem) #body .qt-tab tr.cur td { background: rgba(167, 148, 255, .2) !important; }
+:root:has(.ter-accueil.prem) .qt-tab td { padding: 2px 8px; color: #e6eaff; border: 0; background: transparent; }
+:root:has(.ter-accueil.prem) .qt-tab tr.cur td { font-weight: 700; }
+:root:has(.ter-accueil.prem) .qt-tab tr.g-penta td:nth-child(2) { color: #ffd166; }
+:root:has(.ter-accueil.prem) .qt-tab tr.g-dia td:nth-child(2) { color: #38f0c4; }
+:root:has(.ter-accueil.prem) .qt-tab tr.g-chro td:nth-child(2) { color: #a794ff; }
+:root:has(.ter-accueil.prem) .qt-tab tr.g-comma td:nth-child(2) { color: #ff6fb5; }
