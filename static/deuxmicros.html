@@ -209,6 +209,14 @@
             cursor: not-allowed;
         }
 
+        .resolution-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin: -1.1rem 0 1.5rem 0;
+            line-height: 1.4;
+        }
+
         .peak-indicator {
             font-size: 0.75rem;
             font-family: monospace;
@@ -225,8 +233,9 @@
     </header>
 
     <div class="timer-display">
-        <span id="timeValue">0.000</span><span class="timer-unit"> s</span>
+        <span id="timeValue">0.00000</span><span class="timer-unit"> s</span>
     </div>
+    <p id="resolutionNote" class="resolution-note">Microphone inactif : la résolution de mesure sera donnée à l'activation.</p>
 
     <div class="calibration-box">
         <div class="calibration-header">
@@ -234,7 +243,7 @@
             <span id="thresholdValue">Seuil : 35 %</span>
         </div>
         <p class="calibration-help">
-            Ajustez le curseur pour que la barre noire soit bien au-dessus du bruit ambiant (barre colorée), mais soit franchie lors d'un claquement de mains.
+            Ajustez le curseur pour que la barre noire soit bien au-dessus du bruit ambiant (barre colorée), mais soit franchie lors d'un claquement de mains. L'instant du claquement est ensuite repéré au tout début de son front montant, ce qui rend la mesure indépendante de l'intensité du son reçu.
         </p>
 
         <div class="meter-wrapper">
@@ -261,17 +270,91 @@
     </div>
 </div>
 
+<!-- Détecteur : exécuté dans le fil audio (AudioWorklet), qui compte les échantillons un à un.
+     Les instants sont donc des numéros d'échantillons, sans gigue liée au navigateur. -->
+<script id="detecteur-src" type="text/plain">
+class Detecteur extends AudioWorkletProcessor {
+    constructor() {
+        super();
+        this.N = 1 << 15;                       // mémoire des valeurs absolues (≈ 0,7 s à 48 kHz)
+        this.buf = new Float32Array(this.N);
+        this.seuil = 0.35;                      // seuil de déclenchement (fraction de l'amplitude maximale)
+        this.attente = 0.25;                    // délai minimal entre les deux sons (s)
+        this.etat = 'IDLE';                     // IDLE, ARMED, RUNNING, STOPPED
+        this.debut = 0;                         // numéro d'échantillon du début du 1er son
+        this.n0 = -1;                           // numéro d'échantillon du déclenchement en cours d'analyse
+        this.pic = 0;
+        this.compte = 0;
+        this.port.onmessage = (e) => {
+            const m = e.data;
+            if (m.seuil !== undefined) this.seuil = m.seuil;
+            if (m.attente !== undefined) this.attente = Math.max(0.01, m.attente);
+            if (m.armer) { this.etat = 'ARMED'; this.n0 = -1; }
+            if (m.manuel && this.etat === 'RUNNING') {
+                this.etat = 'STOPPED';
+                this.port.postMessage({ evt: 'fin', debut: this.debut, fin: currentFrame, sr: sampleRate, manuel: true });
+            }
+        };
+    }
+
+    /* Instant précis du claquement : le déclenchement (franchissement du seuil) dépend de l'amplitude du son reçu,
+       donc de la distance au micro. On remonte donc le front montant jusqu'au premier échantillon qui dépasse
+       20 % du maximum du claquement (et au moins deux fois le bruit de fond juste avant). */
+    localiser(n0, idx) {
+        const N = this.N, sr = sampleRate;
+        const avant = Math.round(0.005 * sr), bruitLong = Math.round(0.03 * sr);
+        let pic = 0, bruit = 0;
+        for (let m = n0; m <= idx; m++) pic = Math.max(pic, this.buf[m % N]);
+        for (let m = Math.max(0, n0 - avant - bruitLong); m < n0 - avant; m++) bruit = Math.max(bruit, this.buf[m % N]);
+        const coupure = Math.min(Math.max(0.2 * pic, 2 * bruit), 0.6 * pic);
+        for (let m = Math.max(0, n0 - avant); m <= idx; m++) if (this.buf[m % N] >= coupure) return m;
+        return n0;
+    }
+
+    process(inputs) {
+        const x = inputs[0] && inputs[0][0];
+        if (!x) return true;
+        const sr = sampleRate, f0 = currentFrame, apres = Math.round(0.003 * sr);
+        for (let i = 0; i < x.length; i++) {
+            const idx = f0 + i, a = Math.abs(x[i]);
+            this.buf[idx % this.N] = a;
+            if (a > this.pic) this.pic = a;
+            if (this.etat !== 'ARMED' && this.etat !== 'RUNNING') continue;
+            if (this.n0 < 0) {
+                if (a >= this.seuil && (this.etat === 'ARMED' || idx - this.debut > this.attente * sr)) this.n0 = idx;
+            } else if (idx - this.n0 >= apres) {
+                const t = this.localiser(this.n0, idx);
+                this.n0 = -1;
+                if (this.etat === 'ARMED') {
+                    this.debut = t; this.etat = 'RUNNING';
+                    this.port.postMessage({ evt: 'debut', debut: t, sr: sr });
+                } else {
+                    this.etat = 'STOPPED';
+                    this.port.postMessage({ evt: 'fin', debut: this.debut, fin: t, sr: sr });
+                }
+            }
+        }
+        this.compte += x.length;
+        if (this.compte >= 512) { this.port.postMessage({ niveau: this.pic }); this.pic = 0; this.compte = 0; }
+        return true;
+    }
+}
+registerProcessor('detecteur', Detecteur);
+</script>
+
 <script>
     let audioCtx = null;
+    let detecteur = null;
     let state = 'UNINITIALIZED'; // UNINITIALIZED, ARMED, RUNNING, STOPPED
-    let threshold = 0.35;
-    let startTimeAudio = 0;
+    let startFrame = 0;          // numéro d'échantillon du début du 1er son
+    let sampleRate = 48000;
     let elapsedTime = 0;
     let currentPeak = 0;
     let animFrameId = null;
 
     const statusBadge = document.getElementById('statusBadge');
     const timeValue = document.getElementById('timeValue');
+    const resolutionNote = document.getElementById('resolutionNote');
     const meterBar = document.getElementById('meterBar');
     const thresholdLine = document.getElementById('thresholdLine');
     const thresholdSlider = document.getElementById('thresholdSlider');
@@ -281,13 +364,20 @@
     const armBtn = document.getElementById('armBtn');
     const manualStopBtn = document.getElementById('manualStopBtn');
 
+    function envoyerReglages() {
+        if (!detecteur) return;
+        const cd = parseFloat(cooldownInput.value);
+        detecteur.port.postMessage({ seuil: thresholdSlider.value / 100, attente: (isNaN(cd) ? 250 : cd) / 1000 });
+    }
+
     // Mise à jour du seuil
     thresholdSlider.addEventListener('input', (e) => {
         const val = e.target.value;
-        threshold = val / 100;
         thresholdLine.style.left = `${val}%`;
         thresholdValue.textContent = `Seuil : ${val} %`;
+        envoyerReglages();
     });
+    cooldownInput.addEventListener('input', envoyerReglages);
 
     // Activation initiale du microphone
     initBtn.addEventListener('click', async () => {
@@ -296,22 +386,30 @@
             // indispensable pour ne pas fausser l'amplitude des claquements
             const stream = await navigator.mediaDevices.getUserMedia({
                 audio: {
+                    channelCount: 1,
                     echoCancellation: false,
                     noiseSuppression: false,
                     autoGainControl: false
                 }
             });
 
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+            await audioCtx.resume();
+            const src = document.getElementById('detecteur-src').textContent;
+            await audioCtx.audioWorklet.addModule(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
             const source = audioCtx.createMediaStreamSource(stream);
+            detecteur = new AudioWorkletNode(audioCtx, 'detecteur', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1, channelCountMode: 'explicit' });
+            detecteur.port.onmessage = onDetecteur;
+            // sortie silencieuse : garantit que le nœud est bien exécuté par le navigateur
+            const muet = audioCtx.createGain();
+            muet.gain.value = 0;
+            source.connect(detecteur);
+            detecteur.connect(muet);
+            muet.connect(audioCtx.destination);
 
-            // Buffer de 1024 échantillons (~21 ms à 48 kHz) avec détection à l'échantillon près
-            const processor = audioCtx.createScriptProcessor(1024, 1, 1);
-
-            source.connect(processor);
-            processor.connect(audioCtx.destination);
-
-            processor.onaudioprocess = processAudioBuffer;
+            sampleRate = audioCtx.sampleRate;
+            resolutionNote.textContent = `Fréquence d'échantillonnage : ${(sampleRate / 1000).toString().replace('.', ',')} kHz, soit une résolution de ${(1e6 / sampleRate).toFixed(1).replace('.', ',')} µs.`;
+            envoyerReglages();
 
             initBtn.style.display = 'none';
             armBtn.disabled = false;
@@ -323,46 +421,29 @@
         }
     });
 
-    // Traitement haute fréquence du flux audio
-    function processAudioBuffer(event) {
-        const input = event.inputBuffer.getChannelData(0);
-        const sampleRate = event.inputBuffer.sampleRate;
-        const bufferTime = event.playbackTime || audioCtx.currentTime;
-        const cooldownSec = (parseFloat(cooldownInput.value) || 250) / 1000;
-
-        let localMax = 0;
-
-        for (let i = 0; i < input.length; i++) {
-            const absVal = Math.abs(input[i]);
-            if (absVal > localMax) localMax = absVal;
-
-            if (absVal >= threshold) {
-                // Horodatage exact à l'échantillon près (résolution ~0.02 ms)
-                const exactSampleTime = bufferTime + (i / sampleRate);
-
-                if (state === 'ARMED') {
-                    startTimeAudio = exactSampleTime;
-                    state = 'RUNNING';
-                    onStateChange();
-                } else if (state === 'RUNNING') {
-                    const currentDuration = exactSampleTime - startTimeAudio;
-                    if (currentDuration > cooldownSec) {
-                        elapsedTime = currentDuration;
-                        state = 'STOPPED';
-                        onStateChange();
-                    }
-                }
-            }
+    // Messages envoyés par le détecteur (fil audio)
+    function onDetecteur(e) {
+        const m = e.data;
+        if (m.niveau !== undefined) {
+            currentPeak = Math.max(m.niveau, currentPeak * 0.85);
+        } else if (m.evt === 'debut') {
+            startFrame = m.debut;
+            sampleRate = m.sr;
+            state = 'RUNNING';
+            onStateChange();
+        } else if (m.evt === 'fin') {
+            // durée exacte : nombre entier d'échantillons entre les deux fronts montants
+            elapsedTime = (m.fin - m.debut) / m.sr;
+            state = 'STOPPED';
+            onStateChange();
         }
-
-        // Lissage visuel pour le vu-mètre
-        currentPeak = Math.max(localMax, currentPeak * 0.85);
     }
 
     function armChronometer() {
         state = 'ARMED';
         elapsedTime = 0;
-        timeValue.textContent = '0.000';
+        timeValue.textContent = '0.00000';
+        if (detecteur) detecteur.port.postMessage({ armer: true });
         onStateChange();
     }
 
@@ -378,7 +459,7 @@
         } else if (state === 'STOPPED') {
             statusBadge.textContent = 'Terminé';
             statusBadge.className = 'status-badge stopped';
-            timeValue.textContent = elapsedTime.toFixed(3);
+            timeValue.textContent = elapsedTime.toFixed(5);
             manualStopBtn.disabled = true;
         }
     }
@@ -390,7 +471,7 @@
 
         // Mise à jour de l'affichage du temps pendant que le chrono tourne
         if (state === 'RUNNING' && audioCtx) {
-            const currentElapsed = Math.max(0, audioCtx.currentTime - startTimeAudio);
+            const currentElapsed = Math.max(0, audioCtx.currentTime - startFrame / sampleRate);
             timeValue.textContent = currentElapsed.toFixed(3);
         }
 
@@ -400,11 +481,7 @@
     armBtn.addEventListener('click', armChronometer);
 
     manualStopBtn.addEventListener('click', () => {
-        if (state === 'RUNNING' && audioCtx) {
-            elapsedTime = audioCtx.currentTime - startTimeAudio;
-            state = 'STOPPED';
-            onStateChange();
-        }
+        if (state === 'RUNNING' && detecteur) detecteur.port.postMessage({ manuel: true });
     });
 </script>
 
