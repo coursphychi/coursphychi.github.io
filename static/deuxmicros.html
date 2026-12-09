@@ -283,16 +283,17 @@ class Detecteur extends AudioWorkletProcessor {
         this.etat = 'IDLE';                     // IDLE, ARMED, RUNNING, STOPPED
         this.debut = 0;                         // numéro d'échantillon du début du 1er son
         this.n0 = -1;                           // numéro d'échantillon du déclenchement en cours d'analyse
+        this.mesure = 0;                        // numéro de la mesure (évite qu'un résultat périmé soit affiché après un ré-armement)
         this.pic = 0;
         this.compte = 0;
         this.port.onmessage = (e) => {
             const m = e.data;
             if (m.seuil !== undefined) this.seuil = m.seuil;
             if (m.attente !== undefined) this.attente = Math.max(0.01, m.attente);
-            if (m.armer) { this.etat = 'ARMED'; this.n0 = -1; }
+            if (m.armer) { this.etat = 'ARMED'; this.n0 = -1; this.mesure = m.mesure || 0; }
             if (m.manuel && this.etat === 'RUNNING') {
                 this.etat = 'STOPPED';
-                this.port.postMessage({ evt: 'fin', debut: this.debut, fin: currentFrame, sr: sampleRate, manuel: true });
+                this.port.postMessage({ evt: 'fin', debut: this.debut, fin: currentFrame, sr: sampleRate, manuel: true, mesure: this.mesure });
             }
         };
     }
@@ -327,10 +328,10 @@ class Detecteur extends AudioWorkletProcessor {
                 this.n0 = -1;
                 if (this.etat === 'ARMED') {
                     this.debut = t; this.etat = 'RUNNING';
-                    this.port.postMessage({ evt: 'debut', debut: t, sr: sr });
+                    this.port.postMessage({ evt: 'debut', debut: t, sr: sr, mesure: this.mesure });
                 } else {
                     this.etat = 'STOPPED';
-                    this.port.postMessage({ evt: 'fin', debut: this.debut, fin: t, sr: sr });
+                    this.port.postMessage({ evt: 'fin', debut: this.debut, fin: t, sr: sr, mesure: this.mesure });
                 }
             }
         }
@@ -351,6 +352,7 @@ registerProcessor('detecteur', Detecteur);
     let elapsedTime = 0;
     let currentPeak = 0;
     let animFrameId = null;
+    let mesure = 0;              // numéro de la mesure en cours
 
     const statusBadge = document.getElementById('statusBadge');
     const timeValue = document.getElementById('timeValue');
@@ -394,6 +396,10 @@ registerProcessor('detecteur', Detecteur);
             });
 
             audioCtx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+            if (!audioCtx.audioWorklet) {
+                alert("Ce navigateur est trop ancien pour ce chronomètre (AudioWorklet absent). Utilisez une version récente de Chrome, Edge, Firefox ou Safari.");
+                return;
+            }
             await audioCtx.resume();
             const src = document.getElementById('detecteur-src').textContent;
             await audioCtx.audioWorklet.addModule(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
@@ -426,6 +432,8 @@ registerProcessor('detecteur', Detecteur);
         const m = e.data;
         if (m.niveau !== undefined) {
             currentPeak = Math.max(m.niveau, currentPeak * 0.85);
+        } else if (m.mesure !== mesure) {
+            return;              // événement d'une mesure annulée par un ré-armement
         } else if (m.evt === 'debut') {
             startFrame = m.debut;
             sampleRate = m.sr;
@@ -443,7 +451,8 @@ registerProcessor('detecteur', Detecteur);
         state = 'ARMED';
         elapsedTime = 0;
         timeValue.textContent = '0.00000';
-        if (detecteur) detecteur.port.postMessage({ armer: true });
+        mesure++;
+        if (detecteur) detecteur.port.postMessage({ armer: true, mesure: mesure });
         onStateChange();
     }
 
