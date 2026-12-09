@@ -1739,6 +1739,7 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
       var ctx = o.ctx, W = o.W, H = o.H; ctx.clearRect(0, 0, W, H);
       var x0 = 8, x1 = W - 8, y0 = 26, y1 = H - 78, gx = (x1 - x0) / 10, gy = (y1 - y0) / 8, ym = (y0 + y1) / 2, Tms = 1000 / f, col = INS[ins].c;
       var b = BASES[BASES.length - 1]; for (var i = 0; i < BASES.length; i++) { if (10 * BASES[i] / Tms >= 2) { b = BASES[i]; break; } }
+      if (f >= 255 && f <= 530) { b = 1; }   /* toute l'octave du clavier (do 3 à do 4) à la même échelle : on voit les périodes se resserrer */
       grille(ctx, x0, y0, x1, y1, 10, 8);
       var A = 3.4 * a / 100 * gy, Tpx = Tms / b * gx, xa = null, ymax = 0, x, y;
       ctx.strokeStyle = col; ctx.lineWidth = 1.7; ctx.beginPath();
