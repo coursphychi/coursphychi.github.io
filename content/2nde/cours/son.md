@@ -1731,6 +1731,13 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
     var NOTES = [['do', 3, 261.63], ['ré', 3, 293.66], ['mi', 3, 329.63], ['fa', 3, 349.23], ['sol', 3, 392.0], ['la', 3, 440.0], ['si', 3, 493.88], ['do', 4, 523.25]];
     var BASES = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
     var f = 440, a = 35, ins = 'sin', playing = false, osc = null, gain = null, src = null, srcG = null, cnv, tmr = {};
+    var bAff = null, bCible = null, zoom = null, zRaf = 0;   /* échelle de temps affichée (ms par division) : elle glisse en continu vers l'échelle visée */
+    function majZoom() {
+      var p = Math.min(1, (performance.now() - zoom.t0) / 600), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(2 - 2 * p, 2) / 2;
+      bAff = Math.exp(Math.log(zoom.de) + (Math.log(zoom.cible) - Math.log(zoom.de)) * e);
+      if (p >= 1) { bAff = zoom.cible; zoom = null; zRaf = 0; } else { zRaf = requestAnimationFrame(majZoom); }
+      draw(cnv);
+    }
     function estNote() { return ins === 'piano' || ins === 'violon'; }
     function tStr(ms) { return ms >= 1000 ? sig(ms / 1000, 3) + '\u00A0s' : (ms >= 0.1 ? sig(ms, 3) + '\u00A0ms' : sig(ms * 1000, 3) + '\u00A0µs'); }
     function bStr(b) { return b >= 0.1 ? String(b).replace('.', ',') + '\u00A0ms' : Math.round(b * 1000) + '\u00A0µs'; }
@@ -1740,8 +1747,20 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
       var x0 = 8, x1 = W - 8, y0 = 26, y1 = H - 78, gx = (x1 - x0) / 10, gy = (y1 - y0) / 8, ym = (y0 + y1) / 2, Tms = 1000 / f, col = INS[ins].c;
       var b = BASES[BASES.length - 1]; for (var i = 0; i < BASES.length; i++) { if (10 * BASES[i] / Tms >= 2) { b = BASES[i]; break; } }
       if (f >= 255 && f <= 530) { b = 1; }   /* toute l'octave du clavier (do 3 à do 4) à la même échelle : on voit les périodes se resserrer */
-      grille(ctx, x0, y0, x1, y1, 10, 8);
-      var A = 3.4 * a / 100 * gy, Tpx = Tms / b * gx, xa = null, ymax = 0, x, y;
+      if (bAff === null || RM) { bAff = b; bCible = b; }
+      else if (b !== bCible) { bCible = b; zoom = { de: bAff, cible: b, t0: performance.now() }; if (!zRaf) { zRaf = requestAnimationFrame(majZoom); } }
+      grille(ctx, x0, y0, x1, y1, 1, 8);   /* cadre et lignes horizontales */
+      /* lignes verticales : chaque échelle de la série 1-2-5 a son propre jeu de lignes, qui se contracte ou s'étire avec l'échelle affichée
+         et apparaît ou s'efface en fondu ; à l'arrêt, seul le jeu de l'échelle choisie est visible (10 divisions) */
+      ctx.strokeStyle = GRID; ctx.lineWidth = 0.8;
+      BASES.forEach(function (s, k) {
+        var al = bAff >= s ? (k < BASES.length - 1 ? 1 - Math.log(bAff / s) / Math.log(BASES[k + 1] / s) : 1) : (k > 0 ? 1 - Math.log(s / bAff) / Math.log(s / BASES[k - 1]) : 1);
+        if (al <= 0.01) { return; }
+        ctx.globalAlpha = Math.min(1, al);
+        for (var j = 1; ; j++) { var xl = x0 + j * s / bAff * gx; if (xl > x1 + 0.5) { break; } ctx.beginPath(); ctx.moveTo(xl, y0); ctx.lineTo(xl, y1); ctx.stroke(); }
+      });
+      ctx.globalAlpha = 1;
+      var A = 3.4 * a / 100 * gy, Tpx = Tms / bAff * gx, xa = null, ymax = 0, x, y;
       ctx.strokeStyle = col; ctx.lineWidth = 1.7; ctx.beginPath();
       var F = FORMES[ins];
       for (x = x0; x <= x1; x += 0.5) { y = ym - A * F.u(2 * Math.PI * (x - x0) / Tpx); if (x === x0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); } }
