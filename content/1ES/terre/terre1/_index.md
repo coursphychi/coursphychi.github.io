@@ -27,7 +27,7 @@ page_js = ["js/terre-geo.js", "js/terre-earth.js", "js/terre-hero.js"]
 <h1>Forme de la Terre</h1>
 <p class="ter-sub">Horizon, Ératosthène, mètre, plus court chemin et cartes</p>
 <nav class="ter-actions">
-<a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/terre1/"><i class="fas fa-play"></i> Présentation<small>animations interactives et QCM</small></a>
+<a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/terre1/"><i class="fas fa-play"></i> Présentation</a>
 </nav>
 </header>
 

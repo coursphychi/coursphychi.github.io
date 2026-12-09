@@ -28,7 +28,7 @@ page_js = ["js/terre-geo.js", "js/terre-earth.js", "js/terre-hero.js", "js/terre
 <h1>La Terre dans l'Univers</h1>
 <p class="ter-sub">Copernic, parallaxe, échelle des distances et Lune</p>
 <nav class="ter-actions">
-<a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/terre2/"><i class="fas fa-play"></i> Présentation<small>Copernic, parallaxe, distances : animations interactives et QCM</small></a>
+<a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/terre2/"><i class="fas fa-play"></i> Présentation</a>
 <a class="ter-btn" href="https://presentationssite.github.io/1es/lune/"><i class="fas fa-moon"></i> Séance Lune</a>
 </nav>
 </header>
