@@ -571,15 +571,15 @@ void loop() {
 <div class="nt-feat nt-f-int"><p class="nt-feat-title">Intensité</p><p>liée à l'<span class="nt-feat-key">amplitude</span>&nbsp;: <b class="out-a"></b></p></div>
 </div>
 <div class="nt-ctrls">
-<label class="nt-ctrl">Fréquence&nbsp;: <b class="out-f2"></b><input type="range" min="0" max="1000" step="1" value="500" data-in="f"></label>
-<label class="nt-ctrl">Amplitude (volume)&nbsp;: <b class="out-a2"></b><input type="range" min="0" max="100" step="1" value="35" data-in="a"></label>
+<label class="nt-ctrl">Fréquence&nbsp;:<br><b class="out-f2"></b><input type="range" min="0" max="1000" step="1" value="500" data-in="f"></label>
+<label class="nt-ctrl">Amplitude (volume)&nbsp;:<br><b class="out-a2"></b><input type="range" min="0" max="100" step="1" value="35" data-in="a"></label>
 <div class="nt-ctrl">Instrument (forme du signal)&nbsp;:<div class="nt-seg" role="radiogroup"><label><input type="radio" name="son-forme" value="sin" checked><span><svg class="nt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v8a4 4 0 0 0 8 0V3M12 15v6"/></svg>Diapason</span></label><label><input type="radio" name="son-forme" value="piano"><span><svg class="nt-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 12v7M12 12v7M16 12v7"/><rect x="6.6" y="5" width="2.8" height="7" fill="currentColor" stroke="none"/><rect x="14.6" y="5" width="2.8" height="7" fill="currentColor" stroke="none"/></svg>Piano</span></label><label><input type="radio" name="son-forme" value="violon"><span><svg class="nt-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="2.8" r="1.3"/><path d="M12 4.1V9.5M12 9.5c-3 0-4 1.6-4 3s1.3 2 1.3 2.6S8 16 8 17.8 9.8 22 12 22s4-2.4 4-4.2-1.3-2.1-1.3-2.7S16 13.9 16 12.5s-1-3-4-3zM10.6 18h2.8"/></svg>Violon</span></label><label><input type="radio" name="son-forme" value="carre"><span><svg class="nt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16h4V8h6v8h6V8h4"/></svg>Carré</span></label></div></div>
 </div>
 <div class="nt-piano" aria-label="Clavier : notes de do 3 à do 4"></div>
-<div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="play"><i class="fa-solid fa-volume-high"></i>&nbsp; Écouter</button></div>
+<div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="play"><i class="fa-solid fa-volume-high"></i>&nbsp; Écouter</button><label class="nt-check"><input type="checkbox" data-in="zoom"> Zoom automatique (quelques périodes)</label></div>
 <p class="nt-msg" aria-live="polite">Choisissez un instrument, une note sur le clavier ou une fréquence, puis écoutez.</p>
 </div>
-<p class="nt-cap">Commencez avec un volume faible. Les haut-parleurs d'un ordinateur ou d'un téléphone reproduisent mal les sons très graves (en dessous de 100&nbsp;Hz environ). Pour le piano et le violon, le son est celui d'une vraie note, qui évolue au cours du temps&nbsp;; le motif affiché est une version simplifiée de sa partie stable, pour comparer d'un coup d'œil les quatre formes de même période.</p>
+<p class="nt-cap">Commencez avec un volume faible. Les haut-parleurs d'un ordinateur ou d'un téléphone reproduisent mal les sons très graves (en dessous de 100&nbsp;Hz environ). Pour le piano et le violon, le son est celui d'une vraie note, qui évolue au cours du temps&nbsp;; le motif affiché est une version simplifiée de sa partie stable, pour comparer d'un coup d'œil les quatre formes de même période. L'échelle de temps est fixe (5&nbsp;ms par division)&nbsp;: plus la fréquence est élevée, plus les périodes se resserrent, jusqu'à ne plus pouvoir être distinguées. Le zoom automatique choisit une échelle qui n'en montre que quelques-unes.</p>
 
 ### Sons audibles, infrasons et ultrasons {.nt-h3}
 
@@ -1720,7 +1720,7 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
   })();
   (function () {
     var root = document.getElementById('lab-son'); if (!root) { return; }
-    var inF = $(root, '[data-in="f"]'), inA = $(root, '[data-in="a"]'), bP = $(root, '[data-act="play"]'), kb = $(root, '.nt-piano'), msg = $(root, '.nt-msg');
+    var inF = $(root, '[data-in="f"]'), inA = $(root, '[data-in="a"]'), inZ = $(root, '[data-in="zoom"]'), bP = $(root, '[data-act="play"]'), kb = $(root, '.nt-piano'), msg = $(root, '.nt-msg');
     var cards = { f: $(root, '.nt-f-haut'), forme: $(root, '.nt-f-timbre'), a: $(root, '.nt-f-int') };
     var INS = {
       sin: { nom: 'sinusoïde (diapason)', c: EMER, t: 'Diapason&nbsp;: un motif <b>sinusoïdal</b>, le plus simple qui soit. C\u2019est un <b>son pur</b>, un peu «&nbsp;terne&nbsp;». Le son est continu&nbsp;: déplacez les curseurs pendant l\u2019écoute.' },
@@ -1731,6 +1731,7 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
     var NOTES = [['do', 3, 261.63], ['ré', 3, 293.66], ['mi', 3, 329.63], ['fa', 3, 349.23], ['sol', 3, 392.0], ['la', 3, 440.0], ['si', 3, 493.88], ['do', 4, 523.25]];
     var BASES = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
     var f = 440, a = 35, ins = 'sin', playing = false, osc = null, gain = null, src = null, srcG = null, cnv, tmr = {};
+    var FIXE = 5, zAuto = false;   /* échelle fixe : 5 ms par division, soit 50 ms à l'écran, une période entière à 20 Hz */
     var bAff = null, bCible = null, zoom = null, zRaf = 0;   /* échelle de temps affichée (ms par division) : elle glisse en continu vers l'échelle visée */
     function majZoom() {
       var p = Math.min(1, (performance.now() - zoom.t0) / 600), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(2 - 2 * p, 2) / 2;
@@ -1745,8 +1746,11 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
     function draw(o) {
       var ctx = o.ctx, W = o.W, H = o.H; ctx.clearRect(0, 0, W, H);
       var x0 = 8, x1 = W - 8, y0 = 26, y1 = H - 78, gx = (x1 - x0) / 10, gy = (y1 - y0) / 8, ym = (y0 + y1) / 2, Tms = 1000 / f, col = INS[ins].c;
-      var b = BASES[BASES.length - 1]; for (var i = 0; i < BASES.length; i++) { if (10 * BASES[i] / Tms >= 2) { b = BASES[i]; break; } }
-      if (f >= 255 && f <= 530) { b = 1; }   /* toute l'octave du clavier (do 3 à do 4) à la même échelle : on voit les périodes se resserrer */
+      var b = FIXE;
+      if (zAuto) {   /* zoom automatique : la plus petite échelle de la série 1-2-5 qui montre au moins deux périodes */
+        b = BASES[BASES.length - 1]; for (var i = 0; i < BASES.length; i++) { if (10 * BASES[i] / Tms >= 2) { b = BASES[i]; break; } }
+        if (f >= 255 && f <= 530) { b = 1; }   /* toute l'octave du clavier (do 3 à do 4) à la même échelle : on voit les périodes se resserrer */
+      }
       if (bAff === null || RM) { bAff = b; bCible = b; }
       else if (b !== bCible) { bCible = b; zoom = { de: bAff, cible: b, t0: performance.now() }; if (!zRaf) { zRaf = requestAnimationFrame(majZoom); } }
       grille(ctx, x0, y0, x1, y1, 1, 8);   /* cadre et lignes horizontales */
@@ -1761,12 +1765,28 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
       });
       ctx.globalAlpha = 1;
       var A = 3.4 * a / 100 * gy, Tpx = Tms / bAff * gx, xa = null, ymax = 0, x, y;
-      ctx.strokeStyle = col; ctx.lineWidth = 1.7; ctx.beginPath();
       var F = FORMES[ins];
-      for (x = x0; x <= x1; x += 0.5) { y = ym - A * F.u(2 * Math.PI * (x - x0) / Tpx); if (x === x0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); } }
-      xa = x0 + Tpx * (1 + F.thMax / (2 * Math.PI)); if (xa > x1 - 10) { xa = x0 + Tpx * F.thMax / (2 * Math.PI); } ymax = A;
-      ctx.stroke();
-      arrow(ctx, x0, y0 - 12, x0 + Tpx, y0 - 12, SKY, true, 6); pill(ctx, 'T = ' + tStr(Tms), x0 + Tpx / 2, y0 - 12, { size: 12, col: SKY, stroke: '#BAE6FD' });
+      if (F.mn === undefined) { F.mn = 0; for (i = 0; i < 400; i++) { F.mn = Math.min(F.mn, F.u(2 * Math.PI * i / 400)); } }
+      if (Tpx < 1.5) {   /* périodes plus serrées que les pixels : comme sur un oscilloscope, la trace devient une bande pleine */
+        ctx.fillStyle = col; ctx.globalAlpha = 0.85; ctx.fillRect(x0, ym - A, x1 - x0, A * (1 - F.mn)); ctx.globalAlpha = 1;
+      } else {
+        var dx = Math.min(0.5, Tpx / 16);
+        ctx.strokeStyle = col; ctx.lineWidth = 1.7; ctx.beginPath();
+        for (x = x0; x <= x1; x += dx) { y = ym - A * F.u(2 * Math.PI * (x - x0) / Tpx); if (x === x0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); } }
+        ctx.stroke();
+      }
+      if (Tpx >= 40) { xa = x0 + Tpx * (1 + F.thMax / (2 * Math.PI)); if (xa > x1 - 10) { xa = x0 + Tpx * F.thMax / (2 * Math.PI); } }
+      else { xa = x0 + Tpx * (Math.round(0.55 * (x1 - x0) / Tpx) + F.thMax / (2 * Math.PI)); }   /* un sommet vers le milieu de l'écran */
+      ymax = A;
+      ctx.font = '12px ' + FONT; var wT = ctx.measureText('T = ' + tStr(Tms)).width + 12;
+      if (Tpx >= wT + 16) { arrow(ctx, x0, y0 - 12, x0 + Tpx, y0 - 12, SKY, true, 6); pill(ctx, 'T = ' + tStr(Tms), x0 + Tpx / 2, y0 - 12, { size: 12, col: SKY, stroke: '#BAE6FD' }); }
+      else {   /* période trop courte pour loger l'étiquette : deux repères verticaux (ou un seul) et l'étiquette à droite */
+        if (Tpx >= 14) { arrow(ctx, x0, y0 - 12, x0 + Tpx, y0 - 12, SKY, true, 6); }
+        ctx.strokeStyle = SKY; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x0, y0 - 18); ctx.lineTo(x0, y0 - 6);
+        if (Tpx >= 3) { ctx.moveTo(x0 + Tpx, y0 - 18); ctx.lineTo(x0 + Tpx, y0 - 6); } ctx.stroke();
+        pill(ctx, 'T = ' + tStr(Tms), x0 + Math.max(Tpx, 0) + 5, y0 - 12, { size: 12, col: SKY, stroke: '#BAE6FD', align: 'left' });
+        if (Tpx < 4 && !zAuto && W >= 420) { txt(ctx, 'périodes trop serrées pour être distinguées : cochez «\u00A0zoom automatique\u00A0»', x1, y0 - 12, { size: 11, col: SLATE, align: 'right' }); }
+      }
       if (ymax > 3 && xa !== null) {
         ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = AMBER; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, ym - ymax); ctx.lineTo(x1, ym - ymax); ctx.stroke(); ctx.restore();
         arrow(ctx, xa, ym, xa, ym - ymax, AMBER, true, 6); pill(ctx, 'amplitude', Math.min(xa + 6, x1 - 80), Math.max(y0 - 1, ym - ymax - 12), { size: 12, col: AMBER, align: 'left', stroke: '#FDE68A' });
@@ -1837,6 +1857,7 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
       });
       kb.appendChild(b);
     });
+    inZ.addEventListener('change', function () { zAuto = inZ.checked; redraw(); });
     inF.addEventListener('input', function () {
       f = Number((20 * Math.pow(1000, inF.value / 1000)).toPrecision(3)); $$(kb, 'button').forEach(function (x) { x.classList.remove('nt-on'); }); lab(); hi('f');
       draw(cnv); if (estNote()) { if (playing) { stopTout(); } } else { majContinu(); }
