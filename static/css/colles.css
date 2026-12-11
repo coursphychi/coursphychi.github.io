@@ -24,6 +24,8 @@
 .cl-page .c-rose { --c: #D6457A; --bg: #FFF0F5; }
 .cl-page .c-teal { --c: #0E9AA7; --bg: #EAF9FB; }
 .cl-page .c-indigo { --c: #4F5BD5; --bg: #EFF0FE; }
+.cl-page .c-red { --c: #C8402F; --bg: #FFF1EE; }
+.cl-page .c-steel { --c: #3F6E93; --bg: #EEF4F9; }
 
 .cl-level { margin: 0 0 3rem; --acc: #2A6BC4; --acc-bg: #EEF5FE; --link: #2A6BC4; --grad: linear-gradient(135deg, #12305A 0%, #1F4E8F 55%, #2F7BD8 100%); }
 .cl-level.cl-tsi { --acc: #0E7490; --acc-bg: #ECFEFF; --link: #0E7490; --grad: linear-gradient(135deg, #0B4A5E 0%, #0E7490 55%, #22A6C8 100%); }
