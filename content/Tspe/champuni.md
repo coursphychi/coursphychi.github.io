@@ -39,7 +39,7 @@ td, th {
 <table>
      <tr>
   <th rowspan="1 ">TP</th>
-  <td><a href="/ece-lune.pdf"><b>Saut lunaire (ECE)</b></a></td>
+  <td><a href="/ece-lune.pdf"><b>Saut lunaire (ECE)</b></a> + <a href="/fin_du_bond.mp4"><b style="color:#FFA601"><i class="fa-solid fa-video"></b></i></a></td>
   </tr>
      <tr>
   <th rowspan="2 ">Activités</th>
