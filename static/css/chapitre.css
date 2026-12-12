@@ -1,0 +1,131 @@
+/*
+ * Pages de chapitre (proposition, testée sur /tspe/cinetique/) : titre, accès au cours (présentation Reveal,
+ * cours rédigé), carte mentale, puis documents classés par catégorie avec un code couleur.
+ *
+ * Chargée uniquement par les pages qui déclarent  page_css = "css/chapitre.css"  ;
+ * toutes les règles sont limitées au conteneur .ch grâce à  :root:has(.ch).
+ * Fond blanc conservé (les cartes mentales sont prévues pour lui). Aplats de couleur, sans dégradé.
+ *
+ * Couleur du niveau : .ch-2nde, .ch-1spe, .ch-tspe (mêmes teintes que les pages d'accueil).
+ * Catégories de documents : .k-rappel .k-act .k-tp .k-exo .k-ds .k-sim .k-video .k-plus
+ * Suppléments (couleurs déjà utilisées sur le site) : .s-corr .s-code .s-video .s-cours
+ */
+
+/* ------------------------------------------------------------------ palettes */
+:root:has(.ch) {
+  --ch-acc: #4e8aa2;      /* couleur du niveau */
+  --ch-ink: #1b2230;      /* titres */
+  --ch-text: #2b3036;
+  --ch-soft: #5f6b78;
+  --ch-line: #e6e9ee;
+  --ch-tile: #f6f7f9;
+}
+:root:has(.ch-2nde) { --ch-acc: #4e8aa2; --ch-ink: #1f3f4c; }
+:root:has(.ch-1spe) { --ch-acc: #14198b; --ch-ink: #14198b; }
+:root:has(.ch-tspe) { --ch-acc: #ad7c5c; --ch-ink: #2b211b; --ch-line: #ece5df; --ch-tile: #f8f5f2; }
+
+:root:has(.ch) .k-rappel { --k: #b45309; }   /* rappels, révisions        */
+:root:has(.ch) .k-act    { --k: #7c3aed; }   /* activités                 */
+:root:has(.ch) .k-tp     { --k: #2563eb; }   /* TP, protocoles, manips    */
+:root:has(.ch) .k-exo    { --k: #059669; }   /* exercices, problèmes      */
+:root:has(.ch) .k-ds     { --k: #be185d; }   /* devoirs surveillés        */
+:root:has(.ch) .k-sim    { --k: #0e7490; }   /* simulations, appliquettes */
+:root:has(.ch) .k-video  { --k: #c2410c; }   /* vidéos                    */
+:root:has(.ch) .k-plus   { --k: #4f46e5; }   /* articles, pour creuser    */
+
+/* ------------------------------------------------------------- conteneur */
+:root:has(.ch) .ch { max-width: 900px; margin: 0 auto; color: var(--ch-text); font-size: 1rem; line-height: 1.5; }
+:root:has(.ch) .ch *, :root:has(.ch) .ch *::before, :root:has(.ch) .ch *::after { box-sizing: border-box; }
+:root:has(.ch) #body .ch a { text-decoration: none; border: 0; }
+:root:has(.ch) .ch :focus-visible { outline: 2px solid var(--ch-acc); outline-offset: 3px; border-radius: 8px; }
+
+/* soulignement animé du thème (classe .highlight ajoutée par script) : neutralisé dans .ch */
+:root:has(.ch) #body .ch a.highlight,
+:root:has(.ch) #body .ch a.highlight span,
+:root:has(.ch) #body .ch a.highlight b { background-image: none !important; }
+:root:has(.ch) #body .ch a.highlight span,
+:root:has(.ch) #body .ch a.highlight b { padding-bottom: 0; }
+
+/* ------------------------------------------------------------------ en-tête */
+:root:has(.ch) .ch-head { margin: 4px 0 18px; }
+:root:has(.ch) .ch-tag { margin: 0 0 6px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ch-acc); }
+:root:has(.ch) #body .ch h1 {
+  margin: 0; padding: 0; border: 0; text-align: left; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: .02em;
+  color: var(--ch-ink); font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; text-transform: uppercase;
+}
+:root:has(.ch) #body .ch h1 + hr { display: none; }
+
+/* --------------------------------------------- accès au cours : présentation + cours rédigé */
+:root:has(.ch) .ch-acces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; padding: 0; list-style: none; }
+:root:has(.ch) .ch-acces li { margin: 0; }
+:root:has(.ch) #body .ch-acces a {
+  display: flex !important; align-items: center; gap: 14px; height: 100%; padding: 14px 16px; border-radius: 14px;
+  color: var(--ch-text); background: #ffffff; border: 1px solid var(--ch-line); transition: border-color .2s, transform .2s;
+}
+:root:has(.ch) #body .ch-acces a:hover { border-color: var(--a); transform: translateY(-2px); }
+:root:has(.ch) #body .ch-acces .ico { display: grid !important; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 12px; font-size: 1.3rem; color: #ffffff; background: var(--a); }
+:root:has(.ch) #body .ch-acces .txt, :root:has(.ch) #body .ch-acces b, :root:has(.ch) #body .ch-acces small { display: block !important; }
+:root:has(.ch) .ch-acces b { font-size: 1.08rem; font-weight: 600; color: var(--ch-ink); }
+:root:has(.ch) .ch-acces small { font-size: .85rem; line-height: 1.3; color: var(--ch-soft); }
+:root:has(.ch) .ch-acces .a-pres { --a: var(--ch-acc); }
+:root:has(.ch) .ch-acces .a-cours { --a: #feae00; }
+
+/* ------------------------------------------------------------- carte mentale */
+:root:has(.ch) #body .ch a.ch-carte {
+  display: block !important; position: relative !important; margin: 0 0 26px; padding: 10px 10px 8px; border-radius: 16px;
+  background: #ffffff; border: 1px solid var(--ch-line); transition: border-color .2s;
+}
+:root:has(.ch) #body .ch a.ch-carte:hover { border-color: var(--ch-acc); }
+:root:has(.ch) #body .ch-carte img { display: block; width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: none; }
+:root:has(.ch) #body .ch-carte .cap { /* légende sous l'image, pour ne rien masquer de la carte */
+  display: flex !important; justify-content: flex-end; align-items: center; gap: .45em; margin: 6px 4px -2px;
+  font-size: .78rem; font-weight: 600; color: var(--ch-soft); transition: color .2s;
+}
+:root:has(.ch) #body .ch-carte:hover .cap { color: var(--ch-acc); }
+
+/* ------------------------------------------------------------------ documents */
+:root:has(.ch) #body .ch h2 {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 1.05rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ch-soft) !important;
+}
+:root:has(.ch) #body .ch h2::after { content: ""; flex: 1; height: 1px; background: var(--ch-line); }
+
+:root:has(.ch) .ch-docs { margin: 0; border-top: 1px solid var(--ch-line); }
+:root:has(.ch) .ch-cat { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 16px; padding: 9px 0; border-bottom: 1px solid var(--ch-line); }
+:root:has(.ch) .ch-lab {
+  align-self: start; display: inline-flex; align-items: center; gap: .5em; justify-self: start; margin: 1px 0 0; padding: 3px 11px 3px 9px; border-radius: 99px;
+  font-size: .8rem; font-weight: 600; letter-spacing: .03em; color: #ffffff; background: var(--k);
+}
+:root:has(.ch) .ch-lab i { font-size: .9em; }
+:root:has(.ch) .ch-items { margin: 0; padding: 0; list-style: none; }
+:root:has(.ch) .ch-items li { margin: 0; padding: 3px 0; line-height: 1.4; }
+:root:has(.ch) #body .ch-items > li > a:first-child { font-weight: 600; color: var(--ch-ink); transition: color .15s; }
+:root:has(.ch) #body .ch-items > li > a:first-child:hover { color: var(--k); }
+:root:has(.ch) .ch-items > li > a:first-child::before { /* pictogramme du type de lien, dans la couleur de la catégorie */
+  content: "\f0c1"; display: inline-block; width: 1.3em; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: .85em; color: var(--k);
+}
+:root:has(.ch) .ch-items > li > a[href$=".pdf"]:first-child::before { content: "\f1c1"; }
+:root:has(.ch) .ch-items > li > a.v:first-child::before { content: "\f144"; }
+:root:has(.ch) .ch-items .note { font-size: .88rem; color: var(--ch-soft); }
+
+/* suppléments : corrigé, programme, vidéo, cours */
+:root:has(.ch) #body .ch a.ch-sup {
+  display: inline-flex !important; align-items: center; gap: .35em; margin-left: .35em; padding: 0 8px; border-radius: 99px; vertical-align: 1px;
+  font-size: .75rem; font-weight: 600; line-height: 1.6; color: var(--s); background: color-mix(in srgb, var(--s) 12%, #ffffff); border: 1px solid color-mix(in srgb, var(--s) 40%, #ffffff);
+  transition: background .15s, color .15s;
+}
+:root:has(.ch) #body .ch a.ch-sup:hover { color: #ffffff; background: var(--s); }
+:root:has(.ch) .s-corr  { --s: #e8503b; }  /* #FF644E assombri pour la lisibilité du texte */
+:root:has(.ch) .s-code  { --s: #00957c; }
+:root:has(.ch) .s-video { --s: #e08a00; }
+:root:has(.ch) .s-cours { --s: #d99400; }
+
+@media (max-width: 640px) {
+  :root:has(.ch) #body .ch-acces a { gap: 10px; padding: 10px 12px; }
+  :root:has(.ch) #body .ch-acces .ico { width: 38px; height: 38px; font-size: 1.1rem; }
+  :root:has(.ch) #body .ch-acces small { display: none !important; }
+  :root:has(.ch) .ch-cat { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.ch) .ch * { transition: none !important; }
+}
