@@ -282,3 +282,45 @@
 :root:has(.niv-home) { --MENU-HOME-LINK-color: #9a9a9a; --MENU-HOME-LINK-HOVER-color: #ffffff; }
 :root:has(.niv-tspe) { --MENU-HOME-LINK-color: #241d18; --MENU-HOME-LINK-HOVER-color: #101010; }
 :root:has(.niv-1spe) { --MENU-HOME-LINK-color: #cfd1f7; --MENU-HOME-LINK-HOVER-color: #ffffff; }
+
+/* ---- accueil : six cartes « Cours » (3 × 2), couleurs des trois autres classes ---- */
+:root:has(.niv-home) .lv-sti { --lv-bg: #3a2610; --lv-acc: #f2a65a; --lv-text: #f3dcc2; }
+:root:has(.niv-home) .lv-1es { --lv-bg: #0e1640; --lv-acc: #5cf0c4; --lv-text: #c9d1f5; }
+:root:has(.niv-home) .lv-tes { --lv-bg: #0f3313; --lv-acc: #c7ecb2; --lv-text: #d7efc9; }
+:root:has(.niv-home) .niv-levels { row-gap: 18px; }
+
+/* ---- accueil : bandeau Labo pleine largeur (couleurs de la page outils.html) ---- */
+:root:has(.niv-home) #body .niv a.niv-labo {
+  display: flex !important; align-items: center; gap: 22px; padding: 24px 28px; border-radius: 18px;
+  color: #f8fafc; background: #111827; border: 1px solid #1f2a40; transition: border-color .2s, transform .2s;
+}
+:root:has(.niv-home) #body .niv a.niv-labo:hover { border-color: #38bdf8; transform: translateY(-3px); }
+:root:has(.niv-home) #body .niv-labo span.ico {
+  display: grid !important; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 18px; font-size: 2rem;
+  color: #38bdf8; background: #0c2233; border: 1px solid #1d4a66;
+}
+:root:has(.niv-home) #body .niv-labo span.txt,
+:root:has(.niv-home) #body .niv-labo b,
+:root:has(.niv-home) #body .niv-labo span.d { display: block !important; }
+:root:has(.niv-home) .niv-labo b { font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 2rem; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase; color: #ffffff; }
+:root:has(.niv-home) .niv-labo span.d { margin-top: 4px; font-size: .95rem; color: #94a3b8; }
+:root:has(.niv-home) #body .niv-labo span.outils { display: flex !important; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+:root:has(.niv-home) #body .niv-labo span.outils > span {
+  display: inline-flex !important; align-items: center; gap: .45em; padding: 3px 11px; border-radius: 99px; font-size: .8rem; line-height: 1.6;
+  color: var(--a); background: color-mix(in srgb, var(--a) 12%, #111827); border: 1px solid color-mix(in srgb, var(--a) 35%, #111827);
+}
+
+/* ---- accueil : icônes seules (minuteur, entraînement), sans cadre ni titre ---- */
+:root:has(.niv-home) .niv-icons { display: flex; justify-content: center; gap: 34px; margin: 18px 0 0; }
+:root:has(.niv-home) #body .niv-icons a { display: inline-block !important; padding: 6px; font-size: 1.7rem; line-height: 1; color: #aaaaaa; }
+:root:has(.niv-home) #body .niv-icons a:hover { color: #ffffff; }
+:root:has(.niv-home) .niv-icons i { display: inline-block; transition: transform .16s ease; }
+:root:has(.niv-home) .niv-icons a:hover i { transform: scale(1.25); }
+
+@media (max-width: 860px) {
+  :root:has(.niv-home) .niv-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  :root:has(.niv-home) .niv-levels { grid-template-columns: 1fr; }
+  :root:has(.niv-home) #body .niv a.niv-labo { flex-direction: column; align-items: flex-start; padding: 20px 18px; }
+}
