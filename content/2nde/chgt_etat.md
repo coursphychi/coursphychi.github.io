@@ -3,6 +3,8 @@ title: "Changement d'état"
 date: 2021-03-06T14:23:56+01:00
 weight : 6
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,24 +25,25 @@ td, th {
 # Transformation physique&nbsp;:<br>les changements d'état
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/2nde/chgt"><b>Cours 📽️</b> </a> + <a href="../cours/chgt_etat"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/2nde/chgt"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/chgt_etat"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
 
-[![](/cm-chgt.png)](/cm-chgt.pdf)
-
-
-
-## Documents
-
-<div style="overflow-x: auto;">
-<table>
-<tr>
-<th rowspan="1">TP</th>
-<td><a href="/tpglacons.pdf"><b>Glaçons</b></a></td>
-</tr>
-<tr>
-<th rowspan="1">Simulation</th>
-<td><a href="https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_all.html?locale=fr"><b>États physiques</b></a></td>
-</tr>
-</table>
+<div class="ch">
+<a class="ch-carte" href="/cm-chgt.pdf"><img src="/cm-chgt.png" alt="Carte mentale du chapitre"></a>
+</div>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tpglacons.pdf">Glaçons</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Simulation</p><ul class="ch-items">
+<li><a href="https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_all.html?locale=fr">États physiques</a></li>
+</ul></div>
+</div>
 </div>

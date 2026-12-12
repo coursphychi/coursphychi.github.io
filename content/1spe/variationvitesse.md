@@ -3,6 +3,8 @@ title: "Variation de vitesse"
 date: 2021-03-06T14:23:56+01:00
 weight : 12
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,36 +25,35 @@ td, th {
 # Vecteur variation de vitesse
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/variationvitesse"> Cours </a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/variationvitesse"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+</ul>
+</div>
 
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;">
-<a href="/cm-varvit.pdf"><img src="/cm-varvit.png"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-varvit.pdf"><img src="/cm-varvit.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-<tr>
-<th rowspan="2">Activités</th>
-<td style="border-bottom:none;"><a href="/act-variationvitesse.pdf"><b>Montagnes Russes</b> (partie&nbsp;2)</a></td>
-</tr>
-<!--
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-variationvitesse.pdf">Montagnes Russes</a><span class="note">partie 2</span></li>
+<li><a href="/act-frottements.pdf">Frottements fluides</a><a class="ch-sup s-corr" href="/correc_ballon.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="../tpvariationvitesse">TP Chute libre (web)</a><a class="ch-sup s-code" href="https://colab.research.google.com/drive/172Vl_tK2DEgQWuITrq27ndR0ypWbETsR?usp=sharing"><i class="fas fa-computer"></i>Python</a></li>
+</ul></div>
+</div>
+<!-- ancienne ligne du tableau :
 <tr>
 <td style="border-top:none;border-bottom:none;"><a href="/act-variationvitesse2.pdf"><b>Ballon-sonde</b> (partie&nbsp;2)</a></td>
 </tr>
 -->
-<tr>
-<td style="border-top:none;"><a href="/act-frottements.pdf"><b>Frottements fluides</b></a> + <a href="/correc_ballon.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-</tr>
-<tr>
-<th rowspan="1">TP</th>
-<td><a href="../tpvariationvitesse"><b>TP Chute libre (web)</b></a> + <a href="https://colab.research.google.com/drive/172Vl_tK2DEgQWuITrq27ndR0ypWbETsR?usp=sharing"><b style="color:#00AB8E"><i class="fa-solid fa-computer"></i></b></a></td>
-</tr>
-</table>
 </div>
 
 

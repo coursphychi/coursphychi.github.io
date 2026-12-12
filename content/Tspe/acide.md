@@ -3,6 +3,8 @@ title: "Acide-base"
 date: 2021-03-06T14:23:56+01:00
 weight : 1
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -20,44 +22,40 @@ td, th {
 }
 </style>
 
-<h1 style="overflow-x:auto;">Transformations acide-base</h1>
+<h1>Transformations acide-base</h1>
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/tspe/acide"><b>Cours 📽️</b> </a> + <a href="../cours/acide"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/tspe/acide"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/acide"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
-<a href="/cm-tspeacide.pdf"><img src="/cm-tspeacide.png" style="border-radius: 50px;"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-tspeacide.pdf"><img src="/cm-tspeacide.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-   <tr>
-  <th rowspan="1">Rappels 1<sup>re</sup></th>
-  <td><a href="../cours/dilution"><b>Dilution</b></a> + <a href="https://www.edumedia.com/fr/media/659-solution-concentration?auth=d8aa1c8b7e725a7b825d68207d1cbe03/75935"><b style="color:#FFA601"><i class="fa-solid fa-play"></i></b></a></td>
-  </tr>
-      <tr>
-  <th rowspan="1">TP</th>
-  <td><a href="/tp-tsacide.pdf"><b>Dilution et pH</b></a>  +  <a href="/correc-tpph.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-  </tr>
-  </tr>
-  <tr>
-<th rowspan="2 ">Activités</th>
-  <td style="border-bottom:none;"><a href="/act-tsacide1.pdf"><b>Lac acide</b></a>  +  <a href="/correc-lac.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a> </td>
-  <tr>
-  <td style="border-top:none;"><a href="/act-tsacide2.pdf"><b>Duodenum</b>  +  <a href="/corr-duodenum.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a> </td>
-  </tr>
- <tr>
-  <th rowspan="2 ">Appliquettes</th>
-  <td style="border-bottom:none;"><a href="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_all.html?locale=fr"><b>Solutions et pH</b></a></td>
-  </tr>
-  <tr>
-    <td style="border-top:none;"><a href="https://www.edumedia.com/fr/media/754-mesure-de-ph?auth=19cb9d271b8e918f0608c57513c080dc/75935"><b>Mesure de pH</b></a></td>
-  </tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Rappels 1<sup>re</sup></p><ul class="ch-items">
+<li><a href="../cours/dilution">Dilution</a><a class="ch-sup s-video" href="https://www.edumedia.com/fr/media/659-solution-concentration?auth=d8aa1c8b7e725a7b825d68207d1cbe03/75935"><i class="fas fa-play"></i>animation</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-tsacide.pdf">Dilution et pH</a><a class="ch-sup s-corr" href="/correc-tpph.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-tsacide1.pdf">Lac acide</a><a class="ch-sup s-corr" href="/correc-lac.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+<li><a href="/act-tsacide2.pdf">Duodenum</a><span class="note">+</span><a class="ch-sup s-corr" href="/corr-duodenum.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Appliquettes</p><ul class="ch-items">
+<li><a href="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_all.html?locale=fr">Solutions et pH</a></li>
+<li><a href="https://www.edumedia.com/fr/media/754-mesure-de-ph?auth=19cb9d271b8e918f0608c57513c080dc/75935">Mesure de pH</a></li>
+</ul></div>
+</div>
 </div>
 
 

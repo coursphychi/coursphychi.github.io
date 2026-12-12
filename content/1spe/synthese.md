@@ -4,6 +4,8 @@ date: 2021-03-06T14:23:56+01:00
 weight : 8
 hidden: false
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -25,8 +27,8 @@ td, th {
 
 ---
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;">
-<a href="/cm-synthese1s.pdf"><img src="/cm-synthese1s.png"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-synthese1s.pdf"><img src="/cm-synthese1s.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
@@ -80,46 +82,26 @@ Le rendement est un nombre entre 0 et 1 qu'on exprime le plus souvent en pourcen
 <br>
 
 
-## Documents et autres
-
-
-<div style="overflow-x: auto;">
-<table>
-    <tr>
-    <th rowspan="1">TP</th>
-        <td><a href="/tpsynthese1s.pdf"><b>Synthèse de l'acide benzoïque</b></a> + <a href="/tpsynthese1scorr.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-    </tr>
-    <tr>
-    <th rowspan="1">Activité</th>
-        <td><a href="/act-synthese.pdf"><b>Synthèse d'un ester</b></a></td>
-    </tr>
-    <tr>
-    <th rowspan="4">Schémas de montage</th>
-   <td style="border-bottom:none"><a href="/chauffagereflux.pdf"><b>Chauffage à reflux</b></a> + <a href="https://www.edumedia.com/fr/media/59-chauffage-a-reflux?auth=80b201902bebc1e48984f9ebdd5acf4e/75935"><b style="color:#00AB8E;">Animation</b></a></td>
-   </tr>
-    <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="/buchner.pdf"><b>Filtration sous vide</b></a></td>
-  </tr>
-   <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="/distilfract.pdf"><b> Distillation fractionnée</b></a></td>
-     </tr>
-   <tr>
-  <td style="border-top:none;"><a href="/montageccm.pdf"><b> Chromatographie sur couche mince</b></a></td>
-  </tr>
-  </tr>
-    <tr>
-    <th rowspan="4">En savoir plus</th>
-   <td style="border-bottom:none"><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-du-montage-a-reflux"><b>Montage à reflux</b></a></td>
-   </tr>
-   <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-de-filtration-et-d"><b>Filtration et essorage</b></a></td>
-     </tr>
-   <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-analytique/chromatographie/fiche-sur-la-technique-de-la-chromatographie-sur"><b> Chromatographie sur couche mince</b></a></td>
-  </tr>
-     <tr>
-  <td style="border-top:none;"><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-de-la-recristallisation"><b>Recristallisation</b></a></td>
-  </tr>
-  </tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tpsynthese1s.pdf">Synthèse de l'acide benzoïque</a><a class="ch-sup s-corr" href="/tpsynthese1scorr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activité</p><ul class="ch-items">
+<li><a href="/act-synthese.pdf">Synthèse d'un ester</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Schémas de montage</p><ul class="ch-items">
+<li><a href="/chauffagereflux.pdf">Chauffage à reflux</a><a class="ch-sup s-cours" href="https://www.edumedia.com/fr/media/59-chauffage-a-reflux?auth=80b201902bebc1e48984f9ebdd5acf4e/75935"><i class="fas fa-play"></i>animation</a></li>
+<li><a href="/buchner.pdf">Filtration sous vide</a></li>
+<li><a href="/distilfract.pdf">Distillation fractionnée</a></li>
+<li><a href="/montageccm.pdf">Chromatographie sur couche mince</a></li>
+</ul></div>
+<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>En savoir plus</p><ul class="ch-items">
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-du-montage-a-reflux">Montage à reflux</a></li>
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-de-filtration-et-d">Filtration et essorage</a></li>
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-analytique/chromatographie/fiche-sur-la-technique-de-la-chromatographie-sur">Chromatographie sur couche mince</a></li>
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-de-la-recristallisation">Recristallisation</a></li>
+</ul></div>
+</div>
 </div>

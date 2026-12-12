@@ -3,6 +3,8 @@ title: "Lentilles"
 date: 2021-03-06T14:23:56+01:00
 weight : 13
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,36 +25,33 @@ td, th {
 # Formation des images et lentille convergente
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/2nde/lentilles"><b>Cours 📽️</b> </a> + <a href="../cours/lentilles"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/2nde/lentilles"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/lentilles"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
-[![](/cm-lentille.png)](/cm-lentille.pdf)
-
-
-
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-<tr>
-<th rowspan="1">TP</th>
-<td><a href="/tplentille.pdf"><b>À la découverte des lentilles</b></a></td>
-</tr>
-<tr>
-<th rowspan="1">Exos</th>
-<td><a href="/act-2lentilles.pdf"><b>Constructions, grandissement et distance focale</b></a></td>
-</tr>
-<tr>
-<th rowspan="2">Vidéos</th>
-<td href="" style="border-bottom:none;"><a href="https://youtu.be/VRI-qTvBLuk"><b>Les trois rayons particuliers</b></a></td>
-</tr>
-    <tr>
-    <td style="border-top:none"><a href="https://youtu.be/JX5SX7Y_oWcf"><b>Tuto Geogebra</b></a></td>
-  </tr>
-<tr>
-<th rowspan="1">Animation</th>
-<td><a href="https://phet.colorado.edu/sims/html/geometric-optics-basics/latest/geometric-optics-basics_fr.html"><b>Lentille convergente</b></a></td>
-</tr>
-</table>
+<div class="ch">
+<a class="ch-carte" href="/cm-lentille.pdf"><img src="/cm-lentille.png" alt="Carte mentale du chapitre"></a>
+</div>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tplentille.pdf">À la découverte des lentilles</a></li>
+</ul></div>
+<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exos</p><ul class="ch-items">
+<li><a href="/act-2lentilles.pdf">Constructions, grandissement et distance focale</a></li>
+</ul></div>
+<div class="ch-cat k-video"><p class="ch-lab"><i class="fas fa-circle-play"></i>Vidéos</p><ul class="ch-items">
+<li><a href="https://youtu.be/VRI-qTvBLuk">Les trois rayons particuliers</a></li>
+<li><a href="https://youtu.be/JX5SX7Y_oWcf">Tuto Geogebra</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Animation</p><ul class="ch-items">
+<li><a href="https://phet.colorado.edu/sims/html/geometric-optics-basics/latest/geometric-optics-basics_fr.html">Lentille convergente</a></li>
+</ul></div>
+</div>
 </div>
 
 

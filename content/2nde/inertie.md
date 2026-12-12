@@ -3,6 +3,8 @@ title: "Inertie"
 date: 2021-03-06T14:23:56+01:00
 weight : 10
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,33 +25,32 @@ td, th {
 # Forces et principe d'inertie
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/2nde/inertie"><b>Cours 📽️</b> </a> + <a href="../cours/inertie"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/2nde/inertie"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/inertie"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
 
-[![](/cm-inertie.png)](/cm-inertie.pdf)
-
-
-
-## Documents
-
-<div style="overflow-x: auto;">
-<table>
-<tr>
-<th rowspan="2">TP</th>
-<td style="border-bottom:none;"><a href="/tpinertie.pdf"><b>Principe d'inertie</b></a>  + <a href="https://presentationssite.github.io/2nde/tpinertie"><b>Accroche</b></a> <!--+ <a href="/correcdessinert.pdf" style="color:#229922;"><b>Plus "beaux" dessins</b></a>--> + <a href="/webcam.html" style="color:#992299;"><b><i class="fa-solid fa-video"></i></b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="/tppoids.pdf"><b>Lien entre masse et poids</b></a> + <a href="../masse-poids" style="color:#992299;"><b>Python <i class="fa-solid fa-computer"></i></b></a></td>
-</tr>
-<tr>
-<th rowspan="1">Activité</th>
-<td><a href="../python-chutelibre"><b>Chute libre d'une balle (Python)</b></a></td>
-</tr>
-<tr>
-<th rowspan="1">Simulation</th>
-<td><a href="https://phet.colorado.edu/sims/html/gravity-force-lab-basics/latest/gravity-force-lab-basics_all.html?locale=fr"><b>Force gravitationnelle entre deux masses</b></a> + <a href="/tabgrav.html" style="color:#992299;"><b><i class="fa-solid fa-table"></i></b></a></td>
-</tr>
-</table>
+<div class="ch">
+<a class="ch-carte" href="/cm-inertie.pdf"><img src="/cm-inertie.png" alt="Carte mentale du chapitre"></a>
+</div>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tpinertie.pdf">Principe d'inertie</a><a class="ch-sup s-plus" href="https://presentationssite.github.io/2nde/tpinertie"><i class="fas fa-link"></i>Accroche</a><a class="ch-sup s-video" href="/webcam.html"><i class="fas fa-video"></i>vidéo</a></li>
+<!--+ <a href="/correcdessinert.pdf" style="color:#229922;"><b>Plus "beaux" dessins</b></a>-->
+<li><a href="/tppoids.pdf">Lien entre masse et poids</a><a class="ch-sup s-code" href="../masse-poids"><i class="fas fa-computer"></i>Python</a></li>
+</ul></div>
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activité</p><ul class="ch-items">
+<li><a href="../python-chutelibre">Chute libre d'une balle (Python)</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Simulation</p><ul class="ch-items">
+<li><a href="https://phet.colorado.edu/sims/html/gravity-force-lab-basics/latest/gravity-force-lab-basics_all.html?locale=fr">Force gravitationnelle entre deux masses</a><a class="ch-sup s-cours" href="/tabgrav.html"><i class="fas fa-table"></i>tableau</a></li>
+</ul></div>
+</div>
 </div>
 
 

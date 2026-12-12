@@ -3,6 +3,8 @@ title: "Photons"
 date: 2021-03-06T14:23:56+01:00
 weight : 18
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -22,34 +24,31 @@ td, th {
 
 # Modèles ondulatoire et particulaire de la lumière
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/photon"> Cours </a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/photon"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+</ul>
+</div>
 
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;">
-<a href="/cm-photon.pdf"><img src="/cm-photon.png"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-photon.pdf"><img src="/cm-photon.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-<tr>
-<th rowspan="3">Activités</th>
-<td style="border-bottom:none;"><a href="/act-photon1.pdf"><b>Feu d'artifice</b> (partie&nbsp;3)</a></td>
-</tr>
-<tr>
-<td style="border-bottom:none;border-top:none;"><a href="/act-photon2.pdf"><b>Superamas Laniakea</b></a> + <a href="https://www.youtube.com/watch?v=rENyyRwxpHo"><b style="color:#FFA601"><i class="fa-solid fa-video"></b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="/act-photon3.pdf"><b>Protection solaire</b> (partie&nbsp;1&nbsp;et&nbsp;2)</a></td>
-</tr>
-<tr>
-<th rowspan="1">Geogebra</th>
-<td><a href="https://www.geogebra.org/m/kMx37ken"><b>Appliquette niveaux d'énergie</b></a></td>
-</tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-photon1.pdf">Feu d'artifice</a><span class="note">partie 3</span></li>
+<li><a href="/act-photon2.pdf">Superamas Laniakea</a><a class="ch-sup s-video" href="https://www.youtube.com/watch?v=rENyyRwxpHo"><i class="fas fa-video"></i>vidéo</a></li>
+<li><a href="/act-photon3.pdf">Protection solaire</a><span class="note">partie 1 et 2</span></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Geogebra</p><ul class="ch-items">
+<li><a href="https://www.geogebra.org/m/kMx37ken">Appliquette niveaux d'énergie</a></li>
+</ul></div>
+</div>
 </div>
 
 

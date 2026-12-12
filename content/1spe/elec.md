@@ -3,6 +3,8 @@ title: "Énergie électrique"
 date: 2021-03-06T14:23:56+01:00
 weight : 13
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -22,40 +24,35 @@ td, th {
 
 # Énergie électrique
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/elec"> Cours </a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/elec"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+</ul>
+</div>
 
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;">
-<a href="/cm-elec1spe.pdf"><img src="/cm-elec1spe.png"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-elec1spe.pdf"><img src="/cm-elec1spe.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-<tr>
-<th rowspan="3">Activités</th>
-<td style="border-bottom:none;"><a href="/act-elec1.pdf"><b>Électroménager</b></a></td>
-</tr>
-<tr>
-<td style="border-bottom:none;border-top:none;"><a href="/act-elec2.pdf"><b>Une éolienne à la maison</b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="/act-elec3.pdf"><b>Voiture électrique</b></a></td>
-</tr>
-<tr>
-<th rowspan="1">Problème</th>
-<td><a href="/pb-elec.pdf"><b>Randonnée</b></a></td>
-</tr>
-<tr>
-<th rowspan="1">TP</th>
-<td><a href="/tp-effetjoule.pdf"><b>Effet Joule</b></a></td>
-</tr>
-<tr>
-<th rowspan="1">Simulation</th>
-<td><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_fr.html"><b>Conversion d'énergie</b></a></td>
-</tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-elec1.pdf">Électroménager</a></li>
+<li><a href="/act-elec2.pdf">Une éolienne à la maison</a></li>
+<li><a href="/act-elec3.pdf">Voiture électrique</a></li>
+</ul></div>
+<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Problème</p><ul class="ch-items">
+<li><a href="/pb-elec.pdf">Randonnée</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-effetjoule.pdf">Effet Joule</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Simulation</p><ul class="ch-items">
+<li><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_fr.html">Conversion d'énergie</a></li>
+</ul></div>
+</div>
 </div>

@@ -3,6 +3,8 @@ title: "Molécules organiques"
 date: 2021-03-06T14:23:56+01:00
 weight : 10
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,37 +25,37 @@ td, th {
 # Structure et propriétés des molécules
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/tspe/molecules"><b>Cours 📽️</b> </a> + <a href="../cours/molecules"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/tspe/molecules"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/molecules"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
-<a href="/cm-molecules.pdf"><img src="/cm-molecules.png"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-molecules.pdf"><img src="/cm-molecules.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 {{%notice type="note" round="true"%}}
 Les règles de nomenclature seront fournies.
 {{%/notice%}}
 
-## Documents 
-
-<div style="overflow-x: auto;">
-<table>
-   <tr>
-<th rowspan="1">Rappels 1<sup>re</sup></th>
-  <td><a href="https://youtu.be/yRIVOV0OIhU?si=vyCEJO_pfKbbT0Og"><b>Schéma de Lewis</b></a></td>
- </tr>
-   <tr>
-<th rowspan="1">Exercices</th>
-  <td><a href="/act-molecules.pdf"><b>Nomenclature, fonctions, polymères, isomérie, IR</b></a></td>
- </tr>
-    <tr>
-  <th rowspan="1 ">Fiche</th>
-  <td><a href="/fiche-nomenclature.pdf"><b>Règles de nomenclature</b></a></td>
-  </tr>
-      <tr>
-  <th rowspan="1 ">Interactivité</th>
-  <td><a href="https://molview.org/?cid=2519"><b>Représentation 3D de molécules</b></a></td>
-  </tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Rappels 1<sup>re</sup></p><ul class="ch-items">
+<li><a href="https://youtu.be/yRIVOV0OIhU?si=vyCEJO_pfKbbT0Og">Schéma de Lewis</a></li>
+</ul></div>
+<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
+<li><a href="/act-molecules.pdf">Nomenclature, fonctions, polymères, isomérie, IR</a></li>
+</ul></div>
+<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Fiche</p><ul class="ch-items">
+<li><a href="/fiche-nomenclature.pdf">Règles de nomenclature</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Interactivité</p><ul class="ch-items">
+<li><a href="https://molview.org/?cid=2519">Représentation 3D de molécules</a></li>
+</ul></div>
+</div>
 </div>
 
 

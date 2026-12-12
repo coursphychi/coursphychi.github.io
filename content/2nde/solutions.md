@@ -3,6 +3,8 @@ title: "Solutions"
 date: 2021-03-06T14:23:56+01:00
 weight : 2
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -24,40 +26,34 @@ td, th {
 # Solutions
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/2nde/solutions"><b>Cours 📽️</b> </a> + <a href="../cours/solutions"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/2nde/solutions"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/solutions"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
 
-[![](/cm-sol.png)](/cm-sol.pdf)
-
-
-## Documents
-
-<div style="overflow-x: auto;">
-<table>
- <tr>
-  <th rowspan="2">Protocoles</th>
-  <td style="border-bottom:none;"><a href="/protdiss.pdf"><b>Dissolution</b></a></td>
-   <tr>
-  <td style="border-top:none;"><a href="/protdilu.pdf"><b>Dilution</b></a></td>
-  </tr>
-<tr>
-<th rowspan="1"> Tutos </th>
-<td><a href="https://presentationssite.github.io/2nde/verrerie/#/"><b>Utilisation de la verrerie</b></a></td>
-</tr>
-<tr>
-<th rowspan="4">TP</th>
-<td style="border-bottom:none;"><a href="/tpverrerie.pdf"><b>Précision de la verrerie</b></a></td>
-</tr>
-<tr>
-<td style="border-bottom:none;border-top:none;"><a href="/tpsucre.pdf"><b>Masse de sucre dans une boisson</b></a></td>
-</tr>
-<tr>
-<td style="border-bottom:none;border-top:none;"><a href="/tpdissdil.pdf"><b>Dissolution et dilution</b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="/tpechelle.pdf"><b>Échelle de teinte</b></a></td>
-</tr>
-</table>
+<div class="ch">
+<a class="ch-carte" href="/cm-sol.pdf"><img src="/cm-sol.png" alt="Carte mentale du chapitre"></a>
+</div>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Protocoles</p><ul class="ch-items">
+<li><a href="/protdiss.pdf">Dissolution</a></li>
+<li><a href="/protdilu.pdf">Dilution</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Tutos</p><ul class="ch-items">
+<li><a href="https://presentationssite.github.io/2nde/verrerie/#/">Utilisation de la verrerie</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tpverrerie.pdf">Précision de la verrerie</a></li>
+<li><a href="/tpsucre.pdf">Masse de sucre dans une boisson</a></li>
+<li><a href="/tpdissdil.pdf">Dissolution et dilution</a></li>
+<li><a href="/tpechelle.pdf">Échelle de teinte</a></li>
+</ul></div>
+</div>
 </div>
 
 <br>

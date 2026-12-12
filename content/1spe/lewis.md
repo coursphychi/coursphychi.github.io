@@ -3,6 +3,8 @@ title: "Lewis"
 date: 2021-03-06T14:23:56+01:00
 weight : 5
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -36,11 +38,15 @@ details[open] > summary:first-of-type {
 # De la structure à la polarité d'une entité
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/lewis"> Cours </a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/lewis"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+</ul>
+</div>
 
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;">
-<a href="/cm-lewis1spe.pdf"><img src="/cm-lewis1spe.png""></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-lewis1spe.pdf"><img src="/cm-lewis1spe.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
@@ -73,33 +79,24 @@ Parmi les entités à deux liaisons covalentes, la molécule d’eau $\ce{H2O}$ 
 
 {{<youtube yRIVOV0OIhU>}}
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-  <tr>
-<th rowspan="1">Rappels</th>
-<td><a href="../../2nde/lewis"><b>Cours de seconde sur la configuration électronique</b></a></td>
-</tr>
-    <tr>
-    <th rowspan="2">Activités</th>
-  <td style="border-bottom:none"><a href="/act-gels.pdf"><b> Hydrogels </b></a></td>
-  </tr>
-  <tr>
-  <td style="border-top:none;"><a href="/act-beer2.pdf"><b>Tabagisme passif</b> (qu.&nbsp;3)</a></td>
-  </tr>
-      <tr>
-    <th rowspan="2">Interactivité</th>
-  <td style="border-bottom:none"><a href="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_fr.html"><b> Géométrie des molécules </b></a></td>
-  </tr>
-  <tr>
-  <td style="border-top:none;"><a href="https://molview.org/?cid=2519"><b>Représentation 3D de molécules </b> </a></td>
-  </tr>
-  <tr>
-<th rowspan="1">TP</th>
-<td><a href="/tp-lewis.pdf"><b>Utilisation d'un logiciel de représentation 3D</b></a></td>
-</tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Rappels</p><ul class="ch-items">
+<li><a href="../../2nde/lewis">Cours de seconde sur la configuration électronique</a></li>
+</ul></div>
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-gels.pdf">Hydrogels</a></li>
+<li><a href="/act-beer2.pdf">Tabagisme passif</a><span class="note">qu. 3</span></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Interactivité</p><ul class="ch-items">
+<li><a href="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_fr.html">Géométrie des molécules</a></li>
+<li><a href="https://molview.org/?cid=2519">Représentation 3D de molécules</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-lewis.pdf">Utilisation d'un logiciel de représentation 3D</a></li>
+</ul></div>
+</div>
 </div>
 
 <br>

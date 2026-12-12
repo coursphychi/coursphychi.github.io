@@ -3,6 +3,8 @@ title: "Diffraction et Interférences"
 date: 2021-03-06T14:23:56+01:00
 weight : 19
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -20,66 +22,54 @@ td, th {
 }
 </style>
 
-<h1 style="overflow-x:auto">Diffraction et interférences</h1>
+<h1>Diffraction et interférences</h1>
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/tspe/diffr"><b>Cours 📽️</b> </a> + <a href="../cours/diffint"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/tspe/diffr"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/diffint"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
-<a href="/cm-diffr.pdf"><img src="/cm-diffr.png"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-diffr.pdf"><img src="/cm-diffr.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
 
-## Documents 
-
-<div style="overflow-x: auto;">
-<table>
-     <tr>
-  <th rowspan="2 ">TP</th>
-  <td style="border-bottom:none;"><a href="/tp-cheveu.pdf"><b>Épaisseur d'un cheveu</b></a></td>
-  </tr>
-     <tr>
- <td style="border-top:none;"><a href="/tp-irisations.pdf"><b>Irisations</b></a> + <a href="/interferences_lumiere_blanche.jpg"><b style="color:#FF95CA";><i class="fa-solid fa-photo-film"></i></b></a>&nbsp;+&nbsp;<a href="/young_lumiere_blanche.png"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
- </tr>
-      <tr>
-  <th rowspan="2 ">Activité</th>
-  <td style="border-bottom:none;"><a href="/act-conditinterf.pdf" target=”_blank”><b> Conditions d'interférences </b></a> + <a href="https://presentationssite.github.io/interf.html" target="_blank"><b style="color:#FF95CA;"> <i class="fa-solid fa-video"></i> </b></a></td>
-  </tr>
-  <tr>
-   <td style="border-top:none;"><a href="/act-rab.pdf" target=”_blank”><b>Écouteurs à réduction active de bruit</b></a>&nbsp;+&nbsp;<a href="/rabcorr.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a> + <a href="../programmes/#somme-de-deux-signaux-sinusoïdaux-déphasés"><b style="color:#00AB8E"><i class="fa-solid fa-computer"></i></b></a> </td>
-   </tr>
-     <tr>
-  <th rowspan="2 ">Appliquettes</th>
-  <td style="border-bottom:none;"><a href="https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_all.html?locale=fr" target=”_blank”><b>Interférences / diffraction (Colorado)</b></td>
-  </tr>
-    <td style="border-top:none;"><a href="https://www.geogebra.org/m/crmutgye" target=”_blank”><b>Interférences et différence de marche (geogebra)</b></td>
-   <tr>
-<th rowspan="5">Exercices</th>
-<td style="border-bottom:none;"><a href="/act-laser.pdf"><b>Le laser comme outil de mesure</b></a>&nbsp;+&nbsp;<a href="/correclaser.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
- </tr>
-     <tr>
- <td style="border-bottom:none;border-top:none;"><a href="/act-ondesgrav.pdf"><b>Interféromètre gravitationnel</b></a></td>
- </tr>
-    <tr>
- <td style="border-bottom:none;border-top:none;"><a href="/act-konig.pdf"><b>Trombone de Koenig</b></a></td>
- </tr>
-     <tr>
- <td style="border-bottom:none;border-top:none;"><a href="/DS-scarabe.pdf"><b>Couleur des scarabées</b></a></td>
- </tr>
-   <tr>
- <td style="border-top:none;"><a href="/act-volcan.pdf"><b>Interférométrie et volcan</b></a></td>
- </tr>
-   <th rowspan="1 ">Pour creuser</th>
-  <td><a href="https://planet-terre.ens-lyon.fr/ressource/interferometrie-radar.xml" target=”_blank”><b>Article sur l'interférométrie radar <i class="fa-solid fa-newspaper" style="color:#1DB100"></i></b></td>
-  </tr>
- <!--
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-cheveu.pdf">Épaisseur d'un cheveu</a></li>
+<li><a href="/tp-irisations.pdf">Irisations</a><a class="ch-sup s-video" href="/interferences_lumiere_blanche.jpg"><i class="fas fa-photo-film"></i>photo</a><a class="ch-sup s-corr" href="/young_lumiere_blanche.png"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activité</p><ul class="ch-items">
+<li><a href="/act-conditinterf.pdf" target="_blank">Conditions d'interférences</a><a class="ch-sup s-video" href="https://presentationssite.github.io/interf.html" target="_blank"><i class="fas fa-video"></i>vidéo</a></li>
+<li><a href="/act-rab.pdf" target="_blank">Écouteurs à réduction active de bruit</a><a class="ch-sup s-corr" href="/rabcorr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a><a class="ch-sup s-code" href="../programmes/#somme-de-deux-signaux-sinusoïdaux-déphasés"><i class="fas fa-computer"></i>Python</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Appliquettes</p><ul class="ch-items">
+<li><a href="https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_all.html?locale=fr" target="_blank">Interférences / diffraction (Colorado)</a></li>
+<li><a href="https://www.geogebra.org/m/crmutgye" target="_blank">Interférences et différence de marche (geogebra)</a></li>
+</ul></div>
+<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
+<li><a href="/act-laser.pdf">Le laser comme outil de mesure</a><a class="ch-sup s-corr" href="/correclaser.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+<li><a href="/act-ondesgrav.pdf">Interféromètre gravitationnel</a></li>
+<li><a href="/act-konig.pdf">Trombone de Koenig</a></li>
+<li><a href="/DS-scarabe.pdf">Couleur des scarabées</a></li>
+<li><a href="/act-volcan.pdf">Interférométrie et volcan</a></li>
+</ul></div>
+<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>Pour creuser</p><ul class="ch-items">
+<li><a href="https://planet-terre.ens-lyon.fr/ressource/interferometrie-radar.xml" target="_blank">Article sur l'interférométrie radar</a></li>
+</ul></div>
+</div>
+<!-- ancienne ligne du tableau :
 <tr>
   <th rowspan="1 ">DS</th>
   <td><a href="/ds-interf.pdf"><b>Smartphones</b></a></td>
   </tr>
-  -->
-</table>
+-->
 </div>
 
 

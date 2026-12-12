@@ -3,6 +3,8 @@ title: "Quantité de matière"
 date: 2021-03-06T14:23:56+01:00
 weight : 1
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -22,11 +24,15 @@ td, th {
 
 # Composition du système initial
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/solutions">Les grandeurs à connaître en chimie</a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/solutions"><i class="fas fa-person-chalkboard"></i>Les grandeurs à connaître en chimie</a></li>
+</ul>
+</div>
 
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
-<a href="/cm-introchim.pdf"><img src="/cm-introchim.png" style="border-radius: 50px;"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-introchim.pdf"><img src="/cm-introchim.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
@@ -211,35 +217,27 @@ On fera l'hypothèse que le $\ce{NaCl (s)}$ se dissout totalement dans l'eau sel
 
 
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-  <tr>
-  <th rowspan="2">Protocoles</th>
-  <td style="border-bottom:none;"><a href="/protdiss.pdf"><b>Dissolution</b></a></td>
-   <tr>
-  <td style="border-top:none;"><a href="/protdilu.pdf"><b>Dilution</b></a></td>
-  </tr>
-  <tr>
-  <th rowspan="1 ">Rappels</th>
-  <td><a href="https://presentationssite.github.io/2nde/verrerie/#/" target="_blank"><a href="../../tspe/cours/dilution"><b>Théorie dilution</b></a> (<a href="https://presentationssite.github.io/1spe/dilution"><b>📽️</b></a>)</td>
-  </tr>
-    <tr>
-  <th rowspan="1 ">Manipulations</th>
-  <td><a href="https://presentationssite.github.io/2nde/verrerie/#/" target="_blank"><b>Tutos sur l'utilisation de la pipette + propipette et de la fiole jaugée</b></a></td>
-  </tr>
-    <tr>
-  <th rowspan="2">TP</th>
-  <td style="border-bottom:none"><a href="/tp-feutricolore.pdf"><b>Feu tricolore</b></a></td>
-  <tr>
-  <td style="border-top:none;"><a href="/tp-dissoldilu.pdf"><b>Dissolution d'un solide ionique</b></a></td>
-  </tr>
-  <tr>
-  <th rowspan="1 ">Pictogrammes</th>
-  <td><a href="/pictogrammes.pdf"><b> Pictogrammes internationaux de danger</b></a></td>
-  </tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Protocoles</p><ul class="ch-items">
+<li><a href="/protdiss.pdf">Dissolution</a></li>
+<li><a href="/protdilu.pdf">Dilution</a></li>
+</ul></div>
+<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Rappels</p><ul class="ch-items">
+<li><a href="../../tspe/cours/dilution">Théorie dilution</a><a class="ch-sup s-video" href="https://presentationssite.github.io/1spe/dilution"><i class="fas fa-video"></i>diaporama</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Manipulations</p><ul class="ch-items">
+<li><a href="https://presentationssite.github.io/2nde/verrerie/#/" target="_blank">Tutos sur l'utilisation de la pipette + propipette et de la fiole jaugée</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-feutricolore.pdf">Feu tricolore</a></li>
+<li><a href="/tp-dissoldilu.pdf">Dissolution d'un solide ionique</a></li>
+</ul></div>
+<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Pictogrammes</p><ul class="ch-items">
+<li><a href="/pictogrammes.pdf">Pictogrammes internationaux de danger</a></li>
+</ul></div>
+</div>
 </div>
 
 <br>

@@ -3,6 +3,8 @@ title: "Combustions"
 date: 2021-03-06T14:23:56+01:00
 weight : 10
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,11 +25,15 @@ td, th {
 # Combustions
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/combustion"> Cours </a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/combustion"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+</ul>
+</div>
 
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;">
-<a href="/cm-combu.pdf"><img src="/cm-combu.png""></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-combu.pdf"><img src="/cm-combu.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
@@ -44,21 +50,15 @@ L’énergie de la liaison H-H est de $\pu{435 kJ.mol^-1}$. Dissocier 1 mole de 
 
 
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-<tr>
-<th rowspan="3">Activités</th>
-<td style="border-bottom:none;"><a href="/act-combu.pdf"><b>Hindenburg</b></a></td>
-</tr>
-<tr>
-<td style="border-bottom:none;border-top:none;"><a href="/act-combu2.pdf"><b>Sargasse</b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="/act-combu3.pdf"><b>Biomasse</b></a></td>
-</tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-combu.pdf">Hindenburg</a></li>
+<li><a href="/act-combu2.pdf">Sargasse</a></li>
+<li><a href="/act-combu3.pdf">Biomasse</a></li>
+</ul></div>
+</div>
 </div>
 
 

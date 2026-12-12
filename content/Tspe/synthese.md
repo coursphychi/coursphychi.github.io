@@ -3,6 +3,8 @@ title: "Synthèse"
 date: 2021-03-06T14:23:56+01:00
 weight : 11
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,77 +25,56 @@ td, th {
 # Synthèse organique&nbsp;: optimisation et stratégie 
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/tspe/synthese"><b>Cours 📽️</b> </a> + <a href="../cours/synthese"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/tspe/synthese"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/synthese"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
-<a href="/cm-synthesetspe.pdf"><img src="/cm-synthesetspe.png"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-synthesetspe.pdf"><img src="/cm-synthesetspe.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
 
-## Documents 
-
-<div style="overflow-x: auto;">
-<table>
- <tr>
-  <th rowspan="1">TP</th>
-  <td><a href="/tp-syntheseaspirine.pdf"><b>Synthèse de l'aspirine</b></a></td>
-  </tr>
-      <tr>
-  <th rowspan="1">Activité</th>
-  <td><a href="/act-banqueorga.pdf"><b>Utilisation d'une banque de réactions</b></a> + <a href="/corrbanqueorga.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-  </tr>
-    <tr>
-<th rowspan="3">Exercices</th>
-  <td style="border-bottom:none;"><a href="/act-synthese1.pdf"><b>Synthèse écoresponsable de l'acide lactique</b></a> + <a href="/corrsyntheco.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-  <tr>
- <td style="border-bottom:none;border-top:none;"><a href="/act-synthese3.pdf"><b>Stratégie de synthèse</b></a></td>
- </tr>
-<tr>
- <td style="border-top:none;"><a href="/act-synthese4.pdf"><b>Synthèse du plexiglas</b></a></td>
- </tr>
-  <tr>
-   <th rowspan="5">Schémas</th>
-   <td style="border-bottom:none"><a href="/chauffagereflux.pdf"><b>Montage à reflux</b></a></td>
-   </tr>
-   <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="/buchner.pdf"><b>Filtration sous vide</b></a></td>
-     </tr>
-   <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="/protextr.pdf"><b>Extraction liquide-liquide</b></a></td>
-     </tr>
-     <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="/distilfract.pdf"><b>Distillation fractionnée</b></a></td>
-     </tr>
-   <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="/montageccm.pdf"><b> Chromatographie sur couche mince</b></a></td>
-  </tr>
-    <tr>
-  <th rowspan="1 ">Animation</th>
-  <td><a href="https://www.edumedia.com/fr/media/59-chauffage-a-reflux?auth=80b201902bebc1e48984f9ebdd5acf4e/75935"><b>Chauffage à reflux</b></a></td>
-  </tr>
-  <tr>
-    <th rowspan="4">En savoir plus</th>
-   <td style="border-bottom:none"><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-du-montage-a-reflux"><b>Montage à reflux</b></a></td>
-   </tr>
-   <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-de-filtration-et-d"><b>Filtration et essorage</b></a></td>
-     </tr>
-   <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-analytique/chromatographie/fiche-sur-la-technique-de-la-chromatographie-sur"><b> Chromatographie sur couche mince</b></a></td>
-  </tr>
-     <tr>
-  <td style="border-top:none;"><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-de-la-recristallisation"><b>Recristallisation</b></a></td>
-  </tr>
-       <tr>
-  <th rowspan="1">Infographie</th>
-  <td><a href="/principechimieverte.pdf"><b>12 principes de la chimie verte</b></a></td>
-  </tr>
-      <tr>
-  <th rowspan="1">Vidéos</th>
-  <td><a href="https://youtube.com/playlist?list=PL68mwIa43rZuooWOf8JcGCbqKHCfd1iFE&si=EfOIE4si5jtY0LHr" target="_blank"><b>Techniques expérimentales lors d'une synthèse</b></a></td>
-  </tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-syntheseaspirine.pdf">Synthèse de l'aspirine</a></li>
+</ul></div>
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activité</p><ul class="ch-items">
+<li><a href="/act-banqueorga.pdf">Utilisation d'une banque de réactions</a><a class="ch-sup s-corr" href="/corrbanqueorga.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
+<li><a href="/act-synthese1.pdf">Synthèse écoresponsable de l'acide lactique</a><a class="ch-sup s-corr" href="/corrsyntheco.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+<li><a href="/act-synthese3.pdf">Stratégie de synthèse</a></li>
+<li><a href="/act-synthese4.pdf">Synthèse du plexiglas</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Schémas</p><ul class="ch-items">
+<li><a href="/chauffagereflux.pdf">Montage à reflux</a></li>
+<li><a href="/buchner.pdf">Filtration sous vide</a></li>
+<li><a href="/protextr.pdf">Extraction liquide-liquide</a></li>
+<li><a href="/distilfract.pdf">Distillation fractionnée</a></li>
+<li><a href="/montageccm.pdf">Chromatographie sur couche mince</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Animation</p><ul class="ch-items">
+<li><a href="https://www.edumedia.com/fr/media/59-chauffage-a-reflux?auth=80b201902bebc1e48984f9ebdd5acf4e/75935">Chauffage à reflux</a></li>
+</ul></div>
+<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>En savoir plus</p><ul class="ch-items">
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-du-montage-a-reflux">Montage à reflux</a></li>
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-de-filtration-et-d">Filtration et essorage</a></li>
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-analytique/chromatographie/fiche-sur-la-technique-de-la-chromatographie-sur">Chromatographie sur couche mince</a></li>
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/fiche-sur-la-technique-de-la-recristallisation">Recristallisation</a></li>
+</ul></div>
+<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>Infographie</p><ul class="ch-items">
+<li><a href="/principechimieverte.pdf">12 principes de la chimie verte</a></li>
+</ul></div>
+<div class="ch-cat k-video"><p class="ch-lab"><i class="fas fa-circle-play"></i>Vidéos</p><ul class="ch-items">
+<li><a href="https://youtube.com/playlist?list=PL68mwIa43rZuooWOf8JcGCbqKHCfd1iFE&si=EfOIE4si5jtY0LHr" target="_blank">Techniques expérimentales lors d'une synthèse</a></li>
+</ul></div>
+</div>
 </div>
 
 

@@ -3,6 +3,8 @@ title: "Son"
 date: 2021-03-06T14:23:56+01:00
 weight : 11
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,39 +25,33 @@ td, th {
 # Signal sonore
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/2nde/son"><b>Cours 📽️</b> </a> + <a href="../cours/son"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/2nde/son"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/son"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
 
-[![](/cm-son.png)](/cm-son.pdf)
-
-
-
-## Documents et autre
-
-<div style="overflow-x: auto;">
-<table>
-<tr>
-<th rowspan="3">Exercices</th>
-<td style="border-bottom:none;"><a href="/exovitson.pdf"><b>Mesure historique de la vitesse du son dans l'eau</b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;border-bottom:none;"><a href="/exosonar.pdf"><b>Sonar</b></a> + <a href="/exosonar-corr.pdf" style="color:#ff0000"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="/exotessiture.pdf"><b>Tessiture</b></a> + <a href="https://www.desmos.com/calculator/jo42kizxcc"><b style="color:#FEAE00;"><i class="fa-solid fa-wave-square"></i></b></a></td>
-</tr>
-<tr>
-<th rowspan="2">TP</th>
-<td style="border-bottom:none;"><a href="/tpvitson2nde.pdf"><b>Mesure de la vitesse du son</b></a> + <a href="/deuxmicros.html"><b style="color:#FEAE00;"><i class="fa-solid fa-stopwatch"></i></b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="/tpmusic.pdf"><b>Analyse d'un son musical</b></a> + <a href="/oscilloscope.html"><b style="color:#FEAE00;"><i class="fa-solid fa-music"></i></b></a></td>
-</tr>
-<tr>
-<th rowspan="1">Webapp</th>
-<td><a href="/oscilloscope.html"><b>Obtention d'un oscillogramme depuis le son du micro</b></a></td>
-</tr>
-</table>
+<div class="ch">
+<a class="ch-carte" href="/cm-son.pdf"><img src="/cm-son.png" alt="Carte mentale du chapitre"></a>
+</div>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
+<li><a href="/exovitson.pdf">Mesure historique de la vitesse du son dans l'eau</a></li>
+<li><a href="/exosonar.pdf">Sonar</a><a class="ch-sup s-corr" href="/exosonar-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+<li><a href="/exotessiture.pdf">Tessiture</a><a class="ch-sup s-cours" href="https://www.desmos.com/calculator/jo42kizxcc"><i class="fas fa-wave-square"></i>graphe</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tpvitson2nde.pdf">Mesure de la vitesse du son</a><a class="ch-sup s-cours" href="/deuxmicros.html"><i class="fas fa-stopwatch"></i>chrono</a></li>
+<li><a href="/tpmusic.pdf">Analyse d'un son musical</a><a class="ch-sup s-cours" href="/oscilloscope.html"><i class="fas fa-music"></i>oscillo</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Webapp</p><ul class="ch-items">
+<li><a href="/oscilloscope.html">Obtention d'un oscillogramme depuis le son du micro</a></li>
+</ul></div>
+</div>
 </div>
 
 <br>

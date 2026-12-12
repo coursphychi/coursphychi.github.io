@@ -3,6 +3,8 @@ title: "Effet Doppler"
 date: 2021-03-06T14:23:56+01:00
 weight : 20
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,45 +25,43 @@ td, th {
 # Effet Doppler
 
 
-<p style="text-align:center;font-size: 25px	;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/tspe/doppler"><b>Cours 📽️</b> </a> + <a href="../cours/doppler"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/tspe/doppler"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/doppler"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;">
-<img src="/cm-doppler.png">
+<div class="ch">
+<p class="ch-carte"><img src="/cm-doppler.png" alt="Carte mentale du chapitre"></p>
 </div>
 
 
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-  <tr>
-<th rowspan="2 ">Activités</th>
-  <td style="border-bottom:none;"><a href="/act-doppler.pdf"><b>Démonstration</b></a>  +  <a href="/correcdoppler.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a> +  <a href="https://www.geogebra.org/m/cafh4wqn"><b style="color:#FFA601;"><i class="fa-solid fa-video"></i></b></a></td>
-  </tr>
-  <tr>
-  <td style="border-top:none;"><a href="/act-fronde.pdf"><b>Fronde</b></a> + <a href="/correcfrondetspe.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a> </td>
-</tr>
-  <tr>
-<th rowspan="2 ">Exercices</th>
-  <td style="border-bottom:none;"><a href="/act-stenose.pdf"><b>Échographie Doppler</b> </td>
-  </tr>
-  <tr>
-  <td style="border-top:none;"><a href="/act-andromede.pdf"><b>Andromède</b></td>
-</tr>
- <tr>
-  <th rowspan="1 ">Appliquette</th>
-  <td><a href="https://presentationssite.github.io/doppler.html" target=”_blank”><b>Doppler</b></a></td>
-  </tr>
-     <th rowspan="1 ">Pour creuser</th>
-  <td><a href="https://lameteorologie.fr/admin/api/public/api/meteo/website/downloadArticlePDF/meteo_2002_38_30/false" target=”_blank”><b>Radars météorologiques Doppler <i class="fa-solid fa-newspaper" style="color:#1DB100"></i></b></td>
-  </tr>
-<!--<tr>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-doppler.pdf">Démonstration</a><a class="ch-sup s-corr" href="/correcdoppler.pdf"><i class="fas fa-pen-nib"></i>corrigé</a><a class="ch-sup s-video" href="https://www.geogebra.org/m/cafh4wqn"><i class="fas fa-video"></i>vidéo</a></li>
+<li><a href="/act-fronde.pdf">Fronde</a><a class="ch-sup s-corr" href="/correcfrondetspe.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
+<li><a href="/act-stenose.pdf">Échographie Doppler</a></li>
+<li><a href="/act-andromede.pdf">Andromède</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Appliquette</p><ul class="ch-items">
+<li><a href="https://presentationssite.github.io/doppler.html" target="_blank">Doppler</a></li>
+</ul></div>
+<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>Pour creuser</p><ul class="ch-items">
+<li><a href="https://lameteorologie.fr/admin/api/public/api/meteo/website/downloadArticlePDF/meteo_2002_38_30/false" target="_blank">Radars météorologiques Doppler</a></li>
+</ul></div>
+</div>
+<!-- ancienne ligne du tableau :
+<tr>
   <th rowspan="1 ">DS</th>
   <td><a href="/ds-doppler.pdf"><b>A312</b></a></td>
   </tr>
-  -->
-</table>
+-->
 </div>
 
 

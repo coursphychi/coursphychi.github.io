@@ -3,6 +3,8 @@ title: "Entités organiques"
 date: 2021-03-06T14:23:56+01:00
 weight : 7
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,52 +25,41 @@ td, th {
 # Structure des entités organiques
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/orga"> Cours </a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/orga"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+</ul>
+</div>
 
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;">
-<a href="/cm-orga1spe.pdf"><img src="/cm-orga1spe.png""></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-orga1spe.pdf"><img src="/cm-orga1spe.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
 
-## Documents et autres
-
-
-<div style="overflow-x: auto;">
-<table>
-     <tr>
-  <th rowspan="1">Cours</th>
-  <td><a href="/act-nomenclature.pdf" class="underline-alt"><b style="color:#D41876;">Apprendre à nommer les molécules organiques</b></a></td>
-  </tr>
-  </tr>
-  <tr>
-  <th rowspan="4">Activités</th>
-  <td style="border-bottom:none;border-top:none;"><a href="/act-orga.pdf"><b>Vert malachite</b></a></td>
-  </tr>
-  <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="/act-orga2.pdf"><b>Baume du Tigre</b></a> + <a href="/act-orga2-corr.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-  </tr>
-    <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="/act-titrage2.pdf"><b>Détermination d'un degré alcoolique</b> (partie&nbsp;1)</a></td>
-  </tr>
-    <tr>
-    <td style="border-top:none;"><a href="/act-beer2.pdf"><b>Tabagisme passif</b> (qu.&nbsp;1&nbsp;et&nbsp;2)</a></td>
-  </tr>
-  </tr>
-   <tr>
-  <th rowspan="1">Reprise</th>
-  <td><a href="https://presentationssite.github.io/1spe/feutricolore"><b>Retour sur l'expérience du feu tricolore</b></a></td>
-  </tr>
-     <tr>
-  <th rowspan="1">Simulation</th>
-  <td><a href="https://ir.cheminfo.org"><b>Molécules et spectres IR</b></a></td>
-  </tr>
-      <tr>
-  <th rowspan="1">Article</th>
-  <td><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-analytique/spectroscopies/introduction-a-la-spectroscopie-infrarouge-ir"><b>Introduction à la spectroscopie infrarouge</b></a></td>
-  </tr>
- </table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Cours</p><ul class="ch-items">
+<li><a href="/act-nomenclature.pdf">Apprendre à nommer les molécules organiques</a></li>
+</ul></div>
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-orga.pdf">Vert malachite</a></li>
+<li><a href="/act-orga2.pdf">Baume du Tigre</a><a class="ch-sup s-corr" href="/act-orga2-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+<li><a href="/act-titrage2.pdf">Détermination d'un degré alcoolique</a><span class="note">partie 1</span></li>
+<li><a href="/act-beer2.pdf">Tabagisme passif</a><span class="note">qu. 1 et 2</span></li>
+</ul></div>
+<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Reprise</p><ul class="ch-items">
+<li><a href="https://presentationssite.github.io/1spe/feutricolore">Retour sur l'expérience du feu tricolore</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Simulation</p><ul class="ch-items">
+<li><a href="https://ir.cheminfo.org">Molécules et spectres IR</a></li>
+</ul></div>
+<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>Article</p><ul class="ch-items">
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-analytique/spectroscopies/introduction-a-la-spectroscopie-infrarouge-ir">Introduction à la spectroscopie infrarouge</a></li>
+</ul></div>
+</div>
 </div>
 
 

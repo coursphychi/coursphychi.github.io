@@ -3,6 +3,8 @@ title: "Oxydo-réduction"
 date: 2021-03-06T14:23:56+01:00
 weight : 3
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -29,11 +31,15 @@ td, th {
 # Oxydo-réduction
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/oxydo"> Cours </a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/oxydo"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+</ul>
+</div>
 
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
-<a href="/cm-oxy1spe.pdf"><img src="/cm-oxy1spe.png" style="border-radius: 50px;"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-oxy1spe.pdf"><img src="/cm-oxy1spe.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
@@ -133,26 +139,19 @@ Le couple oxydant-réducteur mis en jeu est&nbsp;:
 
 {{< /quizdown >}}
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-  <tr>
-  <th rowspan="2">Activité</th>
-    <td style="border-bottom:none"><a href="/act-hemoglobine.pdf"><b>Hémoglobine</b></a> + <a href="/act-hemoglobine_corr.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-  </tr>
-  <tr>
-      <td style="border-top:none"><a href="https://presentationssite.github.io/1spe/horlogeiode/#/"><b>Horloge à iode</b></a></td>
-  </tr>
-    <tr>
-  <th rowspan="2">TP</th>
-    <td style="border-bottom:none"><a href="/tp-oxydo.pdf"><b>Intro oxydo-réduction</b></a></td>
-    </tr>
-    <tr>
- <td style="border-top:none;"><a href="/tp-avancement.pdf"><b>Oxydo-réduction et avancement</b></a></td>
-  </tr>
-  <th>DM</th>
-  <td><a href="/DS-avancement+oxydo.pdf"><b>Dihydrogène</b></a> + <a href="/DS-avancement+oxydo-corr.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-  </tr>
- </table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activité</p><ul class="ch-items">
+<li><a href="/act-hemoglobine.pdf">Hémoglobine</a><a class="ch-sup s-corr" href="/act-hemoglobine_corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+<li><a href="https://presentationssite.github.io/1spe/horlogeiode/#/">Horloge à iode</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-oxydo.pdf">Intro oxydo-réduction</a></li>
+<li><a href="/tp-avancement.pdf">Oxydo-réduction et avancement</a></li>
+</ul></div>
+<div class="ch-cat k-ds"><p class="ch-lab"><i class="fas fa-file-signature"></i>DM</p><ul class="ch-items">
+<li><a href="/DS-avancement+oxydo.pdf">Dihydrogène</a><a class="ch-sup s-corr" href="/DS-avancement+oxydo-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+</div>
 </div>

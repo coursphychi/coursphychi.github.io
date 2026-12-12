@@ -3,6 +3,8 @@ title: "Titrage"
 date: 2021-03-06T14:23:56+01:00
 weight : 4
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,11 +25,15 @@ td, th {
 # Titrage
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/titrage"> Cours </a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/titrage"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+</ul>
+</div>
 
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
-<a href="/cm-titrage.pdf"><img src="/cm-titrage.png" style="border-radius: 50px;"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-titrage.pdf"><img src="/cm-titrage.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 {{%notice type="def" title="Dosage par titrage" round="true"%}}
@@ -49,34 +55,27 @@ une technique adaptée, comme la colorimétrie, la pH-métrie ou encore la condu
 
 <br>
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-    <tr>
-    <th rowspan="2">Activités</th>
-  <td style="border-bottom:none"><a href="/act-titrage.pdf"><b> Pollution au dioxyde de soufre </b></a></td>
-  </tr>
-  <tr>
-  <td style="border-top:none;"><a href="/act-titrage2.pdf"><b> Détermination d'un degré alcoolique</b> (partie&nbsp;2)</a> + <a href="/act-titrage2-corr.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-  </tr>
-    </tr>
-  <th>Schéma montage</th>
-    <td><a href="/montagetitrage.pdf"><b>Titrage</b></a></th>
-     </tr>
-    <th>Manipulation</th>
-    <td><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/techniques-d-analyse/utilisation-de-la-burette-graduee"><b>Utilisation de la burette graduée</b></a></th>
-     </tr>
-      <th>TP</th>
-    <td><a href="/tp-titrage.pdf"><b>Titrage direct</b></a> + <a href="/compterendu.pdf" ><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-     </tr>
-   <th  rowspan="2">DS</th>
-    <td style="border-bottom:none"><a href="/DS-titrage1-corr.pdf"><b style="color:#00AB8E;">Eau de Javel</b></a></td>
-      </tr>
-    <tr>
-    <td style="border-top:none;"><a href="/DS-titrage2-corr.pdf"><b style="color:#00AB8E;">Produit phytosanitaire</b></a></td>
-     </tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-titrage.pdf">Pollution au dioxyde de soufre</a></li>
+<li><a href="/act-titrage2.pdf">Détermination d'un degré alcoolique</a><span class="note">partie 2</span><a class="ch-sup s-corr" href="/act-titrage2-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Schéma montage</p><ul class="ch-items">
+<li><a href="/montagetitrage.pdf">Titrage</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Manipulation</p><ul class="ch-items">
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/techniques-d-analyse/utilisation-de-la-burette-graduee">Utilisation de la burette graduée</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-titrage.pdf">Titrage direct</a><a class="ch-sup s-corr" href="/compterendu.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+<div class="ch-cat k-ds"><p class="ch-lab"><i class="fas fa-file-signature"></i>DS</p><ul class="ch-items">
+<li><a href="/DS-titrage1-corr.pdf">Eau de Javel</a></li>
+<li><a href="/DS-titrage2-corr.pdf">Produit phytosanitaire</a></li>
+</ul></div>
+</div>
 </div>
 
 <br>

@@ -4,10 +4,11 @@ date: 2021-03-06T14:23:56+01:00
 weight : 4
 draft: false
 page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <!--
-  Page de chapitre (proposition). Style : static/css/chapitre.css (chargé via page_css), limité au conteneur .ch.
+  Page de chapitre. Style : static/css/chapitre.css (chargé via page_css), limité au conteneur .ch.
   Catégories : k-rappel, k-act, k-tp, k-exo, k-ds, k-sim, k-video, k-plus.
   Suppléments : a.ch-sup + s-corr (corrigé), s-code (programme), s-video, s-cours.
   Pas de ligne vide à l'intérieur des blocs HTML.

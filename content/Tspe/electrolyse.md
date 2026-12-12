@@ -3,6 +3,8 @@ title: "Électrolyse"
 date: 2021-03-06T14:23:56+01:00
 weight : 8
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,33 +25,33 @@ td, th {
 # Forcer le sens d'évolution d'un système
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/tspe/electrolyse"><b>Cours 📽️</b> </a> + <a href="../cours/electrolyse"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/tspe/electrolyse"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/electrolyse"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
-<a href="/cm-electrolyse.pdf"><img src="/cm-electrolyse.png"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-electrolyse.pdf"><img src="/cm-electrolyse.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
 
-## Documents 
-
-<div style="overflow-x: auto;">
-<table>
-      <tr>
-  <th rowspan="1">TP</th>
-  <td><a href="/tp-electrolyse.pdf"><b>Production de dihydrogène et pile à combustible</b></a></td>
-  </tr>
-  <tr>
-<th rowspan="2">Activités</th>
-  <td style="border-bottom:none;"><a href="/act-cuivrage.pdf"><b>Cuivrage de pièces de monnaie</b></a></td>
-<tr>
- <td style="border-top:none;"><a href="/act-electrolyseur.pdf"><b>Rendement d'un électrolyseur</b></a></td>
- </tr>
-    <tr>
-  <th rowspan="1 ">Animation</th>
-  <td><a href="https://www.edumedia.com/fr/media/713-electrolyse-de-l-eau?auth=a468b91e5a09ce6da0bc61081814cad0/75935"><b>Électrolyse de l'eau</b></a></td>
-  </tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-electrolyse.pdf">Production de dihydrogène et pile à combustible</a></li>
+</ul></div>
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-cuivrage.pdf">Cuivrage de pièces de monnaie</a></li>
+<li><a href="/act-electrolyseur.pdf">Rendement d'un électrolyseur</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Animation</p><ul class="ch-items">
+<li><a href="https://www.edumedia.com/fr/media/713-electrolyse-de-l-eau?auth=a468b91e5a09ce6da0bc61081814cad0/75935">Électrolyse de l'eau</a></li>
+</ul></div>
+</div>
 </div>
 
 

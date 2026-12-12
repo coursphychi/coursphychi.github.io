@@ -3,6 +3,8 @@ title: "Constante d'acidité"
 date: 2021-03-06T14:23:56+01:00
 weight : 9
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,55 +25,46 @@ td, th {
 # Force des acides et des bases
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/tspe/ka"><b>Cours 📽️</b> </a> + <a href="../cours/ka"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/tspe/ka"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/ka"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
-<a href="/cm-ka.pdf"><img src="/cm-ka.png"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-ka.pdf"><img src="/cm-ka.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
 
-## Documents 
-
-<div style="overflow-x: auto;">
-<table>
-      <tr>
-  <th rowspan="2">TP</th>
-  <td style="border-bottom:none;"><a href="/tp-acidefaible.pdf"><b>Force des acides</b></a></td>
-  </tr>
-  <tr>
-  <td style="border-bottom:none;border-top:none;"><a href="/tp-indico.pdf"><b>Indicateurs colorés</b></a></td>
-</tr>
-  <tr>
-<th rowspan="2">Activités</th>
-  <td style="border-bottom:none;"><a href="/act-kapython.pdf"><b>Tau d'avancement et $\mathrm{p}K_\mathrm{a}$</b></a> + <a href="../programmes/#activité-taux-d"><b style="color:#00AB8E"><i class="fa-solid fa-computer"></i></b></a> + <a href="/act-kapython-corr.pdf" ><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-</tr>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-acidefaible.pdf">Force des acides</a></li>
+<li><a href="/tp-indico.pdf">Indicateurs colorés</a></li>
+</ul></div>
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-kapython.pdf">Tau d'avancement et $\mathrm{p}K_\mathrm{a}$</a><a class="ch-sup s-code" href="../programmes/#activité-taux-d"><i class="fas fa-computer"></i>Python</a><a class="ch-sup s-corr" href="/act-kapython-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+<li><a href="/act-diagdistrib.pdf">Diagramme de distribution</a><a class="ch-sup s-code" href="../programmes/#activité-diagramme-de-distribution"><i class="fas fa-computer"></i>Python</a><a class="ch-sup s-corr" href="/corrdistrib.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
+<li><a href="/act-kachourouge.pdf">Chou rouge</a></li>
+<li><a href="/act-kabutyrique.pdf">Acide butyrique</a></li>
+<li><a href="/act-kavin.pdf">Acidité d'un vin</a></li>
+<li><a href="/act-titragets2.pdf">Eau de Javel et acide</a><span class="note">partie A</span></li>
+</ul></div>
+<div class="ch-cat k-video"><p class="ch-lab"><i class="fas fa-circle-play"></i>Vidéo expérience</p><ul class="ch-items">
+<li><a href="https://youtu.be/NO7V6TMQuBs?si=SttHup94LaUScF6X">La fontaine d'ammoniac</a></li>
+</ul></div>
+</div>
+<!-- ancienne ligne du tableau :
 <tr>
-  <td style="border-top:none;"><a href="/act-diagdistrib.pdf"><b>Diagramme de distribution</b></a> + <a href="../programmes/#activité-diagramme-de-distribution"><b style="color:#00AB8E"><i class="fa-solid fa-computer"></i></b></a> +  <a href="/corrdistrib.pdf" ><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-</tr>
-<th rowspan="4">Exercices</th>
-  <td style="border-bottom:none;"><a href="/act-kachourouge.pdf"><b>Chou rouge</b></a></td>
-</tr>
-<tr>
-  <td style="border-bottom:none;border-top:none;"><a href="/act-kabutyrique.pdf"><b>Acide butyrique</b></a></td>
-</tr>
-<tr>
-  <td style="border-bottom:none;border-top:none;"><a href="/act-kavin.pdf"><b>Acidité d'un vin</b></a></td>
-</tr>
-<tr>
- <td style="border-top:none;"><a href="/act-titragets2.pdf"><b>Eau de Javel et acide</b> (partie A)</a></td>
- </tr>
- <!--
-     <tr>
   <th rowspan="1 ">DS</th>
   <td><a href="/ds-ka.pdf"><b>Varroa</b></a> +  <a href="/corrdska.pdf" ><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
   </tr>
-  -->
-    <tr>
-  <th rowspan="1 ">Vidéo expérience</th>
-  <td><a href="https://youtu.be/NO7V6TMQuBs?si=SttHup94LaUScF6X"><b>La fontaine d'ammoniac</b></a></td>
-  </tr>
-</table>
+-->
 </div>
 
 

@@ -3,6 +3,8 @@ title: "Ondes mécaniques"
 date: 2021-03-06T14:23:56+01:00
 weight : 15
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,45 +25,35 @@ td, th {
 # Ondes mécaniques progressives
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/ondes"> Cours </a></p>
-
-
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
-<a href="/cm-ondesmeca.pdf"><img src="/cm-ondesmeca.png" style="border-radius: 50px;"></a>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/ondes"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+</ul>
 </div>
 
 
-## Documents et autres
+<div class="ch">
+<a class="ch-carte" href="/cm-ondesmeca.pdf"><img src="/cm-ondesmeca.png" alt="Carte mentale du chapitre"></a>
+</div>
 
-<div style="overflow-x: auto;">
-<table>
-<tr>
-<th rowspan="4">Activités</th>
-<td style="border-bottom:none;"><a href="/act-seisme.pdf"><b>Épicentre</b></a> + <a href="https://colab.research.google.com/drive/1QMvy0TidkEtfsqtPRWooiKsM-bTkTfiU?usp=sharing" style="font-weight:bold;color:#00AB8E"><i class="fa-solid fa-computer"></i></a></td>
-</tr>
-<tr>
-<td style="border-bottom:none;border-top:none;"><a href="/act-vagues.pdf"><b>Piscine à vagues</b></a> + <a href="/correc-vagues.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-</tr>
-<tr>
-<td style="border-bottom:none;border-top:none;"><a href="/ds-ondes-voixdecanard.pdf"><b>Voix de canard</b></a> + <a href="/corr-ds-ondes.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="/act-ondes-oeil.pdf"><b>Échographie de l'œil</b></a></td>
-</tr>
-<tr>
-<th rowspan="3">Simulations</th>
-<td style="border-bottom:none;"><a href="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_all.html?locale=fr" target=”_blank”><b>Onde sur une corde</b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;border-bottom:none;"><a href="https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_all.html?locale=fr" target=”_blank”><b>Onde sonore</b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="https://www.geogebra.org/m/jku6r5da" target=”_blank”><b>Illustration 2<sup>e</sup> partie TP avec des vagues</b></a></td>
-</tr>
-<tr>
-<th rowspan="1">TP</th>
-<td><a href="/tp-retardcelerite.pdf"><b>Mesure d'une célérité par deux méthodes et incertitudes</b></a> + <a href="https://presentationssite.github.io/tsti/calculette/#/" style="font-weight:bold;color:#00AB8E">Vidéos tuto calculette pour incertitudes</a></td>
-</tr>
-</table>
+
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-seisme.pdf">Épicentre</a><a class="ch-sup s-code" href="https://colab.research.google.com/drive/1QMvy0TidkEtfsqtPRWooiKsM-bTkTfiU?usp=sharing"><i class="fas fa-computer"></i>Python</a></li>
+<li><a href="/act-vagues.pdf">Piscine à vagues</a><a class="ch-sup s-corr" href="/correc-vagues.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+<li><a href="/ds-ondes-voixdecanard.pdf">Voix de canard</a><a class="ch-sup s-corr" href="/corr-ds-ondes.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+<li><a href="/act-ondes-oeil.pdf">Échographie de l'œil</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Simulations</p><ul class="ch-items">
+<li><a href="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_all.html?locale=fr" target="_blank">Onde sur une corde</a></li>
+<li><a href="https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_all.html?locale=fr" target="_blank">Onde sonore</a></li>
+<li><a href="https://www.geogebra.org/m/jku6r5da" target="_blank">Illustration 2<sup>e</sup> partie TP avec des vagues</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-retardcelerite.pdf">Mesure d'une célérité par deux méthodes et incertitudes</a><a class="ch-sup s-video" href="https://presentationssite.github.io/tsti/calculette/#/"><i class="fas fa-video"></i>tutos calculette</a></li>
+</ul></div>
+</div>
 </div>
 

@@ -3,6 +3,8 @@ title: "Énergie mécanique"
 date: 2021-03-06T14:23:56+01:00
 weight : 14
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -22,44 +24,36 @@ td, th {
 
 # Énergie mécanique
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/egiemeca"> Cours </a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/egiemeca"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+</ul>
+</div>
 
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;">
-<a href="/cm-egiemeca.pdf"><img src="/cm-egiemeca.png"></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-egiemeca.pdf"><img src="/cm-egiemeca.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-<tr>
-<th rowspan="3">Activités</th>
-<td style="border-bottom:none;"><a href="/act-variationvitesse.pdf"><b>Montagnes Russes</b> (partie&nbsp;1 et&nbsp;3)</a></td>
-</tr>
-<tr>
-<td style="border-bottom:none;border-top:none;"><a href="/act-egiemeca2.pdf"><b>Ski de vitesse</b></a> + <a href="/correc-ski.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="https://presentationssite.github.io/1spe/tdfrottement"><b>Frottements fluides</b></a></td>
-</tr>
-</tr>
-<tr>
-<th rowspan="2">TP</th>
-<td style="border-bottom:none;"><a href="/tp-egiemeca.pdf"><b>Pendule (type ECE)</b></a>  (<a href="/qrcodetppointage.pdf">qrcode du petit tuto</a>)</td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="/tp-egiemecadarwin.pdf"><b>TP pointage Darwin</b></a></td>
-</tr>
-<th rowspan="2">Animations</th>
-<td style="border-bottom:none;"><a href="https://www.edumedia.com/fr/media/833-video-le-plan-incline?auth=c2db95810ee1110734bbc365e5a20588/75935"><b>Plan incliné</b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="https://www.edumedia.com/fr/media/228-travail-d-une-force-constante?auth=e76d0e034007069639ecd748dd6e3099/75935"><b>Travail d'une force constante</b></a></td>
-</tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
+<li><a href="/act-variationvitesse.pdf">Montagnes Russes</a><span class="note">partie 1 et 3</span></li>
+<li><a href="/act-egiemeca2.pdf">Ski de vitesse</a><a class="ch-sup s-corr" href="/correc-ski.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+<li><a href="https://presentationssite.github.io/1spe/tdfrottement">Frottements fluides</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-egiemeca.pdf">Pendule (type ECE)</a><a class="ch-sup s-plus" href="/qrcodetppointage.pdf"><i class="fas fa-qrcode"></i>QR code du tuto</a></li>
+<li><a href="/tp-egiemecadarwin.pdf">TP pointage Darwin</a></li>
+</ul></div>
+<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Animations</p><ul class="ch-items">
+<li><a href="https://www.edumedia.com/fr/media/833-video-le-plan-incline?auth=c2db95810ee1110734bbc365e5a20588/75935">Plan incliné</a></li>
+<li><a href="https://www.edumedia.com/fr/media/228-travail-d-une-force-constante?auth=e76d0e034007069639ecd748dd6e3099/75935">Travail d'une force constante</a></li>
+</ul></div>
+</div>
 </div>
 
 

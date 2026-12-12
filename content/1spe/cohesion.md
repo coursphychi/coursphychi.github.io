@@ -3,6 +3,8 @@ title: "Cohésion"
 date: 2021-03-06T14:23:56+01:00
 weight : 6
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -47,57 +49,47 @@ details[open] > summary:first-of-type {
 }
 </style>
 
-<h1 style="overflow-x:auto;">Cohésion de la matière</h1>
+<h1>Cohésion de la matière</h1>
 
 <p style="font-size:1.5em;text-align:center;margin-top:-1.5em;">De la structure des entités à la cohésion et à la solubilité/miscibilité d’espèces chimiques</p>
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/cohesion"> Cours </a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/cohesion"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+</ul>
+</div>
 
 
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;">
-<a href="/cm-cohesion.pdf"><img src="/cm-cohesion.png" "></a>
+<div class="ch">
+<a class="ch-carte" href="/cm-cohesion.pdf"><img src="/cm-cohesion.png" alt="Carte mentale du chapitre"></a>
 </div>
 
 
 
-## Documents et autres
-
-<div style="overflow-x: auto;">
-<table>
-<tr>
-<th rowspan="2">Activité</th>
-<td style="border-bottom:none;"><a href="/act-gels.pdf"><b>Hydrogels</b></a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="/act-savon.pdf"><b>Savons</b></a> + <a href="/act-savon-corr.pdf"><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-</tr>
-<tr>
-<th rowspan="1">Schéma de montage / Protocole</th>
-<td><a href="/protextr.pdf"><b>Extraction par solvant<br>(ou extraction liquide-liquide)</b></a></td>
-</tr>
-<tr>
-<th rowspan="1">Manipulation</th>
-<td><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/l-extraction-liquide-liquide"><b>Description de l'extraction liquide-liquide</i></b></a></td>
-</tr>
-<tr>
-<th rowspan="1">TP</th>
-<td><a href="/tp-liquideliquide.pdf"><b>Extraction par solvant</b></a></td>
-</tr>    
- <tr>
-  <th rowspan="4">En plus</th>
-<td style="border-bottom:none;"><a href="https://www.cea.fr/multimedia/Documents/infographies/Defis-du-CEA-infographie-extraction-liquide-liquide.pdf"><b>Recyclage d'une terre rare</b> (application industrielle)</a></td>
-</tr>
-<tr>
-<td style="border-bottom:none;border-top:none;"><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-du-vivant/les-forces-de-van-der-waals-et-le-gecko"><b>Forces de Van der Waals et le Gecko</b> (article)</a></td>
-</tr>
-<tr>
-<td style="border-bottom:none;border-top:none;"><a href="https://youtu.be/rbKxs4-zzis"><b>Effet du sel sur une séparation de solvants</b> (vidéo)</a></td>
-</tr>
-<tr>
-<td style="border-top:none;"><a href="https://youtu.be/VcaPh1-9XeA?si=-bNo7Y0F8lJlTd4B"><b>Tour de magie avec des polymères superabsorbants</b> (vidéo)</a></td>
-</tr>
-</table>
+<div class="ch">
+<h2 class="ch-titre">Documents</h2>
+<div class="ch-docs">
+<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activité</p><ul class="ch-items">
+<li><a href="/act-gels.pdf">Hydrogels</a></li>
+<li><a href="/act-savon.pdf">Savons</a><a class="ch-sup s-corr" href="/act-savon-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Schéma de montage / Protocole</p><ul class="ch-items">
+<li><a href="/protextr.pdf">Extraction par solvant<br/>(ou extraction liquide-liquide)</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Manipulation</p><ul class="ch-items">
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/synthese-organique/l-extraction-liquide-liquide">Description de l'extraction liquide-liquide</a></li>
+</ul></div>
+<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
+<li><a href="/tp-liquideliquide.pdf">Extraction par solvant</a></li>
+</ul></div>
+<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>En plus</p><ul class="ch-items">
+<li><a href="https://www.cea.fr/multimedia/Documents/infographies/Defis-du-CEA-infographie-extraction-liquide-liquide.pdf">Recyclage d'une terre rare</a><span class="note">application industrielle</span></li>
+<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-du-vivant/les-forces-de-van-der-waals-et-le-gecko">Forces de Van der Waals et le Gecko</a><span class="note">article</span></li>
+<li><a href="https://youtu.be/rbKxs4-zzis">Effet du sel sur une séparation de solvants</a><span class="note">vidéo</span></li>
+<li><a href="https://youtu.be/VcaPh1-9XeA?si=-bNo7Y0F8lJlTd4B">Tour de magie avec des polymères superabsorbants</a><span class="note">vidéo</span></li>
+</ul></div>
+</div>
 </div>
 
 ## Définitions
