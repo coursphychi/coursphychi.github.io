@@ -32,6 +32,7 @@
 .fm-c-navy   { --c: #3A5A94; --c-ink: #12305A; --c2: #818CF8; --f1: #0F2A5C; --f2: #1F4E8F; }
 .fm-c-teal   { --c: #0E8C8C; --c-ink: #0A6262; --c2: #2DD4BF; --f1: #0A6262; --f2: #0E8C8C; }
 .fm-c-rose   { --c: #C2417A; --c-ink: #962A5B; --c2: #F472B6; --f1: #962A5B; --f2: #C2417A; }
+.fm-c-slate  { --c: #64748B; --c-ink: #334155; --c2: #94A3B8; --f1: #334155; --f2: #64748B; }
 .fm-c-red    { --c: #E11D48; --c-ink: #BE123C; --c2: #FB923C; --f1: #9F1239; --f2: #E11D48; }
 
 /* surfaces pâles : halo de la couleur du bloc en haut à gauche, reflet de la teinte voisine en bas à droite */
@@ -233,14 +234,16 @@ p.fm-res .fm-k { padding: .3em 1em; font-size: 1.06em; border-radius: 12px; }
 
 /* ---------------------------------------------------------------- ordres de grandeur */
 .fm-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: .9em 0 1.2em; }
-/* tuiles claires dans la couleur de la fiche : valeur en couleur, légende en gris */
-.fm-num { min-width: 0; padding: .55em .7em .6em; text-align: center; border-radius: 14px; color: var(--ink);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--ac) 9%, #fff), #fff 75%); border: 1.5px solid color-mix(in srgb, var(--ac) 20%, #fff);
-  box-shadow: 0 2px 8px var(--ombre); transition: transform .2s, box-shadow .2s; }
-.fm-num:hover { transform: translateY(-2px); box-shadow: 0 6px 16px var(--ombre-h); }
+/* tuiles foncées comme « L'essentiel », couleur du thème concerné */
+.fm-nums { gap: 12px; }
+.fm-num { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: .65em .75em .7em; text-align: center; border-radius: 14px; color: #fff;
+  background: radial-gradient(90% 130% at 100% 0%, rgba(255, 255, 255, .28), transparent 58%), linear-gradient(135deg, var(--f1), var(--f2));
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--f1) 28%, transparent); transition: transform .2s, box-shadow .2s; }
+.fm-num:hover { transform: translateY(-3px); box-shadow: 0 12px 26px color-mix(in srgb, var(--f2) 38%, transparent); }
 .fm-num p { margin: 0 !important; }
-.fm-nv { font-weight: 800; color: var(--ac-d); font-size: 1.1em; line-height: 1.4; }
-.fm-nl { margin-top: .15em !important; font-size: .84em; color: var(--muted); line-height: 1.4; }
+.fm-nv { font-weight: 800; color: #fff; font-size: 1.15em; line-height: 1.4; }
+.fm-nl { margin-top: .2em !important; font-size: .84em; color: rgba(255, 255, 255, .86); line-height: 1.4; }
+.fm-num .fm-hp { border-color: rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .15); color: #fff; }
 
 /* ---------------------------------------------------------------- sujets de colle */
 .fm-pdf { margin: .5em 0 !important; }
@@ -337,7 +340,7 @@ details.fm-d-in > summary { padding: .3em .75em; }
 @media print {
   .fm-back, .fm-nav, .fm-pdf { display: none !important; }
   .fm-card, .fm-node, .fm-ch, .fm-r, .fm-panel, .fm-num, .fm-x, .fm-steps > li, .fm-core-it { break-inside: avoid; }
-  .fm-hero, .fm-k, .fm-node, .fm-core-it, .fm-si, .fm-xh, .fm-sn, .fm-n, .fm-card, .fm-q { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none; }
+  .fm-hero, .fm-k, .fm-node, .fm-core-it, .fm-num, .fm-si, .fm-xh, .fm-sn, .fm-n, .fm-card, .fm-q { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none; }
 }
 
 /* ==================================================================
