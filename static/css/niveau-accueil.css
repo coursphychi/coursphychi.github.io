@@ -1,0 +1,284 @@
+/*
+ * Pages d'accueil modernisées : accueil du site, 2nde, 1SPÉ, TSPÉ.
+ *
+ * Chargée uniquement par les pages qui déclarent  page_css = "css/niveau-accueil.css"  ;
+ * toutes les règles sont limitées au conteneur .niv (présent seulement sur ces pages) grâce à  :root:has(.niv).
+ *
+ * Chaque page garde son identité par un jeu de variables :
+ *   .niv-home  fond noir, blanc et galaxie
+ *   .niv-2nde  fond clair, bleu canard + terracotta + lavande
+ *   .niv-1spe  fond clair, lavande + indigo
+ *   .niv-tspe  fond sombre, sable + cuivre
+ * Aplats de couleur, sans dégradé ni halo.
+ */
+
+/* ------------------------------------------------------------------ palettes */
+:root:has(.niv) {
+  --niv-bg: #ffffff;        /* fond de page */
+  --niv-card: #ffffff;      /* fond des cartes */
+  --niv-tile: #f4f6f8;      /* fond des tuiles de chapitre */
+  --niv-line: #e2e6ea;      /* filets */
+  --niv-text: #2b3036;      /* texte courant */
+  --niv-soft: #5b6470;      /* texte secondaire */
+  --niv-title: #1b1f24;     /* grand titre */
+  --niv-c1: #1c90f3;        /* couleur principale (titres de thème) */
+  --niv-c2: #c97556;        /* couleur secondaire (sous-parties, numéros) */
+  --niv-c3: #1c90f3;        /* liens des chapitres */
+  --niv-on-c1: #ffffff;     /* texte posé sur la couleur principale */
+}
+
+:root:has(.niv-2nde) {
+  --niv-bg: #f6f8f9; --niv-card: #ffffff; --niv-tile: #eef4f6; --niv-line: #dbe6ea;
+  --niv-text: #263238; --niv-soft: #5e6f78; --niv-title: #1f3f4c;
+  --niv-c1: #4e8aa2; --niv-c2: #c97556; --niv-c3: #6f6896; --niv-on-c1: #ffffff;
+  --MENU-HEADER-BG-color: #4e8aa2; --MENU-HEADER-BORDER-color: #3f7489;
+  --MENU-SEARCH-BG-color: #3f7489; --MENU-SEARCH-BOX-color: #6fa3b8; --MENU-SEARCH-BOX-ICONS-color: #d6e8ef;
+  --MENU-SECTIONS-BG-color: #1f3f4c; --MENU-SECTIONS-ACTIVE-BG-color: #19333d;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #1f3f4c; --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #eef4f6;
+  --MENU-SECTION-HR-color: #19333d; --MENU-VISITED-color: #c97556;
+}
+
+:root:has(.niv-1spe) {
+  --niv-bg: #f7f6fc; --niv-card: #ffffff; --niv-tile: #f0eefa; --niv-line: #e1ddf3;
+  --niv-text: #23244a; --niv-soft: #5a5c86; --niv-title: #14198b;
+  --niv-c1: #14198b; --niv-c2: #8f82c9; --niv-c3: #2a33b8; --niv-on-c1: #ffffff;
+  --MENU-HEADER-BG-color: #14198b; --MENU-HEADER-BORDER-color: #0f136b;
+  --MENU-SEARCH-BG-color: #0f136b; --MENU-SEARCH-BOX-color: #4b52c4; --MENU-SEARCH-BOX-ICONS-color: #cfd1f7;
+  --MENU-SECTIONS-BG-color: #1a1c3d; --MENU-SECTIONS-ACTIVE-BG-color: #141631;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #14198b; --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #ece9fa;
+  --MENU-SECTION-HR-color: #141631; --MENU-VISITED-color: #aca1d5;
+}
+
+:root:has(.niv-tspe) {
+  --niv-bg: #101010; --niv-card: #181614; --niv-tile: #211e1b; --niv-line: #2e2a26;
+  --niv-text: #e4d8cd; --niv-soft: #a8998b; --niv-title: #f0e8e3;
+  --niv-c1: #c7a790; --niv-c2: #ad7c5c; --niv-c3: #e4d8cd; --niv-on-c1: #101010;
+  --MAIN-TEXT-color: #e4d8cd;
+  --MENU-HEADER-BG-color: #241d18; --MENU-HEADER-BORDER-color: #ad7c5c;
+  --MENU-SEARCH-BG-color: #1a1512; --MENU-SEARCH-BOX-color: #6b5444; --MENU-SEARCH-BOX-ICONS-color: #c7a790;
+  --MENU-SECTIONS-BG-color: #161412; --MENU-SECTIONS-ACTIVE-BG-color: #1e1a17;
+  --MENU-SECTIONS-LINK-color: #d6c8bb; --MENU-SECTIONS-LINK-HOVER-color: #ffffff;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #101010; --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #c7a790;
+  --MENU-SECTION-HR-color: #241f1b; --MENU-VISITED-color: #c7a790;
+}
+
+:root:has(.niv-home) {
+  --niv-bg: #101010; --niv-card: #171717; --niv-tile: #1d1d1d; --niv-line: #2a2a2a;
+  --niv-text: #e8e8e8; --niv-soft: #9a9a9a; --niv-title: #ffffff;
+  --niv-c1: #ffffff; --niv-c2: #9a9a9a; --niv-c3: #ffffff; --niv-on-c1: #101010;
+  --MAIN-TEXT-color: #e8e8e8;
+  --MENU-HEADER-BG-color: #161616; --MENU-HEADER-BORDER-color: #2a2a2a;
+  --MENU-SEARCH-BG-color: #101010; --MENU-SEARCH-BOX-color: #3a3a3a; --MENU-SEARCH-BOX-ICONS-color: #bbbbbb;
+  --MENU-SECTIONS-BG-color: #121212; --MENU-SECTIONS-ACTIVE-BG-color: #181818;
+  --MENU-SECTIONS-LINK-color: #cccccc; --MENU-SECTIONS-LINK-HOVER-color: #ffffff;
+  --MENU-SECTION-HR-color: #1d1d1d;
+}
+
+/* --------------------------------------------------- structure du thème Learn */
+:root:has(.niv) body,
+:root:has(.niv) #body,
+:root:has(.niv) #body-inner,
+:root:has(.niv) #body .padding { background: var(--niv-bg) !important; }
+:root:has(.niv) #body-inner { color: var(--niv-text); }
+:root:has(.niv) #body-inner { margin-bottom: 2rem; }
+:root:has(.niv) #top-bar { background: var(--niv-card); border: 1px solid var(--niv-line); border-radius: 12px; }
+:root:has(.niv) #top-bar, :root:has(.niv) #top-bar a, :root:has(.niv) #top-bar i,
+:root:has(.niv) #breadcrumbs, :root:has(.niv) #breadcrumbs a { color: var(--niv-soft) !important; }
+:root:has(.niv) #navigation, :root:has(.niv) .footline { display: none; }
+
+/* --------------------------------------------------------------- conteneur */
+:root:has(.niv) .niv { max-width: 1040px; margin: 0 auto; font-size: 1rem; line-height: 1.5; color: var(--niv-text); }
+:root:has(.niv) .niv *, :root:has(.niv) .niv *::before, :root:has(.niv) .niv *::after { box-sizing: border-box; }
+:root:has(.niv) #body .niv a { text-decoration: none; background-image: none; border: 0; }
+:root:has(.niv) #body .niv a.highlight::after { display: none; } /* soulignement animé du thème */
+:root:has(.niv) #body .niv img { margin: 0; }
+:root:has(.niv) .niv :focus-visible { outline: 2px solid var(--niv-c2); outline-offset: 3px; border-radius: 10px; }
+
+/* ----------------------------------------------------------------- bandeau */
+:root:has(.niv) .niv-hero { margin: 0 0 28px; border-radius: 20px; overflow: hidden; background: var(--niv-card); border: 1px solid var(--niv-line); }
+:root:has(.niv) .niv-hero-img { position: relative; display: block; height: 220px; background: #000; }
+:root:has(.niv) #body .niv-hero-img img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+:root:has(.niv) #body .niv .niv-credit {
+  position: absolute; right: 10px; bottom: 10px; padding: 2px 10px; border-radius: 99px; font-size: .72rem; line-height: 1.6;
+  color: #ffffff; background: rgba(0, 0, 0, .55);
+}
+:root:has(.niv) #body .niv .niv-credit:hover { background: rgba(0, 0, 0, .8); color: #ffffff; }
+:root:has(.niv) .niv-hero-body { padding: 26px 32px 28px; }
+:root:has(.niv) .niv-tag {
+  display: inline-block; margin: 0 0 10px; padding: 3px 12px; border-radius: 99px; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--niv-on-c1); background: var(--niv-c1);
+}
+:root:has(.niv) #body .niv h1 {
+  margin: 0; padding: 0; border: 0; text-align: left; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.15; letter-spacing: .02em;
+  color: var(--niv-title); font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; text-transform: uppercase;
+}
+:root:has(.niv) #body .niv h1 + hr { display: none; }
+:root:has(.niv) .niv-sub { margin: 10px 0 0; color: var(--niv-soft); font-size: 1.05rem; }
+
+/* boutons de ressources (programme, grand oral…) */
+:root:has(.niv) .niv-res { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+:root:has(.niv) .niv-res li { margin: 0; }
+:root:has(.niv) #body .niv-res a {
+  display: inline-flex; align-items: center; gap: .5em; padding: .4em 1em; border-radius: 99px; font-size: .92rem; font-weight: 400;
+  color: var(--niv-c1); background: var(--niv-tile); border: 1px solid var(--niv-line); transition: background .2s, color .2s, border-color .2s;
+}
+:root:has(.niv) #body .niv-res a:hover { color: var(--niv-on-c1); background: var(--niv-c1); border-color: var(--niv-c1); }
+:root:has(.niv) .niv-res i { font-size: .9em; }
+
+/* ------------------------------------------------- sommaire rapide (ancres) */
+:root:has(.niv) .niv-jump { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0 0 32px; padding: 0; list-style: none; }
+:root:has(.niv) .niv-jump li { margin: 0; }
+:root:has(.niv) #body .niv-jump a {
+  display: flex; align-items: center; gap: .7em; height: 100%; padding: 12px 14px; border-radius: 14px; font-size: .95rem; line-height: 1.25;
+  color: var(--niv-text); background: var(--niv-card); border: 1px solid var(--niv-line); transition: border-color .2s, transform .2s;
+}
+:root:has(.niv) #body .niv-jump a:hover { border-color: var(--niv-c1); transform: translateY(-2px); }
+:root:has(.niv) .niv-jump i { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: var(--niv-on-c1); background: var(--niv-c1); font-size: .95rem; }
+
+/* ------------------------------------------------------- thèmes du programme */
+:root:has(.niv) .niv-theme { margin: 0 0 26px; padding: 26px 30px 28px; border-radius: 20px; background: var(--niv-card); border: 1px solid var(--niv-line); scroll-margin-top: 20px; }
+:root:has(.niv) .niv-theme-head { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; }
+:root:has(.niv) .niv-theme-head > i { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; font-size: 1.3rem; color: var(--niv-on-c1); background: var(--niv-c1); }
+:root:has(.niv) #body .niv h2 { margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.2; letter-spacing: -.01em; font-weight: 500; color: var(--niv-c1) !important; }
+:root:has(.niv) .niv-theme-head small { display: block; margin: 0 0 2px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--niv-soft); }
+
+/* sous-partie du programme (« Suivi de l'évolution d'un système… ») */
+:root:has(.niv) #body .niv h3 {
+  margin: 20px 0 10px; font-family: inherit; text-align: left; font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--niv-c2) !important;
+}
+:root:has(.niv) #body .niv .niv-theme-head + h3 { margin-top: 4px; }
+
+/* tuiles de chapitre */
+:root:has(.niv) .niv-chaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+:root:has(.niv) .niv-chaps li { margin: 0; }
+:root:has(.niv) #body .niv-chaps a {
+  display: flex; align-items: center; gap: 12px; height: 100%; padding: 12px 14px; border-radius: 12px; line-height: 1.3; font-size: 1rem; font-weight: 400;
+  color: var(--niv-text); background: var(--niv-tile); border: 1px solid transparent; transition: border-color .2s, background .2s, transform .2s;
+}
+:root:has(.niv) #body .niv-chaps a:hover { border-color: var(--niv-c1); background: var(--niv-card); transform: translateY(-2px); }
+:root:has(.niv) .niv-chaps .n {
+  flex: none; min-width: 30px; height: 30px; padding: 0 6px; display: grid; place-items: center; border-radius: 8px; font-size: .85rem; font-weight: 600;
+  color: var(--niv-c2); border: 1.5px solid var(--niv-c2);
+}
+:root:has(.niv) .niv-chaps .t { flex: 1; }
+:root:has(.niv) .niv-chaps .t small { display: block; margin-top: 2px; font-size: .8rem; color: var(--niv-soft); }
+:root:has(.niv) .niv-chaps a::after { content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: .7rem; color: var(--niv-soft); transition: transform .2s, color .2s; }
+:root:has(.niv) .niv-chaps a:hover::after { transform: translateX(3px); color: var(--niv-c1); }
+
+/* ------------------------------------------- outils transversaux (incertitudes, python…) */
+:root:has(.niv) .niv-tools-title { margin: 36px 0 14px; font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--niv-soft); }
+:root:has(.niv) .niv-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 0 0 10px; padding: 0; list-style: none; }
+:root:has(.niv) .niv-tools li { margin: 0; }
+:root:has(.niv) #body .niv-tools a {
+  display: flex; align-items: flex-start; gap: 14px; height: 100%; padding: 18px; border-radius: 16px;
+  color: var(--niv-text); background: var(--niv-card); border: 1px solid var(--niv-line); transition: border-color .2s, transform .2s;
+}
+:root:has(.niv) #body .niv-tools a:hover { border-color: var(--niv-c2); transform: translateY(-2px); }
+:root:has(.niv) .niv-tools .ico { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; font-size: 1.35rem; background: var(--niv-tile); color: var(--niv-c2); }
+:root:has(.niv) .niv-tools b { display: block; font-weight: 600; font-size: 1.05rem; color: var(--niv-title); }
+:root:has(.niv) .niv-tools span.d { display: block; margin-top: 2px; font-size: .85rem; line-height: 1.35; color: var(--niv-soft); }
+:root:has(.niv) .niv-tools .ext { margin-left: .3em; font-size: .7em; color: var(--niv-soft); }
+
+/* ======================================================= page d'accueil du site */
+:root:has(.niv-home) .niv { max-width: 1100px; }
+:root:has(.niv-home) .niv-hero { position: relative; border: 0; background: #000; }
+:root:has(.niv-home) .niv-hero-img { height: clamp(260px, 42vw, 460px); }
+:root:has(.niv-home) #body .niv-hero-img img { object-position: center 55%; }
+:root:has(.niv-home) .niv-hero-body { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 32px 30px; text-align: center; pointer-events: none; }
+:root:has(.niv-home) #body .niv h1 { text-align: center; font-size: clamp(1.7rem, 5vw, 3.4rem); color: #ffffff; letter-spacing: .04em; text-shadow: 0 2px 18px rgba(0, 0, 0, .85); }
+:root:has(.niv-home) .niv-sub { color: #d0d0d0; text-shadow: 0 1px 10px rgba(0, 0, 0, .9); }
+
+:root:has(.niv-home) .niv-group-title { display: flex; align-items: center; gap: 14px; margin: 34px 0 14px; font-size: .85rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--niv-soft); }
+:root:has(.niv-home) .niv-group-title::after { content: ""; flex: 1; height: 1px; background: var(--niv-line); }
+
+/* trois grandes cartes : 2NDE, 1SPÉ, TSPÉ (chacune dans la couleur de sa page) */
+:root:has(.niv-home) .niv-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+:root:has(.niv-home) .niv-levels li { margin: 0; }
+:root:has(.niv-home) #body .niv-levels a {
+  display: flex; flex-direction: column; height: 100%; border-radius: 18px; overflow: hidden; color: #ffffff;
+  background: var(--lv-bg); border: 1px solid var(--lv-bg); transition: transform .2s, border-color .2s;
+}
+:root:has(.niv-home) #body .niv-levels a:hover { transform: translateY(-4px); border-color: var(--lv-acc); }
+:root:has(.niv-home) .niv-levels .img { display: block; height: 120px; background: #000; }
+:root:has(.niv-home) #body .niv-levels img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; transition: transform .4s; }
+:root:has(.niv-home) #body .niv-levels a:hover img { transform: scale(1.05); }
+:root:has(.niv-home) .niv-levels .txt { display: block; padding: 16px 20px 20px; }
+:root:has(.niv-home) .niv-levels .code { display: block; font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 2rem; line-height: 1.1; letter-spacing: .04em; color: var(--lv-acc); }
+:root:has(.niv-home) .niv-levels .lib { display: block; margin-top: 4px; font-size: .95rem; color: var(--lv-text); }
+:root:has(.niv-home) .lv-2nde { --lv-bg: #1f3f4c; --lv-acc: #9fd0e3; --lv-text: #d6e8ef; }
+:root:has(.niv-home) .lv-1spe { --lv-bg: #14198b; --lv-acc: #c9c0f0; --lv-text: #dcdaf7; }
+:root:has(.niv-home) .lv-tspe { --lv-bg: #241d18; --lv-acc: #c7a790; --lv-text: #e4d8cd; }
+
+/* cartes secondaires : autres classes et outils */
+:root:has(.niv-home) .niv-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+:root:has(.niv-home) .niv-tiles li { margin: 0; }
+:root:has(.niv-home) #body .niv-tiles a {
+  display: flex; align-items: center; gap: 14px; height: 100%; padding: 14px 18px; border-radius: 14px;
+  color: var(--niv-text); background: var(--niv-card); border: 1px solid var(--niv-line); transition: border-color .2s, transform .2s;
+}
+:root:has(.niv-home) #body .niv-tiles a:hover { border-color: #ffffff; transform: translateY(-2px); }
+:root:has(.niv-home) .niv-tiles i.ico { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; font-size: 1.15rem; color: var(--t, #ffffff); background: var(--niv-tile); }
+:root:has(.niv-home) .niv-tiles b { display: block; font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 300; font-size: 1.15rem; letter-spacing: .04em; color: #ffffff; }
+:root:has(.niv-home) .niv-tiles span.d { display: block; font-size: .85rem; line-height: 1.3; color: var(--niv-soft); }
+:root:has(.niv-home) .niv-tiles .ext { margin-left: .35em; font-size: .7em; color: var(--niv-soft); }
+
+:root:has(.niv-home) .niv-contact { margin: 40px 0 0; text-align: center; font-size: .95rem; color: var(--niv-soft); }
+:root:has(.niv-home) #body .niv-contact a { color: #ffffff; border-bottom: 1px solid #555555; }
+:root:has(.niv-home) #body .niv-contact a:hover { border-color: #ffffff; }
+
+/* ------------------------------------------------------------------ mobile */
+@media (max-width: 860px) {
+  :root:has(.niv-home) .niv-levels,
+  :root:has(.niv-home) .niv-tiles { grid-template-columns: 1fr; }
+  :root:has(.niv-home) .niv-levels .img { height: 90px; }
+}
+@media (max-width: 600px) {
+  :root:has(.niv) .niv-hero-img { height: 140px; }
+  :root:has(.niv) .niv-hero-body { padding: 20px 18px 22px; }
+  :root:has(.niv) .niv-theme { padding: 20px 16px 20px; border-radius: 16px; }
+  :root:has(.niv) .niv-chaps { grid-template-columns: 1fr; }
+  :root:has(.niv) .niv-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root:has(.niv-home) .niv-hero-img { height: 260px; }
+  :root:has(.niv-home) .niv-hero-body { padding: 0 16px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.niv) .niv * { transition: none !important; }
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Neutralisation du soulignement animé du thème (theme-blue.css) : le script du thème ajoute la
+ * classe .highlight aux liens sans image et force alors  display: inline !important  sur le lien
+ * et sur ses <span>/<b>. Les composants ci-dessus retrouvent ici leur mise en page.
+ * ------------------------------------------------------------------------------------------ */
+:root:has(.niv) #body .niv a.highlight,
+:root:has(.niv) #body .niv a.highlight span,
+:root:has(.niv) #body .niv a.highlight b { background-image: none !important; padding-bottom: 0; }
+:root:has(.niv) #body .niv-res a.highlight { display: inline-flex !important; }
+:root:has(.niv) #body .niv-jump a.highlight,
+:root:has(.niv) #body .niv-chaps a.highlight,
+:root:has(.niv) #body .niv-tools a.highlight,
+:root:has(.niv) #body .niv-levels a.highlight,
+:root:has(.niv) #body .niv-tiles a.highlight { display: flex !important; }
+:root:has(.niv) #body .niv-levels a.highlight { position: relative !important; }
+:root:has(.niv) #body .niv-chaps a.highlight span.n,
+:root:has(.niv) #body .niv-tools a.highlight span.ico { display: grid !important; }
+:root:has(.niv) #body .niv-chaps a.highlight span.t,
+:root:has(.niv) #body .niv-tools a.highlight span:not(.ico),
+:root:has(.niv) #body .niv-tools a.highlight b,
+:root:has(.niv) #body .niv-tiles a.highlight span,
+:root:has(.niv) #body .niv-tiles a.highlight b,
+:root:has(.niv) #body .niv-levels a.highlight span { display: block !important; }
+:root:has(.niv) #body .niv a.niv-credit { position: absolute !important; display: block !important; }
+:root:has(.niv) #body .niv-contact a.highlight { border-bottom: 1px solid #555555; }
+
+/* le script du thème (hugo-learn.js) pose une hauteur et une largeur en style en ligne sur les images */
+:root:has(.niv) #body .niv-hero-img img,
+:root:has(.niv-home) #body .niv-levels img { width: 100% !important; height: 100% !important; }
+:root:has(.niv) .niv .nw { white-space: nowrap; }
+:root:has(.niv-home) .niv-levels .code,
+:root:has(.niv-home) .niv-tiles b { text-transform: uppercase; }
+/* flèches de navigation du menu lisibles sur les fonds sombres */
+:root:has(.niv-home) { --MENU-HOME-LINK-color: #9a9a9a; --MENU-HOME-LINK-HOVER-color: #ffffff; }
+:root:has(.niv-tspe) { --MENU-HOME-LINK-color: #241d18; --MENU-HOME-LINK-HOVER-color: #101010; }
+:root:has(.niv-1spe) { --MENU-HOME-LINK-color: #cfd1f7; --MENU-HOME-LINK-HOVER-color: #ffffff; }

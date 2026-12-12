@@ -2,122 +2,53 @@
 title = "Cours de physique-chimie"
 date = 2021-03-06T14:20:50+01:00
 weight = 0
-chapter = true
+chapter = false
+disableToc = true
+page_css = "css/niveau-accueil.css"
 +++
 
-<style>
-body {
-background-color:#101010;
-}
-td {
-text-align:center;
-}
-a {
-font-size:1.5em;
-color: white;
-font-weight: lighter;
-}
+<!--
+  Page d'accueil du site. Style : static/css/niveau-accueil.css (chargé uniquement ici via page_css), palette .niv-home.
+  Les trois grandes cartes reprennent la couleur et l'image de la page d'accueil de chaque niveau.
+  Pas de ligne vide à l'intérieur des blocs HTML.
+-->
 
-/* Reset global pour ce lien spécifique */
-a.alarm-link {
-  display: inline-block !important; /* Indispensable pour que le 'transform' survive au thème */
-  color: #aaa !important; /* Verrouille la couleur face aux styles de liens du thème */
-  text-decoration: none !important;
-  background: none !important;
-  box-shadow: none !important;
-  border: none !important;
-  line-height: 1;
-  
-  /* Paramètres d'animation */
-  transform-origin: center center;
-  transition: transform 160ms ease !important;
-}
-
-/* Neutralisation des pseudo-éléments (effets de soulignement, flèches, etc.) */
-a.alarm-link::before,
-a.alarm-link::after {
-  display: none !important;
-  content: none !important;
-}
-
-/* Comportement au survol et au clic */
-a.alarm-link:hover,
-a.alarm-link:active {
-  transform: scale(1.25) !important; /* Force l'animation */
-  background: none !important; /* Empêche le thème d'ajouter un fond au survol */
-  /* color: #888 !important; Optionnel : foncer légèrement l'icône au survol */
-}
-
-/* Accessibilité (Navigation au clavier) */
-a.alarm-link:focus-visible {
-  outline: 2px solid currentColor !important;
-  outline-offset: 4px !important;
-  border-radius: 8px !important;
-}
-/* On s'assure que le lien englobe bien l'icône */
-a.alarm-link {
-  display: inline-block !important;
-  padding: 5px; /* Donne un peu de "matière" à survoler */
-}
-
-/* L'animation est appliquée à l'enfant (i ou svg) lors du survol du parent (a) */
-a.alarm-link i,
-a.alarm-link svg {
-  display: inline-block !important;
-  transform-origin: center center;
-  transition: transform 160ms ease !important;
-}
-
-a.alarm-link:hover i,
-a.alarm-link:hover svg {
-  transform: scale(1.25) !important;
-}
-</style>
-
-
-# <span style="color:white">Cours de physique-chimie</span>
-
-
-![](/lentgrav.jpg)
-
-
-
-<div style="overflow-x: auto;">
-<table>
-  <tr>
-    <td><a href = "/2nde" >2NDE</a></td>  <td><a href = "/1spe" >1SPÉ</a></td><td><a href = "/tspe">TSPÉ</a></td>
-  </tr>
-  <tr>
-<td><a href = "/tsti2d"> TSTI2D </a></td>  <td><a href = "/1es"> 1ES </a></td><td><a href = "/tes">TES</a></td>
-  </tr>
-    <tr>
-  <td><a href = "/colles">Colles </a></td>  <td><a href = "/outils.html" >LABO</a></td><td><a href = "https://sciencesilencieuse.github.io" >MORE</a></td>
-  </tr>
-</table>
+<div class="niv niv-home">
+<header class="niv-hero">
+<div class="niv-hero-img"><img src="/lentgrav.jpg?featherlight=false" alt="Galaxie vue par la tranche"></div>
+<div class="niv-hero-body">
+<h1>Cours de <span class="nw">physique-chimie</span></h1>
+<p class="niv-sub">Cours, activités et entraînements, de la seconde aux classes préparatoires</p>
+</div>
+</header>
+<p class="niv-group-title">Lycée général</p>
+<ul class="niv-levels">
+<li><a class="lv-2nde" href="/2nde/"><span class="img"><img src="/accueil2nde.jpg?featherlight=false" alt=""></span><span class="txt"><span class="code">2nde</span><span class="lib">Physique-chimie de seconde</span></span></a></li>
+<li><a class="lv-1spe" href="/1spe/"><span class="img"><img src="/webbspe.jpg?featherlight=false" alt=""></span><span class="txt"><span class="code">1spé</span><span class="lib">Spécialité de première</span></span></a></li>
+<li><a class="lv-tspe" href="/tspe/"><span class="img"><img src="/saturne.jpeg?featherlight=false" alt=""></span><span class="txt"><span class="code">Tspé</span><span class="lib">Spécialité de terminale</span></span></a></li>
+</ul>
+<p class="niv-group-title">Autres enseignements</p>
+<ul class="niv-tiles">
+<li><a href="/tsti2d/"><i class="fas fa-gear ico" style="--t:#f2a65a"></i><span><b>TSTI2D</b><span class="d">Physique-chimie de terminale STI2D</span></span></a></li>
+<li><a href="/1es/"><i class="fas fa-sun ico" style="--t:#ffd166"></i><span><b>1ES</b><span class="d">Enseignement scientifique de première</span></span></a></li>
+<li><a href="/tes/"><i class="fas fa-earth-europe ico" style="--t:#6fe3a0"></i><span><b>TES</b><span class="d">Enseignement scientifique de terminale</span></span></a></li>
+<li><a href="/colles/"><i class="fas fa-chalkboard-user ico" style="--t:#8fb8ff"></i><span><b>Colles</b><span class="d">Classes préparatoires : fiches et sujets</span></span></a></li>
+</ul>
+<p class="niv-group-title">Outils</p>
+<ul class="niv-tiles">
+<li><a href="/outils.html"><i class="fas fa-flask-vial ico"></i><span><b>Labo</b><span class="d">Acquisition, mesure et traitement de données</span></span></a></li>
+<li><a href="/2nde/entrainement/"><i class="fas fa-gears ico"></i><span><b>Entraînement</b><span class="d">Automatismes mathématiques</span></span></a></li>
+<li><a href="/minuteur.html"><i class="fas fa-stopwatch ico"></i><span><b>Minuteur</b><span class="d">Pour les activités chronométrées</span></span></a></li>
+<li><a href="https://sciencesilencieuse.github.io"><i class="fas fa-infinity ico"></i><span><b>More<i class="fas fa-arrow-up-right-from-square ext"></i></b><span class="d">sciencesilencieuse.github.io</span></span></a></li>
+</ul>
+<p class="niv-contact">Pour toute question : <a id="email-link" href="mailto:"></a></p>
 </div>
 
-<br>
-
-<p>
-<a class="alarm-link" href="/minuteur.html" aria-label="Minuteur">
-  <i class="fa-solid fa-stopwatch" aria-hidden="true"></i></a>&nbsp;&nbsp;&nbsp;
-  <a class="alarm-link" href="/2nde/entrainement/" aria-label="Minuteur"><i class="fa-solid fa-gears"></i></a>
-</a>
-</p>
-
-
-<p style="color:#929292">Pour toute question : 
-    <a id="email-link" href="mailto:" style="font-size:1em;"></a>
-</p>
-
-<script type="text/javascript">
-    var part1 = "cordier.sc.phy";
-    var part2 = "gmail";
-    var part3 = "com";
-    var email = part1 + "@" + part2 + "." + part3;
-
-    // Mettre à jour le lien
+<script>
+  (function () {
+    var email = "cordier.sc.phy" + "@" + "gmail" + "." + "com";
     var link = document.getElementById("email-link");
     link.href = "mailto:" + email;
     link.textContent = email;
+  })();
 </script>

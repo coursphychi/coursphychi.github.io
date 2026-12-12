@@ -2,75 +2,89 @@
 title = "1SPÉ"
 date = 2021-03-06T14:20:50+01:00
 weight = 2
-chapter = true
+chapter = false
+disableToc = true
+page_css = "css/niveau-accueil.css"
 +++
 
-<style>
-h2 {
-	color: #ACA1D5 !important;
-	}
-h4 {
-	color: #14198B !important;
-	}
-</style>
+<!--
+  Page d'accueil de la spécialité de première. Style : static/css/niveau-accueil.css (chargé uniquement ici via page_css),
+  palette .niv-1spe (lavande, indigo). Pas de ligne vide à l'intérieur des blocs HTML.
+-->
 
-# Spécialité physique-chimie en première générale
-
-<br>
-
-<p style="text-align:center;font-size: 1.5em"><a href="https://eduscol.education.fr/document/22666/download">Programme officiel</a> + <a href="https://www.education.gouv.fr/sites/default/files/styles/embed_image/public/2025-09/r-partition-de-la-note-finale-gt-2027-95074.jpg?itok=YanajMZC">Coefficients</a> + <a href="/verbesdaction.pdf">Verbes d'action</a></p>
-
-
-
-<div style="position:relative; width:100%; max-width: 100%; margin-left: auto;margin-right: auto;">
-<a href="https://www.nasa.gov/image-article/enduring-stellar-lifecycle-30-doradus/?utm_source=FBPAGE&utm_medium=NASA%27s+James+Webb+Space+Telescope&utm_campaign=NASASocial">
-<img src="/webbspe.jpg" style="border-radius:10px;"></a></div>
-
-<h2> Constitution et transformations de la matière </h2>
-
-#### Suivi de l’évolution d’un système, siège d’une transformation&nbsp;:
-
-#### [Quantité de matière](./moles)
-#### [Détermination physique d'une quantité de matière&nbsp;: spectrophotométrie](./spectro)
-#### [Avancement](./avancement)
-#### [Réaction d'oxydo-réduction](./oxydo)
-#### [Détermination chimique d'une quantité de matière&nbsp;: titrages](./titrage)
-
-#### De la structure des entités aux propriétés physiques de la matière&nbsp;:
-#### [Schéma de Lewis, géométrie, polarité](./lewis)
-#### [Cohésion, solubilité/miscibilité](./cohesion)
-
-#### Chimie organique&nbsp;:
-
-#### [Structure des entités organiques](./orga)
-#### [Synthèses](./synthese)
-#### [Combustions](./combustion)
-
-
-## Mouvement et interactions
-
-#### [Interactions fondamentales et champs](./champs)
-#### [Description d’un fluide au repos](./pression)
-#### [Mouvement d’un système](./variationvitesse)
-
-
-## L’énergie : conversions et transferts
-#### [Électricité et énergie](./elec)
-#### [Mécanique et énergie](./egiemeca)
-
-## Ondes et signaux
-#### Ondes&nbsp;:
-#### [Ondes mécaniques](./ondes/)
-#### Lumière&nbsp;:
-#### [Images](./lentilles/)
-#### [Couleurs](./couleurs/)
-#### [Modèles ondulatoire et particulaire de la lumière](./photon/)
-
-<h2><a href="./incertitudes1spe" style="color: #ACA1D5 !important;">Incertitudes</a></h2>
-
-<h2><a href="./python" style="color: #ACA1D5 !important;">Python</a></h2>
-
-<script>
-  document.addEventListener('DOMContentLoaded', (event) => {
-  });
-</script>
+<div class="niv niv-1spe">
+<header class="niv-hero">
+<div class="niv-hero-img"><img src="/webbspe.jpg?featherlight=false" alt="Nébuleuse de la Tarentule (30 Doradus) vue par le télescope spatial James Webb"><a class="niv-credit" href="https://www.nasa.gov/image-article/enduring-stellar-lifecycle-30-doradus/">NASA · JWST</a></div>
+<div class="niv-hero-body">
+<span class="niv-tag">Première générale</span>
+<h1>Spécialité physique-chimie</h1>
+<p class="niv-sub">Quatre thèmes du programme, de la quantité de matière aux photons.</p>
+<ul class="niv-res">
+<li><a href="https://eduscol.education.fr/document/22666/download"><i class="fas fa-file-pdf"></i> Programme officiel</a></li>
+<li><a href="https://www.education.gouv.fr/sites/default/files/styles/embed_image/public/2025-09/r-partition-de-la-note-finale-gt-2027-95074.jpg?itok=YanajMZC"><i class="fas fa-scale-balanced"></i> Coefficients</a></li>
+<li><a href="/verbesdaction.pdf"><i class="fas fa-list-check"></i> Verbes d'action</a></li>
+</ul>
+</div>
+</header>
+<ul class="niv-jump">
+<li><a href="#matiere"><i class="fas fa-flask"></i> Constitution et transformations de la matière</a></li>
+<li><a href="#mouvement"><i class="fas fa-rocket"></i> Mouvement et interactions</a></li>
+<li><a href="#energie"><i class="fas fa-bolt"></i> L'énergie : conversions et transferts</a></li>
+<li><a href="#ondes"><i class="fas fa-wave-square"></i> Ondes et signaux</a></li>
+</ul>
+<section class="niv-theme" id="matiere">
+<div class="niv-theme-head"><i class="fas fa-flask"></i><div><small>Thème 1</small><h2>Constitution et transformations de la matière</h2></div></div>
+<h3>Suivi de l'évolution d'un système, siège d'une transformation</h3>
+<ul class="niv-chaps">
+<li><a href="./moles/"><span class="n">1</span><span class="t">Quantité de matière</span></a></li>
+<li><a href="./spectro/"><span class="n">2</span><span class="t">Spectrophotométrie<small>Détermination physique d'une quantité de matière</small></span></a></li>
+<li><a href="./avancement/"><span class="n">3</span><span class="t">Avancement</span></a></li>
+<li><a href="./oxydo/"><span class="n">4</span><span class="t">Réaction d'oxydo-réduction</span></a></li>
+<li><a href="./titrage/"><span class="n">5</span><span class="t">Titrages<small>Détermination chimique d'une quantité de matière</small></span></a></li>
+</ul>
+<h3>De la structure des entités aux propriétés physiques de la matière</h3>
+<ul class="niv-chaps">
+<li><a href="./lewis/"><span class="n">6</span><span class="t">Schéma de Lewis, géométrie, polarité</span></a></li>
+<li><a href="./cohesion/"><span class="n">7</span><span class="t">Cohésion, solubilité, miscibilité</span></a></li>
+</ul>
+<h3>Chimie organique</h3>
+<ul class="niv-chaps">
+<li><a href="./orga/"><span class="n">8</span><span class="t">Structure des entités organiques</span></a></li>
+<li><a href="./synthese/"><span class="n">9</span><span class="t">Synthèses</span></a></li>
+<li><a href="./combustion/"><span class="n">10</span><span class="t">Combustions</span></a></li>
+</ul>
+</section>
+<section class="niv-theme" id="mouvement">
+<div class="niv-theme-head"><i class="fas fa-rocket"></i><div><small>Thème 2</small><h2>Mouvement et interactions</h2></div></div>
+<ul class="niv-chaps">
+<li><a href="./champs/"><span class="n">11</span><span class="t">Interactions fondamentales et champs</span></a></li>
+<li><a href="./pression/"><span class="n">12</span><span class="t">Description d'un fluide au repos</span></a></li>
+<li><a href="./variationvitesse/"><span class="n">13</span><span class="t">Mouvement d'un système</span></a></li>
+</ul>
+</section>
+<section class="niv-theme" id="energie">
+<div class="niv-theme-head"><i class="fas fa-bolt"></i><div><small>Thème 3</small><h2>L'énergie : conversions et transferts</h2></div></div>
+<ul class="niv-chaps">
+<li><a href="./elec/"><span class="n">14</span><span class="t">Électricité et énergie</span></a></li>
+<li><a href="./egiemeca/"><span class="n">15</span><span class="t">Mécanique et énergie</span></a></li>
+</ul>
+</section>
+<section class="niv-theme" id="ondes">
+<div class="niv-theme-head"><i class="fas fa-wave-square"></i><div><small>Thème 4</small><h2>Ondes et signaux</h2></div></div>
+<h3>Ondes</h3>
+<ul class="niv-chaps">
+<li><a href="./ondes/"><span class="n">16</span><span class="t">Ondes mécaniques</span></a></li>
+</ul>
+<h3>Lumière</h3>
+<ul class="niv-chaps">
+<li><a href="./lentilles/"><span class="n">17</span><span class="t">Images</span></a></li>
+<li><a href="./couleurs/"><span class="n">18</span><span class="t">Couleurs</span></a></li>
+<li><a href="./photon/"><span class="n">19</span><span class="t">Modèles ondulatoire et particulaire de la lumière</span></a></li>
+</ul>
+</section>
+<p class="niv-tools-title">Outils transversaux</p>
+<ul class="niv-tools">
+<li><a href="./incertitudes1spe/"><span class="ico"><i class="fas fa-bullseye"></i></span><span><b>Incertitudes</b><span class="d">Chiffres significatifs et incertitudes de mesure</span></span></a></li>
+<li><a href="./python/"><span class="ico"><i class="fab fa-python"></i></span><span><b>Python</b><span class="d">Codes à comprendre et à modifier</span></span></a></li>
+</ul>
+</div>
