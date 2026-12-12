@@ -38,7 +38,7 @@
 :root:has(.ch) .ch :focus-visible { outline: 1px solid var(--ch-ink); outline-offset: 2px; }
 
 /* ---------------------------------------------- accès : présentation | cours rédigé */
-:root:has(.ch) .ch-acces { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 2rem; padding: 0; list-style: none; border: 1px solid var(--ch-line); }
+:root:has(.ch) .ch-acces { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 2rem; padding: 0; list-style: none; border: 1px solid var(--ch-line); border-radius: 6px; overflow: hidden; }
 :root:has(.ch) .ch-acces li { margin: 0; }
 :root:has(.ch) .ch-acces li + li { border-left: 1px solid var(--ch-line); }
 :root:has(.ch) #body .ch-acces a {
@@ -47,15 +47,22 @@
 }
 :root:has(.ch) #body .ch-acces a:hover { filter: brightness(.96); }
 :root:has(.ch) #body .ch-acces i { font-size: .9em; color: var(--i); }
-:root:has(.ch) .ch-acces .a-pres { --p: #f3ebe4; --i: #8c6248; }   /* teinte du niveau (TSPÉ : sable) */
-:root:has(.ch) .ch-acces .a-cours { --p: #fff1c4; --i: #e0a000; }
+:root:has(.ch) .ch-acces .a-pres { --p: #deebf8; --i: #2f6aa8; }    /* bleu */
+:root:has(.ch) .ch-acces .a-cours { --p: #dcf1e5; --i: #2b8a5c; }   /* vert */
 
 /* ---------------------------------------------------------------- carte mentale */
 :root:has(.ch) #body .ch a.ch-carte { display: block !important; margin: 0 0 2.2rem; }
 :root:has(.ch) #body .ch-carte img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
 
 /* -------------------------------------------------------------------- documents */
-:root:has(.ch) .ch-docs { border: 1px solid var(--ch-line); border-bottom: 0; }
+:root:has(.ch) #body .ch h2.ch-titre {
+  display: flex; align-items: center; gap: .8em; margin: 0 0 .8rem; padding: 0; border: 0;
+  font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ch-ink) !important;
+}
+:root:has(.ch) #body .ch h2.ch-titre::after { content: ""; flex: 1; height: 1px; background: var(--ch-line); }
+:root:has(.ch) .ch-docs { border: 1px solid var(--ch-line); border-radius: 6px; overflow: hidden; }
+:root:has(.ch) .ch-cat:last-child { border-bottom: 0; }
 :root:has(.ch) .ch-cat { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); border-bottom: 1px solid var(--ch-line); }
 :root:has(.ch) .ch-lab {
   display: flex; align-items: center; gap: .55em; margin: 0; padding: .5em .9em; border-right: 1px solid var(--ch-line);
@@ -66,13 +73,21 @@
 :root:has(.ch) .ch-items li { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .6em; margin: 0; padding: .45em .9em; line-height: 1.4; transition: background .15s; }
 :root:has(.ch) .ch-items li + li { border-top: 1px solid #eef0f2; }
 :root:has(.ch) .ch-items li:hover { background: color-mix(in srgb, var(--p) 45%, #ffffff); }
-:root:has(.ch) #body .ch-items li > a:first-child { font-weight: 400; color: var(--ch-ink); }
-:root:has(.ch) #body .ch-items li > a:first-child:hover { color: var(--i); }
+:root:has(.ch) #body .ch-items li > a:first-child { font-weight: 500; color: var(--i); }
+:root:has(.ch) #body .ch-items li > a:first-child:hover { color: color-mix(in srgb, var(--i) 70%, #000000); }
+/* pictogramme du type de document, dans la couleur de la catégorie : lien web par défaut, PDF, vidéo, programme */
+:root:has(.ch) .ch-items li > a:first-child::before {
+  content: "\f0c1"; display: inline-block; width: 1.35em; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: .85em; color: var(--i); opacity: .8;
+}
+:root:has(.ch) .ch-items li > a[href$=".pdf"]:first-child::before { content: "\f1c1"; }
+:root:has(.ch) .ch-items li > a:is([href*="youtu"], [href*="vimeo"], [href$=".mp4"], .v):first-child::before { content: "\f144"; }
+:root:has(.ch) .ch-items li > a:is([href$=".py"], [href*="programmes"], [href*="trinket"], [href*="basthon"], .code):first-child::before { content: "\f121"; }
+:root:has(.ch) .ch-items li > a:is([href*="phet"], [href*="edumedia"], [href*="geogebra"], .sim):first-child::before { content: "\f1de"; }
 :root:has(.ch) .ch-items .note { font-size: .88em; color: var(--ch-soft); }
 
 /* suppléments : petites étiquettes rectangulaires */
 :root:has(.ch) #body .ch a.ch-sup {
-  display: inline-flex !important; align-items: center; gap: .4em; padding: .05em .55em; font-size: .78rem; font-weight: 400; letter-spacing: .02em; line-height: 1.6;
+  display: inline-flex !important; align-items: center; gap: .4em; padding: .05em .65em; border-radius: 99px; font-size: .78rem; font-weight: 500; letter-spacing: .02em; line-height: 1.6;
   color: var(--i); background: var(--p); transition: filter .15s;
 }
 :root:has(.ch) #body .ch a.ch-sup:hover { filter: brightness(.95); }

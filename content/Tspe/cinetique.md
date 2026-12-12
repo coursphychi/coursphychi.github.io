@@ -21,14 +21,10 @@ page_css: "css/chapitre.css"
 <li><a class="a-cours" href="../cours/cinetique"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
 </ul>
 <a class="ch-carte" href="/cm-cinetique.pdf"><img src="/cm-cinetique.png" alt="Carte mentale du chapitre : vitesses volumiques, temps de demi-réaction, facteurs cinétiques, loi de vitesse d'ordre 1, mécanismes réactionnels"></a>
-</div>
-
-## Documents et autres
-
-<div class="ch">
+<h2 class="ch-titre">Documents</h2>
 <div class="ch-docs">
 <div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Rappels</p><ul class="ch-items">
-<li><a href="https://youtu.be/yRIVOV0OIhU?si=vyCEJO_pfKbbT0Og">Schéma de Lewis</a><span class="note">vidéo</span></li>
+<li><a href="https://youtu.be/yRIVOV0OIhU?si=vyCEJO_pfKbbT0Og">Schéma de Lewis</a></li>
 </ul></div>
 <div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activité</p><ul class="ch-items">
 <li><a href="/courbescinet.pdf">Détermination de $v_a$ et $v_d$ sur courbes</a></li>
