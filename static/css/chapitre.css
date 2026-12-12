@@ -59,12 +59,16 @@
 :root:has(.ch) #body .ch-carte img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
 
 /* -------------------------------------------------------------------- documents */
-:root:has(.ch) #body .ch h2.ch-titre {
+/* le titre « Documents » et les titres « ## Quiz » des pages de chapitre partagent le même style */
+:root:has(.ch) #body .ch h2.ch-titre,
+:root:has(.ch) #body-inner > h2[id^="quiz"] {
   display: flex; align-items: center; gap: .8em; margin: 0 0 .8rem; padding: 0; border: 0;
   font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase;
   color: var(--ch-ink) !important; -webkit-text-stroke: .45px currentColor;   /* un peu plus gras que la seule graisse disponible (200) */
 }
-:root:has(.ch) #body .ch h2.ch-titre::after { content: ""; flex: 1; height: 1px; background: var(--ch-line); }
+:root:has(.ch) #body-inner > h2[id^="quiz"] { margin-top: 2.4rem; }
+:root:has(.ch) #body .ch h2.ch-titre::after,
+:root:has(.ch) #body-inner > h2[id^="quiz"]::after { content: ""; flex: 1; height: 1px; background: var(--ch-line); }
 :root:has(.ch) .ch-docs { border: 1px solid var(--ch-line); border-radius: 6px; overflow: hidden; }
 :root:has(.ch) .ch-cat:last-child { border-bottom: 0; }
 :root:has(.ch) .ch-cat { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); border-bottom: 1px solid var(--ch-line); }
