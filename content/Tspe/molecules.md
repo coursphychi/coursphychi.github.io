@@ -3,8 +3,6 @@ title: "Molécules organiques"
 date: 2021-03-06T14:23:56+01:00
 weight : 10
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -40,23 +38,20 @@ td, th {
 Les règles de nomenclature seront fournies.
 {{%/notice%}}
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Rappels 1<sup>re</sup></p><ul class="ch-items">
-<li><a href="https://youtu.be/yRIVOV0OIhU?si=vyCEJO_pfKbbT0Og">Schéma de Lewis</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/act-molecules.pdf">Nomenclature, fonctions, polymères, isomérie, IR</a></li>
-</ul></div>
-<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Fiche</p><ul class="ch-items">
-<li><a href="/fiche-nomenclature.pdf">Règles de nomenclature</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Interactivité</p><ul class="ch-items">
-<li><a href="https://molview.org/?cid=2519">Représentation 3D de molécules</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Rappels 1<sup>re</sup>" >}}
+{{< doc lien="https://youtu.be/yRIVOV0OIhU?si=vyCEJO_pfKbbT0Og" titre="Schéma de Lewis" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/act-molecules.pdf" titre="Nomenclature, fonctions, polymères, isomérie, IR" >}}
+{{< /categorie >}}
+{{< categorie "Fiche" >}}
+{{< doc lien="/fiche-nomenclature.pdf" titre="Règles de nomenclature" >}}
+{{< /categorie >}}
+{{< categorie "Interactivité" >}}
+{{< doc lien="https://molview.org/?cid=2519" titre="Représentation 3D de molécules" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 
 

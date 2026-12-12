@@ -3,8 +3,6 @@ title: "Changement d'état"
 date: 2021-03-06T14:23:56+01:00
 weight : 6
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -36,14 +34,11 @@ td, th {
 <div class="ch">
 <a class="ch-carte" href="/cm-chgt.pdf"><img src="/cm-chgt.png" alt="Carte mentale du chapitre"></a>
 </div>
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tpglacons.pdf">Glaçons</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Simulation</p><ul class="ch-items">
-<li><a href="https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_all.html?locale=fr">États physiques</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tpglacons.pdf" titre="Glaçons" >}}
+{{< /categorie >}}
+{{< categorie "Simulation" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_all.html?locale=fr" titre="États physiques" >}}
+{{< /categorie >}}
+{{< /documents >}}

@@ -3,8 +3,6 @@ title: "Électrolyse"
 date: 2021-03-06T14:23:56+01:00
 weight : 8
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -38,21 +36,18 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-electrolyse.pdf">Production de dihydrogène et pile à combustible</a></li>
-</ul></div>
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-cuivrage.pdf">Cuivrage de pièces de monnaie</a></li>
-<li><a href="/act-electrolyseur.pdf">Rendement d'un électrolyseur</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Animation</p><ul class="ch-items">
-<li><a href="https://www.edumedia.com/fr/media/713-electrolyse-de-l-eau?auth=a468b91e5a09ce6da0bc61081814cad0/75935">Électrolyse de l'eau</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-electrolyse.pdf" titre="Production de dihydrogène et pile à combustible" >}}
+{{< /categorie >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-cuivrage.pdf" titre="Cuivrage de pièces de monnaie" >}}
+{{< doc lien="/act-electrolyseur.pdf" titre="Rendement d'un électrolyseur" >}}
+{{< /categorie >}}
+{{< categorie "Animation" >}}
+{{< doc lien="https://www.edumedia.com/fr/media/713-electrolyse-de-l-eau?auth=a468b91e5a09ce6da0bc61081814cad0/75935" titre="Électrolyse de l'eau" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 
 

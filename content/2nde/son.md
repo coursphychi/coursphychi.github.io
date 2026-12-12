@@ -3,8 +3,6 @@ title: "Son"
 date: 2021-03-06T14:23:56+01:00
 weight : 11
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -36,23 +34,20 @@ td, th {
 <div class="ch">
 <a class="ch-carte" href="/cm-son.pdf"><img src="/cm-son.png" alt="Carte mentale du chapitre"></a>
 </div>
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/exovitson.pdf">Mesure historique de la vitesse du son dans l'eau</a></li>
-<li><a href="/exosonar.pdf">Sonar</a><a class="ch-sup s-corr" href="/exosonar-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/exotessiture.pdf">Tessiture</a><a class="ch-sup s-cours" href="https://www.desmos.com/calculator/jo42kizxcc"><i class="fas fa-wave-square"></i>graphe</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tpvitson2nde.pdf">Mesure de la vitesse du son</a><a class="ch-sup s-cours" href="/deuxmicros.html"><i class="fas fa-stopwatch"></i>chrono</a></li>
-<li><a href="/tpmusic.pdf">Analyse d'un son musical</a><a class="ch-sup s-cours" href="/oscilloscope.html"><i class="fas fa-music"></i>oscillo</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Webapp</p><ul class="ch-items">
-<li><a href="/oscilloscope.html">Obtention d'un oscillogramme depuis le son du micro</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/exovitson.pdf" titre="Mesure historique de la vitesse du son dans l'eau" >}}
+{{< doc lien="/exosonar.pdf" titre="Sonar" corrige="/exosonar-corr.pdf" >}}
+{{< doc lien="/exotessiture.pdf" titre="Tessiture" appli="https://www.desmos.com/calculator/jo42kizxcc | graphe | fa-wave-square" >}}
+{{< /categorie >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tpvitson2nde.pdf" titre="Mesure de la vitesse du son" appli="/deuxmicros.html | chrono | fa-stopwatch" >}}
+{{< doc lien="/tpmusic.pdf" titre="Analyse d'un son musical" appli="/oscilloscope.html | oscillo | fa-music" >}}
+{{< /categorie >}}
+{{< categorie "Webapp" >}}
+{{< doc lien="/oscilloscope.html" titre="Obtention d'un oscillogramme depuis le son du micro" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 <br>
 

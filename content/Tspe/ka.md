@@ -3,8 +3,6 @@ title: "Constante d'acidité"
 date: 2021-03-06T14:23:56+01:00
 weight : 9
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -38,33 +36,29 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-acidefaible.pdf">Force des acides</a></li>
-<li><a href="/tp-indico.pdf">Indicateurs colorés</a></li>
-</ul></div>
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-kapython.pdf">Tau d'avancement et $\mathrm{p}K_\mathrm{a}$</a><a class="ch-sup s-code" href="../programmes/#activité-taux-d"><i class="fas fa-computer"></i>Python</a><a class="ch-sup s-corr" href="/act-kapython-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-diagdistrib.pdf">Diagramme de distribution</a><a class="ch-sup s-code" href="../programmes/#activité-diagramme-de-distribution"><i class="fas fa-computer"></i>Python</a><a class="ch-sup s-corr" href="/corrdistrib.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/act-kachourouge.pdf">Chou rouge</a></li>
-<li><a href="/act-kabutyrique.pdf">Acide butyrique</a></li>
-<li><a href="/act-kavin.pdf">Acidité d'un vin</a></li>
-<li><a href="/act-titragets2.pdf">Eau de Javel et acide</a><span class="note">partie A</span></li>
-</ul></div>
-<div class="ch-cat k-video"><p class="ch-lab"><i class="fas fa-circle-play"></i>Vidéo expérience</p><ul class="ch-items">
-<li><a href="https://youtu.be/NO7V6TMQuBs?si=SttHup94LaUScF6X">La fontaine d'ammoniac</a></li>
-</ul></div>
-</div>
-<!-- ancienne ligne du tableau :
-<tr>
-  <th rowspan="1 ">DS</th>
-  <td><a href="/ds-ka.pdf"><b>Varroa</b></a> +  <a href="/corrdska.pdf" ><b style="color:#FF644E;"><i class="fa-solid fa-pen-nib"></i></b></a></td>
-  </tr>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-acidefaible.pdf" titre="Force des acides" >}}
+{{< doc lien="/tp-indico.pdf" titre="Indicateurs colorés" >}}
+{{< /categorie >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-kapython.pdf" titre="Tau d'avancement et $\mathrm{p}K_\mathrm{a}$" python="../programmes/#activité-taux-d" corrige="/act-kapython-corr.pdf" >}}
+{{< doc lien="/act-diagdistrib.pdf" titre="Diagramme de distribution" python="../programmes/#activité-diagramme-de-distribution" corrige="/corrdistrib.pdf" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/act-kachourouge.pdf" titre="Chou rouge" >}}
+{{< doc lien="/act-kabutyrique.pdf" titre="Acide butyrique" >}}
+{{< doc lien="/act-kavin.pdf" titre="Acidité d'un vin" >}}
+{{< doc lien="/act-titragets2.pdf" titre="Eau de Javel et acide" note="partie A" >}}
+{{< /categorie >}}
+{{< categorie "Vidéo expérience" >}}
+{{< doc lien="https://youtu.be/NO7V6TMQuBs?si=SttHup94LaUScF6X" titre="La fontaine d'ammoniac" >}}
+{{< /categorie >}}
+<!-- masqué (retirer les marques de commentaire pour l'afficher) :
+{{< categorie "DS" >}}
+{{< doc lien="/ds-ka.pdf" titre="Varroa" corrige="/corrdska.pdf" >}}
+{{< /categorie >}}
 -->
-</div>
+{{< /documents >}}
 
 

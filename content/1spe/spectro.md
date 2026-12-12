@@ -3,8 +3,6 @@ title: "Spectrophotométrie"
 date: 2021-03-06T14:23:56+01:00
 weight : 1
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -42,26 +40,23 @@ La courbe de référence, appelée courbe d’étalonnage, doit être monotone s
 {{%/notice%}}
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-beer.pdf">Concentration d'un espèce colorée</a></li>
-</ul></div>
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-beer1.pdf">La Bétadine</a><a class="ch-sup s-corr" href="https://presentationssite.github.io/1spe/correc-beer/#/"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-beer2.pdf">Tabagisme passif</a><span class="note">qu. 4 à 7</span></li>
-<li><a href="/dsbeer1.pdf">Bleu patenté</a><a class="ch-sup s-corr" href="https://presentationssite.github.io/1spe/correc-ds-beer/"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Appliquettes</p><ul class="ch-items">
-<li><a href="https://phet.colorado.edu/sims/html/beers-law-lab/latest/beers-law-lab_fr.html">Expérience spectrophotométrie</a></li>
-<li><a href="https://presentationssite.github.io/1spe/regression-spectro">Tracé courbe d'étalonnage + régression linéaire</a></li>
-</ul></div>
-<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>Articles</p><ul class="ch-items">
-<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-analytique/spectroscopies/introduction-a-la-spectroscopie-uv-visible">Article de CultureSciences-Chimie sur la spectrophotométrie UV-Visible</a></li>
-<li><a href="https://hal.science/hal-03885627/document">Article du BUP qui explore les limites de validité de la loi de Beer-Lambert</a><a class="ch-sup s-plus" href="https://bupdoc.udppc.asso.fr/textes/fichierjoint/1048/10481043.zip"><i class="fas fa-link"></i>annexe</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-beer.pdf" titre="Concentration d'un espèce colorée" >}}
+{{< /categorie >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-beer1.pdf" titre="La Bétadine" corrige="https://presentationssite.github.io/1spe/correc-beer/#/" >}}
+{{< doc lien="/act-beer2.pdf" titre="Tabagisme passif" note="qu. 4 à 7" >}}
+{{< doc lien="/dsbeer1.pdf" titre="Bleu patenté" corrige="https://presentationssite.github.io/1spe/correc-ds-beer/" >}}
+{{< /categorie >}}
+{{< categorie "Appliquettes" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/beers-law-lab/latest/beers-law-lab_fr.html" titre="Expérience spectrophotométrie" >}}
+{{< doc lien="https://presentationssite.github.io/1spe/regression-spectro" titre="Tracé courbe d'étalonnage + régression linéaire" >}}
+{{< /categorie >}}
+{{< categorie "Articles" >}}
+{{< doc lien="https://culturesciences.chimie.ens.fr/thematiques/chimie-analytique/spectroscopies/introduction-a-la-spectroscopie-uv-visible" titre="Article de CultureSciences-Chimie sur la spectrophotométrie UV-Visible" >}}
+{{< doc lien="https://hal.science/hal-03885627/document" titre="Article du BUP qui explore les limites de validité de la loi de Beer-Lambert" autre="https://bupdoc.udppc.asso.fr/textes/fichierjoint/1048/10481043.zip | annexe" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 

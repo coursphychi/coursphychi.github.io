@@ -3,8 +3,6 @@ title: "Interactions et champs"
 date: 2021-03-06T14:23:56+01:00
 weight : 10
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -38,25 +36,22 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-champs1.pdf">Anguilles</a></li>
-<li><a href="/act-champs2.pdf">Dessiner des champs</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Animations</p><ul class="ch-items">
-<li><a href="https://phet.colorado.edu/sims/html/balloons-and-static-electricity/latest/balloons-and-static-electricity_fr.html">Ballons et électricité statique</a></li>
-<li><a href="https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_all.html">Chataîgne</a></li>
-<li><a href="https://phet.colorado.edu/sims/html/coulombs-law/latest/coulombs-law_fr.html">Loi de Coulomb</a></li>
-<li><a href="https://phet.colorado.edu/sims/html/gravity-force-lab-basics/latest/gravity-force-lab-basics_fr.html">Force gravitationnelle</a></li>
-<li><a href="https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_fr.html">Champ électrostatique</a></li>
-</ul></div>
-<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>Article</p><ul class="ch-items">
-<li><a href="https://www.americanscientist.org/article/what-creates-static-electricity">Triboélectricité et son utilisation dans les photocopieurs (2012)</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-champs1.pdf" titre="Anguilles" >}}
+{{< doc lien="/act-champs2.pdf" titre="Dessiner des champs" >}}
+{{< /categorie >}}
+{{< categorie "Animations" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/balloons-and-static-electricity/latest/balloons-and-static-electricity_fr.html" titre="Ballons et électricité statique" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_all.html" titre="Chataîgne" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/coulombs-law/latest/coulombs-law_fr.html" titre="Loi de Coulomb" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/gravity-force-lab-basics/latest/gravity-force-lab-basics_fr.html" titre="Force gravitationnelle" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_fr.html" titre="Champ électrostatique" >}}
+{{< /categorie >}}
+{{< categorie "Article" >}}
+{{< doc lien="https://www.americanscientist.org/article/what-creates-static-electricity" titre="Triboélectricité et son utilisation dans les photocopieurs (2012)" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 
 

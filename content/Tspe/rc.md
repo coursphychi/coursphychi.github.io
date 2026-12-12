@@ -3,8 +3,6 @@ title: "Circuit RC"
 date: 2021-03-06T14:23:56+01:00
 weight : 22
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -38,23 +36,20 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-rc.pdf">Mesure de l'épaisseur d'une feuille A4</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/act-vigneron.pdf">La physique au service du vigneron</a><span class="note">partie 1</span></li>
-<li><a href="/act-defibrillateur.pdf">Défibrillateur cardiaque</a></li>
-<li><a href="/act-capteurdhumidite.pdf">Capteur d'humidité</a><span class="note">microcontrôleur</span></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Appliquettes</p><ul class="ch-items">
-<li><a href="https://presentationssite.github.io/rc.html" target="_blank">Évolution temporelle</a></li>
-<li><a href="https://www.geogebra.org/m/w9aqhfvg" target="_blank">Influence de $\tau$</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-rc.pdf" titre="Mesure de l'épaisseur d'une feuille A4" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/act-vigneron.pdf" titre="La physique au service du vigneron" note="partie 1" >}}
+{{< doc lien="/act-defibrillateur.pdf" titre="Défibrillateur cardiaque" >}}
+{{< doc lien="/act-capteurdhumidite.pdf" titre="Capteur d'humidité" note="microcontrôleur" >}}
+{{< /categorie >}}
+{{< categorie "Appliquettes" >}}
+{{< doc lien="https://presentationssite.github.io/rc.html" titre="Évolution temporelle" >}}
+{{< doc lien="https://www.geogebra.org/m/w9aqhfvg" titre="Influence de $\tau$" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 <br>
 

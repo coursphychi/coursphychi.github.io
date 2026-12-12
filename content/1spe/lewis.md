@@ -3,8 +3,6 @@ title: "Lewis"
 date: 2021-03-06T14:23:56+01:00
 weight : 5
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -79,25 +77,22 @@ Parmi les entités à deux liaisons covalentes, la molécule d’eau $\ce{H2O}$ 
 
 {{<youtube yRIVOV0OIhU>}}
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Rappels</p><ul class="ch-items">
-<li><a href="../../2nde/lewis">Cours de seconde sur la configuration électronique</a></li>
-</ul></div>
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-gels.pdf">Hydrogels</a></li>
-<li><a href="/act-beer2.pdf">Tabagisme passif</a><span class="note">qu. 3</span></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Interactivité</p><ul class="ch-items">
-<li><a href="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_fr.html">Géométrie des molécules</a></li>
-<li><a href="https://molview.org/?cid=2519">Représentation 3D de molécules</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-lewis.pdf">Utilisation d'un logiciel de représentation 3D</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Rappels" >}}
+{{< doc lien="../../2nde/lewis" titre="Cours de seconde sur la configuration électronique" >}}
+{{< /categorie >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-gels.pdf" titre="Hydrogels" >}}
+{{< doc lien="/act-beer2.pdf" titre="Tabagisme passif" note="qu. 3" >}}
+{{< /categorie >}}
+{{< categorie "Interactivité" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_fr.html" titre="Géométrie des molécules" >}}
+{{< doc lien="https://molview.org/?cid=2519" titre="Représentation 3D de molécules" >}}
+{{< /categorie >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-lewis.pdf" titre="Utilisation d'un logiciel de représentation 3D" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 <br>
 

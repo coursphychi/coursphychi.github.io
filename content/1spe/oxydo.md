@@ -3,8 +3,6 @@ title: "Oxydo-réduction"
 date: 2021-03-06T14:23:56+01:00
 weight : 3
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -139,19 +137,16 @@ Le couple oxydant-réducteur mis en jeu est&nbsp;:
 
 {{< /quizdown >}}
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activité</p><ul class="ch-items">
-<li><a href="/act-hemoglobine.pdf">Hémoglobine</a><a class="ch-sup s-corr" href="/act-hemoglobine_corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="https://presentationssite.github.io/1spe/horlogeiode/#/">Horloge à iode</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-oxydo.pdf">Intro oxydo-réduction</a></li>
-<li><a href="/tp-avancement.pdf">Oxydo-réduction et avancement</a></li>
-</ul></div>
-<div class="ch-cat k-ds"><p class="ch-lab"><i class="fas fa-file-signature"></i>DM</p><ul class="ch-items">
-<li><a href="/DS-avancement+oxydo.pdf">Dihydrogène</a><a class="ch-sup s-corr" href="/DS-avancement+oxydo-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Activité" >}}
+{{< doc lien="/act-hemoglobine.pdf" titre="Hémoglobine" corrige="/act-hemoglobine_corr.pdf" >}}
+{{< doc lien="https://presentationssite.github.io/1spe/horlogeiode/#/" titre="Horloge à iode" >}}
+{{< /categorie >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-oxydo.pdf" titre="Intro oxydo-réduction" >}}
+{{< doc lien="/tp-avancement.pdf" titre="Oxydo-réduction et avancement" >}}
+{{< /categorie >}}
+{{< categorie "DM" >}}
+{{< doc lien="/DS-avancement+oxydo.pdf" titre="Dihydrogène" corrige="/DS-avancement+oxydo-corr.pdf" >}}
+{{< /categorie >}}
+{{< /documents >}}

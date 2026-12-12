@@ -49,15 +49,23 @@
 <script src="{{ .Params.js }}"></script>
 {{ end }}
 
+{{- /* Pages de chapitre : le raccourci « documents »  charge automatiquement le style et le script du titre */ -}}
+{{ $js := .Params.page_js }}{{ $css := .Params.page_css }}
+{{ if .HasShortcode "documents" }}
+  {{ $js = cond (reflect.IsSlice $js) $js (cond (ne (printf "%v" (or $js "")) "") (slice $js) slice) }}
+  {{ if not (in $js "js/titre.js") }}{{ $js = $js | append "js/titre.js" }}{{ end }}
+  {{ $css = or $css "css/chapitre.css" }}
+{{ end }}
+
 <!-- Scripts propres à une page : front matter  page_js = ["js/a.js", "js/b.js"]  (ou une simple chaîne), chargés en différé -->
-{{ with .Params.page_js }}{{ range (cond (reflect.IsSlice .) . (slice .)) }}
+{{ with $js }}{{ range (cond (reflect.IsSlice .) . (slice .)) }}
 {{- $f := printf "static/%s" (strings.TrimPrefix "/" .) }}{{ $v := "" }}{{ if fileExists $f }}{{ $v = printf "?v=%s" (substr (md5 (os.ReadFile $f)) 0 10) }}{{ end }}
 <script defer src="{{ . | relURL }}{{ $v }}"></script>
 {{ end }}{{ end }}
 
 <!-- Feuille de style propre à une page : front matter  page_css = "css/ma-page.css"  (chargée uniquement sur cette page) -->
 <!-- ?v= : empreinte du contenu du fichier, pour que les navigateurs (Safari notamment) rechargent la version à jour -->
-{{ with .Params.page_css }}
+{{ with $css }}
 {{- $f := printf "static/%s" (strings.TrimPrefix "/" .) }}{{ $v := "" }}{{ if fileExists $f }}{{ $v = printf "?v=%s" (substr (md5 (os.ReadFile $f)) 0 10) }}{{ end }}
 <link rel="stylesheet" href="{{ . | relURL }}{{ $v }}">
 {{ end }}

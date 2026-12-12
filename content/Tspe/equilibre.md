@@ -3,8 +3,6 @@ title: "Équilibre chimique"
 date: 2021-03-06T14:23:56+01:00
 weight : 6
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -37,17 +35,14 @@ td, th {
 </div>
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-quotienreaction.pdf">Equilibre chimique</a><a class="ch-sup s-code" href="/tp-equilibre.xlsx" target="_blank"><i class="fas fa-computer"></i>Python</a><a class="ch-sup s-corr" href="/corrtpequ.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activité</p><ul class="ch-items">
-<li><a href="/act-pluiedor.pdf">Pluie dorée</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercice</p><ul class="ch-items">
-<li><a href="/act-salicylate.pdf">Ion salicylate</a><span class="note"><br/>(dissolution, dilution, avancement, équilibre, dosage par étalonnage spectrophotométrique)</span></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-quotienreaction.pdf" titre="Equilibre chimique" python="/tp-equilibre.xlsx" corrige="/corrtpequ.pdf" >}}
+{{< /categorie >}}
+{{< categorie "Activité" >}}
+{{< doc lien="/act-pluiedor.pdf" titre="Pluie dorée" >}}
+{{< /categorie >}}
+{{< categorie "Exercice" >}}
+{{< doc lien="/act-salicylate.pdf" titre="Ion salicylate" note="<br/>(dissolution, dilution, avancement, équilibre, dosage par étalonnage spectrophotométrique)" >}}
+{{< /categorie >}}
+{{< /documents >}}

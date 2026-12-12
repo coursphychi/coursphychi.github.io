@@ -3,8 +3,6 @@ title: "Lunette astronomique"
 date: 2021-03-06T14:23:56+01:00
 weight : 20
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -38,31 +36,27 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-lunette.pdf">Réalisation d'une lunette astronomique afocale</a><a class="ch-sup s-cours" href="https://www.geogebra.org/m/c9bfaa4f" target="_blank"><i class="fas fa-brush"></i>GeoGebra</a></li>
-</ul></div>
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-lunetteastro.pdf">Caractéristiques commerciales</a><a class="ch-sup s-corr" href="/corrlunette.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/act-jupiter.pdf">Jupiter</a></li>
-<li><a href="/act-saturne.pdf">Saturne</a></li>
-<li><a href="/act-oiecendree.pdf">Oie cendrée</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Appliquette</p><ul class="ch-items">
-<li><a href="https://coursphychi.github.io/lunette.html" target="_blank">Lunette astronomique</a></li>
-</ul></div>
-</div>
-<!-- ancienne ligne du tableau :
-<tr>
-  <th rowspan="1 ">DS</th>
-  <td><a href="/ds-neptune.pdf"><b>Neptune</b></a></td>
-  </tr>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-lunette.pdf" titre="Réalisation d'une lunette astronomique afocale" appli="https://www.geogebra.org/m/c9bfaa4f | GeoGebra | fa-brush" >}}
+{{< /categorie >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-lunetteastro.pdf" titre="Caractéristiques commerciales" corrige="/corrlunette.pdf" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/act-jupiter.pdf" titre="Jupiter" >}}
+{{< doc lien="/act-saturne.pdf" titre="Saturne" >}}
+{{< doc lien="/act-oiecendree.pdf" titre="Oie cendrée" >}}
+{{< /categorie >}}
+{{< categorie "Appliquette" >}}
+{{< doc lien="https://coursphychi.github.io/lunette.html" titre="Lunette astronomique" >}}
+{{< /categorie >}}
+<!-- masqué (retirer les marques de commentaire pour l'afficher) :
+{{< categorie "DS" >}}
+{{< doc lien="/ds-neptune.pdf" titre="Neptune" >}}
+{{< /categorie >}}
 -->
-</div>
+{{< /documents >}}
 
 <br>
 

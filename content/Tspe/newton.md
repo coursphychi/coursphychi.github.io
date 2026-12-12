@@ -3,8 +3,6 @@ title: "Lois de Newton"
 date: 2021-03-06T14:23:56+01:00
 weight : 12
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -38,29 +36,25 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-viscosimetre.pdf">Viscosimètre à chute de bille</a><a class="ch-sup s-code" href="https://www.geogebra.org/m/aqga4vnd" target="_blank"><i class="fas fa-computer"></i>Python</a><a class="ch-sup s-corr" href="/corrtpvisco.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activité</p><ul class="ch-items">
-<li><a href="https://presentationssite.github.io/tspe/exopfd">4 exos sur les lois de Newton</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/act-curling.pdf">Curling</a><a class="ch-sup s-corr" href="/curlingcorr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-freinagef1.pdf">Freinage F1</a></li>
-<li><a href="/act-parapentiste.pdf">Parapentiste</a></li>
-<li><a href="/act-pentedeau.pdf">Pente d'eau</a></li>
-</ul></div>
-</div>
-<!-- ancienne ligne du tableau :
-<tr>
-  <th rowspan="1 ">DS</th>
-  <td><a href="/ds-breteuil.pdf"><b>Émilie de Breteuil</b></a></td>
-  </tr>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-viscosimetre.pdf" titre="Viscosimètre à chute de bille" python="https://www.geogebra.org/m/aqga4vnd" corrige="/corrtpvisco.pdf" >}}
+{{< /categorie >}}
+{{< categorie "Activité" >}}
+{{< doc lien="https://presentationssite.github.io/tspe/exopfd" titre="4 exos sur les lois de Newton" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/act-curling.pdf" titre="Curling" corrige="/curlingcorr.pdf" >}}
+{{< doc lien="/act-freinagef1.pdf" titre="Freinage F1" >}}
+{{< doc lien="/act-parapentiste.pdf" titre="Parapentiste" >}}
+{{< doc lien="/act-pentedeau.pdf" titre="Pente d'eau" >}}
+{{< /categorie >}}
+<!-- masqué (retirer les marques de commentaire pour l'afficher) :
+{{< categorie "DS" >}}
+{{< doc lien="/ds-breteuil.pdf" titre="Émilie de Breteuil" >}}
+{{< /categorie >}}
 -->
-</div>
+{{< /documents >}}
 
 
 

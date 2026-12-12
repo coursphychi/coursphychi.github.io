@@ -3,8 +3,6 @@ title: "Champ uniforme"
 date: 2021-03-06T14:23:56+01:00
 weight : 14
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -40,31 +38,27 @@ td, th {
 <p style="text-align:center;"><a href="https://presentationssite.github.io/tspe/primitives"><b>Petit mémo</b></a> sur les <b>primitives</b>.</p>
 {{%/notice%}}
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/ece-lune.pdf">Saut lunaire (ECE)</a><a class="ch-sup s-video" href="/fin_du_bond.mp4"><i class="fas fa-video"></i>vidéo</a></li>
-</ul></div>
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/linac.pdf">LINAC</a><a class="ch-sup s-code" href="../programmes/#activité-linac"><i class="fas fa-computer"></i>Python</a><a class="ch-sup s-corr" href="/corrlinac.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-rebond.pdf">Rebond d'un ballon</a><a class="ch-sup s-corr" href="/corrrebond.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/act-skate.pdf">Skate</a><a class="ch-sup s-corr" href="/corrskate.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-marteaulune.pdf">Masse de la Lune</a><a class="ch-sup s-corr" href="/pblune.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>En plus</p><ul class="ch-items">
-<li><a href="https://youtu.be/lnEdBE7d_h0?" target="_blank">Science Étonnante</a><a class="ch-sup s-code" href="https://explorables.scienceetonnante.com/free-fall-towers/" target="_blank"><i class="fas fa-computer"></i>Python</a></li>
-</ul></div>
-</div>
-<!-- ancienne ligne du tableau :
-<tr>
-  <th rowspan="1 ">DS</th>
-  <td><a href="/ds-jonglage.pdf"><b>Jonglage</b></a></td>
-  </tr>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/ece-lune.pdf" titre="Saut lunaire (ECE)" video="/fin_du_bond.mp4" >}}
+{{< /categorie >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/linac.pdf" titre="LINAC" python="../programmes/#activité-linac" corrige="/corrlinac.pdf" >}}
+{{< doc lien="/act-rebond.pdf" titre="Rebond d'un ballon" corrige="/corrrebond.pdf" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/act-skate.pdf" titre="Skate" corrige="/corrskate.pdf" >}}
+{{< doc lien="/act-marteaulune.pdf" titre="Masse de la Lune" corrige="/pblune.pdf" >}}
+{{< /categorie >}}
+{{< categorie "En plus" >}}
+{{< doc lien="https://youtu.be/lnEdBE7d_h0?" titre="Science Étonnante" python="https://explorables.scienceetonnante.com/free-fall-towers/" >}}
+{{< /categorie >}}
+<!-- masqué (retirer les marques de commentaire pour l'afficher) :
+{{< categorie "DS" >}}
+{{< doc lien="/ds-jonglage.pdf" titre="Jonglage" >}}
+{{< /categorie >}}
 -->
-</div>
+{{< /documents >}}
 
 
 

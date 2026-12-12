@@ -1,0 +1,18 @@
+{{- /*
+  Tableau des documents d'une page de chapitre (style : static/css/chapitre.css, chargé automatiquement).
+
+  {{< documents >}}
+  {{< categorie "TP" >}}
+  {{< doc lien="/tp-cinetique.pdf" titre="Suivi cinétique" corrige="/corrtpcinet.pdf" >}}
+  {{< /categorie >}}
+  {{< /documents >}}
+
+  Titre facultatif :  {{< documents "Ressources" >}}   (par défaut « Documents »)
+*/ -}}
+<div class="ch">
+<h2 class="ch-titre">{{ .Get 0 | default "Documents" }}</h2>
+<div class="ch-docs">
+{{ .Inner }}
+</div>
+</div>
+{{- /**/ -}}

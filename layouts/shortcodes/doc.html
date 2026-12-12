@@ -1,0 +1,46 @@
+{{- /*
+  Un document du tableau, à placer dans {{< categorie >}}.
+
+  {{< doc lien="/tp-cinetique.pdf" titre="Suivi cinétique" >}}
+  {{< doc lien="/act.pdf" titre="Eau de Javel et acide" note="partie C" corrige="/corr.pdf" python="../programmes/#ancre" >}}
+
+  lien, titre : obligatoires. Le titre peut contenir du HTML ou des maths ($v_a$).
+  note        : précision en petit et en clair à côté du titre.
+  type        : pictogramme du lien principal s'il n'est pas deviné d'après l'adresse
+                (pdf, vidéo YouTube/Vimeo/.mp4, programme .py, simulation PhET/GeoGebra/edumedia, sinon lien web) :
+                type="video", type="code" ou type="sim".
+  Étiquettes (facultatives, dans cet ordre à l'affichage) :
+    video, animation, photo, diaporama, python, appli, article, autre (lien quelconque), corrige
+  Chaque étiquette vaut  "adresse"  ou  "adresse | texte"  ou  "adresse | texte | icône Font Awesome" :
+    python="/loitrois.py | Python (3<sup>e</sup> loi)"
+    appli="https://www.desmos.com/calculator/xxx | graphe | fa-wave-square"
+  Les liens vers un autre site s'ouvrent dans un nouvel onglet.
+*/ -}}
+{{- $lien := .Get "lien" -}}
+{{- if not $lien -}}{{- errorf "doc : paramètre lien manquant (%s)" .Position -}}{{- end -}}
+{{- $types := dict "video" "v" "code" "code" "sim" "sim" -}}
+{{- $sups := slice
+    (slice "video"     "s-video" "fa-video"              "vidéo")
+    (slice "animation" "s-video" "fa-play"               "animation")
+    (slice "photo"     "s-video" "fa-photo-film"         "photo")
+    (slice "diaporama" "s-video" "fa-person-chalkboard"  "diaporama")
+    (slice "python"    "s-code"  "fa-computer"           "Python")
+    (slice "appli"     "s-cours" "fa-sliders"            "appli")
+    (slice "article"   "s-plus"  "fa-newspaper"          "article")
+    (slice "autre"     "s-plus"  "fa-link"               "lien")
+    (slice "corrige"   "s-corr"  "fa-pen-nib"            "corrigé")
+-}}
+<li><a href="{{ $lien | safeURL }}"{{ with .Get "type" }} class="{{ index $types . | default . }}"{{ end }}{{ if hasPrefix $lien "http" }} target="_blank"{{ end }}>{{ .Get "titre" | safeHTML }}</a>
+{{- with .Get "note" }}<span class="note">{{ . | safeHTML }}</span>{{ end }}
+{{- range $s := $sups -}}
+  {{- with $.Get (index $s 0) -}}
+    {{- $p := split . "|" -}}
+    {{- $url := trim (index $p 0) " " -}}
+    {{- $texte := index $s 3 -}}{{- $icone := index $s 2 -}}
+    {{- if ge (len $p) 2 }}{{ with trim (index $p 1) " " }}{{ $texte = . }}{{ end }}{{ end -}}
+    {{- if ge (len $p) 3 }}{{ with trim (index $p 2) " " }}{{ $icone = . }}{{ end }}{{ end -}}
+    <a class="ch-sup {{ index $s 1 }}" href="{{ $url | safeURL }}"{{ if hasPrefix $url "http" }} target="_blank"{{ end }}><i class="fas {{ $icone }}"></i>{{ $texte | safeHTML }}</a>
+  {{- end -}}
+{{- end -}}
+</li>
+{{- /**/ -}}

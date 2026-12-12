@@ -3,8 +3,6 @@ title: "Titrage"
 date: 2021-03-06T14:23:56+01:00
 weight : 4
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -55,28 +53,25 @@ une technique adaptée, comme la colorimétrie, la pH-métrie ou encore la condu
 
 <br>
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-titrage.pdf">Pollution au dioxyde de soufre</a></li>
-<li><a href="/act-titrage2.pdf">Détermination d'un degré alcoolique</a><span class="note">partie 2</span><a class="ch-sup s-corr" href="/act-titrage2-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Schéma montage</p><ul class="ch-items">
-<li><a href="/montagetitrage.pdf">Titrage</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Manipulation</p><ul class="ch-items">
-<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/techniques-d-analyse/utilisation-de-la-burette-graduee">Utilisation de la burette graduée</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-titrage.pdf">Titrage direct</a><a class="ch-sup s-corr" href="/compterendu.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-ds"><p class="ch-lab"><i class="fas fa-file-signature"></i>DS</p><ul class="ch-items">
-<li><a href="/DS-titrage1-corr.pdf">Eau de Javel</a></li>
-<li><a href="/DS-titrage2-corr.pdf">Produit phytosanitaire</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-titrage.pdf" titre="Pollution au dioxyde de soufre" >}}
+{{< doc lien="/act-titrage2.pdf" titre="Détermination d'un degré alcoolique" note="partie 2" corrige="/act-titrage2-corr.pdf" >}}
+{{< /categorie >}}
+{{< categorie "Schéma montage" >}}
+{{< doc lien="/montagetitrage.pdf" titre="Titrage" >}}
+{{< /categorie >}}
+{{< categorie "Manipulation" >}}
+{{< doc lien="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/techniques-d-analyse/utilisation-de-la-burette-graduee" titre="Utilisation de la burette graduée" >}}
+{{< /categorie >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-titrage.pdf" titre="Titrage direct" corrige="/compterendu.pdf" >}}
+{{< /categorie >}}
+{{< categorie "DS" >}}
+{{< doc lien="/DS-titrage1-corr.pdf" titre="Eau de Javel" >}}
+{{< doc lien="/DS-titrage2-corr.pdf" titre="Produit phytosanitaire" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 <br>
 

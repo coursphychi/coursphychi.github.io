@@ -3,8 +3,6 @@ title: "Titrages"
 date: 2021-03-06T14:23:56+01:00
 weight : 3
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -36,30 +34,27 @@ td, th {
 </div>
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-titrageph.pdf">Titrage pH-métrique</a></li>
-<li><a href="/tp-titrageconduct.pdf">Titrage conductimétrique</a><a class="ch-sup s-code" href="../programmes/#tp-titrage-conductimétrique"><i class="fas fa-computer"></i>Python (Monte-Carlo)</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/act-titragets1.pdf">Titrage conductimétrique et agneaux</a><a class="ch-sup s-code" href="../programmes/#exercice-titrage-agneaux"><i class="fas fa-computer"></i>Python</a><a class="ch-sup s-corr" href="/correcagneau.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-titragets2.pdf">Eau de Javel et acide</a><span class="note">partie B</span></li>
-<li><a href="/act-titragets3.pdf">Acide polylactique</a><span class="note">jusqu'à B.1.</span><a class="ch-sup s-corr" href="/correcpla.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-chaufferettes.pdf">Chaufferette</a><a class="ch-sup s-corr" href="/correcchaufferettes.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-ds"><p class="ch-lab"><i class="fas fa-file-signature"></i>DS</p><ul class="ch-items">
-<li><a href="/biberon.pdf">Qualité d'un biberon</a><a class="ch-sup s-corr" href="https://presentationssite.github.io/tspe/corrige-biberon/"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Simulation</p><ul class="ch-items">
-<li><a href="https://www.hatier-clic.fr/miniliens/mie/2020/9782401061798/Simulateur_titrage_accueil/index.html">Différents titrages simulés</a></li>
-</ul></div>
-<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Révisions 1<sup>re</sup></p><ul class="ch-items">
-<li><a href="../../1spe/titrage">Titrage par oxydoréduction avec suivi colorimétrique</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-titrageph.pdf" titre="Titrage pH-métrique" >}}
+{{< doc lien="/tp-titrageconduct.pdf" titre="Titrage conductimétrique" python="../programmes/#tp-titrage-conductimétrique | Python (Monte-Carlo)" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/act-titragets1.pdf" titre="Titrage conductimétrique et agneaux" python="../programmes/#exercice-titrage-agneaux" corrige="/correcagneau.pdf" >}}
+{{< doc lien="/act-titragets2.pdf" titre="Eau de Javel et acide" note="partie B" >}}
+{{< doc lien="/act-titragets3.pdf" titre="Acide polylactique" note="jusqu'à B.1." corrige="/correcpla.pdf" >}}
+{{< doc lien="/act-chaufferettes.pdf" titre="Chaufferette" corrige="/correcchaufferettes.pdf" >}}
+{{< /categorie >}}
+{{< categorie "DS" >}}
+{{< doc lien="/biberon.pdf" titre="Qualité d'un biberon" corrige="https://presentationssite.github.io/tspe/corrige-biberon/" >}}
+{{< /categorie >}}
+{{< categorie "Simulation" >}}
+{{< doc lien="https://www.hatier-clic.fr/miniliens/mie/2020/9782401061798/Simulateur_titrage_accueil/index.html" titre="Différents titrages simulés" >}}
+{{< /categorie >}}
+{{< categorie "Révisions 1<sup>re</sup>" >}}
+{{< doc lien="../../1spe/titrage" titre="Titrage par oxydoréduction avec suivi colorimétrique" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 
 ## Quiz

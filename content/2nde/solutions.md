@@ -3,8 +3,6 @@ title: "Solutions"
 date: 2021-03-06T14:23:56+01:00
 weight : 2
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -37,24 +35,21 @@ td, th {
 <div class="ch">
 <a class="ch-carte" href="/cm-sol.pdf"><img src="/cm-sol.png" alt="Carte mentale du chapitre"></a>
 </div>
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Protocoles</p><ul class="ch-items">
-<li><a href="/protdiss.pdf">Dissolution</a></li>
-<li><a href="/protdilu.pdf">Dilution</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Tutos</p><ul class="ch-items">
-<li><a href="https://presentationssite.github.io/2nde/verrerie/#/">Utilisation de la verrerie</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tpverrerie.pdf">Précision de la verrerie</a></li>
-<li><a href="/tpsucre.pdf">Masse de sucre dans une boisson</a></li>
-<li><a href="/tpdissdil.pdf">Dissolution et dilution</a></li>
-<li><a href="/tpechelle.pdf">Échelle de teinte</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Protocoles" >}}
+{{< doc lien="/protdiss.pdf" titre="Dissolution" >}}
+{{< doc lien="/protdilu.pdf" titre="Dilution" >}}
+{{< /categorie >}}
+{{< categorie "Tutos" >}}
+{{< doc lien="https://presentationssite.github.io/2nde/verrerie/#/" titre="Utilisation de la verrerie" >}}
+{{< /categorie >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tpverrerie.pdf" titre="Précision de la verrerie" >}}
+{{< doc lien="/tpsucre.pdf" titre="Masse de sucre dans une boisson" >}}
+{{< doc lien="/tpdissdil.pdf" titre="Dissolution et dilution" >}}
+{{< doc lien="/tpechelle.pdf" titre="Échelle de teinte" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 <br>
 

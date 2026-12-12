@@ -3,8 +3,6 @@ title: "Thermodynamique"
 date: 2021-03-06T14:23:56+01:00
 weight : 16
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -42,25 +40,22 @@ La loi phénoménologique de Newton, la loi de Stefan-Boltzmann, et l'expression
 {{%/notice%}}
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-thermo.pdf">Évolution de la température</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/act-spaceblanket.pdf">Couverture de survie</a></li>
-<li><a href="/act-montparnasse.pdf">Tour montparnasse</a><span class="note">partie 3</span></li>
-<li><a href="/act-frigo.pdf">Réfrigérateur</a><a class="ch-sup s-video" href="https://youtube.com/shorts/dhGvnjZ62sE" target="_blank"><i class="fas fa-video"></i>vidéo</a><a class="ch-sup s-corr" href="/corrfrigo.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-bouclierthermique.pdf">Bouclier thermique</a><a class="ch-sup s-corr" href="/corrboucl.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-vigneron.pdf">La physique au service du vigneron</a><span class="note">partie 2</span></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Appliquettes</p><ul class="ch-items">
-<li><a href="https://www.edumedia.com/fr/media/180-pv-nrt?auth=e0b167beac3a2b253616240dbe788806/27824" target="_blank">Loi des GP</a></li>
-<li><a href="https://www.geogebra.org/m/jxzzvcem" target="_blank">$T(t)$ (solutions de l'équa diff)</a></li>
-<li><a href="https://www.edumedia.com/fr/media/956-bilan-radiatif?auth=5e463b0532ab907a16eab59ec83c5a8a/27824" target="_blank">Bilan radiatif</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-thermo.pdf" titre="Évolution de la température" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/act-spaceblanket.pdf" titre="Couverture de survie" >}}
+{{< doc lien="/act-montparnasse.pdf" titre="Tour montparnasse" note="partie 3" >}}
+{{< doc lien="/act-frigo.pdf" titre="Réfrigérateur" video="https://youtube.com/shorts/dhGvnjZ62sE" corrige="/corrfrigo.pdf" >}}
+{{< doc lien="/act-bouclierthermique.pdf" titre="Bouclier thermique" corrige="/corrboucl.pdf" >}}
+{{< doc lien="/act-vigneron.pdf" titre="La physique au service du vigneron" note="partie 2" >}}
+{{< /categorie >}}
+{{< categorie "Appliquettes" >}}
+{{< doc lien="https://www.edumedia.com/fr/media/180-pv-nrt?auth=e0b167beac3a2b253616240dbe788806/27824" titre="Loi des GP" >}}
+{{< doc lien="https://www.geogebra.org/m/jxzzvcem" titre="$T(t)$ (solutions de l'équa diff)" >}}
+{{< doc lien="https://www.edumedia.com/fr/media/956-bilan-radiatif?auth=5e463b0532ab907a16eab59ec83c5a8a/27824" titre="Bilan radiatif" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 

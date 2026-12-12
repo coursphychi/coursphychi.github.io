@@ -4,8 +4,6 @@ date: 2021-03-06T14:23:56+01:00
 weight : 16
 hidden: false
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -42,29 +40,26 @@ td, th {
 </div>
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-poslent.pdf">Construction de l'image</a></li>
-<li><a href="/act-lentillesmart.pdf">Lentille et smartphone</a><a class="ch-sup s-corr" href="/act-lentilles-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-focometrie.pdf">Focométrie</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Animation</p><ul class="ch-items">
-<li><a href="https://phet.colorado.edu/sims/html/geometric-optics-basics/latest/geometric-optics-basics_fr.html">Lentille convergente</a></li>
-</ul></div>
-<div class="ch-cat k-ds"><p class="ch-lab"><i class="fas fa-file-signature"></i>DS</p><ul class="ch-items">
-<li><a href="/DS-photo.pdf">Corrigé DS photographie</a></li>
-</ul></div>
-</div>
-<!-- ancienne ligne du tableau :
-<tr>
-<td style="border-top:none;"><a href="/actreflexe.pdf"><b>Appareil réflexe</b></a></td>
-</tr>
+{{< documents >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-poslent.pdf" titre="Construction de l'image" >}}
+{{< doc lien="/act-lentillesmart.pdf" titre="Lentille et smartphone" corrige="/act-lentilles-corr.pdf" >}}
+{{< /categorie >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-focometrie.pdf" titre="Focométrie" >}}
+{{< /categorie >}}
+{{< categorie "Animation" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/geometric-optics-basics/latest/geometric-optics-basics_fr.html" titre="Lentille convergente" >}}
+{{< /categorie >}}
+{{< categorie "DS" >}}
+{{< doc lien="/DS-photo.pdf" titre="Corrigé DS photographie" >}}
+{{< /categorie >}}
+<!-- masqué (retirer les marques de commentaire pour l'afficher) :
+{{< categorie "Documents" >}}
+{{< doc lien="/actreflexe.pdf" titre="Appareil réflexe" >}}
+{{< /categorie >}}
 -->
-</div>
+{{< /documents >}}
 
 
 <br>

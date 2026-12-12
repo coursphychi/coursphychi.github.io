@@ -3,8 +3,6 @@ title: "Variation de vitesse"
 date: 2021-03-06T14:23:56+01:00
 weight : 12
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -38,22 +36,19 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-variationvitesse.pdf">Montagnes Russes</a><span class="note">partie 2</span></li>
-<li><a href="/act-frottements.pdf">Frottements fluides</a><a class="ch-sup s-corr" href="/correc_ballon.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="../tpvariationvitesse">TP Chute libre (web)</a><a class="ch-sup s-code" href="https://colab.research.google.com/drive/172Vl_tK2DEgQWuITrq27ndR0ypWbETsR?usp=sharing"><i class="fas fa-computer"></i>Python</a></li>
-</ul></div>
-</div>
-<!-- ancienne ligne du tableau :
-<tr>
-<td style="border-top:none;border-bottom:none;"><a href="/act-variationvitesse2.pdf"><b>Ballon-sonde</b> (partie&nbsp;2)</a></td>
-</tr>
+{{< documents >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-variationvitesse.pdf" titre="Montagnes Russes" note="partie 2" >}}
+{{< doc lien="/act-frottements.pdf" titre="Frottements fluides" corrige="/correc_ballon.pdf" >}}
+{{< /categorie >}}
+{{< categorie "TP" >}}
+{{< doc lien="../tpvariationvitesse" titre="TP Chute libre (web)" python="https://colab.research.google.com/drive/172Vl_tK2DEgQWuITrq27ndR0ypWbETsR?usp=sharing" >}}
+{{< /categorie >}}
+<!-- masqué (retirer les marques de commentaire pour l'afficher) :
+{{< categorie "Documents" >}}
+{{< doc lien="/act-variationvitesse2.pdf" titre="Ballon-sonde" note="partie 2" >}}
+{{< /categorie >}}
 -->
-</div>
+{{< /documents >}}
 
 

@@ -1,0 +1,50 @@
+{{- /*
+  Une catégorie (ligne colorée) du tableau des documents, à placer dans {{< documents >}}.
+
+  {{< categorie "Exercices" >}} ... {{< /categorie >}}
+
+  La couleur et l'icône sont déduites du nom :
+    rappel   (orangé) : Rappels, Révisions, Reprise, Fiche, Cours, Pictogrammes
+    act      (violet) : Activité(s)
+    tp       (bleu)   : TP, Manipulation, Protocole, Schéma (de montage), Tutos
+    exo      (vert)   : Exercice(s), Exos, Problème, Énigmes
+    ds       (rose)   : DS, DM, Test
+    sim      (turquoise) : Animation, Appliquette, Simulation, GeoGebra, Interactivité, Site…
+    jeu      (turquoise, pièce de puzzle) : Jeu(x)
+    video    (orange) : Vidéo(s)
+    plus     (indigo) : tout le reste (Article, En savoir plus, Pour creuser, Infographie…)
+  Pour forcer un type :            {{< categorie "Pour s'entraîner" "exo" >}}
+  Pour forcer aussi l'icône :      {{< categorie "Pour s'entraîner" "exo" "fa-dumbbell" >}}
+  Le nom peut contenir du HTML :   {{< categorie "Rappels 1<sup>re</sup>" >}}
+*/ -}}
+{{- $nom := .Get 0 -}}
+{{- $type := .Get 1 | default "" -}}
+{{- if not $type -}}
+  {{- $n := lower (plainify $nom) -}}
+  {{- $type = "plus" -}}
+  {{- $trouve := false -}}
+  {{- $regles := slice
+      (slice "sim" `interactiv`)
+      (slice "rappel" `rappel|r[ée]vision|reprise|fiche|pictogramme|^cours`)
+      (slice "act" `activit`)
+      (slice "ds" `(^|[^a-zé])(ds|dm|tests?)($|[^a-zé])`)
+      (slice "exo" `exo|exercice|probl[èe]me|[ée]nigme`)
+      (slice "tp" `(^|[^a-zé])tps?($|[^a-zé])|manip|protocole|sch[ée]ma|tuto`)
+      (slice "video" `vid[ée]o`)
+      (slice "jeu" `(^|[^a-zé])jeux?($|[^a-zé])`)
+      (slice "sim" `anim|appliquette|simulation|geogebra|webapp|interactive|(^|[^a-zé])sites?($|[^a-zé])`)
+  -}}
+  {{- range $regles -}}
+    {{- if and (not $trouve) (findRE (index . 1) $n) -}}
+      {{- $type = index . 0 -}}{{- $trouve = true -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $classes := dict "rappel" "k-rappel" "act" "k-act" "tp" "k-tp" "exo" "k-exo" "ds" "k-ds" "sim" "k-sim" "jeu" "k-sim" "video" "k-video" "plus" "k-plus" -}}
+{{- $icones := dict "rappel" "fa-rotate-left" "act" "fa-lightbulb" "tp" "fa-flask" "exo" "fa-pencil" "ds" "fa-file-signature" "sim" "fa-sliders" "jeu" "fa-puzzle-piece" "video" "fa-circle-play" "plus" "fa-book-open" -}}
+{{- $classe := index $classes $type | default "k-plus" -}}
+{{- $icone := .Get 2 | default (index $icones $type) | default "fa-book-open" -}}
+<div class="ch-cat {{ $classe }}"><p class="ch-lab"><i class="fas {{ $icone }}"></i>{{ $nom | safeHTML }}</p><ul class="ch-items">
+{{ .Inner }}
+</ul></div>
+{{- /**/ -}}

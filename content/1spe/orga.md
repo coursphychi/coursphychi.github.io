@@ -3,8 +3,6 @@ title: "Entités organiques"
 date: 2021-03-06T14:23:56+01:00
 weight : 7
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -38,29 +36,26 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Cours</p><ul class="ch-items">
-<li><a href="/act-nomenclature.pdf">Apprendre à nommer les molécules organiques</a></li>
-</ul></div>
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-orga.pdf">Vert malachite</a></li>
-<li><a href="/act-orga2.pdf">Baume du Tigre</a><a class="ch-sup s-corr" href="/act-orga2-corr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-titrage2.pdf">Détermination d'un degré alcoolique</a><span class="note">partie 1</span></li>
-<li><a href="/act-beer2.pdf">Tabagisme passif</a><span class="note">qu. 1 et 2</span></li>
-</ul></div>
-<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Reprise</p><ul class="ch-items">
-<li><a href="https://presentationssite.github.io/1spe/feutricolore">Retour sur l'expérience du feu tricolore</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Simulation</p><ul class="ch-items">
-<li><a href="https://ir.cheminfo.org">Molécules et spectres IR</a></li>
-</ul></div>
-<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>Article</p><ul class="ch-items">
-<li><a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-analytique/spectroscopies/introduction-a-la-spectroscopie-infrarouge-ir">Introduction à la spectroscopie infrarouge</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Cours" >}}
+{{< doc lien="/act-nomenclature.pdf" titre="Apprendre à nommer les molécules organiques" >}}
+{{< /categorie >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-orga.pdf" titre="Vert malachite" >}}
+{{< doc lien="/act-orga2.pdf" titre="Baume du Tigre" corrige="/act-orga2-corr.pdf" >}}
+{{< doc lien="/act-titrage2.pdf" titre="Détermination d'un degré alcoolique" note="partie 1" >}}
+{{< doc lien="/act-beer2.pdf" titre="Tabagisme passif" note="qu. 1 et 2" >}}
+{{< /categorie >}}
+{{< categorie "Reprise" >}}
+{{< doc lien="https://presentationssite.github.io/1spe/feutricolore" titre="Retour sur l'expérience du feu tricolore" >}}
+{{< /categorie >}}
+{{< categorie "Simulation" >}}
+{{< doc lien="https://ir.cheminfo.org" titre="Molécules et spectres IR" >}}
+{{< /categorie >}}
+{{< categorie "Article" >}}
+{{< doc lien="https://culturesciences.chimie.ens.fr/thematiques/chimie-analytique/spectroscopies/introduction-a-la-spectroscopie-infrarouge-ir" titre="Introduction à la spectroscopie infrarouge" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 
 

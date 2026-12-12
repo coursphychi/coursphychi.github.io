@@ -3,8 +3,6 @@ title: "Méthodes physiques"
 date: 2021-03-06T14:23:56+01:00
 weight : 2
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -39,23 +37,20 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-etalconduct.pdf">Dosage par étalonnage conductimétrique</a></li>
-</ul></div>
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-tsir.pdf">Acide lactique et spectre infrarouge</a><a class="ch-sup s-corr" href="/correc-lactique.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-montgol.pdf">Montgolfière et loi des gaz parfaits</a><a class="ch-sup s-corr" href="/correcmontgol.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Révisions 1<sup>re</sup></p><ul class="ch-items">
-<li><a href="../../1spe/spectro">Spectrophotométrie</a></li>
-<li><a href="../../1spe/orga">Spectres infrarouges</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Appliquette</p><ul class="ch-items">
-<li><a href="https://phet.colorado.edu/sims/html/gases-intro/latest/gases-intro_all.html?locale=fr">Loi des gaz parfaits</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-etalconduct.pdf" titre="Dosage par étalonnage conductimétrique" >}}
+{{< /categorie >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-tsir.pdf" titre="Acide lactique et spectre infrarouge" corrige="/correc-lactique.pdf" >}}
+{{< doc lien="/act-montgol.pdf" titre="Montgolfière et loi des gaz parfaits" corrige="/correcmontgol.pdf" >}}
+{{< /categorie >}}
+{{< categorie "Révisions 1<sup>re</sup>" >}}
+{{< doc lien="../../1spe/spectro" titre="Spectrophotométrie" >}}
+{{< doc lien="../../1spe/orga" titre="Spectres infrarouges" >}}
+{{< /categorie >}}
+{{< categorie "Appliquette" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/gases-intro/latest/gases-intro_all.html?locale=fr" titre="Loi des gaz parfaits" >}}
+{{< /categorie >}}
+{{< /documents >}}
 

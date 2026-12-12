@@ -3,8 +3,6 @@ title: "Photons"
 date: 2021-03-06T14:23:56+01:00
 weight : 18
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -37,19 +35,16 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-photon1.pdf">Feu d'artifice</a><span class="note">partie 3</span></li>
-<li><a href="/act-photon2.pdf">Superamas Laniakea</a><a class="ch-sup s-video" href="https://www.youtube.com/watch?v=rENyyRwxpHo"><i class="fas fa-video"></i>vidéo</a></li>
-<li><a href="/act-photon3.pdf">Protection solaire</a><span class="note">partie 1 et 2</span></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Geogebra</p><ul class="ch-items">
-<li><a href="https://www.geogebra.org/m/kMx37ken">Appliquette niveaux d'énergie</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-photon1.pdf" titre="Feu d'artifice" note="partie 3" >}}
+{{< doc lien="/act-photon2.pdf" titre="Superamas Laniakea" video="https://www.youtube.com/watch?v=rENyyRwxpHo" >}}
+{{< doc lien="/act-photon3.pdf" titre="Protection solaire" note="partie 1 et 2" >}}
+{{< /categorie >}}
+{{< categorie "Geogebra" >}}
+{{< doc lien="https://www.geogebra.org/m/kMx37ken" titre="Appliquette niveaux d'énergie" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 
 

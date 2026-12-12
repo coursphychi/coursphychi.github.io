@@ -3,8 +3,6 @@ title: "Énergie électrique"
 date: 2021-03-06T14:23:56+01:00
 weight : 13
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -37,22 +35,19 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-elec1.pdf">Électroménager</a></li>
-<li><a href="/act-elec2.pdf">Une éolienne à la maison</a></li>
-<li><a href="/act-elec3.pdf">Voiture électrique</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Problème</p><ul class="ch-items">
-<li><a href="/pb-elec.pdf">Randonnée</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-effetjoule.pdf">Effet Joule</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Simulation</p><ul class="ch-items">
-<li><a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_fr.html">Conversion d'énergie</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-elec1.pdf" titre="Électroménager" >}}
+{{< doc lien="/act-elec2.pdf" titre="Une éolienne à la maison" >}}
+{{< doc lien="/act-elec3.pdf" titre="Voiture électrique" >}}
+{{< /categorie >}}
+{{< categorie "Problème" >}}
+{{< doc lien="/pb-elec.pdf" titre="Randonnée" >}}
+{{< /categorie >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-effetjoule.pdf" titre="Effet Joule" >}}
+{{< /categorie >}}
+{{< categorie "Simulation" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_fr.html" titre="Conversion d'énergie" >}}
+{{< /categorie >}}
+{{< /documents >}}

@@ -3,8 +3,6 @@ title: "Combustions"
 date: 2021-03-06T14:23:56+01:00
 weight : 10
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -50,15 +48,12 @@ L’énergie de la liaison H-H est de $\pu{435 kJ.mol^-1}$. Dissocier 1 mole de 
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-combu.pdf">Hindenburg</a></li>
-<li><a href="/act-combu2.pdf">Sargasse</a></li>
-<li><a href="/act-combu3.pdf">Biomasse</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-combu.pdf" titre="Hindenburg" >}}
+{{< doc lien="/act-combu2.pdf" titre="Sargasse" >}}
+{{< doc lien="/act-combu3.pdf" titre="Biomasse" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 

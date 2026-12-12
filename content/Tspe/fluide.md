@@ -3,8 +3,6 @@ title: "Écoulement d'un fluide"
 date: 2021-03-06T14:23:56+01:00
 weight : 15
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -40,24 +38,21 @@ td, th {
 La relation de Bernoulli sera toujours fournie.
 {{%/notice%}}
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-ssmarin.pdf">Les ballasts du Terrible</a><a class="ch-sup s-corr" href="/corrssmarin.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/act-cargo.pdf">Cargo dirigeable</a></li>
-<li><a href="/act-orages.pdf">Traitement des eaux</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Énigmes</p><ul class="ch-items">
-<li><a href="https://presentationssite.github.io/tspe/enigmes-archi/" target="_blank">4 petites énigmes sur la poussée d'Archimède</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Appliquette</p><ul class="ch-items">
-<li><a href="https://presentationssite.github.io/ecoulement.html" target="_blank">Simulation d'un écoulement dans une conduite</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-ssmarin.pdf" titre="Les ballasts du Terrible" corrige="/corrssmarin.pdf" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/act-cargo.pdf" titre="Cargo dirigeable" >}}
+{{< doc lien="/act-orages.pdf" titre="Traitement des eaux" >}}
+{{< /categorie >}}
+{{< categorie "Énigmes" >}}
+{{< doc lien="https://presentationssite.github.io/tspe/enigmes-archi/" titre="4 petites énigmes sur la poussée d'Archimède" >}}
+{{< /categorie >}}
+{{< categorie "Appliquette" >}}
+{{< doc lien="https://presentationssite.github.io/ecoulement.html" titre="Simulation d'un écoulement dans une conduite" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 <br>
 

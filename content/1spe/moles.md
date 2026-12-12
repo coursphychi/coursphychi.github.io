@@ -3,8 +3,6 @@ title: "Quantité de matière"
 date: 2021-03-06T14:23:56+01:00
 weight : 1
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -217,28 +215,25 @@ On fera l'hypothèse que le $\ce{NaCl (s)}$ se dissout totalement dans l'eau sel
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Protocoles</p><ul class="ch-items">
-<li><a href="/protdiss.pdf">Dissolution</a></li>
-<li><a href="/protdilu.pdf">Dilution</a></li>
-</ul></div>
-<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Rappels</p><ul class="ch-items">
-<li><a href="../../tspe/cours/dilution">Théorie dilution</a><a class="ch-sup s-video" href="https://presentationssite.github.io/1spe/dilution"><i class="fas fa-video"></i>diaporama</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>Manipulations</p><ul class="ch-items">
-<li><a href="https://presentationssite.github.io/2nde/verrerie/#/" target="_blank">Tutos sur l'utilisation de la pipette + propipette et de la fiole jaugée</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-feutricolore.pdf">Feu tricolore</a></li>
-<li><a href="/tp-dissoldilu.pdf">Dissolution d'un solide ionique</a></li>
-</ul></div>
-<div class="ch-cat k-rappel"><p class="ch-lab"><i class="fas fa-rotate-left"></i>Pictogrammes</p><ul class="ch-items">
-<li><a href="/pictogrammes.pdf">Pictogrammes internationaux de danger</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Protocoles" >}}
+{{< doc lien="/protdiss.pdf" titre="Dissolution" >}}
+{{< doc lien="/protdilu.pdf" titre="Dilution" >}}
+{{< /categorie >}}
+{{< categorie "Rappels" >}}
+{{< doc lien="../../tspe/cours/dilution" titre="Théorie dilution" diaporama="https://presentationssite.github.io/1spe/dilution | diaporama | fa-video" >}}
+{{< /categorie >}}
+{{< categorie "Manipulations" >}}
+{{< doc lien="https://presentationssite.github.io/2nde/verrerie/#/" titre="Tutos sur l'utilisation de la pipette + propipette et de la fiole jaugée" >}}
+{{< /categorie >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-feutricolore.pdf" titre="Feu tricolore" >}}
+{{< doc lien="/tp-dissoldilu.pdf" titre="Dissolution d'un solide ionique" >}}
+{{< /categorie >}}
+{{< categorie "Pictogrammes" >}}
+{{< doc lien="/pictogrammes.pdf" titre="Pictogrammes internationaux de danger" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 <br>
 

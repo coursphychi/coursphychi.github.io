@@ -3,8 +3,6 @@ title: "Ondes mécaniques"
 date: 2021-03-06T14:23:56+01:00
 weight : 15
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -37,23 +35,20 @@ td, th {
 </div>
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activités</p><ul class="ch-items">
-<li><a href="/act-seisme.pdf">Épicentre</a><a class="ch-sup s-code" href="https://colab.research.google.com/drive/1QMvy0TidkEtfsqtPRWooiKsM-bTkTfiU?usp=sharing"><i class="fas fa-computer"></i>Python</a></li>
-<li><a href="/act-vagues.pdf">Piscine à vagues</a><a class="ch-sup s-corr" href="/correc-vagues.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/ds-ondes-voixdecanard.pdf">Voix de canard</a><a class="ch-sup s-corr" href="/corr-ds-ondes.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-ondes-oeil.pdf">Échographie de l'œil</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Simulations</p><ul class="ch-items">
-<li><a href="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_all.html?locale=fr" target="_blank">Onde sur une corde</a></li>
-<li><a href="https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_all.html?locale=fr" target="_blank">Onde sonore</a></li>
-<li><a href="https://www.geogebra.org/m/jku6r5da" target="_blank">Illustration 2<sup>e</sup> partie TP avec des vagues</a></li>
-</ul></div>
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-retardcelerite.pdf">Mesure d'une célérité par deux méthodes et incertitudes</a><a class="ch-sup s-video" href="https://presentationssite.github.io/tsti/calculette/#/"><i class="fas fa-video"></i>tutos calculette</a></li>
-</ul></div>
-</div>
-</div>
+{{< documents >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/act-seisme.pdf" titre="Épicentre" python="https://colab.research.google.com/drive/1QMvy0TidkEtfsqtPRWooiKsM-bTkTfiU?usp=sharing" >}}
+{{< doc lien="/act-vagues.pdf" titre="Piscine à vagues" corrige="/correc-vagues.pdf" >}}
+{{< doc lien="/ds-ondes-voixdecanard.pdf" titre="Voix de canard" corrige="/corr-ds-ondes.pdf" >}}
+{{< doc lien="/act-ondes-oeil.pdf" titre="Échographie de l'œil" >}}
+{{< /categorie >}}
+{{< categorie "Simulations" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_all.html?locale=fr" titre="Onde sur une corde" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_all.html?locale=fr" titre="Onde sonore" >}}
+{{< doc lien="https://www.geogebra.org/m/jku6r5da" titre="Illustration 2<sup>e</sup> partie TP avec des vagues" >}}
+{{< /categorie >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-retardcelerite.pdf" titre="Mesure d'une célérité par deux méthodes et incertitudes" video="https://presentationssite.github.io/tsti/calculette/#/ | tutos calculette" >}}
+{{< /categorie >}}
+{{< /documents >}}
 

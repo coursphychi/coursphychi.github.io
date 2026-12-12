@@ -3,8 +3,6 @@ title: "Intensité sonore"
 date: 2021-03-06T14:23:56+01:00
 weight : 18
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -37,31 +35,27 @@ td, th {
 </div>
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-attenuation.pdf">Atténuation sonore</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Appliquette</p><ul class="ch-items">
-<li><a href="https://www.geogebra.org/m/v22fbv4v" target="_blank">Atténuation géométrique</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Problème</p><ul class="ch-items">
-<li><a href="/pbcordesalpes.pdf">Cors des Alpes</a><a class="ch-sup s-corr" href="/pbcordesalpescorr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/act-murdeau.pdf">Déluge d'eau</a><a class="ch-sup s-video" href="https://youtu.be/PTyPna3GQmk"><i class="fas fa-video"></i>vidéo</a></li>
-<li><a href="/act-aeroport.pdf">Aéroport</a></li>
-<li><a href="/act-bavardages.pdf">Bavardages</a></li>
-</ul></div>
-</div>
-<!-- ancienne ligne du tableau :
-<tr>
-  <th rowspan="1 ">DS</th>
-  <td><a href="/ds-son.pdf"><b>Fête de la musique</b></a></td>
-  </tr>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-attenuation.pdf" titre="Atténuation sonore" >}}
+{{< /categorie >}}
+{{< categorie "Appliquette" >}}
+{{< doc lien="https://www.geogebra.org/m/v22fbv4v" titre="Atténuation géométrique" >}}
+{{< /categorie >}}
+{{< categorie "Problème" >}}
+{{< doc lien="/pbcordesalpes.pdf" titre="Cors des Alpes" corrige="/pbcordesalpescorr.pdf" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/act-murdeau.pdf" titre="Déluge d'eau" video="https://youtu.be/PTyPna3GQmk" >}}
+{{< doc lien="/act-aeroport.pdf" titre="Aéroport" >}}
+{{< doc lien="/act-bavardages.pdf" titre="Bavardages" >}}
+{{< /categorie >}}
+<!-- masqué (retirer les marques de commentaire pour l'afficher) :
+{{< categorie "DS" >}}
+{{< doc lien="/ds-son.pdf" titre="Fête de la musique" >}}
+{{< /categorie >}}
 -->
-</div>
+{{< /documents >}}
 
 
 

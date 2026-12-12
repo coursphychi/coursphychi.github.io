@@ -3,8 +3,6 @@ title: "Diffraction et Interférences"
 date: 2021-03-06T14:23:56+01:00
 weight : 19
 draft: false
-page_css: "css/chapitre.css"
-page_js: "js/titre.js"
 ---
 
 <style>
@@ -38,39 +36,35 @@ td, th {
 
 
 
-<div class="ch">
-<h2 class="ch-titre">Documents</h2>
-<div class="ch-docs">
-<div class="ch-cat k-tp"><p class="ch-lab"><i class="fas fa-flask"></i>TP</p><ul class="ch-items">
-<li><a href="/tp-cheveu.pdf">Épaisseur d'un cheveu</a></li>
-<li><a href="/tp-irisations.pdf">Irisations</a><a class="ch-sup s-video" href="/interferences_lumiere_blanche.jpg"><i class="fas fa-photo-film"></i>photo</a><a class="ch-sup s-corr" href="/young_lumiere_blanche.png"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-</ul></div>
-<div class="ch-cat k-act"><p class="ch-lab"><i class="fas fa-lightbulb"></i>Activité</p><ul class="ch-items">
-<li><a href="/act-conditinterf.pdf" target="_blank">Conditions d'interférences</a><a class="ch-sup s-video" href="https://presentationssite.github.io/interf.html" target="_blank"><i class="fas fa-video"></i>vidéo</a></li>
-<li><a href="/act-rab.pdf" target="_blank">Écouteurs à réduction active de bruit</a><a class="ch-sup s-corr" href="/rabcorr.pdf"><i class="fas fa-pen-nib"></i>corrigé</a><a class="ch-sup s-code" href="../programmes/#somme-de-deux-signaux-sinusoïdaux-déphasés"><i class="fas fa-computer"></i>Python</a></li>
-</ul></div>
-<div class="ch-cat k-sim"><p class="ch-lab"><i class="fas fa-sliders"></i>Appliquettes</p><ul class="ch-items">
-<li><a href="https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_all.html?locale=fr" target="_blank">Interférences / diffraction (Colorado)</a></li>
-<li><a href="https://www.geogebra.org/m/crmutgye" target="_blank">Interférences et différence de marche (geogebra)</a></li>
-</ul></div>
-<div class="ch-cat k-exo"><p class="ch-lab"><i class="fas fa-pencil"></i>Exercices</p><ul class="ch-items">
-<li><a href="/act-laser.pdf">Le laser comme outil de mesure</a><a class="ch-sup s-corr" href="/correclaser.pdf"><i class="fas fa-pen-nib"></i>corrigé</a></li>
-<li><a href="/act-ondesgrav.pdf">Interféromètre gravitationnel</a></li>
-<li><a href="/act-konig.pdf">Trombone de Koenig</a></li>
-<li><a href="/DS-scarabe.pdf">Couleur des scarabées</a></li>
-<li><a href="/act-volcan.pdf">Interférométrie et volcan</a></li>
-</ul></div>
-<div class="ch-cat k-plus"><p class="ch-lab"><i class="fas fa-book-open"></i>Pour creuser</p><ul class="ch-items">
-<li><a href="https://planet-terre.ens-lyon.fr/ressource/interferometrie-radar.xml" target="_blank">Article sur l'interférométrie radar</a></li>
-</ul></div>
-</div>
-<!-- ancienne ligne du tableau :
-<tr>
-  <th rowspan="1 ">DS</th>
-  <td><a href="/ds-interf.pdf"><b>Smartphones</b></a></td>
-  </tr>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tp-cheveu.pdf" titre="Épaisseur d'un cheveu" >}}
+{{< doc lien="/tp-irisations.pdf" titre="Irisations" photo="/interferences_lumiere_blanche.jpg" corrige="/young_lumiere_blanche.png" >}}
+{{< /categorie >}}
+{{< categorie "Activité" >}}
+{{< doc lien="/act-conditinterf.pdf" titre="Conditions d'interférences" video="https://presentationssite.github.io/interf.html" >}}
+{{< doc lien="/act-rab.pdf" titre="Écouteurs à réduction active de bruit" corrige="/rabcorr.pdf" python="../programmes/#somme-de-deux-signaux-sinusoïdaux-déphasés" >}}
+{{< /categorie >}}
+{{< categorie "Appliquettes" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_all.html?locale=fr" titre="Interférences / diffraction (Colorado)" >}}
+{{< doc lien="https://www.geogebra.org/m/crmutgye" titre="Interférences et différence de marche (geogebra)" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/act-laser.pdf" titre="Le laser comme outil de mesure" corrige="/correclaser.pdf" >}}
+{{< doc lien="/act-ondesgrav.pdf" titre="Interféromètre gravitationnel" >}}
+{{< doc lien="/act-konig.pdf" titre="Trombone de Koenig" >}}
+{{< doc lien="/DS-scarabe.pdf" titre="Couleur des scarabées" >}}
+{{< doc lien="/act-volcan.pdf" titre="Interférométrie et volcan" >}}
+{{< /categorie >}}
+{{< categorie "Pour creuser" >}}
+{{< doc lien="https://planet-terre.ens-lyon.fr/ressource/interferometrie-radar.xml" titre="Article sur l'interférométrie radar" >}}
+{{< /categorie >}}
+<!-- masqué (retirer les marques de commentaire pour l'afficher) :
+{{< categorie "DS" >}}
+{{< doc lien="/ds-interf.pdf" titre="Smartphones" >}}
+{{< /categorie >}}
 -->
-</div>
+{{< /documents >}}
 
 
 
