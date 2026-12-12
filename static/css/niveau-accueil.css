@@ -251,7 +251,7 @@
  * classe .highlight aux liens sans image et force alors  display: inline !important  sur le lien
  * et sur ses <span>/<b>. Les composants ci-dessus retrouvent ici leur mise en page.
  * ------------------------------------------------------------------------------------------ */
-:root:has(.niv) #body .niv a.highlight,
+:root:has(.niv) #body .niv a.highlight { background-image: none !important; }
 :root:has(.niv) #body .niv a.highlight span,
 :root:has(.niv) #body .niv a.highlight b { background-image: none !important; padding-bottom: 0; }
 :root:has(.niv) #body .niv-res a.highlight { display: inline-flex !important; }
@@ -318,4 +318,29 @@
 @media (max-width: 600px) {
   :root:has(.niv-home) .niv-levels { grid-template-columns: 1fr; }
   :root:has(.niv-home) #body .niv a.niv-labo { flex-direction: column; align-items: flex-start; padding: 20px 18px; }
+}
+
+/* ======================================================================================
+ * Accueil sur téléphone : dès que le bandeau latéral est masqué (même seuil que le thème,
+ * 47.938em), on retrouve l'ancienne présentation (.niv-old) à la place de la nouvelle (.niv-full).
+ * ====================================================================================== */
+:root:has(.niv-home) .niv-old { display: none; }
+@media only all and (max-width: 47.938em) {
+  :root:has(.niv-home) .niv-full { display: none; }
+  :root:has(.niv-home) .niv-old { display: block; max-width: 80%; margin: 0 auto; padding: 2rem 0; text-align: center; }
+  :root:has(.niv-home) #body .niv-old h1 {
+    margin: 0 0 3rem; padding: 0 0 .1em; text-align: center; font-size: 2rem; line-height: 1.6; letter-spacing: normal;
+    color: #ffffff; border-bottom: 4px solid #f0f2f4; text-shadow: none;
+  }
+  :root:has(.niv-home) #body .niv-old img { display: block; width: 100% !important; height: auto !important; margin: 0 auto 3rem; border-radius: 0; }
+  :root:has(.niv-home) .niv-old table { width: 100%; margin: 0 0 2rem; border-collapse: collapse; border: 1px solid #e6e6e6; }
+  :root:has(.niv-home) .niv-old td { padding: 8px; line-height: 1.6; text-align: center; border: 1px solid #e6e6e6; background: transparent; }
+  :root:has(.niv-home) #body .niv-old td a { font-size: 1.5em; font-weight: lighter; color: #ffffff; }
+  :root:has(.niv-home) .niv-old-icons { display: flex; justify-content: center; gap: 1.6em; margin: 0 0 .6em; }
+  :root:has(.niv-home) #body .niv-old-icons a { display: inline-block !important; padding: 5px; font-size: 1.8rem; line-height: 1; color: #aaaaaa; }
+  :root:has(.niv-home) .niv-old-icons i { display: inline-block; transition: transform .16s ease; }
+  :root:has(.niv-home) .niv-old-icons a:hover i { transform: scale(1.25); }
+  :root:has(.niv-home) .niv-old-contact { margin: 0; font-size: 1.2rem; color: #929292; }
+  :root:has(.niv-home) #body .niv-old-contact a { color: #ffffff; }
+  :root:has(.niv-home) #body #sidebar-toggle { color: #ffffff; font-size: 1.5em; }
 }

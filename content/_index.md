@@ -10,10 +10,12 @@ page_css = "css/niveau-accueil.css"
 <!--
   Page d'accueil du site. Style : static/css/niveau-accueil.css (chargé uniquement ici via page_css), palette .niv-home.
   Les cartes « Cours » reprennent la couleur et l'image de la page d'accueil de chaque classe.
+  Sur téléphone (bandeau latéral masqué, < 47.938em), .niv-full est remplacé par .niv-old : l'ancienne présentation.
   Pas de ligne vide à l'intérieur des blocs HTML.
 -->
 
 <div class="niv niv-home">
+<div class="niv-full">
 <header class="niv-hero">
 <div class="niv-hero-img"><img src="/lentgrav.jpg?featherlight=false" alt="Galaxie vue par la tranche"></div>
 <div class="niv-hero-body">
@@ -41,14 +43,27 @@ page_css = "css/niveau-accueil.css"
 <li><a href="/colles/"><i class="fas fa-chalkboard-user ico" style="--t:#8fb8ff"></i><span><b>Colles</b><span class="d">Classes préparatoires : fiches et sujets</span></span></a></li>
 <li><a href="https://sciencesilencieuse.github.io"><i class="fas fa-infinity ico"></i><span><b>More<i class="fas fa-arrow-up-right-from-square ext"></i></b><span class="d">Logique, informatique, maths, physique</span></span></a></li>
 </ul>
-<p class="niv-contact">Pour toute question : <a id="email-link" href="mailto:"></a></p>
+<p class="niv-contact">Pour toute question : <a class="email-link" href="mailto:"></a></p>
+</div>
+<div class="niv-old">
+<h1>Cours de physique-chimie</h1>
+<img src="/lentgrav.jpg?featherlight=false" alt="Galaxie vue par la tranche">
+<table>
+<tr><td><a href="/2nde/">2NDE</a></td><td><a href="/1spe/">1SPÉ</a></td><td><a href="/tspe/">TSPÉ</a></td></tr>
+<tr><td><a href="/tsti2d/">TSTI2D</a></td><td><a href="/1es/">1ES</a></td><td><a href="/tes/">TES</a></td></tr>
+<tr><td><a href="/colles/">Colles</a></td><td><a href="/outils.html">LABO</a></td><td><a href="https://sciencesilencieuse.github.io">MORE</a></td></tr>
+</table>
+<p class="niv-old-icons"><a href="/minuteur.html" aria-label="Minuteur"><i class="fas fa-stopwatch" aria-hidden="true"></i></a><a href="/2nde/entrainement/" aria-label="Entraînement"><i class="fas fa-gears" aria-hidden="true"></i></a></p>
+<p class="niv-old-contact">Pour toute question : <a class="email-link" href="mailto:"></a></p>
+</div>
 </div>
 
 <script>
   (function () {
     var email = "cordier.sc.phy" + "@" + "gmail" + "." + "com";
-    var link = document.getElementById("email-link");
-    link.href = "mailto:" + email;
-    link.textContent = email;
+    document.querySelectorAll(".email-link").forEach(function (link) {
+      link.href = "mailto:" + email;
+      link.textContent = email;
+    });
   })();
 </script>
