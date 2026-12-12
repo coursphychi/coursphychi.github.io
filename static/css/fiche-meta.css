@@ -9,8 +9,8 @@
    Couleur d'un bloc : .fm-c-*  (--c, --c-ink, --c2 teinte voisine, --f1/--f2 version foncée)
    ================================================================== */
 
-.fm-page { container-type: inline-size; max-width: 100%; overflow-wrap: break-word; color: #1E293B;
-  --ink: #1E293B; --muted: #64748B; --line: #E2E8F0; --navy: #12305A; --yel: #FDE68A;
+.fm-page { container-type: inline-size; max-width: 100%; overflow-wrap: break-word; color: #14233F;
+  --ink: #14233F; --muted: #4B6290; --line: #DCE4F2; --navy: #12305A; --yel: #FDE68A;
   --ac: #2A6BC4; --ac-d: #1E4E9C; --ac-bg: #EEF5FE; --ac2: #38BDF8;
   --c: var(--ac); --c-ink: var(--ac-d); --c2: var(--ac2); }
 .fm-page *, .fm-page *::before, .fm-page *::after { box-sizing: border-box; }
@@ -32,7 +32,7 @@
 .fm-c-navy   { --c: #3A5A94; --c-ink: #12305A; --c2: #818CF8; --f1: #0F2A5C; --f2: #1F4E8F; }
 .fm-c-teal   { --c: #0E8C8C; --c-ink: #0A6262; --c2: #2DD4BF; --f1: #0A6262; --f2: #0E8C8C; }
 .fm-c-rose   { --c: #C2417A; --c-ink: #962A5B; --c2: #F472B6; --f1: #962A5B; --f2: #C2417A; }
-.fm-c-slate  { --c: #3B5A8F; --c-ink: #132A52; --c2: #6D8BC0; --f1: #132A52; --f2: #2C4C85; }  /* neutre : bleu nuit */
+.fm-c-slate  { --c: #2D55A0; --c-ink: #132A52; --c2: #4F7FD6; --f1: #132A52; --f2: #2C4C85; }  /* neutre : bleu nuit */
 .fm-c-red    { --c: #E11D48; --c-ink: #BE123C; --c2: #FB923C; --f1: #9F1239; --f2: #E11D48; }
 
 /* surfaces pâles : halo de la couleur du bloc en haut à gauche, reflet de la teinte voisine en bas à droite */
@@ -43,7 +43,7 @@
 }
 
 /* intérieur des cadres : gris très clair (restent en couleur : bandeau, « L'essentiel », vue d'ensemble, en-têtes, pastilles de formules, contours) */
-.fm-page { --gris: #FFFFFF; --liseré: #E4E4E7; --ombre: rgba(0, 0, 0, .07); --ombre-h: rgba(0, 0, 0, .13); }
+.fm-page { --gris: #FFFFFF; --liseré: #DCE4F2; --ombre: rgba(19, 42, 82, .08); --ombre-h: rgba(19, 42, 82, .15); }
 .fm-gfx, .fm-card, .fm-steps > li, .fm-panel, .fm-num, .fm-q, .fm-a, .fm-x, .fm-r, .fm-call-blue, .fm-twin, details.fm-d {
   --surf: var(--gris); --surf-soft: var(--gris);
 }
@@ -317,7 +317,7 @@ details.fm-d-in > summary { padding: .3em .75em; }
 
 
 /* repère « hors programme » */
-.fm-hp { display: inline-block; margin-right: .35em; padding: 0 .45em; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #64748B; font-size: .72em; font-weight: 800; letter-spacing: .06em; vertical-align: .1em; }
+.fm-hp { display: inline-block; margin-right: .35em; padding: 0 .45em; border-radius: 6px; border: 1px solid #C9D6EE; background: #F3F6FC; color: #3B5A8F; font-size: .72em; font-weight: 800; letter-spacing: .06em; vertical-align: .1em; }
 
 /* ---------------------------------------------------------------- étroit */
 @container (max-width: 700px) {
