@@ -95,11 +95,10 @@ table.nt-mes td, table.nt-mes th { text-align: center; }
 #lab-echelle .nt-risk-head { font-weight: 700; color: var(--k); font-size: 1.08em; margin-bottom: 0.4em !important; }
 #lab-echelle .nt-effet { color: var(--k); }
 #lab-echelle .nt-effet b { color: var(--k); }
-/* pastille de durée : toute la pastille prend la couleur du risque ; la part de la journée de 8 h est en teinte foncée */
-.nt-jauge { position: relative; height: 1.5em; margin: 0.3em 0 0.5em; border-radius: 0.75em; background: var(--k); overflow: hidden; transition: background-color .25s; }
-.nt-jauge > div { height: 100%; background: color-mix(in srgb, var(--k) 62%, #000000); border-radius: 0.75em; transition: width .3s; }
-.nt-jauge > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8em; font-weight: 600; color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
-@media (prefers-reduced-motion: reduce) { .nt-jauge, .nt-jauge > div, #lab-echelle .nt-info { transition: none; } }
+.nt-jauge { position: relative; height: 1.5em; margin: 0.3em 0 0.5em; border-radius: 0.75em; background: #E2E8F0; overflow: hidden; }
+.nt-jauge > div { height: 100%; background: var(--k); opacity: 0.85; border-radius: 0.75em; transition: width .3s; }
+.nt-jauge > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8em; font-weight: 600; color: #0F172A; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+@media (prefers-reduced-motion: reduce) { .nt-jauge > div, #lab-echelle .nt-info { transition: none; } }
 /* exemple escamotable */
 details.nt-d.nt-exd { --c: var(--emerald); --bg: var(--emerald-bg); --c-ink: #065F46; }
 details.nt-d.nt-exd pre { overflow-x: auto; margin: 0.6em 0 !important; padding: 0.6em 0.9em; border-radius: 8px; background: #0F172A; color: #E2E8F0; font-size: 0.86em; line-height: 1.5; }
