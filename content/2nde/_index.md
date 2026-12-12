@@ -25,10 +25,10 @@ page_css = "css/niveau-accueil.css"
 </div>
 </header>
 <ul class="niv-jump">
-<li><a href="#matiere"><i class="fas fa-flask"></i> Descriptions de la matière</a></li>
-<li><a href="#transformations"><i class="fas fa-atom"></i> Transformations de la matière</a></li>
-<li><a href="#mecanique"><i class="fas fa-rocket"></i> Mécanique</a></li>
-<li><a href="#ondes"><i class="fas fa-wave-square"></i> Ondes et signaux</a></li>
+<li><a href="#matiere"><i class="fas fa-flask"></i><span class="lb">Descriptions de la matière</span></a></li>
+<li><a href="#transformations"><i class="fas fa-atom"></i><span class="lb">Transformations de la matière</span></a></li>
+<li><a href="#mecanique"><i class="fas fa-rocket"></i><span class="lb">Mécanique</span></a></li>
+<li><a href="#ondes"><i class="fas fa-wave-square"></i><span class="lb">Ondes et signaux</span></a></li>
 </ul>
 <section class="niv-theme" id="matiere">
 <div class="niv-theme-head"><i class="fas fa-flask"></i><div><small>Partie 1</small><h2>Descriptions de la matière</h2></div></div>

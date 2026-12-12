@@ -344,3 +344,30 @@
   :root:has(.niv-home) #body .niv-old-contact a { color: #ffffff; }
   :root:has(.niv-home) #body #sidebar-toggle { color: #ffffff; font-size: 1.5em; }
 }
+
+/* ======================================================================================
+ * Centrage vertical optique des cadres et pastilles (pages 2nde, 1SPÉ, TSPÉ).
+ * La boîte d'une ligne de texte réserve de la place pour les jambages (p, g…) : capitales et
+ * chiffres paraissent donc trop bas. Là où le navigateur le permet, on centre sur la hauteur
+ * réelle des lettres (des capitales à la ligne de base) avec  text-box: trim-both cap alphabetic,
+ * et l'on compense par la marge intérieure. Sinon, léger décalage de repli.
+ * ====================================================================================== */
+:root:has(.niv) #body .niv-tools a { align-items: center; }            /* cartes de hauteurs inégales */
+:root:has(.niv) #body .niv-jump a.highlight span.lb { display: block !important; }
+
+@supports (text-box: trim-both cap alphabetic) {
+  :root:has(.niv) .niv-tag { padding: 7px 12px; text-box: trim-both cap alphabetic; }
+  :root:has(.niv) .niv-chaps .n,
+  :root:has(.niv) .niv-tools .ico { text-box: trim-both cap alphabetic; }
+  :root:has(.niv) .niv-chaps .t,
+  :root:has(.niv) .niv-jump .lb,
+  :root:has(.niv) .niv-tools a > span:not(.ico) { text-box: trim-both cap alphabetic; }
+  :root:has(.niv) #body .niv-chaps a { padding-top: 16px; padding-bottom: 16px; }
+  :root:has(.niv) #body .niv-jump a { padding-top: 16px; padding-bottom: 16px; }
+  :root:has(.niv) #body .niv-res a { padding-top: .6em; padding-bottom: .6em; }
+  :root:has(.niv) #body .niv-res a { text-box: trim-both cap alphabetic; }
+}
+@supports not (text-box: trim-both cap alphabetic) {
+  :root:has(.niv) .niv-tag { padding: 2px 12px 4px; }
+  :root:has(.niv) .niv-chaps .n { padding-bottom: 1px; }
+}
