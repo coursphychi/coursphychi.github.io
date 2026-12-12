@@ -233,11 +233,14 @@ p.fm-res .fm-k { padding: .3em 1em; font-size: 1.06em; border-radius: 12px; }
 
 /* ---------------------------------------------------------------- ordres de grandeur */
 .fm-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: .9em 0 1.2em; }
-.fm-num { min-width: 0; padding: .6em .7em .65em; text-align: center; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #0F2A5C, #1F4E8F); border: 1.5px solid #1F4E8F; box-shadow: 0 4px 12px rgba(15, 42, 92, .22); transition: transform .2s, box-shadow .2s; }
-.fm-num:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 42, 92, .35); }
+/* tuiles claires dans la couleur de la fiche : valeur en couleur, légende en gris */
+.fm-num { min-width: 0; padding: .55em .7em .6em; text-align: center; border-radius: 14px; color: var(--ink);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ac) 9%, #fff), #fff 75%); border: 1.5px solid color-mix(in srgb, var(--ac) 20%, #fff);
+  box-shadow: 0 2px 8px var(--ombre); transition: transform .2s, box-shadow .2s; }
+.fm-num:hover { transform: translateY(-2px); box-shadow: 0 6px 16px var(--ombre-h); }
 .fm-num p { margin: 0 !important; }
-.fm-nv { font-weight: 800; color: #fff; font-size: 1.1em; line-height: 1.4; }
-.fm-nl { margin-top: .15em !important; font-size: .84em; color: rgba(255, 255, 255, .82); line-height: 1.4; }
+.fm-nv { font-weight: 800; color: var(--ac-d); font-size: 1.1em; line-height: 1.4; }
+.fm-nl { margin-top: .15em !important; font-size: .84em; color: var(--muted); line-height: 1.4; }
 
 /* ---------------------------------------------------------------- sujets de colle */
 .fm-pdf { margin: .5em 0 !important; }
@@ -249,6 +252,7 @@ p.fm-res .fm-k { padding: .3em 1em; font-size: 1.06em; border-radius: 12px; }
 .fm-pdf a > span { flex: 1; min-width: 0; font-size: .92em; color: var(--muted); }
 .fm-pdf a > span b { color: var(--ac-d); font-size: 1.06em; }
 .fm-pdf-dl { flex: none; color: var(--ac); }
+.fm-xdots { display: none; }
 .fm-xgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 1em 0; }
 @container (min-width: 700px) { .fm-xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .fm-x { --c: var(--ac); --c2: var(--ac2); display: flex; flex-direction: column; min-width: 0; border-radius: 14px; overflow: hidden; background: var(--surf); border: 1.5px solid color-mix(in srgb, var(--ac) 16.8%, #fff);
@@ -308,7 +312,6 @@ details.fm-d-in > summary { padding: .3em .75em; }
   background-image: linear-gradient(135deg, color-mix(in srgb, var(--ac) 14.4%, #fff), color-mix(in srgb, var(--ac2) 14.4%, #fff)) !important; }
 #body .fm-page .fm-back a:hover { transform: translateY(-2px); box-shadow: 0 8px 18px color-mix(in srgb, var(--ac) 24%, transparent); }
 
-.fm-xdots { display: none; }
 
 /* repère « hors programme » */
 .fm-hp { display: inline-block; margin-right: .35em; padding: 0 .45em; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #64748B; font-size: .72em; font-weight: 800; letter-spacing: .06em; vertical-align: .1em; }
@@ -338,117 +341,27 @@ details.fm-d-in > summary { padding: .3em .75em; }
 }
 
 /* ==================================================================
-   Style pilote : .fm-v2 (fiche électrocinétique)
-   À plat (filets, ni ombre ni dégradé), titres à empattements.
-   Code couleur par THÈME du chapitre (.fm-c-*) : légende en tête, carte mentale, cartes, « quel outil ? »,
-   figures, renvois depuis les sujets. Structure (sections, navigation) : couleur de la fiche (--ac).
-   Rouge et vert réservés aux pièges et astuces (.fm-sem). Formules sans fond sauf « à retenir » (.fm-key).
+   Fiches « à thèmes » (.fm-themed, ex. électrocinétique)
+   Chaque THÈME du chapitre a une couleur (.fm-c-*), la même partout : légende du bandeau, « L'essentiel »,
+   vue d'ensemble, cartes, « quel outil ? », courbes, outils des sujets. Tout ce qui n'est pas un thème
+   (titres de sections, démarche, encadrés, réflexes, ordres de grandeur) est en ardoise neutre.
+   Rouge et vert restent réservés aux pièges et astuces.
    ================================================================== */
-.fm-v2 { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --ink: #1C1917; --muted: #6B6560; --liseré: #E7E5E4; --pale: #FAFAF9;
-  color: var(--ink); font-size: 17px; }
-.fm-v2 p, .fm-v2 li { line-height: 1.65; }
-.fm-v2 * { --surf: #fff; --surf-soft: #fff; box-shadow: none !important; }
-.fm-v2 .fm-sem.fm-c-red { --c: #C0392B; --c-ink: #9B2C22; --c2: #C0392B; }
-.fm-v2 .fm-sem.fm-c-green { --c: #2E7D5B; --c-ink: #1F5E43; --c2: #2E7D5B; }
-.fm-v2 :is(.fm-card, .fm-node, .fm-steps > li, .fm-panel, .fm-x, .fm-core-it, .fm-num, .fm-nav a, a.fm-tool):hover { transform: none; }
-#body .fm-page.fm-v2 :is(.fm-pdf a, .fm-back a):hover { transform: none; }
-.fm-page.fm-v2 :is(.fm-gfx, .fm-card, .fm-steps > li, .fm-panel, .fm-q, .fm-a, .fm-x, .fm-r, .fm-twin, details.fm-d, .fm-node, .fm-num) { border: 1px solid var(--liseré); border-radius: 10px; }
-.fm-v2 b, .fm-v2 strong { color: var(--c-ink); font-weight: 650; }
-.fm-page.fm-v2 [id] { scroll-margin-top: 6.5rem; }
-.highlightable:has(.fm-v2) { overflow: visible !important; }
-
-/* bandeau : clair ; les thèmes du chapitre servent de légende du code couleur (liens vers les cartes) */
-.fm-v2 .fm-hero { background: none; animation: none; color: var(--ink); padding: .4em 0 1em; margin: 0 0 1em; border-radius: 0; border-bottom: 2px solid var(--ac); }
-.fm-v2 .fm-kicker { color: var(--ac-d); font-weight: 600; letter-spacing: .03em; text-transform: none; font-size: .88em; }
-.fm-page.fm-v2 .fm-hero h1 { font-family: var(--serif); font-weight: 600 !important; font-size: 2.6em !important; color: var(--ink) !important; margin: .05em 0 .45em !important; }
-.fm-v2 .fm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.fm-page.fm-v2 a.fm-chipc { display: inline-flex; align-items: center; gap: .45em; padding: .12em .75em; border-radius: 999px; font-size: .88em; font-weight: 500; line-height: 1.6;
-  color: var(--c-ink) !important; background: color-mix(in srgb, var(--c) 10%, #fff) !important; border: 1px solid color-mix(in srgb, var(--c) 32%, #fff); }
-.fm-v2 a.fm-chipc::before { content: ""; flex: none; width: .6em; height: .6em; border-radius: 50%; background: var(--c); }
-.fm-v2 a.fm-chipc::after { display: none !important; }
-.fm-page.fm-v2 a.fm-chipc:hover { background: color-mix(in srgb, var(--c) 18%, #fff) !important; }
-
-/* navigation collée en haut ; la section en cours est surlignée */
-.fm-v2 .fm-nav { position: sticky; top: 48px; z-index: 5; gap: 6px; margin: 0 0 1.2em; padding: .45em 0; background: rgba(255, 255, 255, .95); border-bottom: 1px solid var(--liseré); }
-.fm-page.fm-v2 .fm-nav a { background-image: none !important; border: 1px solid var(--liseré); color: var(--ink) !important; font-weight: 500; font-size: .86em; padding: .2em .8em; }
-.fm-page.fm-v2 .fm-nav a:hover { border-color: var(--ac); color: var(--ac-d) !important; }
-.fm-page.fm-v2 .fm-nav a.on { background: var(--ac) !important; border-color: var(--ac); color: #fff !important; }
-.fm-page.fm-v2 .fm-nav a.on i { color: #fff; }
-
-/* l'essentiel : tableau de formules à filets */
-.fm-v2 .fm-core-t { color: var(--ac-d); font-weight: 700; letter-spacing: .1em; }
-.fm-v2 .fm-core { gap: 1px; background: var(--liseré); border: 1px solid var(--liseré); border-radius: 10px; overflow: hidden; grid-template-columns: minmax(0, 1fr); }
-@container (min-width: 560px) { .fm-v2 .fm-core { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.fm-v2 .fm-core-it { background: #fff; color: var(--ink); border-radius: 0; padding: .7em .9em .8em; }
-.fm-v2 .fm-core-it { box-shadow: inset 3px 0 0 var(--c) !important; }
-.fm-v2 .fm-core-l { color: var(--c-ink); font-weight: 600; letter-spacing: .02em; text-transform: none; font-size: .8em; }
-.fm-v2 .fm-core-f { font-size: 1.18em; }
-.fm-v2 .fm-core-n { color: var(--muted); }
-
-/* sections : bandeau pâle de la couleur de la fiche, numéro plein, icône (la même que dans la navigation) */
-.fm-page.fm-v2 h2.fm-h2, .fm-page.fm-v2 h2.fm-h2:nth-of-type(n) { --ac: inherit; --ac-d: inherit; --ac2: inherit;
-  font-family: var(--serif); font-weight: 600 !important; font-size: 1.7em !important; color: var(--ink) !important; border-image: none !important; border: 0 !important;
-  background: var(--ac-bg); padding: .4em .7em !important; border-radius: 10px; margin-top: 2.4em !important; }
-.fm-v2 .fm-n { background: var(--ac); border: 0; border-radius: 50%; color: #fff; font-family: var(--serif); font-size: .62em; width: 1.9em; height: 1.9em; }
-.fm-v2 .fm-h2i { color: var(--ac); font-size: .62em; }
-.fm-page.fm-v2 h3.fm-h3, .fm-page.fm-v2 h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4) { color: var(--ink) !important; font-weight: 600 !important; font-size: 1.15em !important; }
-.fm-page.fm-v2 h3.fm-h3::before, .fm-page.fm-v2 h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4)::before { content: ""; display: inline-block; width: .5em; height: .5em; margin: 0 .55em .12em 0; border-radius: 50%; background: var(--ac); color: transparent; }
-.fm-v2 .fm-lead { color: var(--muted); }
-
-/* formules : sans fond ; celles à retenir prennent la couleur de leur thème */
-.fm-v2 .fm-k { background: none; border: 0; padding: 0; border-radius: 0; color: inherit; }
-.fm-v2 .fm-k.fm-key { background: color-mix(in srgb, var(--c) 11%, #fff); border: 1px solid color-mix(in srgb, var(--c) 32%, #fff); padding: .12em .55em; border-radius: 6px; color: var(--c-ink); }
-.fm-v2 p.fm-res .fm-k { background: var(--pale); border: 1px solid var(--liseré); padding: .35em 1.1em; border-radius: 8px; }
-
-/* blocs colorés par thème : carte mentale, cartes, panneaux */
-.fm-page.fm-v2 :is(.fm-node, .fm-card:not(.fm-sem), .fm-panel) { border-color: color-mix(in srgb, var(--c) 28%, #fff); border-top: 4px solid var(--c); }
-.fm-v2 .fm-node { background: color-mix(in srgb, var(--c) 6%, #fff); }
-.fm-v2 .fm-node .fm-nt { color: var(--c-ink); letter-spacing: .05em; font-weight: 700; }
-.fm-v2 .fm-bar { background: var(--ac-bg); border: 0; border-radius: 8px; color: var(--ink); }
-.fm-v2 .fm-card-h { background: color-mix(in srgb, var(--c) 9%, #fff); border-bottom: 1px solid color-mix(in srgb, var(--c) 20%, #fff); color: var(--c-ink); font-weight: 650; padding: .55em .95em .5em; }
-.fm-v2 .fm-card-h i { color: var(--c); font-size: .9em; }
-.fm-v2 .fm-pt { color: var(--c-ink); font-weight: 650; }
-.fm-page.fm-v2 .fm-card:target { outline: 3px solid color-mix(in srgb, var(--c) 45%, #fff); outline-offset: 2px; }
-
-/* quel outil ? : la question porte la couleur de son thème */
-.fm-page.fm-v2 .fm-q { background: color-mix(in srgb, var(--c) 10%, #fff); border-color: color-mix(in srgb, var(--c) 30%, #fff); border-left: 5px solid var(--c); color: var(--c-ink); font-weight: 650; }
-.fm-page.fm-v2 .fm-a { border-color: color-mix(in srgb, var(--c) 22%, #fff); }
-.fm-v2 .fm-chA { color: var(--c); }
-
-/* démarche : pièges en une ligne rouge */
-.fm-v2 .fm-sn { background: none; border: 1.5px solid var(--ac); color: var(--ac-d); font-weight: 600; }
-.fm-v2 .fm-st { color: var(--ink); font-weight: 600; }
-.fm-page.fm-v2 .fm-trap { background: none; border: 0; border-left: 2px solid #C0392B; border-radius: 0; padding: .05em 0 .05em .8em; color: #8E2A20; }
-.fm-v2 .fm-trap i { display: none; }
-.fm-v2 .fm-trap b { color: #8E2A20; }
-
-/* encadrés */
-.fm-page.fm-v2 :is(.fm-call, .fm-call-blue) { background: var(--ac-bg); border: 0; border-left: 3px solid var(--ac); border-radius: 0; }
-.fm-v2 .fm-call-t { color: var(--ac-d); }
-
-/* ordres de grandeur */
-.fm-v2 .fm-num { background: #fff; color: var(--ink); }
-.fm-v2 .fm-nv { color: var(--ac-d); font-weight: 600; }
-.fm-v2 .fm-nl { color: var(--muted); }
-
-/* sujets de colle : pastilles des thèmes en tête, outils colorés par thème */
-#body .fm-page.fm-v2 .fm-pdf a { background-image: none !important; border: 1px solid var(--liseré); }
-.fm-v2 .fm-xh { background: none; border-bottom: 1px solid var(--liseré); }
-.fm-v2 .fm-xn { background: none; border: 1.5px solid var(--ac); }
-.fm-page.fm-v2 h4.fm-xt { color: var(--ink) !important; font-weight: 600 !important; }
-.fm-v2 .fm-xdots { display: flex; gap: 4px; margin-left: auto; }
-.fm-v2 .fm-dot { width: .7em; height: .7em; border-radius: 50%; background: var(--c); }
-.fm-v2 .fm-xk { --c: var(--ac); --c-ink: var(--ac-d); background: var(--pale); border: 0; border-left: 2px solid var(--ac); border-radius: 0; }
-.fm-v2 .fm-xk > i { color: var(--ac); }
-.fm-page.fm-v2 a.fm-tool { background-image: none !important; background: color-mix(in srgb, var(--c) 10%, #fff); border: 1px solid color-mix(in srgb, var(--c) 32%, #fff); color: var(--c-ink) !important; font-weight: 600; }
-.fm-page.fm-v2 a.fm-tool:hover { background: color-mix(in srgb, var(--c) 18%, #fff); }
-
-/* exemples escamotables, réflexes, retour */
-.fm-v2 details.fm-d > summary { background: var(--pale); }
-.fm-v2 details.fm-d > summary:hover { background: #F5F5F4; }
-.fm-v2 .fm-r .fm-si { background: var(--pale); color: var(--ink); font-weight: 600; }
-.fm-v2 .fm-si i { color: var(--ac); }
-.fm-v2 .fm-qd { background: #fff; }
-#body .fm-page.fm-v2 .fm-back a { background-image: none !important; border: 1px solid var(--liseré); font-weight: 600; }
-@container (max-width: 700px) { .fm-v2 .fm-nav { position: static; border-bottom: 0; } .fm-page.fm-v2 .fm-hero h1 { font-size: 2em !important; } .fm-page.fm-v2 [id] { scroll-margin-top: 4rem; } }
-@media print { .fm-v2 .fm-nav { position: static; } }
+.fm-themed { --ac: #475569; --ac-d: #334155; --ac-bg: #F1F5F9; --ac2: #94A3B8; }
+.fm-page.fm-themed h2.fm-h2:nth-of-type(n) { --ac: #475569; --ac-d: #1E293B; --ac2: #CBD5E1; }
+.fm-page.fm-themed h3.fm-h3, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4) { color: #334155 !important; }
+.fm-page.fm-themed h3.fm-h3::before, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4)::before { color: #94A3B8; }
+.fm-themed .fm-steps > li { --c: #475569; --c-ink: #334155; --c2: #94A3B8; }
+.fm-themed .fm-call { border-color: #E2E8F0; background: linear-gradient(135deg, #F8FAFC, #F1F5F9); }
+.fm-themed .fm-call-t, .fm-themed .fm-call b { color: #334155; }
+.fm-themed .fm-xk { --c: #475569; --c-ink: #334155; --c2: #94A3B8; border-color: #E2E8F0; background: linear-gradient(135deg, #F8FAFC, #EEF2F6); }
+.fm-themed .fm-xk > i { color: #64748B; }
+/* légende des thèmes dans le bandeau : pastilles de couleur, liens vers les cartes */
+.fm-themed .fm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fm-page.fm-themed a.fm-chip { padding: .05em .75em; border-radius: 999px; font-size: .9em; font-weight: 600; line-height: 1.7; color: #fff !important;
+  background: color-mix(in srgb, var(--c) 88%, #fff) !important; border: 1px solid rgba(255, 255, 255, .45); transition: transform .15s; }
+.fm-page.fm-themed a.fm-chip:hover { transform: translateY(-1px); }
+.fm-themed .fm-chip::after { display: none !important; }
+/* sujets : une pastille par thème mobilisé, à droite du titre */
+.fm-themed .fm-xdots { display: flex; gap: 4px; margin-left: auto; }
+.fm-themed .fm-dot { width: .7em; height: .7em; border-radius: 50%; background: var(--c); }
