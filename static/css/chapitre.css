@@ -10,6 +10,12 @@
  * Suppléments (étiquettes)        : .s-corr .s-code .s-video .s-cours
  */
 
+/* graisse 200 de Work Sans (le thème ne charge que 300 et 500) : indications fines à côté des liens */
+@font-face {
+  font-family: "Work Sans"; font-style: normal; font-weight: 200; font-display: swap;
+  src: url("../fonts/work-sans-200.woff2") format("woff2"), url("../fonts/work-sans-200.woff") format("woff");
+}
+
 :root:has(.ch) {
   --ch-line: #dcdfe3;     /* traits */
   --ch-ink: #33383e;      /* texte */
@@ -69,11 +75,11 @@
   font-size: .95rem; font-weight: 400; letter-spacing: .02em; color: var(--i); background: var(--p);
 }
 :root:has(.ch) .ch-lab i { font-size: .85em; }
-:root:has(.ch) .ch-items { margin: 0; padding: 0; list-style: none; }
-:root:has(.ch) .ch-items li { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .6em; margin: 0; padding: .45em .9em; line-height: 1.4; transition: background .15s; }
-:root:has(.ch) .ch-items li + li { border-top: 1px solid #eef0f2; }
-:root:has(.ch) .ch-items li:hover { background: color-mix(in srgb, var(--p) 45%, #ffffff); }
-:root:has(.ch) #body .ch-items li > a:first-child { font-weight: 500; color: var(--i); }
+:root:has(.ch) .ch-items { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+:root:has(.ch) .ch-items li { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .6em; margin: 0; padding: .45em .9em; flex: 1 1 auto; line-height: 1.4; background: color-mix(in srgb, var(--p) 45%, #ffffff); transition: background .15s; }
+:root:has(.ch) .ch-items li + li { border-top: 1px solid #ffffff; }
+:root:has(.ch) .ch-items li:hover { background: var(--p); }
+:root:has(.ch) #body .ch-items li > a:first-child { font-weight: 300; color: var(--i); }
 :root:has(.ch) #body .ch-items li > a:first-child:hover { color: color-mix(in srgb, var(--i) 70%, #000000); }
 /* pictogramme du type de document, dans la couleur de la catégorie : lien web par défaut, PDF, vidéo, programme */
 :root:has(.ch) .ch-items li > a:first-child::before {
@@ -83,7 +89,7 @@
 :root:has(.ch) .ch-items li > a:is([href*="youtu"], [href*="vimeo"], [href$=".mp4"], .v):first-child::before { content: "\f144"; }
 :root:has(.ch) .ch-items li > a:is([href$=".py"], [href*="programmes"], [href*="trinket"], [href*="basthon"], .code):first-child::before { content: "\f121"; }
 :root:has(.ch) .ch-items li > a:is([href*="phet"], [href*="edumedia"], [href*="geogebra"], .sim):first-child::before { content: "\f1de"; }
-:root:has(.ch) .ch-items .note { font-size: .88em; color: var(--ch-soft); }
+:root:has(.ch) .ch-items .note { font-size: .88em; font-weight: 200; color: var(--ch-soft); }
 
 /* suppléments : petites étiquettes rectangulaires */
 :root:has(.ch) #body .ch a.ch-sup {
