@@ -32,7 +32,7 @@
 .fm-c-navy   { --c: #3A5A94; --c-ink: #12305A; --c2: #818CF8; --f1: #0F2A5C; --f2: #1F4E8F; }
 .fm-c-teal   { --c: #0E8C8C; --c-ink: #0A6262; --c2: #2DD4BF; --f1: #0A6262; --f2: #0E8C8C; }
 .fm-c-rose   { --c: #C2417A; --c-ink: #962A5B; --c2: #F472B6; --f1: #962A5B; --f2: #C2417A; }
-.fm-c-slate  { --c: #64748B; --c-ink: #334155; --c2: #94A3B8; --f1: #334155; --f2: #64748B; }
+.fm-c-slate  { --c: #3B5A8F; --c-ink: #132A52; --c2: #6D8BC0; --f1: #132A52; --f2: #2C4C85; }  /* neutre : bleu nuit */
 .fm-c-red    { --c: #E11D48; --c-ink: #BE123C; --c2: #FB923C; --f1: #9F1239; --f2: #E11D48; }
 
 /* surfaces pâles : halo de la couleur du bloc en haut à gauche, reflet de la teinte voisine en bas à droite */
@@ -347,18 +347,18 @@ details.fm-d-in > summary { padding: .3em .75em; }
    Fiches « à thèmes » (.fm-themed, ex. électrocinétique)
    Chaque THÈME du chapitre a une couleur (.fm-c-*), la même partout : légende du bandeau, « L'essentiel »,
    vue d'ensemble, cartes, « quel outil ? », courbes, outils des sujets. Tout ce qui n'est pas un thème
-   (titres de sections, démarche, encadrés, réflexes, ordres de grandeur) est en ardoise neutre.
+   (titres de sections, démarche, encadrés, réflexes, ordres de grandeur) est en bleu nuit, la couleur du bandeau.
    Rouge et vert restent réservés aux pièges et astuces.
    ================================================================== */
-.fm-themed { --ac: #475569; --ac-d: #334155; --ac-bg: #F1F5F9; --ac2: #94A3B8; }
-.fm-page.fm-themed h2.fm-h2:nth-of-type(n) { --ac: #475569; --ac-d: #1E293B; --ac2: #CBD5E1; }
-.fm-page.fm-themed h3.fm-h3, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4) { color: #334155 !important; }
-.fm-page.fm-themed h3.fm-h3::before, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4)::before { color: #94A3B8; }
-.fm-themed .fm-steps > li { --c: #475569; --c-ink: #334155; --c2: #94A3B8; }
-.fm-themed .fm-call { border-color: #E2E8F0; background: linear-gradient(135deg, #F8FAFC, #F1F5F9); }
-.fm-themed .fm-call-t, .fm-themed .fm-call b { color: #334155; }
-.fm-themed .fm-xk { --c: #475569; --c-ink: #334155; --c2: #94A3B8; border-color: #E2E8F0; background: linear-gradient(135deg, #F8FAFC, #EEF2F6); }
-.fm-themed .fm-xk > i { color: #64748B; }
+.fm-themed { --ac: #1E3A6E; --ac-d: #132A52; --ac-bg: #EEF2F9; --ac2: #6D8BC0; }
+.fm-page.fm-themed h2.fm-h2:nth-of-type(n) { --ac: #1E3A6E; --ac-d: #132A52; --ac2: #A9BCDD; }
+.fm-page.fm-themed h3.fm-h3, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4) { color: #132A52 !important; }
+.fm-page.fm-themed h3.fm-h3::before, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4)::before { color: #6D8BC0; }
+.fm-themed .fm-steps > li { --c: #1E3A6E; --c-ink: #132A52; --c2: #6D8BC0; }
+.fm-themed .fm-call { border-color: #DCE4F2; background: linear-gradient(135deg, #F6F8FC, #EDF2FA); }
+.fm-themed .fm-call-t, .fm-themed .fm-call b { color: #132A52; }
+.fm-themed .fm-xk { --c: #1E3A6E; --c-ink: #132A52; --c2: #6D8BC0; border-color: #DCE4F2; background: linear-gradient(135deg, #F6F8FC, #EDF2FA); }
+.fm-themed .fm-xk > i { color: #1E3A6E; }
 /* légende des thèmes dans le bandeau : pastilles de couleur, liens vers les cartes */
 .fm-themed .fm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .fm-page.fm-themed a.fm-chip { padding: .05em .75em; border-radius: 999px; font-size: .9em; font-weight: 600; line-height: 1.7; color: #fff !important;
