@@ -21,7 +21,7 @@ page_css = "css/niveau-accueil.css"
 <p class="niv-sub">Quatre thèmes du programme, de la quantité de matière aux photons.</p>
 <ul class="niv-res">
 <li><a href="https://eduscol.education.fr/document/22666/download"><i class="fas fa-file-pdf"></i> Programme officiel</a></li>
-<li><a href="https://www.education.gouv.fr/sites/default/files/styles/embed_image/public/2025-09/r-partition-de-la-note-finale-gt-2027-95074.jpg?itok=YanajMZC"><i class="fas fa-scale-balanced"></i> Coefficients</a></li>
+<li><a href="https://eduscol.education.gouv.fr/sites/default/files/document/infographie-repartition-de-la-note-finale-au-baccaulaureat-gtpdf-113610.pdf"><i class="fas fa-scale-balanced"></i> Coefficients</a></li>
 <li><a href="/verbesdaction.pdf"><i class="fas fa-list-check"></i> Verbes d'action</a></li>
 </ul>
 </div>
