@@ -304,11 +304,6 @@
 :root:has(.niv-home) #body .niv-labo span.d { display: block !important; }
 :root:has(.niv-home) .niv-labo b { font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 2rem; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase; color: #ffffff; }
 :root:has(.niv-home) .niv-labo span.d { margin-top: 4px; font-size: .95rem; color: #94a3b8; }
-:root:has(.niv-home) #body .niv-labo span.outils { display: flex !important; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-:root:has(.niv-home) #body .niv-labo span.outils > span {
-  display: inline-flex !important; align-items: center; gap: .45em; padding: 3px 11px; border-radius: 99px; font-size: .8rem; line-height: 1.6;
-  color: var(--a); background: color-mix(in srgb, var(--a) 12%, #111827); border: 1px solid color-mix(in srgb, var(--a) 35%, #111827);
-}
 
 /* ---- accueil : icônes seules (minuteur, entraînement), sans cadre ni titre ---- */
 :root:has(.niv-home) .niv-icons { display: flex; justify-content: center; gap: 34px; margin: 18px 0 0; }

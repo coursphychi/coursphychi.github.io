@@ -31,7 +31,7 @@ page_css = "css/niveau-accueil.css"
 <li><a class="lv-tes" href="/tes/"><span class="img"><img src="/prestes.png?featherlight=false" alt=""></span><span class="txt"><span class="code">TES</span><span class="lib">Enseignement scientifique de terminale</span></span></a></li>
 </ul>
 <p class="niv-group-title">Outils</p>
-<a class="niv-labo" href="/outils.html"><span class="ico"><i class="fas fa-flask-vial"></i></span><span class="txt"><b>Labo</b><span class="d">Outils d'acquisition, de mesure et de traitement de données</span><span class="outils"><span style="--a:#38bdf8"><i class="fas fa-camera"></i> Pointage vidéo</span><span style="--a:#34d399"><i class="fas fa-wave-square"></i> Oscilloscope audio</span><span style="--a:#818cf8"><i class="fas fa-chart-line"></i> Régression linéaire</span><span style="--a:#fbbf24"><i class="fas fa-terminal"></i> Labo Python</span><span style="--a:#2dd4bf"><i class="fas fa-microphone"></i> Chronomètre sonore</span><span style="--a:#c084fc"><i class="fas fa-bullseye"></i> Incertitudes</span></span></span></a>
+<a class="niv-labo" href="/outils.html"><span class="ico"><i class="fas fa-flask-vial"></i></span><span class="txt"><b>Labo</b><span class="d">Outils d'acquisition, de mesure et de traitement de données</span></span></a>
 <p class="niv-icons">
 <a href="/minuteur.html" aria-label="Minuteur" title="Minuteur"><i class="fas fa-stopwatch" aria-hidden="true"></i></a>
 <a href="/2nde/entrainement/" aria-label="Entraînement" title="Entraînement"><i class="fas fa-gears" aria-hidden="true"></i></a>
@@ -39,7 +39,7 @@ page_css = "css/niveau-accueil.css"
 <p class="niv-group-title">En plus</p>
 <ul class="niv-tiles">
 <li><a href="/colles/"><i class="fas fa-chalkboard-user ico" style="--t:#8fb8ff"></i><span><b>Colles</b><span class="d">Classes préparatoires : fiches et sujets</span></span></a></li>
-<li><a href="https://sciencesilencieuse.github.io"><i class="fas fa-infinity ico"></i><span><b>More<i class="fas fa-arrow-up-right-from-square ext"></i></b><span class="d">sciencesilencieuse.github.io</span></span></a></li>
+<li><a href="https://sciencesilencieuse.github.io"><i class="fas fa-infinity ico"></i><span><b>More<i class="fas fa-arrow-up-right-from-square ext"></i></b><span class="d">Logique, informatique, maths, physique</span></span></a></li>
 </ul>
 <p class="niv-contact">Pour toute question : <a id="email-link" href="mailto:"></a></p>
 </div>
