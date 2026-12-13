@@ -122,8 +122,9 @@
 
 /* 8. sujets */
 .v3 .v3-pdf { margin: 0 0 1em !important; }
-.v3 .v3-pdf a { display: inline-flex !important; align-items: center; gap: .8em; padding: .5em 1em; border-radius: 12px; color: var(--brown-d) !important; background: #FAF5EF !important; border: 1px solid #EADBCB; }
+#body .v3 .v3-pdf a { display: inline-flex !important; line-height: 1.35; align-items: center; gap: .8em; padding: .5em 1em; border-radius: 12px; color: var(--brown-d) !important; background: #FAF5EF !important; border: 1px solid #EADBCB; }
 .v3 .v3-pdf i { font-size: 1.5em; color: var(--brown); }
+#body .v3 .v3-pdf a:hover { background: #F3E8DC !important; }
 .v3 .v3-pdf small { display: block; color: #8A6A4C; }
 .v3 .v3-s { --c: var(--brown); margin: 0 0 16px; border-radius: 14px; border: 1px solid #EADBCB; overflow: hidden; background: #fff; }
 .v3 .v3-s > header { display: flex; flex-wrap: wrap; align-items: center; gap: .6em; padding: .5em .9em; background: #F8F1EA; }
