@@ -41,7 +41,7 @@ page_css = "css/niveau-accueil.css"
 <p class="niv-group-title">Plus loin</p>
 <ul class="niv-tiles">
 <li><a href="/colles/"><b>Colles</b></a></li>
-<li><a href="https://sciencesilencieuse.github.io"><b>Plus de sciences</b></a></li>
+<li><a href="https://sciencesilencieuse.github.io"><b>Plus, plus, plus...</b></a></li>
 </ul>
 <p class="niv-contact">Pour toute question : <a class="email-link" href="mailto:"></a></p>
 </div>
