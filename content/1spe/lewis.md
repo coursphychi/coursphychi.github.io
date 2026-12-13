@@ -38,7 +38,7 @@ details[open] > summary:first-of-type {
 
 <div class="ch">
 <ul class="ch-acces">
-<li><a class="a-pres" href="https://presentationssite.github.io/1spe/lewis"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/lewis"><i class="fas fa-person-chalkboard"></i>en diapos</a></li>
 </ul>
 </div>
 

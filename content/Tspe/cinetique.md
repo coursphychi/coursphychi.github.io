@@ -9,8 +9,8 @@ draft: false
 
 <div class="ch">
 <ul class="ch-acces">
-<li><a class="a-pres" href="https://presentationssite.github.io/tspe/cinetique"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
-<li><a class="a-cours" href="../cours/cinetique"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+<li><a class="a-pres" href="https://presentationssite.github.io/tspe/cinetique"><i class="fas fa-person-chalkboard"></i>en diapos</a></li>
+<li><a class="a-cours" href="../cours/cinetique"><i class="fas fa-scroll"></i>sur une page</a></li>
 </ul>
 </div>
 

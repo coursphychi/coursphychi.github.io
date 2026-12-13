@@ -26,7 +26,7 @@ td, th {
 
 <div class="ch">
 <ul class="ch-acces">
-<li><a class="a-pres" href="https://presentationssite.github.io/1spe/lentilles"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/lentilles"><i class="fas fa-person-chalkboard"></i>en diapos</a></li>
 </ul>
 </div>
 
