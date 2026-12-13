@@ -48,19 +48,25 @@
   color: var(--ch-ink); -webkit-text-stroke: .55px currentColor;   /* même taille que les liens (alignement), un peu plus appuyé */
 }
 :root:has(.ch) .ch-acces li { flex: 1 1 0; margin: 0; }
+/* fond en dégradé continu : blanc (sous « Cours ») → bleu (en diapos) → vert (sur une page) */
+:root:has(.ch) .ch-acces { --bleu: #d3e4f6; --vert: #d2eedd; --bleu-vert: color-mix(in srgb, var(--bleu) 50%, var(--vert)); }
+:root:has(.ch) .ch-acces li:first-child { background: linear-gradient(90deg, #ffffff 0%, var(--bleu) 50%, var(--bleu-vert) 100%); }
+:root:has(.ch) .ch-acces li:first-child:last-child { background: linear-gradient(90deg, #ffffff 0%, var(--bleu) 50%, var(--bleu) 100%); }
+:root:has(.ch) .ch-acces li + li { background: linear-gradient(90deg, var(--bleu-vert) 0%, var(--vert) 50%, var(--vert) 100%); }
 :root:has(.ch) #body .ch-acces a {
   display: flex !important; align-items: center; justify-content: center; gap: .6em; height: 100%; padding: .85em 1em;
   font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase;
   -webkit-text-stroke: .3px currentColor; color: var(--ch-ink); transition: background-color .15s, color .15s;
 }
-:root:has(.ch) #body .ch-acces a:hover { background-color: color-mix(in srgb, var(--p) 70%, #ffffff); color: var(--i); }
-:root:has(.ch) #body .ch-acces i { font-size: .95em; color: var(--i); -webkit-text-stroke: 0; }
-:root:has(.ch) .ch-acces .a-pres { --p: #deebf8; --i: #2f6aa8; }    /* bleu */
-:root:has(.ch) .ch-acces .a-cours { --p: #dcf1e5; --i: #2b8a5c; }   /* vert */
+:root:has(.ch) #body .ch-acces a { color: var(--i); }
+:root:has(.ch) #body .ch-acces a:hover { background-color: color-mix(in srgb, var(--i) 9%, transparent); color: color-mix(in srgb, var(--i) 75%, #000000); }
+:root:has(.ch) #body .ch-acces i { font-size: .95em; color: inherit; -webkit-text-stroke: 0; }
+:root:has(.ch) .ch-acces .a-pres { --p: #deebf8; --i: #22558c; }    /* bleu (écriture bleu foncé) */
+:root:has(.ch) .ch-acces .a-cours { --p: #dcf1e5; --i: #1f6e48; }   /* vert (écriture vert foncé) */
 :root:has(.ch) .ch-acces .a-autre { --p: #e6f1f4; --i: #2a6f80; }   /* bleu-vert */
 
 /* ---------------------------------------------------------------- carte mentale */
-:root:has(.ch) #body .ch a.ch-carte, :root:has(.ch) #body .ch p.ch-carte { display: block !important; margin: 1.8rem 0 4rem; }   /* une ligne d’air de plus avant et après la carte mentale */
+:root:has(.ch) #body .ch a.ch-carte, :root:has(.ch) #body .ch p.ch-carte { display: block !important; margin: 3.8rem 0 4rem; }   /* une ligne d’air de plus avant et après la carte mentale (la marge du haut fusionne avec celle du bandeau) */
 :root:has(.ch) #body .ch-carte img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
 
 /* ---------------------------------------------------------------------- vidéos */
