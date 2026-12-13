@@ -824,10 +824,8 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
       var stp = nice(46), stz = nice(36), gx, gz;   /* graduations jamais plus serrées que lisibles */
       c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1;
       for (gx = stp; gx <= WX; gx += stp) { c.beginPath(); c.moveTo(Math.round(X(gx)) + 0.5, 0); c.lineTo(Math.round(X(gx)) + 0.5, yS); c.stroke(); }
-      for (gz = stz; gz <= WZ; gz += stz) {
-        c.beginPath(); c.moveTo(0, Math.round(Y(gz)) + 0.5); c.lineTo(w, Math.round(Y(gz)) + 0.5); c.stroke();
-        txt(c, gz + ' m', w - 20, Y(gz) - 4, '#64748B', '600 10px system-ui, sans-serif');
-      }
+      for (gz = stz; gz <= WZ; gz += stz) { c.beginPath(); c.moveTo(0, Math.round(Y(gz)) + 0.5); c.lineTo(w, Math.round(Y(gz)) + 0.5); c.stroke(); }
+      for (gz = stz; gz <= WZ; gz += stz) { txt(c, gz + ' m', w - 20, Y(gz) - 4, '#64748B', '600 10px system-ui, sans-serif'); }   /* étiquettes après les traits : txt() change l'épaisseur du trait */
       /* sol : herbe, terre et graduations */
       var gr = c.createLinearGradient(0, yS, 0, hh); gr.addColorStop(0, '#86D39B'); gr.addColorStop(1, '#6BBF84'); c.fillStyle = gr; c.fillRect(0, yS, w, hh - yS);
       c.fillStyle = '#4FB06B'; c.fillRect(0, yS, w, 3);
