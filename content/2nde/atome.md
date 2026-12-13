@@ -35,7 +35,7 @@ td, th {
 <a class="ch-carte" href="/cm-atome.pdf"><img src="/cm-atome.png" alt="Carte mentale du chapitre"></a>
 </div>
 {{< documents >}}
-{{< categorie "Rappels mathématiques" >}}
+{{< categorie "Rappels maths" >}}
 {{< doc lien="https://presentationssite.github.io/2nde/maths" titre="ordre de grandeur, puissances de 10, multiples et sous-multiples" >}}
 {{< /categorie >}}
 {{< categorie "TP" >}}

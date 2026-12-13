@@ -35,7 +35,7 @@ td, th {
 <a class="ch-carte" href="/cm-elec.pdf"><img src="/cm-elec.png" alt="Carte mentale du chapitre"></a>
 </div>
 {{< documents >}}
-{{< categorie "Activités" >}}
+{{< categorie "Activités" "tp">}}
 {{< doc lien="/elecact1.pdf" titre="Caractéristique d'une thermistance" python="https://presentationssite.github.io/2nde/tpelec1" corrige="/elecact1corr.pdf" >}}
 {{< doc lien="/elecact2.pdf" titre="Comment fabriquer un thermomètre à partir d'une thermistance ?" python="https://presentationssite.github.io/2nde/tpelec2" >}}
 {{< doc lien="/elecact3.pdf" titre="Circuit électrique au sein d’un bathythermographe" corrige="/bathythermographe.html" >}}
