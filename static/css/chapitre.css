@@ -43,16 +43,18 @@
 /* deux filets gris épais, intitulé neutre à gauche (même largeur que la colonne des catégories), liens sans cadre */
 :root:has(.ch) .ch-acces { display: flex; align-items: stretch; margin: 0 0 2rem; padding: 0; list-style: none; border-top: 3px solid #e3e6ea; border-bottom: 3px solid #e3e6ea; }
 :root:has(.ch) .ch-acces::before {
-  content: "Cours"; flex: 0 0 9.5em; display: flex; align-items: center; padding: 0 .9em;
+  content: "Cours"; flex: 0 0 var(--marge); display: flex; align-items: center; padding: 0 .9em;
   font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 1rem; letter-spacing: .14em; text-transform: uppercase;
   color: var(--ch-ink); -webkit-text-stroke: .55px currentColor;   /* même taille que les liens (alignement), un peu plus appuyé */
 }
 :root:has(.ch) .ch-acces li { flex: 1 1 0; margin: 0; }
 /* fond en dégradé continu : blanc (sous « Cours ») → bleu (en diapos) → vert (sur une page) */
-:root:has(.ch) .ch-acces { --bleu: #d3e4f6; --vert: #d2eedd; --bleu-vert: color-mix(in srgb, var(--bleu) 50%, var(--vert)); }
+:root:has(.ch) .ch-acces { --marge: 6.6rem; --bleu: #d3e4f6; --vert: #d2eedd; --bleu-vert: color-mix(in srgb, var(--bleu) 50%, var(--vert)); }
 :root:has(.ch) .ch-acces li:first-child { background: linear-gradient(90deg, #ffffff 0%, var(--bleu) 50%, var(--bleu-vert) 100%); }
-:root:has(.ch) .ch-acces li:first-child:last-child { background: linear-gradient(90deg, #ffffff 0%, var(--bleu) 50%, var(--bleu) 100%); }
-:root:has(.ch) .ch-acces li + li { background: linear-gradient(90deg, var(--bleu-vert) 0%, var(--vert) 50%, var(--vert) 100%); }
+:root:has(.ch) .ch-acces li:first-child:last-child { background: linear-gradient(90deg, #ffffff 0%, var(--bleu) 50%, #ffffff 100%); }
+:root:has(.ch) .ch-acces li + li { background: linear-gradient(90deg, var(--bleu-vert) 0%, var(--vert) 50%, #ffffff 100%); }
+/* zone blanche à droite, de même largeur que « Cours » : les liens restent centrés et le vert s'y fond dans le blanc */
+:root:has(.ch) .ch-acces::after { content: ""; flex: 0 1 var(--marge); min-width: 0; }   /* peut se réduire sur très petit écran */
 :root:has(.ch) #body .ch-acces a {
   display: flex !important; align-items: center; justify-content: center; gap: .6em; height: 100%; padding: .85em 1em;
   font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase;
@@ -120,10 +122,19 @@
 :root:has(.ch) .ch-sup i { font-size: .9em; }
 
 @media (max-width: 640px) {
-  :root:has(.ch) .ch-acces::before { flex-basis: auto; padding: 0 .4em 0 .5em; font-size: .85rem; letter-spacing: .1em; }
+  :root:has(.ch) .ch-acces { --marge: 4.6rem; }
+  :root:has(.ch) .ch-acces::after { flex-basis: 1.4rem; }
+  :root:has(.ch) #body .ch-acces a { white-space: nowrap; }
+  :root:has(.ch) .ch-acces::before { padding: 0 .4em 0 .5em; font-size: .85rem; letter-spacing: .1em; }
   :root:has(.ch) #body .ch-acces a { font-size: .85rem; letter-spacing: .06em; padding: .75em .4em; gap: .45em; }
   :root:has(.ch) .ch-cat { grid-template-columns: 1fr; }
   :root:has(.ch) .ch-lab { border-right: 0; border-bottom: 1px solid var(--ch-line); padding: .35em .9em; }
+}
+@media (max-width: 380px) {   /* petits téléphones : tout tient sur une ligne */
+  :root:has(.ch) .ch-acces { --marge: 3.6rem; }
+  :root:has(.ch) .ch-acces::before { font-size: .75rem; letter-spacing: .06em; padding: 0 .3em; }
+  :root:has(.ch) .ch-acces::after { flex-basis: .5rem; }
+  :root:has(.ch) #body .ch-acces a { font-size: .75rem; letter-spacing: .03em; padding: .7em .25em; gap: .35em; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root:has(.ch) .ch * { transition: none !important; }
