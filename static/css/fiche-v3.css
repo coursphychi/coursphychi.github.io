@@ -68,7 +68,7 @@
 .v3 :is(.v3-fm, .v3-keep, .v3-ind, .v3-ideas, .v3-est, .v3-quick, .v3-fn, .v3-rex, .v3-eb) :is(mjx-container, mjx-break) { white-space: nowrap !important; }
 .v3 .v3-fn { margin: 0 !important; text-align: center; font-size: .82em; color: #4B6290; line-height: 1.45; }
 .v3 .v3-ffig { max-width: 640px; margin: .3em auto 0; }
-.v3 .v3-f:not(.v3-wide) .v3-ffig { max-width: 300px; }
+.v3 .v3-f:not(.v3-wide) .v3-ffig { max-width: 330px; }
 
 /* 4. grands classiques */
 .v3 .v3-c { margin: 0 0 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c) 28%, #fff); overflow: hidden; background: #fff; }
@@ -93,7 +93,7 @@
 .v3 .v3-est i { color: #C99400; }
 .v3 .v3-fig { margin: 0 auto .3em; text-align: center; }
 .v3 .v3-fig img { display: block; max-width: 100%; height: auto; margin: 0 auto; max-height: 190px; }
-.v3 .v3-gfx { max-width: 320px; }
+.v3 .v3-gfx { max-width: 360px; }
 .v3 .v3-c .v3-gfx { max-width: 360px; }
 
 /* 5. raisonnements */
@@ -137,7 +137,7 @@
 .v3 .v3-q { margin: .3em 0 !important; padding-left: 1.5em !important; }
 .v3 .v3-q li { margin: .25em 0 !important; line-height: 1.55; }
 .v3 .v3-q li::marker { font-weight: 800; color: var(--brown); }
-.v3 .v3-sfig img { max-height: 210px; }
+.v3 .v3-sfig img { max-height: 250px; }
 .v3 .v3-quick { display: flex; gap: .55em; margin: .3em .9em .5em !important; padding: .4em .7em; border-radius: 8px; background: #FFFBEA; border: 1px solid #F3E3A0; font-size: .92em; }
 .v3 .v3-quick i { color: #C99400; }
 .v3 details.v3-sol { margin: 0 .9em .8em; border-radius: 10px; border: 1px solid #EADBCB; background: #FFFCF8; }
@@ -174,9 +174,9 @@
 .v3 .v3-ex { margin: 0 0 6px; padding: .4em .65em; border-radius: 10px; background: color-mix(in srgb, var(--c) 6%, #fff); border-left: 3px solid color-mix(in srgb, var(--c) 55%, #fff); }
 .v3 .v3-ex p { margin: 0 !important; font-size: .93em; line-height: 1.6; }
 .v3 .v3-ex p.v3-exc { font-size: .72em; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
-.v3 .v3-ex .v3-fig { margin: .2em 0; text-align: left; }
-.v3 .v3-ex .v3-fig img { margin: 0; max-height: 130px; }
-.v3 .v3-ex .v3-gfx { max-width: 260px; }
+.v3 .v3-ex .v3-fig { margin: .4em auto; text-align: center; }
+.v3 .v3-ex .v3-fig img { margin: 0 auto; max-height: 170px; }
+.v3 .v3-ex .v3-gfx { max-width: 340px; }
 .v3 .v3-mfoot { display: flex; flex-wrap: wrap; gap: .5em 1.2em; margin: 0 !important; padding: .4em .9em; border-top: 1px solid color-mix(in srgb, var(--c) 15%, #fff); background: #FCFCFE; font-size: .88em; }
 .v3 .v3-mp { color: #9A2C1F; } .v3 .v3-mp i { color: var(--red); }
 .v3 .v3-mv { display: inline-flex; gap: .45em; } .v3 .v3-mv i { margin-top: .3em; color: #C99400; }
