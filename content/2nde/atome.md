@@ -36,7 +36,7 @@ td, th {
 </div>
 
 {{< documents >}}
-{{< categorie "Rappels mathématiques" >}}
+{{< categorie "Rappels maths" >}}
 {{< doc lien="https://presentationssite.github.io/2nde/maths" titre="ordre de grandeur, puissances de 10, multiples et sous-multiples" >}}
 {{< /categorie >}}
 {{< categorie "TP" >}}
