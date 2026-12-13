@@ -31,7 +31,7 @@
 .fm-c-navy   { --c: #3A5A94; --c-ink: #12305A; --c2: #818CF8; --f1: #0F2A5C; --f2: #1F4E8F; }
 .fm-c-teal   { --c: #0E8C8C; --c-ink: #0A6262; --c2: #2DD4BF; --f1: #0A6262; --f2: #0E8C8C; }
 .fm-c-rose   { --c: #C2417A; --c-ink: #962A5B; --c2: #F472B6; --f1: #962A5B; --f2: #C2417A; }
-.fm-c-slate  { --c: #2D55A0; --c-ink: #132A52; --c2: #4F7FD6; --f1: #132A52; --f2: #2C4C85; }  /* neutre : bleu nuit */
+.fm-c-slate  { --c: #4A7CC4; --c-ink: #2B5797; --c2: #8FB0E3; --f1: #2B5797; --f2: #4A7CC4; }  /* neutre : bleu moyen */
 .fm-c-red    { --c: #E11D48; --c-ink: #BE123C; --c2: #FB923C; --f1: #9F1239; --f2: #E11D48; }
 
 /* surfaces pâles : aplat de la couleur du bloc (pas de dégradé) */
@@ -343,17 +343,21 @@ details.fm-d-in > summary { padding: .3em .75em; }
    Fiches « à thèmes » (.fm-themed, ex. électrocinétique)
    Chaque THÈME du chapitre a une couleur (.fm-c-*), la même partout : légende du bandeau, « L'essentiel »,
    vue d'ensemble, cartes, « quel outil ? », courbes, outils des sujets. Tout ce qui n'est pas un thème
-   (titres de sections, démarche, encadrés, réflexes, ordres de grandeur) est en bleu nuit, la couleur du bandeau.
+   (titres de sections, démarche, encadrés, réflexes, ordres de grandeur) est en bleu moyen ; la démarche est en orange, les sujets en brun, les réflexes en jaune.
    Rouge et vert restent réservés aux pièges et astuces.
    ================================================================== */
-.fm-themed { --ac: #1E3A6E; --ac-d: #132A52; --ac-bg: #EEF2F9; --ac2: #6D8BC0; }
+.fm-themed { --ac: #4A7CC4; --ac-d: #2B5797; --ac-bg: #EEF4FC; --ac2: #8FB0E3; }
 .fm-page.fm-themed h2.fm-h2:nth-of-type(n) { --ac: #4A7CC4; --ac-d: #2B5797; --ac2: #A9BCDD;
   border-bottom-color: transparent !important; border-image: linear-gradient(to right, var(--ac), color-mix(in srgb, var(--ac) 35%, transparent) 55%, transparent) 1 !important; }
 .fm-page.fm-themed h3.fm-h3, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4) { color: #2B5797 !important; }
 .fm-page.fm-themed h3.fm-h3::before, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4)::before { color: #7FA3D8; }
-.fm-themed .fm-steps > li { --c: #1E3A6E; --c-ink: #132A52; --c2: #6D8BC0; }
-.fm-themed .fm-call { border-color: #DCE4F2; background: #F6F8FC; }
-.fm-themed .fm-call-t, .fm-themed .fm-call b { color: #132A52; }
+/* démarche (étapes, encadré qui suit, exemple traité) : orange */
+.fm-themed .fm-steps > li { --c: #E07B24; --c-ink: #A4520F; --c2: #F6B26B; }
+.fm-themed .fm-steps + .fm-call { --ac: #E07B24; --ac-d: #A4520F; --ac2: #F6B26B; --c: #E07B24; --c-ink: #A4520F; --c2: #F6B26B; border-color: #F6D9BF; background: #FFF6EE; }
+.fm-themed .fm-steps + .fm-call :is(.fm-call-t, b) { color: #A4520F; }
+.fm-themed details.fm-d.fm-d-traite { --c: #E07B24; --c-ink: #A4520F; --c2: #F6B26B; }
+.fm-themed .fm-call { border-color: #D6E3F5; background: #F3F7FD; }
+.fm-themed .fm-call-t, .fm-themed .fm-call b { color: #2B5797; }
 /* sujets de colle : brun ; réflexes : jaune (outils des sujets : couleur de leur thème) */
 .fm-themed :is(.fm-xgrid, .fm-pdf) { --ac: #8B5A2B; --ac-d: #5C3A1B; --ac-bg: #F8F1EA; --ac2: #C4935F; }
 .fm-themed .fm-xk { --c: #8B5A2B; --c-ink: #5C3A1B; --c2: #C4935F; border-color: #EADBCB; background: #FAF5EF; }
