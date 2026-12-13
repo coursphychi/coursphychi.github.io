@@ -192,3 +192,14 @@
 .v3 .v3-big img { max-height: none !important; width: 100%; }
 .v3 .v3-q ol[type="a"] { margin: .2em 0 !important; padding-left: 1.4em !important; }
 .v3 ul.v3-q { list-style: disc; }
+
+/* provenance d'un sujet (oral) */
+.v3 .v3-src { font-size: .74em; font-weight: 800; color: #fff; background: var(--brown); padding: .15em .6em; border-radius: 999px; }
+.v3 .v3-src i { margin-right: .2em; }
+/* schémas larges dans un exemple (cycle de Carnot…) : toute la largeur disponible */
+.v3 .v3-ex .v3-gfx:has(.fm-wide) { max-width: 100%; }
+
+/* écrans étroits : les longues formules des encadrés courts peuvent passer à la ligne */
+@container (max-width: 600px) {
+  .v3 :is(.v3-quick, .v3-est, .v3-mfoot, .v3-ex p) :is(mjx-container, mjx-break) { white-space: normal !important; }
+}
