@@ -210,3 +210,6 @@
 .v3 ul.v3-solq > li.v3-qn { padding-left: 2.7em; }
 .v3 ul.v3-solq > li.v3-qn::before { content: "›"; position: absolute; left: 1.1em; color: var(--brown); font-weight: 800; }
 .v3 .v3-ql { position: absolute; left: 0; top: .2em; min-width: 2.2em; text-align: center; font-size: .74em; font-weight: 800; color: #fff; background: var(--brown); border-radius: 6px; padding: .05em .3em; line-height: 1.6; }
+
+/* diagramme (P,h) du sujet « Machine frigorifique » : plus compact */
+.v3 .v3-big img[src$="eco-s2.png"] { max-width: min(100%, 380px); }
