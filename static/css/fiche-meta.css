@@ -343,7 +343,7 @@ details.fm-d-in > summary { padding: .3em .75em; }
    Fiches « à thèmes » (.fm-themed, ex. électrocinétique)
    Chaque THÈME du chapitre a une couleur (.fm-c-*), la même partout : légende du bandeau, « L'essentiel »,
    vue d'ensemble, cartes, « quel outil ? », courbes, outils des sujets. Tout ce qui n'est pas un thème
-   (titres de sections, démarche, encadrés, réflexes, ordres de grandeur) est en bleu moyen ; la démarche est en orange, les sujets en brun, les réflexes en jaune.
+   (titres de sections, démarche, encadrés, réflexes, ordres de grandeur) est en bleu moyen ; la démarche est en orange, les sujets en brun.
    Rouge et vert restent réservés aux pièges et astuces.
    ================================================================== */
 .fm-themed { --ac: #4A7CC4; --ac-d: #2B5797; --ac-bg: #EEF4FC; --ac2: #8FB0E3; }
@@ -358,11 +358,11 @@ details.fm-d-in > summary { padding: .3em .75em; }
 .fm-themed details.fm-d.fm-d-traite { --c: #E07B24; --c-ink: #A4520F; --c2: #F6B26B; }
 .fm-themed .fm-call { border-color: #D6E3F5; background: #F3F7FD; }
 .fm-themed .fm-call-t, .fm-themed .fm-call b { color: #2B5797; }
-/* sujets de colle : brun ; réflexes : jaune (outils des sujets : couleur de leur thème) */
+/* sujets de colle : brun (outils des sujets : couleur de leur thème) ; réflexes : bleu moyen */
 .fm-themed :is(.fm-xgrid, .fm-pdf) { --ac: #8B5A2B; --ac-d: #5C3A1B; --ac-bg: #F8F1EA; --ac2: #C4935F; }
 .fm-themed .fm-xk { --c: #8B5A2B; --c-ink: #5C3A1B; --c2: #C4935F; border-color: #EADBCB; background: #FAF5EF; }
 .fm-themed .fm-xk > i { color: #8B5A2B; }
-.fm-themed .fm-reflex { --ac: #D9A900; --ac-d: #765A00; --ac-bg: #FFF8D6; --ac2: #F5C518; --c: #D9A900; --c-ink: #765A00; --c2: #F5C518; }
+.fm-themed .fm-reflex { --c: #4A7CC4; --c-ink: #2B5797; --c2: #8FB0E3; }  /* réflexes : bleu moyen */
 /* légende des thèmes dans le bandeau : pastilles de couleur, liens vers les cartes */
 .fm-themed .fm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .fm-page.fm-themed a.fm-chip { padding: .05em .75em; border-radius: 999px; font-size: .9em; font-weight: 600; line-height: 1.7; color: #fff !important;
