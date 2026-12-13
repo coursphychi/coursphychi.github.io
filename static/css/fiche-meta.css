@@ -214,12 +214,10 @@ p.fm-res .fm-k { padding: .3em 1em; font-size: 1.06em; border-radius: 12px; }
 .fm-gfx { container-type: inline-size; width: 100%; margin: .6em auto; padding: .4em; border-radius: 14px; background: var(--surf-soft); border: 1.5px solid color-mix(in srgb, var(--c) 13.2%, #fff); }
 .fm-panel .fm-gfx { background: none; border: 0; padding: 0; margin: .3em auto; }
 .fm-gbox { position: relative; width: 100%; container-type: inline-size; }
-/* schémas larges sur téléphone : largeur minimale et défilement horizontal, étiquettes à 11 px au moins */
-@container (max-width: 540px) { .fm-gbox.fm-wide { min-width: 520px; } }
-.fm-gfx:has(> .fm-gbox.fm-wide) { overflow-x: auto; overflow-y: hidden; }
-.fm-gbox.fm-wide .fm-lb { font-size: max(11px, calc(var(--s) * 1cqw)); }
 .fm-gbox > svg { display: block; width: 100%; height: 100%; margin: 0; }
-.fm-lb { position: absolute; white-space: nowrap; line-height: 1; font-size: max(12.5px, calc(var(--s) * 1cqw)); }
+.fm-lb { position: absolute; white-space: nowrap; width: max-content; line-height: 1; font-size: max(11px, calc(var(--s) * 1cqw)); }
+/* schémas larges sur petit écran : étiquettes à 10 px au moins (au lieu de 11) */
+@container (max-width: 540px) { .fm-gbox.fm-wide .fm-lb { font-size: max(10px, calc(var(--s) * 1cqw)); } }
 .fm-lbb { font-weight: 700; }
 .fm-lb mjx-container { margin: 0 !important; }
 .fm-cap { margin: .3em 0 .6em !important; text-align: center; font-size: .88em; color: var(--muted); }
