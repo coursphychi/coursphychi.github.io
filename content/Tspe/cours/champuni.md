@@ -145,7 +145,11 @@ draft = false
 
 <div class="nt-f">
 <p class="nt-tag"><i class="fa-solid fa-equals"></i>Équations horaires du mouvement</p>
-<p class="nt-f-math">$$\overrightarrow{\mathrm{OM}}(t)\begin{cases}x(t)=(v_0\cos\alpha)\,t\\y(t)=0\\z(t)=-\frac12 gt^2 + (v_0\sin\alpha)\,t + h\end{cases}$$</p>
+<p class="nt-f-math">$$\begin{array}{r@{\,}l}
+{\color{#6EE7B7}\vec{a}(t)} & {\color{#6EE7B7}\begin{cases}a_x(t)=0\\a_y(t)=0\\a_z(t)=-g\end{cases}}\\[4mm]
+{\color{#FCD34D}\vec{v}(t)} & {\color{#FCD34D}\begin{cases}v_x(t)=v_0\cos\alpha\\v_y(t)=0\\v_z(t)=-gt+v_0\sin\alpha\end{cases}}\\[4mm]
+{\color{#93C5FD}\overrightarrow{\mathrm{OM}}(t)} & {\color{#93C5FD}\begin{cases}x(t)=(v_0\cos\alpha)\,t\\y(t)=0\\z(t)=-\frac12 gt^2 + (v_0\sin\alpha)\,t + h\end{cases}}
+\end{array}$$</p>
 </div>
 
 <div class="nt-lab" id="lab-eqhor">
