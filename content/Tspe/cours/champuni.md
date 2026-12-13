@@ -122,24 +122,29 @@ draft = false
 
 <ol class="nt-steps">
 <li>
-<p><b>Inventaire des forces extérieures</b>&nbsp;: <span class="imp nt-hole">le poids</span> $\vec{P}=m\vec{g}$.</p>
+<p class="nt-step-t">Inventaire des forces extérieures</p>
+<p>Une seule force extérieure s'exerce sur le système&nbsp;: <span class="imp nt-hole">le poids</span> $\vec{P}=m\vec{g}$.</p>
 </li>
 <li>
-<p><b style="color:#059669;">Vecteur accélération.</b> Application de la deuxième loi de Newton&nbsp;:</p>
+<p class="nt-step-t" style="color:#059669;">Vecteur accélération</p>
+<p>Application de la deuxième loi de Newton&nbsp;:</p>
 <p class="nt-center">$m{\color{#059669}\vec{a}} = \sum \vec{F}_\mathrm{ext} \Rightarrow m{\color{#059669}\vec{a}}=m\vec{g} \Rightarrow {\color{#059669}\vec{a}}=\vec{g}$</p>
 <p>Le mouvement est <span class="imp nt-hole">uniformément accéléré vers le bas</span>, et les coordonnées du vecteur accélération sont&nbsp;:</p>
 <p class="nt-center">${\color{#059669}\vec{a}(t)\begin{cases}a_x(t)=0\\a_y(t)=0\\a_z(t)=-g\end{cases}}$</p>
 </li>
 <li>
-<p><b style="color:#D97706;">Vecteur vitesse.</b> Les coordonnées du vecteur vitesse sont des <span class="imp nt-hole"><a href="#memo-primitives">primitives</a></span> (voir le mémo ci-dessus) des coordonnées du vecteur accélération&nbsp;:</p>
+<p class="nt-step-t" style="color:#D97706;">Vecteur vitesse</p>
+<p>Les coordonnées du vecteur vitesse sont des <span class="imp nt-hole"><a href="#memo-primitives">primitives</a></span> (voir le mémo ci-dessus) des coordonnées du vecteur accélération&nbsp;:</p>
 <p class="nt-center">${\color{#059669}\begin{cases}\frac{\mathrm{d}v_x}{\mathrm{d}t}=0\\[1mm]\frac{\mathrm{d}v_y}{\mathrm{d}t}=0\\[1mm]\frac{\mathrm{d}v_z}{\mathrm{d}t}=-g\end{cases}} \Rightarrow {\color{#D97706}\vec{v}(t)\begin{cases}v_x(t)=c_1\\v_y(t)=c_2\\v_z(t)=-gt+c_3\end{cases}}$</p>
 <p>On obtient les constantes d'intégration grâce aux <span class="imp nt-hole">conditions initiales</span>&nbsp;: $v_x(0)=c_1=v_0\cos\alpha$, $v_y(0)=c_2=0$ et $v_z(0)=c_3=v_0\sin\alpha$. D'où&nbsp;:</p>
 <p class="nt-center">${\color{#D97706}\vec{v}(t)\begin{cases}v_x(t)=v_0\cos\alpha\\v_y(t)=0\\v_z(t)=-gt+v_0\sin\alpha\end{cases}}$</p>
 </li>
 <li>
-<p><b style="color:#2A6BC4;">Vecteur position.</b> Les coordonnées du vecteur position sont des primitives des coordonnées du vecteur vitesse&nbsp;:</p>
+<p class="nt-step-t" style="color:#2A6BC4;">Vecteur position</p>
+<p>Les coordonnées du vecteur position sont des primitives des coordonnées du vecteur vitesse&nbsp;:</p>
 <p class="nt-center">${\color{#2A6BC4}\overrightarrow{\mathrm{OM}}(t)\begin{cases}x(t)=(v_0\cos\alpha)t+c'_1\\y(t)=c'_2\\z(t)=-\frac12 gt^2+(v_0\sin\alpha)t+c'_3\end{cases}}$</p>
-<p>Avec les conditions initiales&nbsp;: $x(0)=c'_1=0$, $y(0)=c'_2=0$ et $z(0)=c'_3=h$.</p>
+<p>Avec les conditions initiales&nbsp;: $x(0)=c'_1=0$, $y(0)=c'_2=0$ et $z(0)=c'_3=h$. D'où&nbsp;:</p>
+<p class="nt-center">${\color{#2A6BC4}\overrightarrow{\mathrm{OM}}(t)\begin{cases}x(t)=(v_0\cos\alpha)\,t\\y(t)=0\\z(t)=-\frac12 gt^2+(v_0\sin\alpha)\,t+h\end{cases}}$</p>
 </li>
 </ol>
 
