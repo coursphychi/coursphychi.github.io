@@ -46,7 +46,7 @@
   content: "Cours"; flex: 0 0 var(--marge); display: flex; align-items: center; padding: 0 .9em;
   font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 1rem; letter-spacing: .14em; text-transform: uppercase;
   color: var(--ch-ink); -webkit-text-stroke: .55px currentColor;   /* même taille que les liens (alignement), un peu plus appuyé */
-  background: #f1f3f5;
+  background: #f6f6f6;
 }
 :root:has(.ch) .ch-acces li { flex: 1 1 0; margin: 0; }
 :root:has(.ch) .ch-acces { --marge: 6.6rem; }
