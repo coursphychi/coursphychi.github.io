@@ -213,3 +213,11 @@
 
 /* diagramme (P,h) du sujet « Machine frigorifique » : plus compact */
 .v3 .v3-big img[src$="eco-s2.png"] { max-width: min(100%, 380px); }
+
+/* électrostatique : schémas TikZ (SVG) un peu agrandis */
+.v3 .v3-sfig img[src$="/es-s1.svg"] { width: 270px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/es-s2.svg"] { width: 250px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/es-s3.svg"] { width: 380px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/es-s4.svg"] { width: 440px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/es-s5.svg"] { width: 290px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/es-s6.svg"] { width: 340px !important; max-height: none; }
