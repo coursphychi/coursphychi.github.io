@@ -182,3 +182,13 @@
 .v3 .v3-mv { display: inline-flex; gap: .45em; } .v3 .v3-mv i { margin-top: .3em; color: #C99400; }
 .v3 :is(.v3-ex p, .v3-idea, .v3-mfoot) :is(mjx-container, mjx-break) { white-space: nowrap !important; }
 .v3 .v3-ex p:not(.v3-exc) { line-height: 1.75 !important; }
+
+/* énoncés : formules centrées, tableaux, grandes figures, sous-questions */
+.v3 .v3-dm { text-align: center; overflow-x: auto; margin: .4em 0 !important; }
+.v3 .v3-tab { overflow-x: auto; margin: .4em 0; }
+.v3 .v3-tab table { margin: 0 auto !important; border-collapse: collapse; font-size: .88em; }
+.v3 .v3-tab :is(th, td) { padding: .2em .45em !important; text-align: center; border: 1px solid #EADBCB !important; background: #fff; }
+.v3 .v3-tab th { background: #F8F1EA !important; color: var(--brown-d); }
+.v3 .v3-big img { max-height: none !important; width: 100%; }
+.v3 .v3-q ol[type="a"] { margin: .2em 0 !important; padding-left: 1.4em !important; }
+.v3 ul.v3-q { list-style: disc; }
