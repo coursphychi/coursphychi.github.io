@@ -295,6 +295,8 @@
   color: #f8fafc; background: #111827; border: 1px solid #1f2a40; transition: border-color .2s, transform .2s;
 }
 :root:has(.niv-home) #body .niv a.niv-labo:hover { border-color: #38bdf8; transform: translateY(-3px); }
+:root:has(.niv-home) #body .niv-labo span.txt { flex: 1 1 auto; text-align: center; }
+:root:has(.niv-home) #body .niv a.niv-labo::after { content: "" !important; display: block !important; flex: none; width: 72px; height: 1px; position: static !important; background: none !important; }   /* contrepoids de l'icône : le texte est centré sur le bandeau */
 :root:has(.niv-home) #body .niv-labo span.ico {
   display: grid !important; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 18px; font-size: 2rem;
   color: #38bdf8; background: #0c2233; border: 1px solid #1d4a66;
