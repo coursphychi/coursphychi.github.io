@@ -347,9 +347,10 @@ details.fm-d-in > summary { padding: .3em .75em; }
    Rouge et vert restent réservés aux pièges et astuces.
    ================================================================== */
 .fm-themed { --ac: #1E3A6E; --ac-d: #132A52; --ac-bg: #EEF2F9; --ac2: #6D8BC0; }
-.fm-page.fm-themed h2.fm-h2:nth-of-type(n) { --ac: #1E3A6E; --ac-d: #132A52; --ac2: #A9BCDD; }
-.fm-page.fm-themed h3.fm-h3, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4) { color: #132A52 !important; }
-.fm-page.fm-themed h3.fm-h3::before, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4)::before { color: #6D8BC0; }
+.fm-page.fm-themed h2.fm-h2:nth-of-type(n) { --ac: #4A7CC4; --ac-d: #2B5797; --ac2: #A9BCDD;
+  border-bottom-color: transparent !important; border-image: linear-gradient(to right, var(--ac), color-mix(in srgb, var(--ac) 35%, transparent) 55%, transparent) 1 !important; }
+.fm-page.fm-themed h3.fm-h3, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4) { color: #2B5797 !important; }
+.fm-page.fm-themed h3.fm-h3::before, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4)::before { color: #7FA3D8; }
 .fm-themed .fm-steps > li { --c: #1E3A6E; --c-ink: #132A52; --c2: #6D8BC0; }
 .fm-themed .fm-call { border-color: #DCE4F2; background: #F6F8FC; }
 .fm-themed .fm-call-t, .fm-themed .fm-call b { color: #132A52; }
