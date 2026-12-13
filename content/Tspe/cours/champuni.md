@@ -146,6 +146,7 @@ draft = false
 <p>Avec les conditions initiales&nbsp;: $x(0)=c'_1=0$, $y(0)=c'_2=0$ et $z(0)=c'_3=h$. D'où&nbsp;:</p>
 <p class="nt-center">${\color{#2A6BC4}\overrightarrow{\mathrm{OM}}(t)\begin{cases}x(t)=(v_0\cos\alpha)\,t\\y(t)=0\\z(t)=-\frac12 gt^2+(v_0\sin\alpha)\,t+h\end{cases}}$</p>
 </li>
+<li>$\color{#059669} \vec{a}(t)$, $\color{#D97706} \vec{v}(t)$ et $\color{#2A6BC4}\overrightarrow{\mathrm{OM}}(t)$ sont les <span class="imp nt-hole">équations horaires</span> du mouvement.</li>
 </ol>
 
 <div class="nt-f">
@@ -159,7 +160,7 @@ draft = false
 
 <div class="nt-lab" id="lab-eqhor">
 <p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Animation interactive</p>
-<p class="nt-lab-title">Les équations horaires en graphes</p>
+<p class="nt-lab-title">Les équations horaires de la position en graphes</p>
 <canvas style="height:420px;" aria-label="Deux graphes superposés : l'abscisse x(t), une droite, et la hauteur z(t), une parabole, en fonction du temps, avec un curseur de date et les tangentes aux courbes"></canvas>
 <label class="nt-ctrl">Date $t$&nbsp;: <b class="out-t"></b><input type="range" data-p="t" min="0" max="1000" step="1" value="0"></label>
 <div class="nt-ctrls">
@@ -216,11 +217,12 @@ draft = false
 </div>
 
 <details class="nt-d nt-plus">
-<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Deux vidéos sur la chute libre</span></summary>
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Vidéos sur la chute libre</span></summary>
 <div class="nt-d-body">
 <ul class="nt-facts">
 <li><a href="https://www.youtube.com/watch?v=E43-CfukEgs" target="_blank" rel="noopener">Une vidéo sur l'indépendance de la chute libre vis-à-vis de la masse</a>.</li>
-<li><a href="https://www.youtube.com/watch?v=Un5roSKDusQ" target="_blank" rel="noopener">Une vidéo consacrée aux trajectoires paraboliques des chutes libres</a>.</li>
+<li><a href="https://www.youtube.com/watch?v=I9HfX9-3oRk" target="_blank" rel="noopener">Une vidéo sur la détermination géométrique de la portée maximale et de l'angle nécessaire pour l'obtenir à vitesse initiale et hauteur fixée</a>.</li>
+<li><a href="https://www.youtube.com/watch?v=Un5roSKDusQ" target="_blank" rel="noopener">Une vidéo sur la parabole de sûreté (la parabole enveloppant toutes les trajectoires obtenues à vitesse initiale donnée et angles variables)</a>.</li>
 </ul>
 </div>
 </details>
