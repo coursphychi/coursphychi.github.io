@@ -285,7 +285,7 @@
 
 /* ---- accueil : six cartes « Cours » (3 × 2), couleurs des trois autres classes ---- */
 :root:has(.niv-home) .lv-sti { --lv-bg: #3a2610; --lv-acc: #f2a65a; --lv-text: #f3dcc2; }
-:root:has(.niv-home) .lv-1es { --lv-bg: #0e1640; --lv-acc: #5cf0c4; --lv-text: #c9d1f5; }
+:root:has(.niv-home) .lv-1es { --lv-bg: #0e1640; --lv-acc: #abd7ed; --lv-text: #c9d1f5; }
 :root:has(.niv-home) .lv-tes { --lv-bg: #0f3313; --lv-acc: #c7ecb2; --lv-text: #d7efc9; }
 :root:has(.niv-home) .niv-levels { row-gap: 18px; }
 
