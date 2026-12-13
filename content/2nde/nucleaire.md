@@ -3,6 +3,8 @@ title: "Nucléaire"
 date: 2021-03-06T14:23:56+01:00
 weight : 7
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -23,25 +25,27 @@ td, th {
 
 # Transformation nucléaire
 
-<div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-{{<youtube 9PARlF1tKfg>}}
+<div class="ch">
+<h2 class="ch-titre">Vidéos</h2>
+<div class="ch-videos">
+<figure class="ch-video">
+{{< youtube id="9PARlF1tKfg" loading="lazy" title="Comment fonctionne une bombe atomique ?" >}}
+<figcaption>Comment fonctionne une bombe atomique&nbsp;? <span>Le Monde</span></figcaption>
+</figure>
+<figure class="ch-video">
+{{< youtube id="4ES8iB5s720" loading="lazy" title="Fission nucléaire : réacteur à eau sous pression" >}}
+<figcaption>Fission nucléaire&nbsp;: réacteur à eau sous pression <span>Swissnuclear</span></figcaption>
+</figure>
+<figure class="ch-video">
+{{< youtube id="Emja17eH0VU" loading="lazy" title="La fusion nucléaire" >}}
+<figcaption>La fusion nucléaire <span>CEA</span></figcaption>
+</figure>
+</div>
 </div>
 
-<br>
+## Quiz
 
-<div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-{{<youtube 4ES8iB5s720>}}
-</div>
-
-<br>
-
-<div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-{{<youtube Emja17eH0VU>}}
-</div>
-
-<br>
-
-### Équation d'une transformation physique, chimique ou nucléaire&nbsp;?
+<p class="ch-consigne">Équation d'une transformation physique, chimique ou nucléaire&nbsp;?</p>
 
 {{< quizdown >}}
 

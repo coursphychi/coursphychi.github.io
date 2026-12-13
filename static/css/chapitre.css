@@ -58,17 +58,24 @@
 :root:has(.ch) #body .ch a.ch-carte, :root:has(.ch) #body .ch p.ch-carte { display: block !important; margin: 0 0 2.2rem; }
 :root:has(.ch) #body .ch-carte img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
 
+/* ---------------------------------------------------------------------- vidéos */
+:root:has(.ch) .ch-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 0 0 2.2rem; }
+:root:has(.ch) .ch-video { margin: 0; border: 1px solid var(--ch-line); border-radius: 6px; overflow: hidden; background: #ffffff; }
+:root:has(.ch) .ch-video figcaption { padding: .5em .8em; font-size: .9rem; font-weight: 300; line-height: 1.35; text-align: left; color: var(--ch-ink); border-top: 1px solid var(--ch-line); }
+:root:has(.ch) .ch-video figcaption span { display: block; font-size: .8em; color: var(--ch-soft); }
+:root:has(.ch) .ch-consigne { margin: 0 0 1rem; text-align: left !important; font-size: 1.05rem !important; color: var(--ch-ink); }
+
 /* -------------------------------------------------------------------- documents */
-/* le titre « Documents » et les titres « ## Quiz » des pages de chapitre partagent le même style */
+/* le titre « Documents » et les titres de section (## Quiz, ## Définitions…) des pages de chapitre partagent le même style */
 :root:has(.ch) #body .ch h2.ch-titre,
-:root:has(.ch) #body-inner > h2[id^="quiz"] {
+:root:has(.ch) #body-inner > h2 {
   display: flex; align-items: center; gap: .8em; margin: 0 0 .8rem; padding: 0; border: 0;
   font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase;
   color: var(--ch-ink) !important; -webkit-text-stroke: .45px currentColor;   /* un peu plus gras que la seule graisse disponible (200) */
 }
-:root:has(.ch) #body-inner > h2[id^="quiz"] { margin-top: 2.4rem; }
+:root:has(.ch) #body-inner > h2 { margin-top: 2.4rem; }
 :root:has(.ch) #body .ch h2.ch-titre::after,
-:root:has(.ch) #body-inner > h2[id^="quiz"]::after { content: ""; flex: 1; height: 1px; background: var(--ch-line); }
+:root:has(.ch) #body-inner > h2::after { content: ""; flex: 1; height: 1px; background: var(--ch-line); }
 :root:has(.ch) .ch-docs { border: 1px solid var(--ch-line); border-radius: 6px; overflow: hidden; }
 :root:has(.ch) .ch-cat:last-child { border-bottom: 0; }
 :root:has(.ch) .ch-cat { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); border-bottom: 1px solid var(--ch-line); }
@@ -77,8 +84,8 @@
   font-size: .95rem; font-weight: 400; letter-spacing: .02em; color: var(--i); background: var(--p);
 }
 :root:has(.ch) .ch-lab i { font-size: .85em; }
-:root:has(.ch) .ch-items { margin: 0; padding: 0; list-style: none; }
-:root:has(.ch) .ch-items li { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .6em; margin: 0; padding: .45em .9em; line-height: 1.4; transition: background .15s; }
+:root:has(.ch) .ch-items { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }   /* les lignes se partagent toute la hauteur de la case */
+:root:has(.ch) .ch-items li { display: flex; flex-wrap: wrap; align-items: center; align-content: center; flex: 1 1 auto; gap: .3em .6em; margin: 0; padding: .45em .9em; line-height: 1.4; transition: background .15s; }
 :root:has(.ch) .ch-items li + li { border-top: 1px solid #eef0f2; }
 :root:has(.ch) .ch-items li:hover { background: color-mix(in srgb, var(--p) 45%, #ffffff); }
 :root:has(.ch) #body .ch-items li > a:first-child { font-weight: 500; color: var(--i); }

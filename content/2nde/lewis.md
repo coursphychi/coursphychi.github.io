@@ -3,6 +3,8 @@ title: "Cortège électronique"
 date: 2021-03-06T14:23:56+01:00
 weight : 4
 draft: false
+page_css: "css/chapitre.css"
+page_js: "js/titre.js"
 ---
 
 
@@ -63,11 +65,17 @@ td.clickable {
 # Cortège électronique et stabilité
 
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;"><a href="https://presentationssite.github.io/2nde/lewis"><b>Cours 📽️</b> </a> + <a href="../cours/lewis"><b style="color:#FEAE00"><i class="fa-solid fa-scroll"></i></b></a></p>
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/2nde/lewis"><i class="fas fa-person-chalkboard"></i>Présentation</a></li>
+<li><a class="a-cours" href="../cours/lewis"><i class="fas fa-scroll"></i>Cours rédigé</a></li>
+</ul>
+</div>
 
 
-[![](/cm-lewis.png)](/cm-lewis.pdf)
-
+<div class="ch">
+<a class="ch-carte" href="/cm-lewis.pdf"><img src="/cm-lewis.png" alt="Carte mentale du chapitre"></a>
+</div>
 
 ## Quiz
 

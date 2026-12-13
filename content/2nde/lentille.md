@@ -33,6 +33,7 @@ td, th {
 <div class="ch">
 <a class="ch-carte" href="/cm-lentille.pdf"><img src="/cm-lentille.png" alt="Carte mentale du chapitre"></a>
 </div>
+
 {{< documents >}}
 {{< categorie "TP" >}}
 {{< doc lien="/tplentille.pdf" titre="À la découverte des lentilles" >}}

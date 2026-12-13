@@ -35,6 +35,7 @@ td, th {
 <div class="ch">
 <a class="ch-carte" href="/cm-mvt.pdf"><img src="/cm-mvt.png" alt="Carte mentale du chapitre"></a>
 </div>
+
 {{< documents >}}
 {{< categorie "Test" >}}
 {{< doc lien="/diagnomvt.pdf" titre="Évaluation diagnostique" >}}

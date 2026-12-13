@@ -34,6 +34,7 @@ td, th {
 <div class="ch">
 <a class="ch-carte" href="/cm-elec.pdf"><img src="/cm-elec.png" alt="Carte mentale du chapitre"></a>
 </div>
+
 {{< documents >}}
 {{< categorie "Activités" >}}
 {{< doc lien="/elecact1.pdf" titre="Caractéristique d'une thermistance" python="https://presentationssite.github.io/2nde/tpelec1" corrige="/elecact1corr.pdf" >}}

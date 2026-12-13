@@ -34,6 +34,7 @@ td, th {
 <div class="ch">
 <a class="ch-carte" href="/cm-melange.pdf"><img src="/cm-melange.png" alt="Carte mentale du chapitre"></a>
 </div>
+
 {{< documents >}}
 {{< categorie "TP" >}}
 {{< doc lien="/tp-introchimie.pdf" titre="Sécurité laboratoire et verrerie" >}}

@@ -34,6 +34,7 @@ td, th {
 <div class="ch">
 <a class="ch-carte" href="/cm-inertie.pdf"><img src="/cm-inertie.png" alt="Carte mentale du chapitre"></a>
 </div>
+
 {{< documents >}}
 {{< categorie "TP" >}}
 {{< doc lien="/tpinertie.pdf" titre="Principe d'inertie" autre="https://presentationssite.github.io/2nde/tpinertie | Accroche" video="/webcam.html" >}}
