@@ -40,8 +40,8 @@ page_css = "css/niveau-accueil.css"
 </p>
 <p class="niv-group-title">En plus</p>
 <ul class="niv-tiles">
-<li><a href="/colles/"><i class="fas fa-chalkboard-user ico" style="--t:#8fb8ff"></i><span><b>Colles</b><span class="d">Classes préparatoires : fiches et sujets</span></span></a></li>
-<li><a href="https://sciencesilencieuse.github.io"><i class="fas fa-infinity ico"></i><span><b>More<i class="fas fa-arrow-up-right-from-square ext"></i></b><span class="d">Logique, informatique, maths, physique</span></span></a></li>
+<li><a href="/colles/"><b>Colles</b></a></li>
+<li><a href="https://sciencesilencieuse.github.io"><b>More</b></a></li>
 </ul>
 <p class="niv-contact">Pour toute question : <a class="email-link" href="mailto:"></a></p>
 </div>
