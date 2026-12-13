@@ -55,7 +55,7 @@
 :root:has(.ch) .ch-acces .a-autre { --p: #e6f1f4; --i: #2a6f80; }   /* bleu-vert */
 
 /* ---------------------------------------------------------------- carte mentale */
-:root:has(.ch) #body .ch a.ch-carte, :root:has(.ch) #body .ch p.ch-carte { display: block !important; margin: 0 0 2.2rem; }
+:root:has(.ch) #body .ch a.ch-carte, :root:has(.ch) #body .ch p.ch-carte { display: block !important; margin: 1.8rem 0 4rem; }   /* une ligne d’air de plus avant et après la carte mentale */
 :root:has(.ch) #body .ch-carte img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
 
 /* ---------------------------------------------------------------------- vidéos */
