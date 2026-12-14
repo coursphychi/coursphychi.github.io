@@ -51,10 +51,12 @@
 :root:has(.ch) #body .ch-acces a::after { content:none !important; }
 
 /* C · une carte par catégorie, liseré de couleur */
-:root:has(.ch) #body-inner > h1 { margin:.4rem 0 1.4rem; padding:0; border:0; text-align:center; font-family:"Novacento Sans Wide","Work Sans",sans-serif; font-weight:200; text-transform:uppercase; font-size:clamp(1.5rem,3vw,2.2rem); line-height:1.2; letter-spacing:.04em; color:#1b1f24; }
-:root:has(.ch) .ch-acces { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:0 0 1.8rem; padding:0; list-style:none; }
-:root:has(.ch) .ch-acces li { margin:0; flex:0 1 12.5rem; }   /* deux boutons de même largeur */
-:root:has(.ch) #body .ch-acces a { width:100%; display:inline-flex !important; align-items:center; gap:.6em; padding:.55em 1.3em .55em .6em; border-radius:99px; font-size:1rem; color:var(--i); background:#fff; border:1px solid color-mix(in srgb, var(--i) 35%, #fff); transition:background .2s, color .2s, transform .2s; }
+:root:has(.ch) #body-inner > h1 { margin:.4rem 0 1.4rem; padding:0; border:0; text-align:center; font-family:"Novacento Sans Wide","Work Sans",sans-serif; font-weight:200; text-transform:uppercase; font-size:clamp(1.7rem,3.6vw,2.6rem); line-height:1.2; letter-spacing:.04em; color:#1b1f24; }
+:root:has(.ch) .ch:has(> .ch-acces) { text-align:center; }
+/* deux boutons de même largeur : la plus petite qui convienne aux deux (colonnes égales d'une grille ajustée au contenu) */
+:root:has(.ch) .ch-acces { display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:12px; margin:0 0 1.8rem; padding:0; list-style:none; text-align:left; }
+:root:has(.ch) .ch-acces li { margin:0; }
+:root:has(.ch) #body .ch-acces a { width:100%; display:grid !important; grid-template-columns:30px 1fr; align-items:center; text-align:center; gap:.6em; padding:.55em 1.3em .55em .6em; border-radius:99px; font-size:1rem; color:var(--i); background:#fff; border:1px solid color-mix(in srgb, var(--i) 35%, #fff); transition:background .2s, color .2s, transform .2s; }
 :root:has(.ch) #body .ch-acces a:hover { background:var(--i); color:#fff; transform:translateY(-2px); }
 :root:has(.ch) #body .ch-acces i { width:30px; height:30px; display:grid; place-items:center; border-radius:99px; color:#fff; background:var(--i); font-size:.85rem; }
 :root:has(.ch) #body .ch-acces a:hover i { background:rgba(255,255,255,.2); }
@@ -68,3 +70,4 @@
 :root:has(.ch) .ch-items li::after { content:"\f054"; font-family:"Font Awesome 6 Free"; font-weight:900; position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:.7rem; color:#c0c5cc; transition:transform .15s, color .15s; }
 :root:has(.ch) .ch-items li:hover::after { transform:translate(3px,-50%); color:var(--i); }
 :root:has(.ch) .ch-items li > a:first-child::before { left:6px; width:28px; height:28px; border-radius:8px; font-size:.8rem; }
+@media (max-width:420px) { :root:has(.ch) .ch-acces { grid-auto-flow:row; } }   /* très petit écran : l'un sous l'autre, même largeur */
