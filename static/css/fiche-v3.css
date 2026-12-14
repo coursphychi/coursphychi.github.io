@@ -229,3 +229,6 @@
 .v3 .v3-sfig img[src$="/cd-s2.svg"] { width: 520px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/cd-s3.svg"] { width: 290px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/cd-s4.svg"] { width: 190px !important; max-height: none; }
+/* nouveaux sujets : schémas TikZ (SVG) */
+.v3 .v3-sfig img[src$="/thm-s3.svg"] { width: 170px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ind-s9.svg"] { width: 440px !important; max-height: none; }
