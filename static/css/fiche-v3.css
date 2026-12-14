@@ -222,3 +222,6 @@
 .v3 .v3-sfig img[src$="/es-s4.svg"] { width: 440px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/es-s5.svg"] { width: 290px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/es-s6.svg"] { width: 340px !important; max-height: none; }
+/* magnétostatique : schémas TikZ (SVG) un peu agrandis */
+.v3 .v3-sfig img[src$="/ms-s1.svg"] { width: 300px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ms-s2.svg"] { width: 190px !important; max-height: none; }
