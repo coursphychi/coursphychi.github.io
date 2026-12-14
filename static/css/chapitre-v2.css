@@ -146,8 +146,9 @@
 :root:has(.ch) #body .ch a.ch-sup:hover { filter: brightness(.94); }
 :root:has(.ch) .ch-sup i { font-size: .9em; }
 
-/* -------------------------------------------------------------------- quiz */
-:root:has(.ch) #body-inner .quizdown { margin-top: .4rem; background: var(--ch-card); border: 1px solid var(--ch-line); border-radius: var(--ch-radius); box-shadow: var(--ch-shadow); }
+
+/* quiz : interface inchangée ; on lui rend simplement le fond blanc sur lequel il a été conçu */
+:root:has(.ch) #body-inner .quizdown { background: #ffffff; border-radius: var(--ch-radius); }
 
 /* ------------------------------------------------------------------ mobile */
 @media (max-width: 640px) {
