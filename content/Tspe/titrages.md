@@ -3,6 +3,7 @@ title: "Titrages"
 date: 2021-03-06T14:23:56+01:00
 weight : 3
 draft: false
+page_css: "css/chapitre-v2.css"
 ---
 
 <style>
