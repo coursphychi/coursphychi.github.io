@@ -31,7 +31,7 @@ td, th {
 
 <div class="ch">
 <ul class="ch-acces">
-<li><a class="a-pres" href="https://presentationssite.github.io/1spe/oxydo"><i class="fas fa-person-chalkboard"></i>en diapos</a></li>
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/oxydo"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
 </ul>
 </div>
 
