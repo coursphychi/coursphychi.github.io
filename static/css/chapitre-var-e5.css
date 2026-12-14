@@ -1,0 +1,79 @@
+
+:root:has(.ch) { --ink:#1f2937; --soft:#6b7280; --line:#e5e7eb; --tile:#f4f6f8; --acc:#334155; }
+:root:has(.ch) .k-rappel { --p:#fdebd0; --i:#9a6216; } :root:has(.ch) .k-act { --p:#ebe3fa; --i:#6146a8; }
+:root:has(.ch) .k-tp { --p:#dce9fa; --i:#2f5d9e; } :root:has(.ch) .k-exo { --p:#d9f1e4; --i:#23795a; }
+:root:has(.ch) .k-ds { --p:#fadfe8; --i:#a33462; } :root:has(.ch) .k-sim { --p:#d7eff2; --i:#1f6f7c; }
+:root:has(.ch) .k-video { --p:#fde1d3; --i:#a54b22; } :root:has(.ch) .k-plus { --p:#e3e5f8; --i:#444a96; }
+:root:has(.ch) .s-corr { --p:#ffe1db; --i:#c2412c; } :root:has(.ch) .s-code { --p:#d5f2ea; --i:#00806b; }
+:root:has(.ch) .s-video { --p:#ffecc8; --i:#a86400; } :root:has(.ch) .s-cours { --p:#fff1c4; --i:#9c6a00; } :root:has(.ch) .s-plus { --p:#e7e8f6; --i:#4a4f9a; }
+:root:has(.ch) .ch-acces .a-pres { --p:#dce9fa; --i:#2f5d9e; } :root:has(.ch) .ch-acces .a-cours { --p:#ffecc8; --i:#a86400; }
+:root:has(.ch) .ch *, :root:has(.ch) .ch *::before, :root:has(.ch) .ch *::after { box-sizing:border-box; }
+:root:has(.ch) .ch { color:var(--ink); }
+:root:has(.ch) #body .ch a { text-decoration:none; }
+:root:has(.ch) #body .ch a.highlight { background-image:none !important; }
+:root:has(.ch) #body .ch a.highlight span, :root:has(.ch) #body .ch a.highlight b { background-image:none !important; padding-bottom:0; }
+:root:has(.ch) #body .ch a:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
+:root:has(.ch) #body-inner > h1 + hr { display:none; }
+:root:has(.ch) #body .ch-carte img { display:block; width:100%; height:auto; margin:0; border-radius:0; box-shadow:none; }
+:root:has(.ch) .ch-lab sup { text-transform:none; letter-spacing:0; font-size:.8em; }
+:root:has(.ch) .ch-items { margin:0; padding:0; list-style:none; }
+:root:has(.ch) .ch-items li { position:relative; margin:0; }
+:root:has(.ch) #body .ch-items li > a:first-child { display:inline !important; position:static !important; font-weight:400; color:var(--ink); }
+:root:has(.ch) #body .ch-items li > a:first-child::after { content:"" !important; display:block !important; position:absolute !important; inset:0 !important; width:auto !important; height:auto !important; background:none !important; border-radius:inherit; z-index:0; }
+:root:has(.ch) .ch-items .note, :root:has(.ch) #body .ch-items a.ch-sup { position:relative; z-index:1; }
+:root:has(.ch) .ch-items li > a:first-child::before { content:"\f0c1"; position:absolute; top:50%; transform:translateY(-50%); display:grid; place-items:center; font-family:"Font Awesome 6 Free"; font-weight:900; color:var(--i); background:var(--p); }
+:root:has(.ch) .ch-items li > a[href$=".pdf"]:first-child::before { content:"\f1c1"; }
+:root:has(.ch) .ch-items li > a:is([href*="youtu"],[href*="vimeo"],[href$=".mp4"],.v):first-child::before { content:"\f144"; }
+:root:has(.ch) .ch-items li > a:is([href$=".py"],[href*="programmes"],[href*="trinket"],[href*="basthon"],.code):first-child::before { content:"\f121"; }
+:root:has(.ch) .ch-items li > a:is([href*="phet"],[href*="edumedia"],[href*="geogebra"],.sim):first-child::before { content:"\f1de"; }
+:root:has(.ch) .ch-items .note { font-size:.85rem; color:var(--soft); }
+:root:has(.ch) #body .ch a.ch-sup { display:inline-flex !important; align-items:center; gap:.4em; padding:.1em .65em; border-radius:99px; font-size:.76rem; font-weight:500; line-height:1.6; color:var(--i); background:var(--p); }
+:root:has(.ch) #body .ch a.ch-sup:hover { filter:brightness(.94); }
+:root:has(.ch) #body .ch-acces a::after { content:none !important; }
+
+/* E · éditorial suisse : hiérarchie typographique forte, grille à deux colonnes, filets, aucune boîte */
+:root:has(.ch) #body-inner > h1 { margin:.8rem 0 1rem; padding:0; border:0; text-align:left; text-transform:none; font-family:"Work Sans",sans-serif; font-weight:500; font-size:clamp(1.9rem,4.2vw,3rem); line-height:1.08; letter-spacing:-.025em; color:#111827; }
+:root:has(.ch) .ch-acces { display:flex; flex-wrap:wrap; gap:8px 32px; margin:0 0 2rem; padding:0 0 1.1rem; list-style:none; border-bottom:1px solid var(--line); }
+:root:has(.ch) .ch-acces li { margin:0; }
+:root:has(.ch) #body .ch-acces a { display:inline-flex !important; align-items:center; gap:.55em; font-size:1.08rem; font-weight:500; color:#111827; padding:.15em 0; border-bottom:2px solid transparent; transition:border-color .15s, color .15s; }
+:root:has(.ch) #body .ch-acces a i { color:var(--i); font-size:.95em; }
+:root:has(.ch) #body .ch-acces a::after { content:"\2192" !important; display:inline !important; position:static !important; width:auto !important; height:auto !important; background:none !important; font-family:"Work Sans",sans-serif; color:var(--i); transition:transform .15s; }
+:root:has(.ch) #body .ch-acces a:hover { border-bottom-color:var(--i); }
+:root:has(.ch) #body .ch-acces a:hover::after { transform:translateX(4px); }
+:root:has(.ch) #body .ch a.ch-carte { display:block !important; margin:0 0 2.6rem; }
+:root:has(.ch) #body .ch h2.ch-titre, :root:has(.ch) #body-inner > h2 { margin:2.4rem 0 0; padding:.7rem 0 .9rem; border:0; border-top:2px solid #111827; text-align:left; text-transform:none; font-family:"Work Sans",sans-serif; font-weight:500 !important; font-size:1.35rem; letter-spacing:-.01em; color:#111827 !important; }
+:root:has(.ch) .ch-cat { display:grid; grid-template-columns:11rem minmax(0,1fr); gap:0 24px; padding:14px 0; border-top:1px solid var(--line); }
+:root:has(.ch) .ch-lab { display:flex; align-items:baseline; gap:.5em; margin:0 !important; padding-top:3px; text-align:left !important; font-size:.78rem !important; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--i); }
+:root:has(.ch) .ch-lab i { font-size:.9em; }
+:root:has(.ch) .ch-items li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3em .6em; padding:4px 0 4px 26px; line-height:1.45; }
+:root:has(.ch) #body .ch-items li > a:first-child { font-weight:300; font-size:1.05rem; }
+:root:has(.ch) .ch-items li > a:first-child::before { left:0; top:.95em; width:auto; height:auto; background:none; font-size:.85rem; }
+:root:has(.ch) .ch-items li:hover > a:first-child { text-decoration:underline; text-decoration-color:var(--i); text-underline-offset:4px; }
+@media (max-width:640px) { :root:has(.ch) .ch-cat { grid-template-columns:1fr; } :root:has(.ch) .ch-lab { margin-bottom:6px !important; } }
+
+/* ---- éditorial suisse coloré ---- */
+/* intertitres : filet en dégradé des couleurs des catégories, qui s'estompe vers la droite */
+:root:has(.ch) #body .ch h2.ch-titre, :root:has(.ch) #body-inner > h2 {
+  border:0 !important; border-image:none !important; padding-top:.9rem;
+  background:linear-gradient(90deg, #2f5d9e, #6146a8 25%, #a33462 50%, rgba(194,106,0,0)) no-repeat 0 0 / 100% 3px;
+}
+/* documents : au survol, le lien prend la couleur de sa catégorie */
+:root:has(.ch) .ch-items li:hover > a:first-child { color:var(--i); }
+/* liens du cours : deux grands liens côte à côte, même largeur */
+:root:has(.ch) .ch-acces { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:1.2rem 0 2.2rem; padding:0; border:0; list-style:none; }
+:root:has(.ch) .ch-acces .a-pres { --p:#dce9fa; --i:#2f5d9e; } :root:has(.ch) .ch-acces .a-cours { --p:#ffecc8; --i:#a86400; }
+:root:has(.ch) #body .ch-acces a {
+  display:grid !important; grid-template-columns:auto 1fr auto; align-items:center; gap:.7em; padding:16px 18px; border:0;
+  font-size:1.35rem; font-weight:500; letter-spacing:-.01em; color:var(--i); transition:background .15s, box-shadow .15s, transform .15s;
+}
+:root:has(.ch) #body .ch-acces a i { color:inherit; font-size:1.05em; }
+:root:has(.ch) #body .ch-acces a::after { color:inherit; font-size:1.2em; }
+:root:has(.ch) #body .ch-acces a:hover { border-bottom-color:transparent; }
+:root:has(.ch) #body .ch-acces a:hover::after { transform:translateX(6px); }
+@media (max-width:640px) { :root:has(.ch) .ch-acces { grid-template-columns:1fr; } :root:has(.ch) #body .ch-acces a { font-size:1.15rem; } }
+
+/* liens : liseré en dégradé sur fond blanc (aplat pâle au survol) */
+:root:has(.ch) .ch-acces .a-pres { --g:linear-gradient(90deg,#2f5d9e,#6d4fc4); } :root:has(.ch) .ch-acces .a-cours { --g:linear-gradient(90deg,#c26a00,#d0436a); }
+:root:has(.ch) #body .ch-acces a { border:2px solid transparent; border-radius:12px; }
+:root:has(.ch) #body .ch .ch-acces li a.highlight { background:linear-gradient(#fff,#fff) padding-box, var(--g) border-box !important; }
+:root:has(.ch) #body .ch .ch-acces li a.highlight:hover { background:linear-gradient(var(--p),var(--p)) padding-box, var(--g) border-box !important; }
