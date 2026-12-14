@@ -69,6 +69,7 @@
 .v3 .v3-fn { margin: 0 !important; text-align: center; font-size: .82em; color: #4B6290; line-height: 1.45; }
 .v3 .v3-ffig { max-width: 640px; margin: .3em auto 0; }
 .v3 .v3-f:not(.v3-wide) .v3-ffig { max-width: 330px; }
+.v3 .v3-f.v3-wide .v3-ffig { max-width: var(--fw, 640px); }
 
 /* 4. grands classiques */
 .v3 .v3-c { margin: 0 0 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c) 28%, #fff); overflow: hidden; background: #fff; }
