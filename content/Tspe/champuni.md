@@ -51,7 +51,7 @@ td, th {
 {{< doc lien="/act-marteaulune.pdf" titre="Masse de la Lune" corrige="/pblune.pdf" >}}
 {{< /categorie >}}
 {{< categorie "En plus" >}}
-{{< doc lien="https://youtu.be/lnEdBE7d_h0?" titre="Science Étonnante" python="https://explorables.scienceetonnante.com/free-fall-towers/" >}}
+{{< doc lien="https://youtu.be/lnEdBE7d_h0?" titre="Science Étonnante" appli="https://explorables.scienceetonnante.com/free-fall-towers/" >}}
 {{< /categorie >}}
 <!-- masqué (retirer les marques de commentaire pour l'afficher) :
 {{< categorie "DS" >}}

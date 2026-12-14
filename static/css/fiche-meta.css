@@ -31,7 +31,7 @@
 .fm-c-navy   { --c: #3A5A94; --c-ink: #12305A; --c2: #818CF8; --f1: #0F2A5C; --f2: #1F4E8F; }
 .fm-c-teal   { --c: #0E8C8C; --c-ink: #0A6262; --c2: #2DD4BF; --f1: #0A6262; --f2: #0E8C8C; }
 .fm-c-rose   { --c: #C2417A; --c-ink: #962A5B; --c2: #F472B6; --f1: #962A5B; --f2: #C2417A; }
-.fm-c-slate  { --c: #2D55A0; --c-ink: #132A52; --c2: #4F7FD6; --f1: #132A52; --f2: #2C4C85; }  /* neutre : bleu nuit */
+.fm-c-slate  { --c: #4A7CC4; --c-ink: #2B5797; --c2: #8FB0E3; --f1: #2B5797; --f2: #4A7CC4; }  /* neutre : bleu moyen */
 .fm-c-red    { --c: #E11D48; --c-ink: #BE123C; --c2: #FB923C; --f1: #9F1239; --f2: #E11D48; }
 
 /* surfaces pâles : aplat de la couleur du bloc (pas de dégradé) */
@@ -51,7 +51,7 @@
 .fm-page :is(.fm-card, .fm-steps > li, .fm-panel, .fm-x, .fm-r):hover, .fm-page .fm-ch:hover .fm-a { box-shadow: 0 6px 18px var(--ombre-h); }
 /* questions de « Devant un exercice : quel outil ? » : cadre coloré (pastel) */
 .fm-page .fm-q { background: color-mix(in srgb, var(--c) 18%, #fff); border-color: color-mix(in srgb, var(--c) 38%, #fff); }
-.fm-page .fm-panel .fm-gfx { border: 0; box-shadow: none; }
+.fm-page div.fm-gfx { border: 0; box-shadow: none; background: none; }  /* schémas nets : ni cadre ni ombre */
 
 /* liens : jamais soulignés (le thème dessine un dégradé d'arrière-plan) */
 .fm-page a, .fm-page a:hover, .fm-page a:focus { text-decoration: none !important; }
@@ -213,12 +213,12 @@ p.fm-res .fm-k { padding: .3em 1em; font-size: 1.06em; border-radius: 12px; }
 .fm-pl { text-align: center; font-size: .86em; color: var(--muted); line-height: 1.45; }
 .fm-gfx { container-type: inline-size; width: 100%; margin: .6em auto; padding: .4em; border-radius: 14px; background: var(--surf-soft); border: 1.5px solid color-mix(in srgb, var(--c) 13.2%, #fff); }
 .fm-panel .fm-gfx { background: none; border: 0; padding: 0; margin: .3em auto; }
-.fm-gbox { position: relative; width: 100%; }
+.fm-gbox { position: relative; width: 100%; container-type: inline-size; }
 .fm-gbox > svg { display: block; width: 100%; height: 100%; margin: 0; }
-.fm-lb { position: absolute; white-space: nowrap; line-height: 1; text-shadow: 0 0 4px rgba(255, 255, 255, .85), 0 0 2px rgba(255, 255, 255, .85); font-size: max(12.5px, calc(var(--s) * 1cqw)); }
+.fm-lb { position: absolute; white-space: nowrap; width: max-content; line-height: 1; font-size: max(11px, calc(var(--s) * 1cqw)); }
+/* schémas larges sur petit écran : étiquettes à 10 px au moins (au lieu de 11) */
+@container (max-width: 540px) { .fm-gbox.fm-wide .fm-lb { font-size: max(10px, calc(var(--s) * 1cqw)); } }
 .fm-lbb { font-weight: 700; }
-.fm-lb.fm-lbw { text-shadow: 0 1px 1px rgba(18, 48, 90, .35); }
-.fm-lbg { background: rgba(255, 255, 255, .88); padding: .1em .25em; border-radius: 4px; }
 .fm-lb mjx-container { margin: 0 !important; }
 .fm-cap { margin: .3em 0 .6em !important; text-align: center; font-size: .88em; color: var(--muted); }
 .fm-twin { display: grid; grid-template-columns: minmax(0, 1fr) 2em minmax(0, 1fr); margin: 1em 0; border-radius: 14px; overflow: hidden; border: 1.5px solid color-mix(in srgb, var(--ac) 18%, #fff); }
@@ -237,7 +237,7 @@ p.fm-res .fm-k { padding: .3em 1em; font-size: 1.06em; border-radius: 12px; }
   box-shadow: 0 6px 16px color-mix(in srgb, var(--f1) 28%, transparent); transition: transform .2s, box-shadow .2s; }
 .fm-num:hover { transform: translateY(-3px); box-shadow: 0 12px 26px color-mix(in srgb, var(--f2) 38%, transparent); }
 .fm-num p { margin: 0 !important; }
-.fm-nv { font-weight: 800; color: #fff; font-size: 1.15em; line-height: 1.4; }
+.fm-nv { font-weight: 300; color: #fff; font-size: 1.22em; line-height: 1.4; }  /* même graisse que les formules MathJax */
 .fm-nl { margin-top: .2em !important; font-size: .84em; color: rgba(255, 255, 255, .86); line-height: 1.4; }
 .fm-num .fm-hp { border-color: rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .15); color: #fff; }
 
@@ -343,18 +343,26 @@ details.fm-d-in > summary { padding: .3em .75em; }
    Fiches « à thèmes » (.fm-themed, ex. électrocinétique)
    Chaque THÈME du chapitre a une couleur (.fm-c-*), la même partout : légende du bandeau, « L'essentiel »,
    vue d'ensemble, cartes, « quel outil ? », courbes, outils des sujets. Tout ce qui n'est pas un thème
-   (titres de sections, démarche, encadrés, réflexes, ordres de grandeur) est en bleu nuit, la couleur du bandeau.
+   (titres de sections, démarche, encadrés, réflexes, ordres de grandeur) est en bleu moyen ; la démarche est en orange, les sujets en brun.
    Rouge et vert restent réservés aux pièges et astuces.
    ================================================================== */
-.fm-themed { --ac: #1E3A6E; --ac-d: #132A52; --ac-bg: #EEF2F9; --ac2: #6D8BC0; }
-.fm-page.fm-themed h2.fm-h2:nth-of-type(n) { --ac: #1E3A6E; --ac-d: #132A52; --ac2: #A9BCDD; }
-.fm-page.fm-themed h3.fm-h3, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4) { color: #132A52 !important; }
-.fm-page.fm-themed h3.fm-h3::before, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4)::before { color: #6D8BC0; }
-.fm-themed .fm-steps > li { --c: #1E3A6E; --c-ink: #132A52; --c2: #6D8BC0; }
-.fm-themed .fm-call { border-color: #DCE4F2; background: #F6F8FC; }
-.fm-themed .fm-call-t, .fm-themed .fm-call b { color: #132A52; }
-.fm-themed .fm-xk { --c: #1E3A6E; --c-ink: #132A52; --c2: #6D8BC0; border-color: #DCE4F2; background: #F6F8FC; }
-.fm-themed .fm-xk > i { color: #1E3A6E; }
+.fm-themed { --ac: #4A7CC4; --ac-d: #2B5797; --ac-bg: #EEF4FC; --ac2: #8FB0E3; }
+.fm-page.fm-themed h2.fm-h2:nth-of-type(n) { --ac: #4A7CC4; --ac-d: #2B5797; --ac2: #A9BCDD;
+  border-bottom-color: transparent !important; border-image: linear-gradient(to right, var(--ac), color-mix(in srgb, var(--ac) 35%, transparent) 55%, transparent) 1 !important; }
+.fm-page.fm-themed h3.fm-h3, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4) { color: #2B5797 !important; }
+.fm-page.fm-themed h3.fm-h3::before, .fm-page.fm-themed h3.fm-h3:is(.fm-s1, .fm-s2, .fm-s3, .fm-s4)::before { color: #7FA3D8; }
+/* démarche (étapes, encadré qui suit, exemple traité) : orange */
+.fm-themed .fm-steps > li { --c: #E07B24; --c-ink: #A4520F; --c2: #F6B26B; }
+.fm-themed .fm-steps + .fm-call { --ac: #E07B24; --ac-d: #A4520F; --ac2: #F6B26B; --c: #E07B24; --c-ink: #A4520F; --c2: #F6B26B; border-color: #F6D9BF; background: #FFF6EE; }
+.fm-themed .fm-steps + .fm-call :is(.fm-call-t, b) { color: #A4520F; }
+.fm-themed details.fm-d.fm-d-traite { --c: #E07B24; --c-ink: #A4520F; --c2: #F6B26B; }
+.fm-themed .fm-call { border-color: #D6E3F5; background: #F3F7FD; }
+.fm-themed .fm-call-t, .fm-themed .fm-call b { color: #2B5797; }
+/* sujets de colle : brun (outils des sujets : couleur de leur thème) ; réflexes : bleu moyen */
+.fm-themed :is(.fm-xgrid, .fm-pdf) { --ac: #8B5A2B; --ac-d: #5C3A1B; --ac-bg: #F8F1EA; --ac2: #C4935F; }
+.fm-themed .fm-xk { --c: #8B5A2B; --c-ink: #5C3A1B; --c2: #C4935F; border-color: #EADBCB; background: #FAF5EF; }
+.fm-themed .fm-xk > i { color: #8B5A2B; }
+.fm-themed .fm-reflex { --c: #4A7CC4; --c-ink: #2B5797; --c2: #8FB0E3; }  /* réflexes : bleu moyen */
 /* légende des thèmes dans le bandeau : pastilles de couleur, liens vers les cartes */
 .fm-themed .fm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .fm-page.fm-themed a.fm-chip { padding: .05em .75em; border-radius: 999px; font-size: .9em; font-weight: 600; line-height: 1.7; color: #fff !important;

@@ -74,7 +74,7 @@ details[open] > summary:first-of-type {
 
 <section class="cl-level cl-tsi">
 <header class="cl-head"><span class="cl-badge">TSI1</span><div><h1>Colles de physique-chimie TSI1</h1></div></header>
-<div class="cl-grid"><div class="cl-cat cl-wide"><h3>Sujets de colle<span class="cl-tag">dans l’ordre</span></h3><ul>
+<div class="cl-grid"><div class="cl-cat cl-wide"><h3>Sujets de colle</h3><ul>
 <li><a href="./dimension" data-n="1">Analyse dimensionnelle</a></li>
 <li><a href="./onde" data-n="2">Onde</a></li>
 <li><a href="./refraction" data-n="3">Réfraction</a></li>

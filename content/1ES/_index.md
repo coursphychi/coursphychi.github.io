@@ -50,7 +50,6 @@ page_css = "css/premiere-accueil.css"
 <ul class="ter-sommaire">
 <li>Rayonnement solaire</li>
 <li>Bilan radiatif terrestre</li>
-<li>Documents</li>
 </ul>
 <nav class="ter-actions"><a class="ter-btn" href="./soleil/"><i class="fas fa-book-open"></i> Ouvrir le chapitre</a></nav>
 </section>

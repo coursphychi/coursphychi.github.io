@@ -69,6 +69,4 @@ On souhaite pouvoir enclencher l’écriture sur la mémoire grâce à un bouton
 
 <br>
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:fit-content;max-width:100%;">
-<iframe width="560" height="315" src="https://www.youtube.com/embed/BA12Z7gQ4P0?si=_Ym4Yg4Gd528PVTx" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="border-radius:10px;"></iframe>
-</div>
+{{< youtube-plus id="BA12Z7gQ4P0" ratio="16x9" width="800" shadow="true" rounded="true" >}}

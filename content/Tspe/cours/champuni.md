@@ -122,35 +122,45 @@ draft = false
 
 <ol class="nt-steps">
 <li>
-<p><b>Inventaire des forces extérieures</b>&nbsp;: <span class="imp nt-hole">le poids</span> $\vec{P}=m\vec{g}$.</p>
+<p class="nt-step-t">Inventaire des forces extérieures</p>
+<p>Une seule force extérieure s'exerce sur le système&nbsp;: <span class="imp nt-hole">le poids</span> $\vec{P}=m\vec{g}$.</p>
 </li>
 <li>
-<p><b style="color:#059669;">Vecteur accélération.</b> Application de la deuxième loi de Newton&nbsp;:</p>
+<p class="nt-step-t" style="color:#059669;">Vecteur accélération</p>
+<p>Application de la deuxième loi de Newton&nbsp;:</p>
 <p class="nt-center">$m{\color{#059669}\vec{a}} = \sum \vec{F}_\mathrm{ext} \Rightarrow m{\color{#059669}\vec{a}}=m\vec{g} \Rightarrow {\color{#059669}\vec{a}}=\vec{g}$</p>
 <p>Le mouvement est <span class="imp nt-hole">uniformément accéléré vers le bas</span>, et les coordonnées du vecteur accélération sont&nbsp;:</p>
 <p class="nt-center">${\color{#059669}\vec{a}(t)\begin{cases}a_x(t)=0\\a_y(t)=0\\a_z(t)=-g\end{cases}}$</p>
 </li>
 <li>
-<p><b style="color:#D97706;">Vecteur vitesse.</b> Les coordonnées du vecteur vitesse sont des <span class="imp nt-hole"><a href="#memo-primitives">primitives</a></span> (voir le mémo ci-dessus) des coordonnées du vecteur accélération&nbsp;:</p>
+<p class="nt-step-t" style="color:#D97706;">Vecteur vitesse</p>
+<p>Les coordonnées du vecteur vitesse sont des <span class="imp nt-hole"><a href="#memo-primitives">primitives</a></span> (voir le mémo ci-dessus) des coordonnées du vecteur accélération&nbsp;:</p>
 <p class="nt-center">${\color{#059669}\begin{cases}\frac{\mathrm{d}v_x}{\mathrm{d}t}=0\\[1mm]\frac{\mathrm{d}v_y}{\mathrm{d}t}=0\\[1mm]\frac{\mathrm{d}v_z}{\mathrm{d}t}=-g\end{cases}} \Rightarrow {\color{#D97706}\vec{v}(t)\begin{cases}v_x(t)=c_1\\v_y(t)=c_2\\v_z(t)=-gt+c_3\end{cases}}$</p>
 <p>On obtient les constantes d'intégration grâce aux <span class="imp nt-hole">conditions initiales</span>&nbsp;: $v_x(0)=c_1=v_0\cos\alpha$, $v_y(0)=c_2=0$ et $v_z(0)=c_3=v_0\sin\alpha$. D'où&nbsp;:</p>
 <p class="nt-center">${\color{#D97706}\vec{v}(t)\begin{cases}v_x(t)=v_0\cos\alpha\\v_y(t)=0\\v_z(t)=-gt+v_0\sin\alpha\end{cases}}$</p>
 </li>
 <li>
-<p><b style="color:#2A6BC4;">Vecteur position.</b> Les coordonnées du vecteur position sont des primitives des coordonnées du vecteur vitesse&nbsp;:</p>
+<p class="nt-step-t" style="color:#2A6BC4;">Vecteur position</p>
+<p>Les coordonnées du vecteur position sont des primitives des coordonnées du vecteur vitesse&nbsp;:</p>
 <p class="nt-center">${\color{#2A6BC4}\overrightarrow{\mathrm{OM}}(t)\begin{cases}x(t)=(v_0\cos\alpha)t+c'_1\\y(t)=c'_2\\z(t)=-\frac12 gt^2+(v_0\sin\alpha)t+c'_3\end{cases}}$</p>
-<p>Avec les conditions initiales&nbsp;: $x(0)=c'_1=0$, $y(0)=c'_2=0$ et $z(0)=c'_3=h$.</p>
+<p>Avec les conditions initiales&nbsp;: $x(0)=c'_1=0$, $y(0)=c'_2=0$ et $z(0)=c'_3=h$. D'où&nbsp;:</p>
+<p class="nt-center">${\color{#2A6BC4}\overrightarrow{\mathrm{OM}}(t)\begin{cases}x(t)=(v_0\cos\alpha)\,t\\y(t)=0\\z(t)=-\frac12 gt^2+(v_0\sin\alpha)\,t+h\end{cases}}$</p>
 </li>
+<li>$\color{#059669} \vec{a}(t)$, $\color{#D97706} \vec{v}(t)$ et $\color{#2A6BC4}\overrightarrow{\mathrm{OM}}(t)$ sont les <span class="imp nt-hole">équations horaires</span> du mouvement.</li>
 </ol>
 
 <div class="nt-f">
 <p class="nt-tag"><i class="fa-solid fa-equals"></i>Équations horaires du mouvement</p>
-<p class="nt-f-math">$$\overrightarrow{\mathrm{OM}}(t)\begin{cases}x(t)=(v_0\cos\alpha)\,t\\y(t)=0\\z(t)=-\frac12 gt^2 + (v_0\sin\alpha)\,t + h\end{cases}$$</p>
+<p class="nt-f-math">$$\begin{array}{r@{\,}l}
+{\color{#6EE7B7}\vec{a}(t)} & {\color{#6EE7B7}\begin{cases}a_x(t)=0\\a_y(t)=0\\a_z(t)=-g\end{cases}}\\[4mm]
+{\color{#FCD34D}\vec{v}(t)} & {\color{#FCD34D}\begin{cases}v_x(t)=v_0\cos\alpha\\v_y(t)=0\\v_z(t)=-gt+v_0\sin\alpha\end{cases}}\\[4mm]
+{\color{#93C5FD}\overrightarrow{\mathrm{OM}}(t)} & {\color{#93C5FD}\begin{cases}x(t)=(v_0\cos\alpha)\,t\\y(t)=0\\z(t)=-\frac12 gt^2 + (v_0\sin\alpha)\,t + h\end{cases}}
+\end{array}$$</p>
 </div>
 
 <div class="nt-lab" id="lab-eqhor">
 <p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Animation interactive</p>
-<p class="nt-lab-title">Les équations horaires en graphes</p>
+<p class="nt-lab-title">Les équations horaires de la position en graphes</p>
 <canvas style="height:420px;" aria-label="Deux graphes superposés : l'abscisse x(t), une droite, et la hauteur z(t), une parabole, en fonction du temps, avec un curseur de date et les tangentes aux courbes"></canvas>
 <label class="nt-ctrl">Date $t$&nbsp;: <b class="out-t"></b><input type="range" data-p="t" min="0" max="1000" step="1" value="0"></label>
 <div class="nt-ctrls">
@@ -207,11 +217,12 @@ draft = false
 </div>
 
 <details class="nt-d nt-plus">
-<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Deux vidéos sur la chute libre</span></summary>
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Vidéos sur la chute libre</span></summary>
 <div class="nt-d-body">
 <ul class="nt-facts">
 <li><a href="https://www.youtube.com/watch?v=E43-CfukEgs" target="_blank" rel="noopener">Une vidéo sur l'indépendance de la chute libre vis-à-vis de la masse</a>.</li>
-<li><a href="https://www.youtube.com/watch?v=Un5roSKDusQ" target="_blank" rel="noopener">Une vidéo consacrée aux trajectoires paraboliques des chutes libres</a>.</li>
+<li><a href="https://www.youtube.com/watch?v=I9HfX9-3oRk" target="_blank" rel="noopener">Une vidéo sur la détermination géométrique de la portée maximale et de l'angle nécessaire pour l'obtenir à vitesse initiale et hauteur fixée</a>.</li>
+<li><a href="https://www.youtube.com/watch?v=Un5roSKDusQ" target="_blank" rel="noopener">Une vidéo sur la parabole de sûreté (la parabole enveloppant toutes les trajectoires obtenues à vitesse initiale donnée et angles variables)</a>.</li>
 </ul>
 </div>
 </details>
@@ -654,34 +665,44 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
       var cx = large ? w * 0.27 : w / 2, cy = large ? h / 2 + 6 : h * 0.34;
       var a = large ? Math.min(w * 0.2, h * 0.36) : Math.min(w * 0.34, h * 0.24), b = a * 0.86, th = lat * Math.PI / 180;
       /* axe de rotation et sens de rotation */
-      c.strokeStyle = 'rgba(30,58,138,.45)'; c.lineWidth = 1; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(cx, cy - b - 16); c.lineTo(cx, cy + b + 10); c.stroke(); c.setLineDash([]);
-      c.strokeStyle = 'rgba(30,58,138,.6)'; c.lineWidth = 1.2; c.beginPath(); c.ellipse(cx, cy - b - 12, 10, 3.5, 0, 0.2 * Math.PI, 1.05 * Math.PI); c.stroke();
-      c.fillStyle = 'rgba(30,58,138,.6)'; c.beginPath(); c.moveTo(cx - 10, cy - b - 12); c.lineTo(cx - 13, cy - b - 7); c.lineTo(cx - 6, cy - b - 8); c.fill();
-      var gr = c.createRadialGradient(cx - a * 0.35, cy - b * 0.35, a * 0.08, cx, cy, a * 1.05); gr.addColorStop(0, '#DBEAFE'); gr.addColorStop(0.6, '#93C5FD'); gr.addColorStop(1, '#3B82F6');
-      c.fillStyle = gr; c.beginPath(); c.ellipse(cx, cy, a, b, 0, 0, 2 * Math.PI); c.fill();
-      c.strokeStyle = '#1E40AF'; c.lineWidth = 1; c.stroke();
-      /* parallèles à 30° et 60° (traits fins) puis équateur */
-      [30, 60].forEach(function (l) { var yy = b * Math.sin(l * Math.PI / 180), xx = a * Math.cos(l * Math.PI / 180); c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 0.8; [-1, 1].forEach(function (sg) { c.beginPath(); c.moveTo(cx - xx, cy + sg * yy); c.lineTo(cx + xx, cy + sg * yy); c.stroke(); }); });
-      c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 1; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(cx - a, cy); c.lineTo(cx + a, cy); c.stroke(); c.setLineDash([]);
-      txt(c, 'équateur', cx - a * 0.55, cy - 6, '#1E3A8A', '600 11px system-ui, sans-serif');
-      txt(c, 'pôle Nord', cx + 16, cy - b - 8, '#1E3A8A', '600 11px system-ui, sans-serif', 'left');
+      /* globe : ombre portée douce, dégradé océan éclairé en haut à gauche, liseré sombre */
+      c.save(); c.shadowColor = 'rgba(15,23,42,.22)'; c.shadowBlur = 14; c.shadowOffsetY = 5;
+      var gr = c.createRadialGradient(cx - a * 0.38, cy - b * 0.42, a * 0.05, cx - a * 0.1, cy - b * 0.1, a * 1.1);
+      gr.addColorStop(0, '#EFF6FF'); gr.addColorStop(0.35, '#BFDBFE'); gr.addColorStop(0.75, '#60A5FA'); gr.addColorStop(1, '#2563EB');
+      c.fillStyle = gr; c.beginPath(); c.ellipse(cx, cy, a, b, 0, 0, 2 * Math.PI); c.fill(); c.restore();
+      c.strokeStyle = '#1E3A8A'; c.lineWidth = 1.4; c.beginPath(); c.ellipse(cx, cy, a, b, 0, 0, 2 * Math.PI); c.stroke();
+      /* parallèles à 30° et 60° (traits fins sombres), puis équateur (tirets plus marqués) */
+      c.strokeStyle = 'rgba(30,58,138,.4)'; c.lineWidth = 0.9;
+      [30, 60].forEach(function (l) { var yy = b * Math.sin(l * Math.PI / 180), xx = a * Math.cos(l * Math.PI / 180); [-1, 1].forEach(function (sg) { c.beginPath(); c.moveTo(cx - xx, cy + sg * yy); c.lineTo(cx + xx, cy + sg * yy); c.stroke(); }); });
+      c.strokeStyle = '#1E3A8A'; c.lineWidth = 1.3; c.setLineDash([6, 4]); c.beginPath(); c.moveTo(cx - a, cy); c.lineTo(cx + a, cy); c.stroke(); c.setLineDash([]);
+      /* axe de rotation (tirets) et sens de rotation d'ouest en est */
+      var yP = cy - b, yS = cy + b;
+      c.strokeStyle = 'rgba(30,58,138,.6)'; c.lineWidth = 1; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(cx, yP - 26); c.lineTo(cx, yS + 8); c.stroke(); c.setLineDash([]);
+      c.fillStyle = '#1E3A8A'; c.beginPath(); c.arc(cx, yP, 2.6, 0, 2 * Math.PI); c.fill();
+      var ex = 15, ey = 5, ye = yP - 15, t0 = 0.12 * Math.PI, t1 = 0.92 * Math.PI;   /* arc avant de l'ellipse, flèche à droite : vu du nord, la Terre tourne dans le sens direct */
+      c.strokeStyle = '#1E3A8A'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(cx, ye, ex, ey, 0, t0, t1); c.stroke();
+      var hx = cx + ex * Math.cos(t0), hy = ye + ey * Math.sin(t0), dx = ex * Math.sin(t0), dy = -ey * Math.cos(t0), dn = Math.hypot(dx, dy); dx /= dn; dy /= dn;
+      c.fillStyle = '#1E3A8A'; c.beginPath(); c.moveTo(hx + dx * 6, hy + dy * 6); c.lineTo(hx - dy * 3.5, hy + dx * 3.5); c.lineTo(hx + dy * 3.5, hy - dx * 3.5); c.closePath(); c.fill();
+      txt(c, 'équateur', cx - a * 0.55, cy - 7, '#1E3A8A', '600 11px system-ui, sans-serif');
+      txt(c, 'pôle Nord', cx + ex + 8, yP - 12, '#1E3A8A', '600 11px system-ui, sans-serif', 'left');
       /* point de la surface, latitude et normale sortante */
       var px = cx + a * Math.cos(th), py = cy - b * Math.sin(th);
-      c.strokeStyle = 'rgba(30,58,138,.55)'; c.lineWidth = 1; c.beginPath(); c.moveTo(cx, cy); c.lineTo(px, py); c.stroke();
+      c.strokeStyle = 'rgba(30,58,138,.7)'; c.lineWidth = 1; c.beginPath(); c.moveTo(cx, cy); c.lineTo(px, py); c.stroke();
       var ra = Math.min(24, a * 0.22);
       if (lat > 4) { c.beginPath(); c.arc(cx, cy, ra, -th, 0); c.stroke(); txt(c, Math.round(lat) + '\u00b0', cx + (ra + 14) * Math.cos(th / 2), cy - (ra + 14) * Math.sin(th / 2) + 4, '#1E3A8A', '600 10.5px system-ui, sans-serif'); }
       var nxo = Math.cos(th) / a, nyo = -Math.sin(th) / b, nno = Math.hypot(nxo, nyo); nxo /= nno; nyo /= nno;
       var hgt = alt / 9000 * 0.18 * a, qx = px + nxo * hgt, qy = py + nyo * hgt;
       if (alt > 0) {   /* montagne posée sur la surface, enneigée au sommet si elle est haute */
         var tx = -nyo, ty = nxo, base = Math.max(7, hgt * 0.75);
-        c.fillStyle = '#92643A'; c.beginPath(); c.moveTo(px + tx * base, py + ty * base); c.lineTo(qx, qy); c.lineTo(px - tx * base, py - ty * base); c.closePath(); c.fill();
+        c.fillStyle = '#92643A'; c.strokeStyle = '#5B3A1E'; c.lineWidth = 1; c.lineJoin = 'round'; c.beginPath(); c.moveTo(px + tx * base, py + ty * base); c.lineTo(qx, qy); c.lineTo(px - tx * base, py - ty * base); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.moveTo(px, py); c.lineTo(qx, qy); c.lineTo(px - tx * base, py - ty * base); c.closePath(); c.fill();   /* versant à l'ombre */
         if (alt > 3000) { var f = 0.35; c.fillStyle = '#F8FAFC'; c.beginPath(); c.moveTo(qx + (px + tx * base - qx) * f, qy + (py + ty * base - qy) * f); c.lineTo(qx, qy); c.lineTo(qx + (px - tx * base - qx) * f, qy + (py - ty * base - qy) * f); c.closePath(); c.fill(); }
       }
-      var L = a * (0.3 + 0.15 * (gv - 9.76) / 0.08);   /* la flèche reste loin du centre et de l'angle */
+      var L = a * (0.36 + 0.16 * (gv - 9.76) / 0.08);   /* la flèche reste loin du centre et de l'angle */
       arrow(c, qx, qy, qx - nxo * L, qy - nyo * L, CA, 3);
-      c.fillStyle = CF; c.beginPath(); c.arc(qx, qy, 4.5, 0, 2 * Math.PI); c.fill();
+      c.fillStyle = CF; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.arc(qx, qy, 4.5, 0, 2 * Math.PI); c.fill(); c.stroke();
       vecLabel(c, 'g', qx - nxo * L * 0.55 - nyo * 15, qy - nyo * L * 0.55 + nxo * 15 + 5, CA);
-      c.font = '10px system-ui, sans-serif'; c.fillStyle = col('--muted'); c.textAlign = 'center'; c.fillText('aplatissement exagéré', cx, cy + b + 22);
+      c.font = '10px system-ui, sans-serif'; c.fillStyle = col('--muted'); c.textAlign = 'center'; c.fillText('aplatissement exagéré', cx, cy + b + 24);
       /* ---- jauge de g ---- */
       var L0 = large ? w * 0.56 : 30, R0 = w - 30, yb = large ? h / 2 + 10 : h * 0.8, gmin = 9.76, gmax = 9.84;
       function X(v) { return L0 + (v - gmin) / (gmax - gmin) * (R0 - L0); }
@@ -692,6 +713,8 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
       c.strokeStyle = '#94A3B8'; c.lineWidth = 1;
       for (var v = gmin; v <= gmax + 1e-9; v += 0.01) { var xx = X(v), big = Math.round(v * 100) % 2 === 0; c.beginPath(); c.moveTo(xx, yb + 7); c.lineTo(xx, yb + (big ? 13 : 10)); c.stroke(); if (big) { c.font = '10.5px system-ui, sans-serif'; c.fillStyle = '#64748B'; c.textAlign = 'center'; c.fillText(fr(v, 2), xx, yb + 26); } }
       c.font = '11px system-ui, sans-serif'; c.fillStyle = '#64748B'; c.textAlign = 'center'; c.fillText('g (m\u00b7s\u207b\u00b2)', (L0 + R0) / 2, yb + 44);
+      var xg = X(Math.max(gmin, Math.min(gmax, gv))), byy = yb - 66;
+      c.strokeStyle = CA; c.lineWidth = 1.2; c.beginPath(); c.moveTo(xg, byy + 20); c.lineTo(xg, yb - 8); c.stroke();   /* trait de rappel, sous les étiquettes */
       /* repères nommés, au-dessus */
       [['pôles', g(90, 0)], ['équateur', g(0, 0)], ['Everest', g(28, 8849)]].forEach(function (q, i) {
         var xr = X(q[1]); c.fillStyle = '#64748B'; c.beginPath(); c.moveTo(xr, yb - 6); c.lineTo(xr - 4, yb - 13); c.lineTo(xr + 4, yb - 13); c.closePath(); c.fill();
@@ -699,11 +722,9 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
         txt(c, q[0], Math.max(4 + lw2 / 2, Math.min(w - 4 - lw2 / 2, xr)), yb - (i === 2 ? 32 : 18), '#475569', '600 10.5px system-ui, sans-serif');   /* jamais coupée ; Everest sur une seconde ligne */
       });
       /* valeur courante */
-      var xg = X(Math.max(gmin, Math.min(gmax, gv)));
       c.fillStyle = CA; c.beginPath(); c.arc(xg, yb, 7, 0, 2 * Math.PI); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
-      var lab = fr(gv, 3); c.font = '700 12px system-ui, sans-serif'; var lw = c.measureText(lab).width + 14, bxx = Math.max(L0, Math.min(R0 - lw, xg - lw / 2)), byy = yb - 66;
+      var lab = fr(gv, 3); c.font = '700 12px system-ui, sans-serif'; var lw = c.measureText(lab).width + 14, bxx = Math.max(L0, Math.min(R0 - lw, xg - lw / 2));
       c.fillStyle = CA; c.beginPath(); if (c.roundRect) { c.roundRect(bxx, byy, lw, 20, 6); } else { c.rect(bxx, byy, lw, 20); } c.fill();
-      c.strokeStyle = CA; c.lineWidth = 1.2; c.beginPath(); c.moveTo(xg, byy + 20); c.lineTo(xg, yb - 8); c.stroke();
       c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(lab, bxx + lw / 2, byy + 14);
     }
     [rL, rA].forEach(function (r) { r.addEventListener('input', draw); });
@@ -805,10 +826,8 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
       var stp = nice(46), stz = nice(36), gx, gz;   /* graduations jamais plus serrées que lisibles */
       c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1;
       for (gx = stp; gx <= WX; gx += stp) { c.beginPath(); c.moveTo(Math.round(X(gx)) + 0.5, 0); c.lineTo(Math.round(X(gx)) + 0.5, yS); c.stroke(); }
-      for (gz = stz; gz <= WZ; gz += stz) {
-        c.beginPath(); c.moveTo(0, Math.round(Y(gz)) + 0.5); c.lineTo(w, Math.round(Y(gz)) + 0.5); c.stroke();
-        txt(c, gz + ' m', w - 20, Y(gz) - 4, '#64748B', '600 10px system-ui, sans-serif');
-      }
+      for (gz = stz; gz <= WZ; gz += stz) { c.beginPath(); c.moveTo(0, Math.round(Y(gz)) + 0.5); c.lineTo(w, Math.round(Y(gz)) + 0.5); c.stroke(); }
+      for (gz = stz; gz <= WZ; gz += stz) { txt(c, gz + ' m', w - 20, Y(gz) - 4, '#64748B', '600 10px system-ui, sans-serif'); }   /* étiquettes après les traits : txt() change l'épaisseur du trait */
       /* sol : herbe, terre et graduations */
       var gr = c.createLinearGradient(0, yS, 0, hh); gr.addColorStop(0, '#86D39B'); gr.addColorStop(1, '#6BBF84'); c.fillStyle = gr; c.fillRect(0, yS, w, hh - yS);
       c.fillStyle = '#4FB06B'; c.fillRect(0, yS, w, 3);

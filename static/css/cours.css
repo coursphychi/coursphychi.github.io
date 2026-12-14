@@ -285,6 +285,7 @@ ol.nt-steps > li:last-child { padding-bottom: 0.2em; }
 ol.nt-steps > li:last-child::after { display: none; }
 ol.nt-steps > li > p:first-child { margin-top: 0.25em !important; }
 ol.nt-steps p { margin: 0.3em 0 !important; line-height: 1.6; }
+ol.nt-steps p.nt-step-t { font-weight: 700; font-size: 1.05em; color: var(--navy); margin-bottom: 0.15em !important; }   /* titre d'étape, sur sa propre ligne */
 
 /* --- Tableau des bandes infrarouges --- */
 .nt-t-ir td { vertical-align: middle; }

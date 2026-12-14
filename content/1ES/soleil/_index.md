@@ -72,9 +72,10 @@ page_css = "css/soleil-accueil.css"
 <ul class="sol-docs">
 <li><a href="/act-temp-etoile.pdf"><i class="fas fa-file-pdf"></i><span>Activité température et couleur des étoiles</span></a></li>
 <li><a href="/act-dist-temp.pdf"><i class="fas fa-file-pdf"></i><span>Activité température et distance au Soleil</span></a></li>
-<li><a href="/act-hauteur.pdf"><i class="fas fa-file-pdf"></i><span>Activité latitude et "hauteur" du Soleil</span></a></li>
+<li><a href="/act-hauteur.pdf"><i class="fas fa-file-pdf"></i><span>Activité latitude et "hauteur" du Soleil</span></a><a class="sol-corr" href="/act-hauteur-corr.pdf"><i class="fas fa-check-circle"></i> correction</a></li></li>
 <li><a href="/act-albedo.pdf"><i class="fas fa-file-pdf"></i><span>Activité température et albédo</span></a></li>
-<li><a href="/act-bilanrad.pdf"><i class="fas fa-file-pdf"></i><span>Activité bilan radiatif</span></a><a class="sol-corr" href="/act-bilanrad-corr.pdf"><i class="fas fa-check-circle"></i> correction</a></li>
+<!--
+<li><a href="/act-bilanrad.pdf"><i class="fas fa-file-pdf"></i><span>Activité bilan radiatif</span></a><a class="sol-corr" href="/act-bilanrad-corr.pdf"><i class="fas fa-check-circle"></i> correction</a></li>-->
 <!-- <li><a href="/correcevalsol.pdf">Correction DS</a></li> -->
 </ul>
 </section>

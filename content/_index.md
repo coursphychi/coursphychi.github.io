@@ -20,7 +20,7 @@ page_css = "css/niveau-accueil.css"
 <div class="niv-hero-img"><img src="/lentgrav.jpg?featherlight=false" alt="Galaxie vue par la tranche"></div>
 <div class="niv-hero-body">
 <h1>Cours de <span class="nw">physique-chimie</span></h1>
-<p class="niv-sub">Cours, activités et entraînements, de la seconde aux classes préparatoires</p>
+<p class="niv-sub">Cours, activités et autres joyeusetés</p>
 </div>
 </header>
 <p class="niv-group-title">Cours</p>
@@ -38,10 +38,10 @@ page_css = "css/niveau-accueil.css"
 <a href="/minuteur.html" aria-label="Minuteur" title="Minuteur"><i class="fas fa-stopwatch" aria-hidden="true"></i></a>
 <a href="/2nde/entrainement/" aria-label="Entraînement" title="Entraînement"><i class="fas fa-gears" aria-hidden="true"></i></a>
 </p>
-<p class="niv-group-title">En plus</p>
+<p class="niv-group-title">Plus loin</p>
 <ul class="niv-tiles">
 <li><a href="/colles/"><b>Colles</b></a></li>
-<li><a href="https://sciencesilencieuse.github.io"><b>More</b></a></li>
+<li><a href="https://sciencesilencieuse.github.io"><b>Plus, plus, plus...</b></a></li>
 </ul>
 <p class="niv-contact">Pour toute question : <a class="email-link" href="mailto:"></a></p>
 </div>
