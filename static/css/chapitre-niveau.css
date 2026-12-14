@@ -1,0 +1,199 @@
+/*
+ * PROPOSITION — pages de chapitre dans le style des pages d'accueil de niveau (2nde, 1SPÉ, TSPÉ).
+ * Testée sur /tspe/titrages/. Chargée par  page_css: "css/chapitre-niveau.css".
+ *
+ * Toute la page est enveloppée dans  <div class="chap chap-tspe">  (ou chap-2nde, chap-1spe) :
+ * la classe de niveau choisit la palette (mêmes couleurs que la page d'accueil du niveau).
+ * Le tableau des documents garde le balisage des raccourcis documents / categorie / doc.
+ */
+
+/* ------------------------------------------------------------------ palettes (copiées de niveau-accueil.css) */
+:root:has(.chap) {
+  --niv-bg: #f6f8f9; --niv-card: #ffffff; --niv-tile: #eef4f6; --niv-line: #dbe6ea;
+  --niv-text: #263238; --niv-soft: #5e6f78; --niv-title: #1f3f4c;
+  --niv-c1: #4e8aa2; --niv-c2: #c97556; --niv-on-c1: #ffffff; --niv-on-c2: #ffffff;
+}
+:root:has(.chap-2nde) {
+  --niv-bg: #f6f8f9; --niv-card: #ffffff; --niv-tile: #eef4f6; --niv-line: #dbe6ea;
+  --niv-text: #263238; --niv-soft: #5e6f78; --niv-title: #1f3f4c;
+  --niv-c1: #4e8aa2; --niv-c2: #c97556; --niv-on-c1: #ffffff; --niv-on-c2: #ffffff;
+  --MENU-HEADER-BG-color: #4e8aa2; --MENU-HEADER-BORDER-color: #3f7489;
+  --MENU-SEARCH-BG-color: #3f7489; --MENU-SEARCH-BOX-color: #6fa3b8; --MENU-SEARCH-BOX-ICONS-color: #d6e8ef;
+  --MENU-SECTIONS-BG-color: #1f3f4c; --MENU-SECTIONS-ACTIVE-BG-color: #19333d;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #1f3f4c; --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #eef4f6;
+  --MENU-SECTION-HR-color: #19333d; --MENU-VISITED-color: #c97556;
+}
+:root:has(.chap-1spe) {
+  --niv-bg: #f7f6fc; --niv-card: #ffffff; --niv-tile: #f0eefa; --niv-line: #e1ddf3;
+  --niv-text: #23244a; --niv-soft: #5a5c86; --niv-title: #14198b;
+  --niv-c1: #14198b; --niv-c2: #8f82c9; --niv-on-c1: #ffffff; --niv-on-c2: #ffffff;
+  --MENU-HEADER-BG-color: #14198b; --MENU-HEADER-BORDER-color: #0f136b;
+  --MENU-SEARCH-BG-color: #0f136b; --MENU-SEARCH-BOX-color: #4b52c4; --MENU-SEARCH-BOX-ICONS-color: #cfd1f7;
+  --MENU-SECTIONS-BG-color: #1a1c3d; --MENU-SECTIONS-ACTIVE-BG-color: #141631;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #14198b; --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #ece9fa;
+  --MENU-SECTION-HR-color: #141631; --MENU-VISITED-color: #aca1d5;
+  --MENU-HOME-LINK-color: #cfd1f7; --MENU-HOME-LINK-HOVER-color: #ffffff;
+}
+:root:has(.chap-tspe) {
+  --niv-bg: #101010; --niv-card: #181614; --niv-tile: #211e1b; --niv-line: #2e2a26;
+  --niv-text: #e4d8cd; --niv-soft: #a8998b; --niv-title: #f0e8e3;
+  --niv-c1: #c7a790; --niv-c2: #ad7c5c; --niv-on-c1: #101010; --niv-on-c2: #101010;
+  --MAIN-TEXT-color: #e4d8cd;
+  --MENU-HEADER-BG-color: #241d18; --MENU-HEADER-BORDER-color: #ad7c5c;
+  --MENU-SEARCH-BG-color: #1a1512; --MENU-SEARCH-BOX-color: #6b5444; --MENU-SEARCH-BOX-ICONS-color: #c7a790;
+  --MENU-SECTIONS-BG-color: #161412; --MENU-SECTIONS-ACTIVE-BG-color: #1e1a17;
+  --MENU-SECTIONS-LINK-color: #d6c8bb; --MENU-SECTIONS-LINK-HOVER-color: #ffffff;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #101010; --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #c7a790;
+  --MENU-SECTION-HR-color: #241f1b; --MENU-VISITED-color: #c7a790;
+  --MENU-HOME-LINK-color: #241d18; --MENU-HOME-LINK-HOVER-color: #101010;
+}
+
+/* couleurs des catégories et des étiquettes (mêmes teintes que chapitre.css) */
+:root:has(.chap) .k-rappel { --p: #fdebd0; --i: #9a6216; }
+:root:has(.chap) .k-act    { --p: #ebe3fa; --i: #6146a8; }
+:root:has(.chap) .k-tp     { --p: #dce9fa; --i: #2f5d9e; }
+:root:has(.chap) .k-exo    { --p: #d9f1e4; --i: #23795a; }
+:root:has(.chap) .k-ds     { --p: #fadfe8; --i: #a33462; }
+:root:has(.chap) .k-sim    { --p: #d7eff2; --i: #1f6f7c; }
+:root:has(.chap) .k-video  { --p: #fde1d3; --i: #a54b22; }
+:root:has(.chap) .k-plus   { --p: #e3e5f8; --i: #444a96; }
+:root:has(.chap) .s-corr   { --p: #ffe1db; --i: #c2412c; }
+:root:has(.chap) .s-code   { --p: #d5f2ea; --i: #00806b; }
+:root:has(.chap) .s-video  { --p: #ffecc8; --i: #a86400; }
+:root:has(.chap) .s-cours  { --p: #fff1c4; --i: #9c6a00; }
+:root:has(.chap) .s-plus   { --p: #e7e8f6; --i: #4a4f9a; }
+/* fond clair : aplat pastel et encre foncée ; fond sombre (TSPÉ) : teinte sourde et encre éclaircie */
+:root:has(.chap) .ch-cat, :root:has(.chap) .ch-sup { --kb: var(--p); --kf: var(--i); }
+:root:has(.chap-tspe) .ch-cat, :root:has(.chap-tspe) .ch-sup {
+  --kb: color-mix(in srgb, var(--i) 30%, #181614); --kf: color-mix(in srgb, var(--i) 38%, #ffffff);
+}
+
+/* ------------------------------------------------------------ structure du thème */
+:root:has(.chap) body, :root:has(.chap) #body, :root:has(.chap) #body-inner,
+:root:has(.chap) #body .padding { background: var(--niv-bg) !important; }
+:root:has(.chap) #body-inner { color: var(--niv-text); margin-bottom: 2rem; }
+:root:has(.chap) #top-bar { background: var(--niv-card); border: 1px solid var(--niv-line); border-radius: 12px; }
+:root:has(.chap) #top-bar, :root:has(.chap) #top-bar a, :root:has(.chap) #top-bar i,
+:root:has(.chap) #breadcrumbs, :root:has(.chap) #breadcrumbs a { color: var(--niv-soft) !important; }
+:root:has(.chap) .footline { display: none; }
+
+:root:has(.chap) .chap { max-width: 1040px; margin: 0 auto; font-size: 1rem; line-height: 1.55; color: var(--niv-text); }
+:root:has(.chap) .chap *, :root:has(.chap) .chap *::before, :root:has(.chap) .chap *::after { box-sizing: border-box; }
+:root:has(.chap) #body .chap a { text-decoration: none; }
+:root:has(.chap) #body .chap a.highlight { background-image: none !important; }
+:root:has(.chap) #body .chap a.highlight span, :root:has(.chap) #body .chap a.highlight b { background-image: none !important; padding-bottom: 0; }
+:root:has(.chap) #body .chap img { margin: 0; box-shadow: none; }
+:root:has(.chap) .chap :focus-visible { outline: 2px solid var(--niv-c2); outline-offset: 3px; border-radius: 10px; }
+
+/* ----------------------------------------------------------------------- en-tête */
+:root:has(.chap) .chap-hero { margin: 0 0 26px; border-radius: 20px; overflow: hidden; background: var(--niv-card); border: 1px solid var(--niv-line); }
+:root:has(.chap) .chap-hero-img { display: block; height: 96px; background: #000; }
+:root:has(.chap) #body .chap-hero-img img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0; }
+:root:has(.chap) .chap-hero-body { padding: 22px 30px 26px; }
+:root:has(.chap) .chap-fil {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5em; margin: 0 0 12px !important; padding: 4px 12px; border-radius: 99px;
+  font-size: .78rem !important; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-align: left !important;
+  color: var(--niv-on-c1); background: var(--niv-c1);
+}
+:root:has(.chap) #body .chap-fil a { color: inherit; }
+:root:has(.chap) #body .chap-fil a:hover { text-decoration: underline; }
+:root:has(.chap) .chap-fil .sep { opacity: .55; }
+:root:has(.chap) #body .chap h1 {
+  margin: 0; padding: 0; border: 0; text-align: left; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.15; letter-spacing: .02em;
+  color: var(--niv-title); font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; text-transform: uppercase; overflow-wrap: normal;
+}
+:root:has(.chap) .chap-sub { margin: 10px 0 0 !important; text-align: left !important; font-size: 1.02rem !important; color: var(--niv-soft); }
+
+/* accès au cours : boutons pleins (diapos, page) et bouton discret (carte mentale) */
+:root:has(.chap) .chap-acces { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+:root:has(.chap) .chap-acces li { margin: 0; }
+:root:has(.chap) #body .chap-acces a {
+  display: inline-flex !important; align-items: center; gap: .6em; padding: .6em 1.25em; border-radius: 99px; font-size: 1rem; font-weight: 400;
+  color: var(--niv-c1); background: var(--niv-tile); border: 1px solid var(--niv-line); transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+:root:has(.chap) #body .chap-acces a.a-pres { color: var(--niv-on-c1); background: var(--niv-c1); border-color: var(--niv-c1); }
+:root:has(.chap) #body .chap-acces a.a-cours { color: var(--niv-on-c2); background: var(--niv-c2); border-color: var(--niv-c2); }
+:root:has(.chap) #body .chap-acces a:hover { transform: translateY(-2px); }
+:root:has(.chap) #body .chap-acces a.a-cm:hover { color: var(--niv-on-c1); background: var(--niv-c1); border-color: var(--niv-c1); }
+
+/* ------------------------------------------------------------------------ cartes */
+:root:has(.chap) .chap-card,
+:root:has(.chap) .chap .ch { margin: 0 0 26px; padding: 26px 30px 28px; border-radius: 20px; background: var(--niv-card); border: 1px solid var(--niv-line); }
+:root:has(.chap) .chap-head { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; }
+:root:has(.chap) .chap-head > i,
+:root:has(.chap) #body .chap h2.ch-titre::before,
+:root:has(.chap) #body .chap-quiz > h2::before {
+  flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; font-size: 1.3rem;
+  color: var(--niv-on-c1); background: var(--niv-c1);
+}
+:root:has(.chap) #body .chap h2,
+:root:has(.chap) .chap-head h2 {
+  margin: 0; padding: 0; border: 0; font-family: "Work Sans", sans-serif; font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.2; letter-spacing: -.01em;
+  font-weight: 500 !important; text-transform: none; text-align: left; color: var(--niv-c1) !important;
+}
+:root:has(.chap) .chap-head small { display: block; margin: 0 0 2px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--niv-soft); }
+:root:has(.chap) #body .chap h2.ch-titre,
+:root:has(.chap) #body .chap-quiz > h2 { display: flex; align-items: center; gap: 16px; margin: 0 0 6px; }
+:root:has(.chap) #body .chap h2.ch-titre::before { content: "\f07c"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+:root:has(.chap) #body .chap-quiz > h2::before { content: "\f059"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+
+/* carte mentale : posée sur un panneau blanc (elle est dessinée pour un fond blanc) */
+:root:has(.chap) #body .chap a.chap-carte { display: block !important; padding: 14px; border-radius: 14px; background: #ffffff; border: 1px solid var(--niv-line); transition: transform .2s; }
+:root:has(.chap) #body .chap a.chap-carte:hover { transform: translateY(-2px); }
+:root:has(.chap) #body .chap-carte img { display: block; width: 100% !important; height: auto !important; border-radius: 0; }
+
+/* ------------------------------------------------------------- tableau des documents */
+:root:has(.chap) .ch-docs { margin: 0; }
+:root:has(.chap) .ch-cat { margin: 18px 0 0; }
+:root:has(.chap) .ch-lab {
+  display: flex; align-items: center; gap: .6em; margin: 0 0 10px !important; text-align: left !important;
+  font-size: .85rem !important; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--kf);
+}
+:root:has(.chap) .ch-lab sup { text-transform: none; font-size: .75em; line-height: 0; }
+:root:has(.chap) .ch-lab i { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; font-size: .8rem; color: var(--kf); background: var(--kb); }
+:root:has(.chap) .ch-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+:root:has(.chap) .ch-items li {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .35em .6em; margin: 0; padding: 12px 14px; border-radius: 12px; line-height: 1.3;
+  background: var(--niv-tile); border: 1px solid transparent; transition: border-color .2s, background .2s, transform .2s;
+}
+:root:has(.chap) .ch-items li:hover { border-color: var(--niv-c1); background: var(--niv-card); transform: translateY(-2px); }
+:root:has(.chap) #body .ch-items li > a:first-child { display: inline-flex !important; align-items: center; gap: .7em; font-weight: 400; color: var(--niv-text); position: static !important; }
+/* toute la tuile est cliquable (lien principal étendu), les étiquettes restent au-dessus */
+:root:has(.chap) #body .ch-items li > a:first-child::after {
+  content: "" !important; display: block !important; position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important;
+  background: none !important; border-radius: 12px; z-index: 0;
+}
+:root:has(.chap) .ch-items .note, :root:has(.chap) #body .ch-items a.ch-sup { position: relative; z-index: 1; }
+/* pictogramme du type de document */
+:root:has(.chap) .ch-items li > a:first-child::before {
+  content: "\f0c1"; flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px;
+  font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: .85rem; color: var(--kf); background: var(--kb);
+}
+:root:has(.chap) .ch-items li > a[href$=".pdf"]:first-child::before { content: "\f1c1"; }
+:root:has(.chap) .ch-items li > a:is([href*="youtu"], [href*="vimeo"], [href$=".mp4"], .v):first-child::before { content: "\f144"; }
+:root:has(.chap) .ch-items li > a:is([href$=".py"], [href*="programmes"], [href*="trinket"], [href*="basthon"], .code):first-child::before { content: "\f121"; }
+:root:has(.chap) .ch-items li > a:is([href*="phet"], [href*="edumedia"], [href*="geogebra"], .sim):first-child::before { content: "\f1de"; }
+:root:has(.chap) .ch-items .note { font-size: .85rem; color: var(--niv-soft); }
+:root:has(.chap) #body .chap a.ch-sup {
+  display: inline-flex !important; align-items: center; gap: .4em; padding: .1em .7em; border-radius: 99px; font-size: .78rem; font-weight: 500; line-height: 1.6;
+  color: var(--kf); background: var(--kb); transition: filter .15s;
+}
+:root:has(.chap) #body .chap a.ch-sup:hover { filter: brightness(1.12); }
+
+:root:has(.chap) .chap > br, :root:has(.chap) .chap > p:empty { display: none; }   /* sauts de ligne hérités des anciennes pages */
+
+/* ----------------------------------------------------------------------------- quiz */
+:root:has(.chap) .chap-quiz > h2 + p { margin-top: 0; }
+:root:has(.chap) .chap-quiz .quizdown { margin-top: 14px; }
+
+/* ---------------------------------------------------------------------------- mobile */
+@media (max-width: 600px) {
+  :root:has(.chap) .chap-hero-img { height: 64px; }
+  :root:has(.chap) .chap-hero-body { padding: 18px 18px 20px; }
+  :root:has(.chap) .chap-card, :root:has(.chap) .chap .ch { padding: 20px 16px; border-radius: 16px; }
+  :root:has(.chap) .ch-items { grid-template-columns: 1fr; }
+  :root:has(.chap) #body .chap-acces a { padding: .55em 1em; font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.chap) .chap * { transition: none !important; }
+}

@@ -3,6 +3,8 @@ title: "Titrages"
 date: 2021-03-06T14:23:56+01:00
 weight : 3
 draft: false
+page_css: "css/chapitre-niveau.css"
+page_js: "js/titre.js"
 ---
 
 <style>
@@ -20,19 +22,26 @@ td, th {
 }
 </style>
 
-# Analyser un système chimique par des méthodes chimiques
+<div class="chap chap-tspe">
 
-<div class="ch">
-<ul class="ch-acces">
-<li><a class="a-pres" href="https://presentationssite.github.io/tspe/titrages"><i class="fas fa-person-chalkboard"></i>en diapos</a></li>
-<li><a class="a-cours" href="../cours/titrages"><i class="fas fa-scroll"></i>sur une page</a></li>
+<header class="chap-hero">
+<a class="chap-hero-img" href="../" aria-hidden="true" tabindex="-1"><img src="/saturne.jpeg?featherlight=false" alt=""></a>
+<div class="chap-hero-body">
+<p class="chap-fil"><a href="../">TSPÉ</a><span class="sep">·</span>Thème 1<span class="sep">·</span>Chapitre 3</p>
+<h1>Analyser un système chimique par des méthodes chimiques</h1>
+<p class="chap-sub">Déterminer la composition d'un système par des méthodes physiques et chimiques</p>
+<ul class="chap-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/tspe/titrages"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
+<li><a class="a-cours" href="../cours/titrages"><i class="fas fa-scroll"></i>Sur une page</a></li>
+<li><a class="a-cm" href="/cm-tstitrages.pdf"><i class="fas fa-diagram-project"></i>Carte mentale (PDF)</a></li>
 </ul>
 </div>
+</header>
 
-<div class="ch">
-<a class="ch-carte" href="/cm-tstitrages.pdf"><img src="/cm-tstitrages.png" alt="Carte mentale du chapitre"></a>
-</div>
-
+<section class="chap-card">
+<div class="chap-head"><i class="fas fa-diagram-project"></i><div><small>Résumé du chapitre</small><h2>Carte mentale</h2></div></div>
+<a class="chap-carte" href="/cm-tstitrages.pdf"><img src="/cm-tstitrages.png?featherlight=false" alt="Carte mentale du chapitre"></a>
+</section>
 
 {{< documents >}}
 {{< categorie "TP" >}}
@@ -56,6 +65,8 @@ td, th {
 {{< /categorie >}}
 {{< /documents >}}
 
+
+<section class="chap-card chap-quiz">
 
 ## Quiz
 
@@ -121,4 +132,6 @@ L'ajout d'eau distillée dans la solution à doser modifie le résultat
 
 {{< /quizdown >}}
 
+</section>
 
+</div>
