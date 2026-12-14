@@ -34,11 +34,10 @@
   --MENU-SECTION-HR-color: #141631; --MENU-VISITED-color: #aca1d5;
   --MENU-HOME-LINK-color: #cfd1f7; --MENU-HOME-LINK-HOVER-color: #ffffff;
 }
-:root:has(.chap-tspe) {
-  --niv-bg: #101010; --niv-card: #181614; --niv-tile: #211e1b; --niv-line: #2e2a26;
-  --niv-text: #e4d8cd; --niv-soft: #a8998b; --niv-title: #f0e8e3;
-  --niv-c1: #c7a790; --niv-c2: #ad7c5c; --niv-on-c1: #101010; --niv-on-c2: #101010;
-  --MAIN-TEXT-color: #e4d8cd;
+:root:has(.chap-tspe) {   /* version claire de la palette TSPÉ (sable, cuivre) : les cartes mentales sont dessinées pour un fond blanc */
+  --niv-bg: #f8f6f3; --niv-card: #ffffff; --niv-tile: #f4efea; --niv-line: #e9e1d9;
+  --niv-text: #2e2722; --niv-soft: #7a6a5e; --niv-title: #3b2c22;
+  --niv-c1: #8f6a50; --niv-c2: #c08a66; --niv-on-c1: #ffffff; --niv-on-c2: #ffffff;
   --MENU-HEADER-BG-color: #241d18; --MENU-HEADER-BORDER-color: #ad7c5c;
   --MENU-SEARCH-BG-color: #1a1512; --MENU-SEARCH-BOX-color: #6b5444; --MENU-SEARCH-BOX-ICONS-color: #c7a790;
   --MENU-SECTIONS-BG-color: #161412; --MENU-SECTIONS-ACTIVE-BG-color: #1e1a17;
@@ -62,11 +61,8 @@
 :root:has(.chap) .s-video  { --p: #ffecc8; --i: #a86400; }
 :root:has(.chap) .s-cours  { --p: #fff1c4; --i: #9c6a00; }
 :root:has(.chap) .s-plus   { --p: #e7e8f6; --i: #4a4f9a; }
-/* fond clair : aplat pastel et encre foncée ; fond sombre (TSPÉ) : teinte sourde et encre éclaircie */
+/* aplat pastel et encre foncée */
 :root:has(.chap) .ch-cat, :root:has(.chap) .ch-sup { --kb: var(--p); --kf: var(--i); }
-:root:has(.chap-tspe) .ch-cat, :root:has(.chap-tspe) .ch-sup {
-  --kb: color-mix(in srgb, var(--i) 30%, #181614); --kf: color-mix(in srgb, var(--i) 38%, #ffffff);
-}
 
 /* ------------------------------------------------------------ structure du thème */
 :root:has(.chap) body, :root:has(.chap) #body, :root:has(.chap) #body-inner,
@@ -178,7 +174,7 @@
   display: inline-flex !important; align-items: center; gap: .4em; padding: .1em .7em; border-radius: 99px; font-size: .78rem; font-weight: 500; line-height: 1.6;
   color: var(--kf); background: var(--kb); transition: filter .15s;
 }
-:root:has(.chap) #body .chap a.ch-sup:hover { filter: brightness(1.12); }
+:root:has(.chap) #body .chap a.ch-sup:hover { filter: brightness(.95); }
 
 :root:has(.chap) .chap > br, :root:has(.chap) .chap > p:empty { display: none; }   /* sauts de ligne hérités des anciennes pages */
 
