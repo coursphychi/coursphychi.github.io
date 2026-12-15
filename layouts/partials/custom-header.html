@@ -57,6 +57,13 @@
   {{ $css = or $css "css/chapitre.css" }}
 {{ end }}
 
+{{- /* Pages de chapitre : mode sombre (interrupteur soleil / lune). Le thème est posé sur <html> avant l'affichage, sans flash. */ -}}
+{{ if eq $css "css/chapitre.css" }}
+  {{ $js = cond (reflect.IsSlice $js) $js (cond (ne (printf "%v" (or $js "")) "") (slice $js) slice) }}
+  {{ if not (in $js "js/theme-sombre.js") }}{{ $js = $js | append "js/theme-sombre.js" }}{{ end }}
+<script>(function(){var t=null;try{t=localStorage.getItem('coursphychi-theme')}catch(e){}if(t!=='clair'&&t!=='sombre'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'sombre':'clair'}document.documentElement.setAttribute('data-theme',t)})();</script>
+{{ end }}
+
 <!-- Scripts propres à une page : front matter  page_js = ["js/a.js", "js/b.js"]  (ou une simple chaîne), chargés en différé -->
 {{ with $js }}{{ range (cond (reflect.IsSlice .) . (slice .)) }}
 {{- $f := printf "static/%s" (strings.TrimPrefix "/" .) }}{{ $v := "" }}{{ if fileExists $f }}{{ $v = printf "?v=%s" (substr (md5 (os.ReadFile $f)) 0 10) }}{{ end }}

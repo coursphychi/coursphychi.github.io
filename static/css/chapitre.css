@@ -139,58 +139,70 @@
 
 
 /* ======================================================================================
- * MODE SOMBRE — suit le réglage clair / sombre de l'appareil (prefers-color-scheme).
+ * MODE SOMBRE — activé par l'attribut data-theme="sombre" sur <html> : posé dans l'en-tête (custom-header.html)
+ * d'après le choix mémorisé (interrupteur soleil / lune, js/theme-sombre.js) ou, à défaut, le réglage de l'appareil.
  * Fond anthracite, textes clairs ; catégories et étiquettes en teintes sourdes, encre éclaircie ;
  * cartes mentales et schémas gardent un fond blanc (dessinés pour lui) ; le quiz reste tel quel.
  * ====================================================================================== */
-@media (prefers-color-scheme: dark) {
-  :root:has(.ch) {
-    color-scheme: dark;
-    --ch-line: #30353c; --ch-ink: #dadee4; --ch-soft: #9aa3ad;
-    --MAIN-TEXT-color: #d3d8de; --MAIN-TITLES-TEXT-color: #cdd2d9;
-    --MAIN-LINK-color: #6cb2ff; --MAIN-LINK-HOVER-color: #a3ceff; --MAIN-ANCHOR-color: #6cb2ff;
-  }
-  :root:has(.ch) body, :root:has(.ch) #body, :root:has(.ch) #body-inner, :root:has(.ch) #body .padding { background: #17191d !important; }
-  :root:has(.ch) #body-inner { color: var(--MAIN-TEXT-color); }
-  :root:has(.ch) #top-bar { background: #1f2227; }
-  :root:has(.ch) #top-bar, :root:has(.ch) #top-bar a, :root:has(.ch) #top-bar i, :root:has(.ch) #breadcrumbs { color: #aab2bb !important; }
-  :root:has(.ch) #body-inner h1 { color: #eef0f3; border-bottom-color: #2a2e34; }
-  :root:has(.ch) #body-inner h2, :root:has(.ch) #body-inner h3, :root:has(.ch) #body-inner h4 { color: var(--MAIN-TITLES-TEXT-color); }
-  :root:has(.ch) #body-inner hr { border-color: #30353c; }
-  :root:has(.ch) #body-inner blockquote { border-left-color: #30353c; }
-  :root:has(.ch) #body-inner blockquote p { color: #aab2bb; }
-  :root:has(.ch) #body-inner code { color: #e6d9a8; background: #2a2a22; border-color: #3a3a2e; }
-  :root:has(.ch) #body-inner table:not(.ch-docs table) th, :root:has(.ch) #body-inner table:not(.ch-docs table) td { border-color: #30353c; }
-  /* catégories, étiquettes et liens du cours : teintes sourdes, encre éclaircie */
-  :root:has(.ch) .k-hp { --p: #352038; --i: #c8a8c6; }
-  :root:has(.ch) .k-maths { --p: #222933; --i: #aeb5bf; }
-  :root:has(.ch) .k-rappel { --p: #3e2f1b; --i: #d5bd9d; }
-  :root:has(.ch) .k-act { --p: #2d2647; --i: #bdb1da; }
-  :root:has(.ch) .k-tp { --p: #1e2d44; --i: #a8bbd6; }
-  :root:has(.ch) .k-exo { --p: #1b362f; --i: #a3c7ba; }
-  :root:has(.ch) .k-ds { --p: #412132; --i: #d8aabd; }
-  :root:has(.ch) .k-sim { --p: #193339; --i: #a1c3c8; }
-  :root:has(.ch) .k-video { --p: #42281e; --i: #d9b3a2; }
-  :root:has(.ch) .k-plus { --p: #242841; --i: #b0b3d3; }
-  :root:has(.ch) .s-corr { --p: #4a2522; --i: #e5afa6; }
-  :root:has(.ch) .s-code { --p: #103834; --i: #94cac1; }
-  :root:has(.ch) .s-video { --p: #423014; --i: #dabe94; }
-  :root:has(.ch) .s-cours { --p: #3f3114; --i: #d5c094; }
-  :root:has(.ch) .s-plus { --p: #262942; --i: #b3b5d5; }
-  :root:has(.ch) .ch-acces li:has(.a-pres) { --p: #1e2d44; }
-  :root:has(.ch) .ch-acces .a-pres { --p: #1e2d44; --i: #a8bbd6; }
-  :root:has(.ch) .ch-acces li:has(.a-cours) { --p: #423014; }
-  :root:has(.ch) .ch-acces .a-cours { --p: #423014; --i: #dabe94; }
-  :root:has(.ch) .ch-acces li:has(.a-autre) { --p: #1d333b; }
-  :root:has(.ch) .ch-acces .a-autre { --p: #1d333b; --i: #a6c3ca; }
-  :root:has(.ch) .ch-items li + li { border-top-color: #262a30; }
-  /* tableau périodique (2nde › Lewis) : les séparations blanches entre cases deviennent couleur de page */
-  :root:has(.ch) #body-inner .table-responsive td { border-color: #17191d !important; }
-  /* encarts (définitions, notes…) : fond assombri teinté de leur couleur, texte clair */
-  :root:has(.ch) .notice { --notice-fond: color-mix(in srgb, var(--notice-accent) 16%, #17191d); }
-  :root:has(.ch) .notice__corps { color: #cfd4da; }
-  /* schémas et images du contenu : posés sur un fond blanc arrondi, comme les cartes mentales */
-  :root:has(.ch) #body-inner img:not(.ch-carte img) { background: #ffffff; border-radius: 6px; color-scheme: only light; }
-  /* vidéos : légende lisible */
-  :root:has(.ch) .ch-video { background: #1f2227; }
+:root[data-theme="sombre"]:has(.ch) {
+  color-scheme: dark;
+  --ch-line: #30353c; --ch-ink: #dadee4; --ch-soft: #9aa3ad;
+  --MAIN-TEXT-color: #d3d8de; --MAIN-TITLES-TEXT-color: #cdd2d9;
+  --MAIN-LINK-color: #6cb2ff; --MAIN-LINK-HOVER-color: #a3ceff; --MAIN-ANCHOR-color: #6cb2ff;
 }
+:root[data-theme="sombre"]:has(.ch) body, :root[data-theme="sombre"]:has(.ch) #body, :root[data-theme="sombre"]:has(.ch) #body-inner, :root[data-theme="sombre"]:has(.ch) #body .padding { background: #17191d !important; }
+:root[data-theme="sombre"]:has(.ch) #body-inner { color: var(--MAIN-TEXT-color); }
+:root[data-theme="sombre"]:has(.ch) #top-bar { background: #1f2227; }
+:root[data-theme="sombre"]:has(.ch) #top-bar, :root[data-theme="sombre"]:has(.ch) #top-bar a, :root[data-theme="sombre"]:has(.ch) #top-bar i, :root[data-theme="sombre"]:has(.ch) #breadcrumbs { color: #aab2bb !important; }
+:root[data-theme="sombre"]:has(.ch) #body-inner h1 { color: #eef0f3; border-bottom-color: #2a2e34; }
+:root[data-theme="sombre"]:has(.ch) #body-inner h2, :root[data-theme="sombre"]:has(.ch) #body-inner h3, :root[data-theme="sombre"]:has(.ch) #body-inner h4 { color: var(--MAIN-TITLES-TEXT-color); }
+:root[data-theme="sombre"]:has(.ch) #body-inner hr { border-color: #30353c; }
+:root[data-theme="sombre"]:has(.ch) #body-inner blockquote { border-left-color: #30353c; }
+:root[data-theme="sombre"]:has(.ch) #body-inner blockquote p { color: #aab2bb; }
+:root[data-theme="sombre"]:has(.ch) #body-inner code { color: #e6d9a8; background: #2a2a22; border-color: #3a3a2e; }
+:root[data-theme="sombre"]:has(.ch) #body-inner table:not(.ch-docs table) th, :root[data-theme="sombre"]:has(.ch) #body-inner table:not(.ch-docs table) td { border-color: #30353c; }
+/* catégories, étiquettes et liens du cours : teintes sourdes, encre éclaircie */
+:root[data-theme="sombre"]:has(.ch) .k-hp { --p: #352038; --i: #c8a8c6; }
+:root[data-theme="sombre"]:has(.ch) .k-maths { --p: #222933; --i: #aeb5bf; }
+:root[data-theme="sombre"]:has(.ch) .k-rappel { --p: #3e2f1b; --i: #d5bd9d; }
+:root[data-theme="sombre"]:has(.ch) .k-act { --p: #2d2647; --i: #bdb1da; }
+:root[data-theme="sombre"]:has(.ch) .k-tp { --p: #1e2d44; --i: #a8bbd6; }
+:root[data-theme="sombre"]:has(.ch) .k-exo { --p: #1b362f; --i: #a3c7ba; }
+:root[data-theme="sombre"]:has(.ch) .k-ds { --p: #412132; --i: #d8aabd; }
+:root[data-theme="sombre"]:has(.ch) .k-sim { --p: #193339; --i: #a1c3c8; }
+:root[data-theme="sombre"]:has(.ch) .k-video { --p: #42281e; --i: #d9b3a2; }
+:root[data-theme="sombre"]:has(.ch) .k-plus { --p: #242841; --i: #b0b3d3; }
+:root[data-theme="sombre"]:has(.ch) .s-corr { --p: #4a2522; --i: #e5afa6; }
+:root[data-theme="sombre"]:has(.ch) .s-code { --p: #103834; --i: #94cac1; }
+:root[data-theme="sombre"]:has(.ch) .s-video { --p: #423014; --i: #dabe94; }
+:root[data-theme="sombre"]:has(.ch) .s-cours { --p: #3f3114; --i: #d5c094; }
+:root[data-theme="sombre"]:has(.ch) .s-plus { --p: #262942; --i: #b3b5d5; }
+:root[data-theme="sombre"]:has(.ch) .ch-acces li:has(.a-pres) { --p: #1e2d44; }
+:root[data-theme="sombre"]:has(.ch) .ch-acces .a-pres { --p: #1e2d44; --i: #a8bbd6; }
+:root[data-theme="sombre"]:has(.ch) .ch-acces li:has(.a-cours) { --p: #423014; }
+:root[data-theme="sombre"]:has(.ch) .ch-acces .a-cours { --p: #423014; --i: #dabe94; }
+:root[data-theme="sombre"]:has(.ch) .ch-acces li:has(.a-autre) { --p: #1d333b; }
+:root[data-theme="sombre"]:has(.ch) .ch-acces .a-autre { --p: #1d333b; --i: #a6c3ca; }
+:root[data-theme="sombre"]:has(.ch) .ch-items li + li { border-top-color: #262a30; }
+/* tableau périodique (2nde › Lewis) : les séparations blanches entre cases deviennent couleur de page */
+:root[data-theme="sombre"]:has(.ch) #body-inner .table-responsive td { border-color: #17191d !important; }
+/* encarts (définitions, notes…) : fond assombri teinté de leur couleur, texte clair */
+:root[data-theme="sombre"]:has(.ch) .notice { --notice-fond: color-mix(in srgb, var(--notice-accent) 16%, #17191d); }
+:root[data-theme="sombre"]:has(.ch) .notice__corps { color: #cfd4da; }
+/* schémas et images du contenu : posés sur un fond blanc arrondi, comme les cartes mentales */
+:root[data-theme="sombre"]:has(.ch) #body-inner img:not(.ch-carte img) { background: #ffffff; border-radius: 6px; color-scheme: only light; }
+/* vidéos : légende lisible */
+:root[data-theme="sombre"]:has(.ch) .ch-video { background: #1f2227; }
+
+/* interrupteur soleil / lune, à droite de la barre du haut */
+:root:has(.ch) #top-bar { position: relative; }
+:root:has(.ch) #theme-toggle {
+  position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); width: 2.1rem; height: 2.1rem; display: grid; place-items: center;
+  padding: 0; border: 1px solid transparent; border-radius: 99px; background: transparent; color: #5e6670; font-size: 1rem; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+:root:has(.ch) #theme-toggle:hover { background: rgba(0, 0, 0, .06); color: #1f2937; }
+:root:has(.ch) #theme-toggle:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+:root[data-theme="sombre"]:has(.ch) #theme-toggle, :root[data-theme="sombre"]:has(.ch) #top-bar #theme-toggle i { color: #f2c14e !important; }
+:root[data-theme="sombre"]:has(.ch) #theme-toggle:hover { background: rgba(255, 255, 255, .08); color: #ffd56b; }
+:root:has(.ch) #body #breadcrumbs { padding-right: 2.6rem; }
