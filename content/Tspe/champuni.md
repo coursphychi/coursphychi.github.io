@@ -34,11 +34,10 @@ td, th {
 <a class="ch-carte" href="/cm-champuni.pdf"><img src="/cm-champuni.png" alt="Carte mentale du chapitre"></a>
 </div>
 
-{{%notice type="note" round="true"%}}
-<p style="text-align:center;"><a href="https://presentationssite.github.io/tspe/primitives"><b>Petit mémo</b></a> sur les <b>primitives</b>.</p>
-{{%/notice%}}
-
 {{< documents >}}
+{{< categorie "Maths" >}}
+{{< doc lien="https://presentationssite.github.io/tspe/primitives" titre="Petit mémo sur les primitives" >}}
+{{< /categorie >}}
 {{< categorie "TP" >}}
 {{< doc lien="/ece-lune.pdf" titre="Saut lunaire (ECE)" video="/fin_du_bond.mp4" >}}
 {{< /categorie >}}

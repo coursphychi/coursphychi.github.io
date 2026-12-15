@@ -28,6 +28,7 @@ Une ligne colorée. La couleur et l'icône sont déduites du nom :
 
 | Couleur | Noms reconnus |
 |---|---|
+| olive (racine carrée) | Maths, Mathématiques, Rappels maths |
 | orangé | Rappels, Révisions, Reprise, Fiche, Cours, Pictogrammes |
 | violet | Activité(s) |
 | bleu | TP, Manipulation, Protocole, Schéma (de montage), Tutos |
@@ -38,7 +39,7 @@ Une ligne colorée. La couleur et l'icône sont déduites du nom :
 | indigo | tout le reste : Article, En savoir plus, Pour creuser, Infographie… |
 
 - Forcer un type : `{{< categorie "Pour s'entraîner" "exo" >}}`
-  (types : `rappel`, `act`, `tp`, `exo`, `ds`, `sim`, `jeu`, `video`, `plus`).
+  (types : `maths`, `rappel`, `act`, `tp`, `exo`, `ds`, `sim`, `jeu`, `video`, `plus`).
 - Forcer aussi l'icône (Font Awesome) : `{{< categorie "Défis" "exo" "fa-trophy" >}}`.
 - Le nom peut contenir du HTML : `{{< categorie "Rappels 1<sup>re</sup>" >}}`.
 
