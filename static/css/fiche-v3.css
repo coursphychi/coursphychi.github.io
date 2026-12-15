@@ -229,6 +229,10 @@
 /* magnétostatique : schémas TikZ (SVG) un peu agrandis */
 .v3 .v3-sfig img[src$="/ms-s1.svg"] { width: 300px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/ms-s2.svg"] { width: 190px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/elc-s-decharge.svg"] { width: 400px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/elc-s-cna.svg"] { width: 470px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/elc-s-rlcserie.svg"] { width: 480px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/elc-s-rlcpar.svg"] { width: 330px !important; max-height: none; }
 /* conduction : schémas TikZ (SVG) un peu agrandis */
 .v3 .v3-sfig img[src$="/cd-s1.svg"] { width: 340px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/cd-s2.svg"] { width: 520px !important; max-height: none; }
