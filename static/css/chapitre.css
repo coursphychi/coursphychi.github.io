@@ -63,6 +63,12 @@
 /* ---------------------------------------------------------------- carte mentale */
 :root:has(.ch) #body .ch a.ch-carte, :root:has(.ch) #body .ch p.ch-carte { display: block !important; margin: 3.8rem 0 4rem; }   /* une ligne d’air de plus avant et après la carte mentale (la marge du haut fusionne avec celle du bandeau) */
 :root:has(.ch) #body .ch-carte img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
+/* cadre blanc sous la carte mentale (la plupart sont sur fond transparent) : invisible en temps normal,
+   il garde la carte lisible si le lecteur force un mode sombre (assombrissement automatique de Chrome, contrastes forcés) */
+:root:has(.ch) #body .ch a.ch-carte, :root:has(.ch) #body .ch p.ch-carte {
+  padding: 10px; border-radius: 8px; background: #ffffff; color-scheme: only light; forced-color-adjust: none;
+}
+:root:has(.ch) #body .ch-carte img { background: #ffffff; color-scheme: only light; forced-color-adjust: none; }
 
 /* ---------------------------------------------------------------------- vidéos */
 :root:has(.ch) .ch-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 0 0 2.2rem; }
