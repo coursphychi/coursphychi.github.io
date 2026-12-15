@@ -17,7 +17,7 @@
   --ch-soft: #7a828b;     /* texte secondaire */
 }
 /* aplat pastel (--p) et teinte d'encre assortie (--i) */
-:root:has(.ch) .k-maths  { --p: #e9eecf; --i: #5a6812; }   /* outils mathématiques      */
+:root:has(.ch) .k-maths  { --p: #e3e8ef; --i: #3d4f66; }   /* outils mathématiques      */
 :root:has(.ch) .k-rappel { --p: #fdebd0; --i: #9a6216; }   /* rappels, révisions        */
 :root:has(.ch) .k-act    { --p: #ebe3fa; --i: #6146a8; }   /* activités                 */
 :root:has(.ch) .k-tp     { --p: #dce9fa; --i: #2f5d9e; }   /* TP, protocoles, manips    */
