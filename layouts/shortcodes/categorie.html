@@ -4,6 +4,7 @@
   {{< categorie "Exercices" >}} ... {{< /categorie >}}
 
   La couleur et l'icône sont déduites du nom :
+    hp       (prune, icône « interdit ») : Hors programme ; ou forcé : {{< categorie "Fiche" "hp" >}}
     maths    (ardoise): Maths, Mathématiques (y compris « Rappels maths »)
     rappel   (orangé) : Rappels, Révisions, Reprise, Fiche, Cours, Pictogrammes
     act      (violet) : Activité(s)
@@ -26,6 +27,7 @@
   {{- $trouve := false -}}
   {{- $regles := slice
       (slice "sim" `interactiv`)
+      (slice "hp" `hors[- ]programme`)
       (slice "maths" `(^|[^a-zé])maths?($|[^a-zé])|math[ée]matique`)
       (slice "rappel" `rappel|r[ée]vision|reprise|fiche|pictogramme|^cours`)
       (slice "act" `activit`)
@@ -42,8 +44,8 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- $classes := dict "maths" "k-maths" "rappel" "k-rappel" "act" "k-act" "tp" "k-tp" "exo" "k-exo" "ds" "k-ds" "sim" "k-sim" "jeu" "k-sim" "video" "k-video" "plus" "k-plus" -}}
-{{- $icones := dict "maths" "fa-square-root-variable" "rappel" "fa-rotate-left" "act" "fa-lightbulb" "tp" "fa-flask" "exo" "fa-pencil" "ds" "fa-file-signature" "sim" "fa-sliders" "jeu" "fa-puzzle-piece" "video" "fa-circle-play" "plus" "fa-book-open" -}}
+{{- $classes := dict "hp" "k-hp" "maths" "k-maths" "rappel" "k-rappel" "act" "k-act" "tp" "k-tp" "exo" "k-exo" "ds" "k-ds" "sim" "k-sim" "jeu" "k-sim" "video" "k-video" "plus" "k-plus" -}}
+{{- $icones := dict "hp" "fa-ban" "maths" "fa-square-root-variable" "rappel" "fa-rotate-left" "act" "fa-lightbulb" "tp" "fa-flask" "exo" "fa-pencil" "ds" "fa-file-signature" "sim" "fa-sliders" "jeu" "fa-puzzle-piece" "video" "fa-circle-play" "plus" "fa-book-open" -}}
 {{- $classe := index $classes $type | default "k-plus" -}}
 {{- $icone := .Get 2 | default (index $icones $type) | default "fa-book-open" -}}
 <div class="ch-cat {{ $classe }}"><p class="ch-lab"><i class="fas {{ $icone }}"></i><span>{{ $nom | safeHTML }}</span></p><ul class="ch-items">

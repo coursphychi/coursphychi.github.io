@@ -28,6 +28,7 @@ Une ligne colorée. La couleur et l'icône sont déduites du nom :
 
 | Couleur | Noms reconnus |
 |---|---|
+| prune (icône « interdit ») | Hors programme (ou forcer le type `hp`) |
 | ardoise (racine carrée) | Maths, Mathématiques, Rappels maths |
 | orangé | Rappels, Révisions, Reprise, Fiche, Cours, Pictogrammes |
 | violet | Activité(s) |
@@ -39,7 +40,7 @@ Une ligne colorée. La couleur et l'icône sont déduites du nom :
 | indigo | tout le reste : Article, En savoir plus, Pour creuser, Infographie… |
 
 - Forcer un type : `{{< categorie "Pour s'entraîner" "exo" >}}`
-  (types : `maths`, `rappel`, `act`, `tp`, `exo`, `ds`, `sim`, `jeu`, `video`, `plus`).
+  (types : `hp`, `maths`, `rappel`, `act`, `tp`, `exo`, `ds`, `sim`, `jeu`, `video`, `plus`).
 - Forcer aussi l'icône (Font Awesome) : `{{< categorie "Défis" "exo" "fa-trophy" >}}`.
 - Le nom peut contenir du HTML : `{{< categorie "Rappels 1<sup>re</sup>" >}}`.
 

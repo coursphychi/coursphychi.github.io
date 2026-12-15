@@ -45,7 +45,7 @@ Les règles de nomenclature seront fournies.
 {{< categorie "Exercices" >}}
 {{< doc lien="/act-molecules.pdf" titre="Nomenclature, fonctions, polymères, isomérie, IR" >}}
 {{< /categorie >}}
-{{< categorie "Fiche" >}}
+{{< categorie "Fiche" "hp" >}}
 {{< doc lien="/fiche-nomenclature.pdf" titre="Règles de nomenclature" >}}
 {{< /categorie >}}
 {{< categorie "Interactivité" >}}
