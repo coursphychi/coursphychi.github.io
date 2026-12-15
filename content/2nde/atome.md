@@ -37,7 +37,7 @@ td, th {
 
 {{< documents >}}
 {{< categorie "Maths" >}}
-{{< doc lien="https://presentationssite.github.io/2nde/maths" titre="puissances de 10, multiples et sous-multiples, ordre de grandeur, notation scientifique" >}}
+{{< doc lien="https://presentationssite.github.io/2nde/maths" titre="Expressions numériques" >}}
 {{< /categorie >}}
 {{< categorie "TP" >}}
 {{< doc lien="/tpsel.pdf" titre="Identification d'un sel" >}}
