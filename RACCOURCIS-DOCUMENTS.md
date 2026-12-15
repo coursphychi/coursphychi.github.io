@@ -28,7 +28,7 @@ Une ligne colorée. La couleur et l'icône sont déduites du nom :
 
 | Couleur | Noms reconnus |
 |---|---|
-| olive (racine carrée) | Maths, Mathématiques, Rappels maths |
+| ardoise (racine carrée) | Maths, Mathématiques, Rappels maths |
 | orangé | Rappels, Révisions, Reprise, Fiche, Cours, Pictogrammes |
 | violet | Activité(s) |
 | bleu | TP, Manipulation, Protocole, Schéma (de montage), Tutos |
