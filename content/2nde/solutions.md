@@ -26,8 +26,8 @@ td, th {
 
 <div class="ch">
 <ul class="ch-acces">
-<li><a class="a-pres" href="https://presentationssite.github.io/2nde/solutions"><i class="fas fa-person-chalkboard"></i>en diapos</a></li>
-<li><a class="a-cours" href="../cours/solutions"><i class="fas fa-scroll"></i>sur une page</a></li>
+<li><a class="a-pres" href="https://presentationssite.github.io/2nde/solutions"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
+<li><a class="a-cours" href="../cours/solutions"><i class="fas fa-scroll"></i>Sur une page</a></li>
 </ul>
 </div>
 

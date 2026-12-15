@@ -5,7 +5,7 @@
  */
 (function () {
   function ajuste() {
-    var h = document.querySelector('#body-inner > h1');
+    var h = document.querySelector('#body-inner > h1, #body-inner .chap-hero h1');
     if (!h) return;
     h.style.fontSize = '';
     for (var k = 0; k < 4 && h.scrollWidth > h.clientWidth + 1; k++) {

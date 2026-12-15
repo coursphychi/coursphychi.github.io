@@ -44,7 +44,7 @@
 {{- $icones := dict "rappel" "fa-rotate-left" "act" "fa-lightbulb" "tp" "fa-flask" "exo" "fa-pencil" "ds" "fa-file-signature" "sim" "fa-sliders" "jeu" "fa-puzzle-piece" "video" "fa-circle-play" "plus" "fa-book-open" -}}
 {{- $classe := index $classes $type | default "k-plus" -}}
 {{- $icone := .Get 2 | default (index $icones $type) | default "fa-book-open" -}}
-<div class="ch-cat {{ $classe }}"><p class="ch-lab"><i class="fas {{ $icone }}"></i>{{ $nom | safeHTML }}</p><ul class="ch-items">
+<div class="ch-cat {{ $classe }}"><p class="ch-lab"><i class="fas {{ $icone }}"></i><span>{{ $nom | safeHTML }}</span></p><ul class="ch-items">
 {{ .Inner }}
 </ul></div>
 {{- /**/ -}}

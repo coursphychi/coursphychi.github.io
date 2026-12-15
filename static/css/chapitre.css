@@ -39,18 +39,10 @@
 :root:has(.ch) #body .ch a.highlight b { background-image: none !important; padding-bottom: 0; }
 :root:has(.ch) .ch :focus-visible { outline: 1px solid var(--ch-ink); outline-offset: 2px; }
 
-/* ------------------------------------- accès : « COURS »  en diapos | sur une page */
-/* deux filets gris épais, aplats sans dégradé : gris très clair (Cours), bleu des TP (en diapos), orange des étiquettes vidéo (sur une page) */
-:root:has(.ch) .ch-acces { display: flex; align-items: stretch; margin: 0 0 2rem; padding: 0; list-style: none; border-top: 3px solid #e3e6ea; border-bottom: 3px solid #e3e6ea; }
-:root:has(.ch) .ch-acces::before {
-  content: "Cours"; flex: 0 0 var(--marge); display: flex; align-items: center; padding: 0 .9em;
-  font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 1rem; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--ch-ink); -webkit-text-stroke: .55px currentColor;   /* même taille que les liens (alignement), un peu plus appuyé */
-  background: #f6f6f6;
-}
-:root:has(.ch) .ch-acces li { flex: 1 1 0; margin: 0; }
-:root:has(.ch) .ch-acces { --marge: 6.6rem; }
-:root:has(.ch) .ch-acces li { background: var(--p); }
+/* --------------------------------------------- accès : en diapos | sur une page */
+/* deux liens séparés, côte à côte, dans le style du tableau des documents : contour gris fin, arrondi léger, aplat pastel (bleu des TP, orange des vidéos) */
+:root:has(.ch) .ch-acces { display: flex; align-items: stretch; gap: 12px; margin: 0 0 2rem; padding: 0; list-style: none; }
+:root:has(.ch) .ch-acces li { flex: 1 1 0; min-width: 0; margin: 0; background: var(--p); border: 1px solid var(--ch-line); border-radius: 6px; overflow: hidden; }
 :root:has(.ch) #body .ch-acces a {
   display: flex !important; align-items: center; justify-content: center; gap: .6em; height: 100%; padding: .85em 1em;
   font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase;
@@ -121,16 +113,13 @@
 :root:has(.ch) .ch-sup i { font-size: .9em; }
 
 @media (max-width: 640px) {
-  :root:has(.ch) .ch-acces { --marge: 4.6rem; }
+  :root:has(.ch) .ch-acces { gap: 8px; }
   :root:has(.ch) #body .ch-acces a { white-space: nowrap; }
-  :root:has(.ch) .ch-acces::before { padding: 0 .4em 0 .5em; font-size: .85rem; letter-spacing: .1em; }
   :root:has(.ch) #body .ch-acces a { font-size: .85rem; letter-spacing: .06em; padding: .75em .4em; gap: .45em; }
   :root:has(.ch) .ch-cat { grid-template-columns: 1fr; }
   :root:has(.ch) .ch-lab { border-right: 0; border-bottom: 1px solid var(--ch-line); padding: .35em .9em; }
 }
 @media (max-width: 380px) {   /* petits téléphones : tout tient sur une ligne */
-  :root:has(.ch) .ch-acces { --marge: 3.6rem; }
-  :root:has(.ch) .ch-acces::before { font-size: .75rem; letter-spacing: .06em; padding: 0 .3em; }
   :root:has(.ch) #body .ch-acces a { font-size: .75rem; letter-spacing: .03em; padding: .7em .25em; gap: .35em; }
 }
 @media (prefers-reduced-motion: reduce) {
