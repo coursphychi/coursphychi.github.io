@@ -328,7 +328,7 @@ draft = false
 </div>
 
 <div class="nt-grid">
-<div class="nt-b nt-def" style="margin:0; --c:#2A6BC4;">
+<div class="nt-b" style="margin:0; --c:#2A6BC4; --bg:var(--blue-bg);">
 <p class="nt-tag"><i class="fa-solid fa-arrow-right-from-bracket"></i>Site donneur</p>
 <ul class="nt-facts">
 <li>un doublet non liant&nbsp;;</li>
