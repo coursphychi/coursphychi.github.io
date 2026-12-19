@@ -240,6 +240,13 @@
 .v3 .v3-sfig img[src$="/dif-s1.svg"] { width: 300px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/dif-s2.svg"] { width: 370px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/dif-s3.svg"] { width: 420px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/mps-s1.svg"] { width: 503px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/mps-s2.svg"] { width: 330px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/mps-s3.svg"] { width: 320px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/mps-s4.svg"] { width: 340px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/mps-s5.svg"] { width: 260px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/mps-s6.svg"] { width: 340px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/mps-s7.svg"] { width: 250px !important; max-height: none; }
 /* conduction : schémas TikZ (SVG) un peu agrandis */
 .v3 .v3-sfig img[src$="/cd-s1.svg"] { width: 340px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/cd-s2.svg"] { width: 520px !important; max-height: none; }
@@ -248,3 +255,6 @@
 /* nouveaux sujets : schémas TikZ (SVG) */
 .v3 .v3-sfig img[src$="/thm-s3.svg"] { width: 170px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/ind-s9.svg"] { width: 440px !important; max-height: none; }
+/* code Python dans les énoncés (verbatim) */
+.v3 pre.v3-code { margin: .5em 0 !important; padding: .6em .8em; background: #F6F8FA; border: 1px solid #E2E8F0; border-radius: 8px; overflow-x: auto; font-size: .82em; line-height: 1.45; }
+.v3 pre.v3-code code { background: none; padding: 0; color: #1E293B; white-space: pre; }
