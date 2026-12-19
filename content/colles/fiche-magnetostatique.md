@@ -1,7 +1,7 @@
 +++
 title = "Magnétostatique — fiche de synthèse"
 date = 2026-12-05T12:00:00+01:00
-weight = 11
+weight = 16
 chapter = false
 hidden = true
 page_css = "css/fiche-v3.css"
