@@ -237,6 +237,9 @@
 .v3 .v3-sfig img[src$="/mec-s1.svg"] { width: 520px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/mec-s4.svg"] { width: 560px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/mec-s5.svg"] { width: 360px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/dif-s1.svg"] { width: 300px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/dif-s2.svg"] { width: 370px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/dif-s3.svg"] { width: 420px !important; max-height: none; }
 /* conduction : schémas TikZ (SVG) un peu agrandis */
 .v3 .v3-sfig img[src$="/cd-s1.svg"] { width: 340px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/cd-s2.svg"] { width: 520px !important; max-height: none; }

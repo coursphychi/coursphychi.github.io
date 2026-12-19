@@ -56,6 +56,7 @@ details[open] > summary:first-of-type {
 <a class="cl-fiche c-indigo" href="./fiche-signal/"><i class="fas fa-wave-square cl-ico"></i><span class="cl-t">Traitement du signal</span><span class="cl-d">Filtres et Bode, Fourier, échantillonnage, modulation</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
 <a class="cl-fiche c-red" href="./fiche-thermodynamique/"><i class="fas fa-temperature-half cl-ico"></i><span class="cl-t">Thermodynamique : principes et machines</span><span class="cl-d">Premier et second principes, écriture infinitésimale, changements d’état, machines dithermes</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
 <a class="cl-fiche c-steel" href="./fiche-ecoulements/"><i class="fas fa-fan cl-ico"></i><span class="cl-t">Thermodynamique des systèmes ouverts</span><span class="cl-d">Débit, premier et second principes en écoulement, organes, diagramme (P,h)</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
+<a class="cl-fiche c-copper" href="./fiche-diffusion/"><i class="fas fa-fire-flame-curved cl-ico"></i><span class="cl-t">Diffusion thermique</span><span class="cl-d">Loi de Fourier, équation de la chaleur, résistances thermiques, loi de Newton</span><span class="cl-go">Ouvrir la fiche <i class="fas fa-arrow-right"></i></span></a>
 </div>
 <h2 class="cl-sub">Sujets de colle</h2>
 <div class="cl-grid">
