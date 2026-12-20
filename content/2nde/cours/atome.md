@@ -53,6 +53,7 @@ hidden = true
 .nt-mol3d { background: #fff; border-radius: 10px; border: 1px solid var(--line); }
 .nt-molrow { display: flex; flex-wrap: wrap; gap: 1.2em; justify-content: center; align-items: center; margin: 1em 0; }
 .nt-molrow figure { margin: 0; text-align: center; }
+.nt-molrow .nt-mol3d { margin: 0 auto; }   /* la fenêtre 3D centrée au-dessus de sa légende */
 .nt-molrow figcaption { font-size: 0.88em; color: var(--muted); margin-top: 0.4em; }
 </style>
 
@@ -106,7 +107,7 @@ hidden = true
 <div class="nt-lab" id="lab-echelle">
 <p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Animation interactive</p>
 <p class="nt-lab-title">Du cheveu au noyau&nbsp;: l'échelle des tailles</p>
-<canvas style="height:220px;" aria-label="Une règle graduée en puissances de dix, de 1 mètre à 10 puissance moins 16 mètre, sur laquelle sont placés un cheveu, un globule rouge, une bactérie, un virus, une molécule d'eau, un atome et un noyau"></canvas>
+<canvas style="height:244px;" aria-label="Une règle graduée en puissances de dix, de 1 mètre à 10 puissance moins 16 mètre, sur laquelle sont placés un cheveu, un globule rouge, une bactérie, un virus, une molécule d'eau, un atome et un noyau"></canvas>
 <div class="nt-btns">
 <button type="button" class="nt-btn" data-obj="0">cheveu</button>
 <button type="button" class="nt-btn" data-obj="1">globule rouge</button>
@@ -503,6 +504,7 @@ hidden = true
     var UNITES = [['mm', -3], ['µm', -6], ['nm', -9], ['pm', -12], ['fm', -15]];
     function draw() {
       if (!S) { return; }
+      if (S.w < 600) { drawV(); return; }
       var c = S.ctx, w = S.w, h = S.h, x0 = 34, x1 = w - 34, e0 = 0, e1 = -16, yB = 132, hb = 16;
       function X(e) { return x0 + (e0 - e) / (e0 - e1) * (x1 - x0); }
       function yb(i) { return yB - 42 - (i % 3) * 26; }   /* trois hauteurs d'étiquettes */
@@ -515,17 +517,54 @@ hidden = true
       rr(c, x0 - 8, yB - hb / 2, x1 - x0 + 16, hb, hb / 2); c.fillStyle = gb; c.fill(); c.strokeStyle = 'rgba(15,23,42,.25)'; c.lineWidth = 1; c.stroke();
       for (var e = 0; e >= -16; e--) { c.strokeStyle = 'rgba(15,23,42,.55)'; c.lineWidth = e % 3 === 0 ? 1.6 : 0.8; c.beginPath(); c.moveTo(X(e), yB - (e % 3 === 0 ? 7 : 4)); c.lineTo(X(e), yB + (e % 3 === 0 ? 7 : 4)); c.stroke(); if (e % 2 === 0) { txt(c, e === 0 ? '1 m' : puiss(e) + ' m', X(e), yB + 26, '#475569', '11px system-ui'); } }
       /* domaines des sous-multiples */
-      UNITES.forEach(function (u) { var xa = X(u[1]), xb = X(u[1] - 3) - 4; c.strokeStyle = '#94A3B8'; c.lineWidth = 1; c.beginPath(); c.moveTo(xa, yB + 36); c.lineTo(xa, yB + 42); c.lineTo(Math.min(xb, x1), yB + 42); c.stroke(); var der = u[1] === -15; pastille(c, '1 ' + u[0] + ' = ' + puiss(u[1]) + ' m', der ? x1 + 8 : xa + 4, yB + 60, '#475569', '#F8FAFC', der ? 'right' : 'left'); });   /* la dernière étiquette s'aligne à droite, dans le cadre */
+      UNITES.forEach(function (u) { var xa = X(u[1]), xb = X(u[1] - 3) - 4; c.strokeStyle = '#94A3B8'; c.lineWidth = 1; c.beginPath(); c.moveTo(xa, yB + 36); c.lineTo(xa, yB + 42); c.lineTo(Math.min(xb, x1), yB + 42); c.stroke(); var der = u[1] === -15; if (der) { c.beginPath(); c.moveTo((xa + Math.min(xb, x1)) / 2, yB + 42); c.lineTo((xa + Math.min(xb, x1)) / 2, yB + 70); c.stroke(); } pastille(c, '1 ' + u[0] + ' = ' + puiss(u[1]) + ' m', der ? x1 + 8 : xa + 4, der ? yB + 84 : yB + 60, '#475569', '#F8FAFC', der ? 'right' : 'left'); });   /* la dernière étiquette, à droite et sur une seconde ligne, ne chevauche pas sa voisine */
       /* objets : d'abord les traits et les points, puis les étiquettes par-dessus */
       OBJ.forEach(function (o, i) { var xo = X(Math.log10(o[1])), on = i === sel; c.strokeStyle = o[2]; c.lineWidth = on ? 2 : 1; c.setLineDash(on ? [] : [3, 3]); c.beginPath(); c.moveTo(xo, yb(i) + 6); c.lineTo(xo, yB - 9); c.stroke(); c.setLineDash([]); });
       OBJ.forEach(function (o, i) { var xo = X(Math.log10(o[1])), on = i === sel; c.fillStyle = '#fff'; c.beginPath(); c.arc(xo, yB, on ? 8 : 6, 0, 2 * Math.PI); c.fill(); c.fillStyle = o[2]; c.beginPath(); c.arc(xo, yB, on ? 6 : 4.5, 0, 2 * Math.PI); c.fill(); });
       OBJ.forEach(function (o, i) { pastille(c, o[0], X(Math.log10(o[1])), yb(i), o[2], i === sel ? '#FFF7ED' : '#fff'); });
+      texte();
+    }
+    function drawV() {   /* écran étroit : la règle est verticale, du mètre (en haut) au noyau (en bas) */
+      var c = S.ctx, w = S.w, h = S.h, y0 = 22, y1 = h - 18, hb = 16, i, e, ox = Math.max(0, (w - 320) / 2);
+      var mini = w < 300, fP = mini ? 10.5 : 11.5;   /* très petit écran : polices un peu réduites, unités sans pastille */
+      c.font = '700 ' + fP + 'px system-ui, sans-serif'; var lmax = 0; OBJ.forEach(function (o) { lmax = Math.max(lmax, c.measureText(o[0]).width + 12); });
+      var xb = mini ? 84 : Math.max(104, Math.min(112, w - 2 * ox - lmax - 30)), xl = xb + (mini ? 20 : 26), xu = xb - (mini ? 50 : 56);   /* la règle se décale vers la gauche pour que les étiquettes tiennent */
+      function pill(t, x, y, col, bg) { c.save(); c.font = '700 ' + fP + 'px system-ui, sans-serif'; var lw = c.measureText(t).width + 12; rr(c, x, y - fP - 1, lw, fP + 7, (fP + 7) / 2); c.fillStyle = bg; c.fill(); c.strokeStyle = col; c.lineWidth = 1.2; c.stroke(); c.fillStyle = col; c.textAlign = 'left'; c.fillText(t, x + 6, y + 1); c.restore(); }
+      function Y(e) { return y0 + -e / 16 * (y1 - y0); }
+      c.clearRect(0, 0, w, h); c.save(); c.translate(ox, 0); w -= 2 * ox;   /* sur un écran moyen, la règle verticale est centrée */
+      /* étiquettes des objets : à la hauteur de leur point, décalées si elles se chevauchent */
+      var ys = OBJ.map(function (o) { return Y(Math.log10(o[1])); }), yl = ys.slice();
+      for (i = 1; i < yl.length; i++) { yl[i] = Math.max(yl[i], yl[i - 1] + 24); }
+      for (i = yl.length - 1; i >= 0; i--) { yl[i] = Math.min(yl[i], i === yl.length - 1 ? y1 : yl[i + 1] - 24); }
+      /* bandeau lumineux sur l'objet choisi */
+      var ya = Math.min(ys[sel], yl[sel]) - 15, yz = Math.max(ys[sel], yl[sel]) + 15, gl = c.createLinearGradient(xb, 0, w, 0);
+      gl.addColorStop(0, OBJ[sel][2] + '33'); gl.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gl; rr(c, xb - 18, ya, w - xb + 14, yz - ya, 10); c.fill();
+      /* bande graduée verticale */
+      var gb = c.createLinearGradient(0, y0, 0, y1); gb.addColorStop(0, '#FDE68A'); gb.addColorStop(0.45, '#BFDBFE'); gb.addColorStop(1, '#C4B5FD');
+      rr(c, xb - hb / 2, y0 - 8, hb, y1 - y0 + 16, hb / 2); c.fillStyle = gb; c.fill(); c.strokeStyle = 'rgba(15,23,42,.25)'; c.lineWidth = 1; c.stroke();
+      for (e = 0; e >= -16; e--) {
+        var big = e % 3 === 0; c.strokeStyle = 'rgba(15,23,42,.55)'; c.lineWidth = big ? 1.6 : 0.8; c.beginPath(); c.moveTo(xb - (big ? 7 : 4), Y(e)); c.lineTo(xb + (big ? 7 : 4), Y(e)); c.stroke();
+        txt(c, e === 0 ? '1 m' : puiss(e) + ' m', xb - (mini ? 11 : 13), Y(e) + 4, big ? '#334155' : '#64748B', (big ? '600 ' : '') + (mini ? '9.5px' : '10.5px') + ' system-ui', 'right');
+      }
+      /* sous-multiples : une accolade par unité, qui commence à sa puissance de dix */
+      UNITES.forEach(function (u) {
+        var ya2 = Y(u[1]), yb2 = Math.min(Y(u[1] - 3) - 4, y1 + 4); c.strokeStyle = '#94A3B8'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(xu + 6, ya2); c.lineTo(xu, ya2); c.lineTo(xu, yb2); c.stroke();
+        if (mini) { txt(c, '1 ' + u[0], xu - 3, ya2 + 4, '#475569', '700 10px system-ui', 'right'); } else { pastille(c, '1 ' + u[0], xu - 3, ya2 + 4, '#475569', '#F8FAFC', 'right'); }
+      });
+      /* objets : traits de rappel, points, puis étiquettes */
+      OBJ.forEach(function (o, i) { var on = i === sel; c.strokeStyle = o[2]; c.lineWidth = on ? 2 : 1; c.setLineDash(on ? [] : [3, 3]); c.beginPath(); c.moveTo(xb + 9, ys[i]); c.lineTo(xb + 16, ys[i]); c.lineTo(xl - 6, yl[i]); c.lineTo(xl, yl[i]); c.stroke(); c.setLineDash([]); });
+      OBJ.forEach(function (o, i) { var on = i === sel; c.fillStyle = '#fff'; c.beginPath(); c.arc(xb, ys[i], on ? 8 : 6, 0, 2 * Math.PI); c.fill(); c.fillStyle = o[2]; c.beginPath(); c.arc(xb, ys[i], on ? 6 : 4.5, 0, 2 * Math.PI); c.fill(); });
+      OBJ.forEach(function (o, i) { pill(o[0], xl, yl[i] + 4, o[2], i === sel ? '#FFF7ED' : '#fff'); });
+      c.restore(); texte();
+    }
+    function texte() {
       var o = OBJ[sel], prev = sel > 0 ? OBJ[sel - 1] : null, ex = Math.floor(Math.log10(o[1]) + 1e-9), ma = o[1] / Math.pow(10, ex), taille = (ma > 1.5 ? fr(ma, 0) + '&nbsp;×&nbsp;' : '') + '10<sup>' + String(ex).replace('-', '\u2212') + '</sup>&nbsp;m';
       msg.innerHTML = '<b>' + o[0].charAt(0).toUpperCase() + o[0].slice(1) + '</b>&nbsp;: environ ' + taille + '.' + (prev ? ' C\u2019est environ <b>' + Math.round(prev[1] / o[1]).toLocaleString('fr-FR') + ' fois</b> plus petit que ' + prev[3] + prev[0] + '.' : '');
       $$(root, '[data-obj]').forEach(function (b) { b.classList.toggle('nt-btn-main', +b.getAttribute('data-obj') === sel); });
     }
     $$(root, '[data-obj]').forEach(function (b) { b.addEventListener('click', function () { sel = +b.getAttribute('data-obj'); draw(); }); });
-    function setup() { S = canvasCtx(cv); draw(); }
+    function setup() { cv.style.height = (cv.clientWidth < 600 ? 470 : 244) + 'px'; S = canvasCtx(cv); draw(); }
     setup(); onResize(setup);
   })();
   /* écriture conventionnelle en HTML : A en haut, Z en bas, à gauche du symbole */
@@ -706,7 +745,7 @@ hidden = true
       if (!S) { return; }
       var g = geo(), c = S.ctx, w = g.w, h = g.h;
       if (run && dt > 0) {
-        spawn += dt * 22; while (spawn >= 1) { spawn -= 1; P.push({ x: 70, y: 22 + Math.random() * (h - 44), vx: 1, vy: 0, done: false, trail: [] }); }
+        spawn += dt * 22; while (spawn >= 1) { spawn -= 1; P.push({ x: 64, y: 22 + Math.random() * (h - 44), vx: 1, vy: 0, done: false, trail: [] }); }
         P.forEach(function (q) {
           var sp = 260 * dt; q.trail.push([q.x, q.y]); if (q.trail.length > 18) { q.trail.shift(); }
           var nx = q.x + q.vx * sp, ny = q.y + q.vy * sp;
@@ -720,7 +759,12 @@ hidden = true
       }
       c.clearRect(0, 0, w, h);
       /* source de particules α */
-      c.fillStyle = '#334155'; rr(c, 8, h / 2 - 34, 56, 68, 8); c.fill(); c.save(); c.fillStyle = '#E2E8F0'; c.font = '600 10.5px system-ui'; c.textAlign = 'center'; c.fillText('source', 36, h / 2 - 4); c.fillText('α', 36, h / 2 + 12); c.restore();
+      /* source de particules α : elle couvre toute la hauteur du faisceau, et les particules sortent de sa face avant (grille) */
+      var gs = c.createLinearGradient(8, 0, 60, 0); gs.addColorStop(0, '#1E293B'); gs.addColorStop(1, '#475569');
+      c.fillStyle = gs; rr(c, 8, 12, 52, h - 24, 8); c.fill();
+      c.fillStyle = '#94A3B8'; c.fillRect(58, 16, 5, h - 32);
+      c.fillStyle = '#334155'; for (var gy = 20; gy < h - 18; gy += 7) { c.fillRect(58, gy, 5, 2.5); }
+      c.save(); c.fillStyle = '#E2E8F0'; c.font = '600 10.5px system-ui'; c.textAlign = 'center'; c.fillText('source', 33, h / 2 - 4); c.font = '700 15px system-ui'; c.fillText('α', 33, h / 2 + 14); c.restore();
       /* feuille d'or : des atomes (nuages) et leurs noyaux, minuscules */
       NOY.forEach(function (N0) { var gg = c.createRadialGradient(N0[0], N0[1], 1, N0[0], N0[1], g.R); gg.addColorStop(0, 'rgba(250,204,21,.32)'); gg.addColorStop(1, 'rgba(250,204,21,.04)'); c.fillStyle = gg; c.beginPath(); c.arc(N0[0], N0[1], g.R, 0, 2 * Math.PI); c.fill(); c.fillStyle = '#B45309'; c.beginPath(); c.arc(N0[0], N0[1], 1.6, 0, 2 * Math.PI); c.fill(); });
       txt(c, 'feuille d\u2019or (atomes)', g.fx + g.R, 14, '#B45309', '600 11px system-ui');

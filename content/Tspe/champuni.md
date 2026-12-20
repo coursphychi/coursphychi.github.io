@@ -48,6 +48,7 @@ td, th {
 {{< categorie "Exercices" >}}
 {{< doc lien="/act-skate.pdf" titre="Skate" corrige="/corrskate.pdf" >}}
 {{< doc lien="/act-marteaulune.pdf" titre="Masse de la Lune" corrige="/pblune.pdf" >}}
+{{< doc lien="/act-cyclotron.pdf" titre="Cyclotron (protonthérapie)" corrige="/corrcyclotron.pdf" >}}
 {{< /categorie >}}
 {{< categorie "En plus" >}}
 {{< doc lien="https://youtu.be/lnEdBE7d_h0?" titre="Science Étonnante" appli="https://explorables.scienceetonnante.com/free-fall-towers/" >}}

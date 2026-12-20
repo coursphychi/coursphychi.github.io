@@ -56,20 +56,32 @@ hidden = true
 .nt-tp-cell .sym { font-family: Georgia, "Times New Roman", serif; font-size: 1.3em; line-height: 1; }
 .nt-tp-cell .sub { font-size: 0.68em; line-height: 1.3; text-align: center; }
 .nt-tp-cell .sub .nt-cfg { white-space: normal; }
+.nt-tp-cell .em { font-size: 0.8em; position: relative; top: -0.32em; margin-left: 0.04em; line-height: 0; }   /* signe moins de e⁻, collé au e */
+.nt-tp-cell .sub.mob .nt-cfg { white-space: normal; line-height: 1.25; display: inline-block; }
+.nt-tp-cell .sub.mob .nt-cfg > span { white-space: nowrap; }
+.nt-tp-cell .sub.mob sup { font-size: 0.75em; vertical-align: 0; position: relative; top: -0.4em; line-height: 0; }
 .nt-tp-row.nt-tp-dim { opacity: 0.35; }
 .nt-tp-cell .sym-mini { position: absolute; top: 0.25em; right: 0.45em; font-size: 0.72em; color: #64748B; font-family: Georgia, "Times New Roman", serif; }
 .nt-tp-cell .ion { font-family: Georgia, "Times New Roman", serif; font-size: 1.5em; line-height: 1; color: var(--navy); margin-top: 0.15em; }
 .nt-tp-cell .ion .chg { font-size: 0.52em; vertical-align: 0.8em; margin-left: 0.06em; }
 .nt-tp-cell.nt-sans .sym { color: #94A3B8; }
-@media (max-width: 560px) { .nt-tp-cell .ion { font-size: 1.15em; } .nt-tp-cell .sym-mini { display: none; } }
+@media (max-width: 560px) { .nt-tp-cell .ion { font-size: 0.98em; } .nt-tp-cell .sym-mini { display: none; } }
 .nt-tp-cell .nt-mini { display: block; width: 3.6em; height: 3.6em; margin: -0.5em auto -0.4em; }
-@media (max-width: 560px) { .nt-tp-cell .nt-mini { width: 2.6em; height: 2.6em; } }
+@media (max-width: 560px) { .nt-tp-cell .nt-mini { width: 2.4em; height: 2.4em; margin: -0.3em auto -0.3em; } }
 @media (prefers-reduced-motion: reduce) { .nt-tp-cell { transition: none; } .nt-tp-cell:hover { transform: none; } }
-.nt-tp-cell .sub.mob, .nt-tp-h .sm { display: none; }
+.nt-tp-cell .sub.mob, .nt-tp-h .sm, .nt-tp-cell .sm { display: none; }
+/* téléphone : on gagne de la largeur (colonne des périodes et séparateur plus étroits, interstices réduits, tableau qui déborde un peu dans la marge du cadre) ; textes abrégés dans les cases */
+@media (max-width: 560px) {
+  .nt-tp-grid { grid-template-columns: 0.9em repeat(2, minmax(0, 1fr)) minmax(0, 0.22fr) repeat(6, minmax(0, 1fr)); gap: 3px 2px; margin-left: -0.6em; margin-right: -0.6em; }
+  .nt-tp-cell { border-radius: 6px; padding-left: 0; padding-right: 0; }
+  .nt-tp-cell .sub { font-size: 0.64em; }
+  .nt-tp-cell .lg { display: none; }
+  .nt-tp-cell .sm { display: inline; }
+}
 @media (max-width: 560px) { .nt-tp-cell { min-height: 3.2em; padding-top: 0.9em; } .nt-tp-cell .sub.long, .nt-tp-h .lg { display: none; } .nt-tp-cell .sub.mob, .nt-tp-h .sm { display: inline; } .nt-tp-cell .sym { font-size: 1.1em; } }
 .nt-tp-leg { display: flex; flex-wrap: wrap; gap: 0.4em 1em; justify-content: center; font-size: 0.82em; margin: 0.3em 0; }
-.nt-tp-leg span { display: inline-flex; align-items: center; gap: 0.35em; }
-.nt-tp-leg i { width: 0.95em; height: 0.95em; border-radius: 3px; border: 1px solid rgba(15, 23, 42, 0.2); }
+.nt-tp-leg > span { display: inline-block; text-align: center; }   /* bloc en ligne (et non flex) : le texte d'une entrée reste d'un seul tenant quand il passe à la ligne */
+.nt-tp-leg i { display: inline-block; width: 0.95em; height: 0.95em; border-radius: 3px; border: 1px solid rgba(15, 23, 42, 0.2); vertical-align: -0.14em; margin-right: 0.35em; }
 .nt-tp-info { display: grid; grid-template-columns: auto 1fr; gap: 0.4em 1em; align-items: center; max-width: 640px; margin: 0.6em auto 0; padding: 0.7em 1em; border-radius: 12px; background: var(--slate-bg); border: 1px solid var(--line); }
 .nt-tp-info p { margin: 0.2em 0 !important; line-height: 1.5; font-size: 0.93em; }
 .nt-tp-info .nt-tp-titre { font-weight: 700; color: var(--navy); font-size: 1.05em; }
@@ -731,6 +743,16 @@ hidden = true
   }
   function bloc(Z) { var cf = config(Z); return cf[cf.length - 1][2]; }
   function sup(k) { return '<sup>' + k + '</sup>'; }
+  function coeur(cf) {   /* gaz noble dont la configuration forme le cœur : { ne: nombre d'électrons de cœur, i: indice de la dernière sous-couche du cœur } */
+    var tot = 0, r = { ne: 0, i: -1 };
+    for (var i = 0; i < cf.length - 1; i++) { tot += cf[i][3]; if (GAZ[tot]) { r = { ne: tot, i: i }; } }
+    return r;
+  }
+  function cfgMini(cf) {   /* écriture condensée sur deux lignes, pour les cases étroites : [Ne] puis 3s²3p⁴ */
+    var k = coeur(cf), h = k.ne ? '<span class="nt-coeur">[' + GAZ[k.ne] + ']</span><br>' : '';
+    for (var j = k.i + 1; j < cf.length; j++) { h += (j > k.i + 1 ? '<wbr>' : '') + '<span class="nt-val">' + cf[j][0] + sup(cf[j][3]) + '</span>'; }   /* <wbr> : la sous-couche p passe à la ligne si la case est trop étroite */
+    return '<span class="nt-cfg">' + h + '</span>';
+  }
   function cfgHTML(cf, opt) {   /* opt.val : électrons de valence en couleur ; opt.condense : [gaz noble] ; opt.couleur : sous-couches colorées */
     opt = opt || {}; var m = nmax(cf), h = '', i0 = 0;
     if (opt.condense) {
@@ -952,17 +974,17 @@ hidden = true
   var MODES = {
     config: { nom: 'Configurations', sub: function (z) { return [cfgHTML(config(z), { couleur: true }), true]; }, leg: '<span><b class="nt-s">s</b>&nbsp;électrons des sous-couches s</span><span><b class="nt-p">p</b>&nbsp;électrons des sous-couches p</span>' },
     blocs: { nom: 'Blocs', sub: function (z) { return ['bloc ' + bloc(z), true]; }, bg: function (z) { return bloc(z) === 's' ? '#FEF3C7' : '#D1FAE5'; }, leg: '<span><i style="background:#FEF3C7"></i>bloc s (sous-couche s en cours de remplissage)</span><span><i style="background:#D1FAE5"></i>bloc p</span>' },
-    valence: { nom: 'Électrons de valence', sub: function (z) { return [cfgHTML(config(z), { val: true }), true, nval(z) + '&nbsp;e<sup>\u2212</sup>']; }, leg: '<span><b style="color:var(--blue)">en bleu</b>&nbsp;: électrons de valence</span><span><b style="color:#94A3B8">en gris</b>&nbsp;: électrons de cœur</span>' },
+    valence: { nom: 'Électrons de valence', sub: function (z) { return [cfgHTML(config(z), { val: true }), true, nval(z) + '&nbsp;e<span class="em">\u2212</span>']; }, leg: '<span><b style="color:var(--blue)">en bleu</b>&nbsp;: électrons de valence</span><span><b style="color:#94A3B8">en gris</b>&nbsp;: électrons de cœur</span>' },
     familles: { nom: 'Familles', sub: function (z) { return ['', false]; }, bg: function (z) { return clair(famille(z)[1], 0.3); },
       leg: [[1, 'hydrogène'], [3, 'alcalins'], [4, 'alcalino-terreux'], [5, 'famille du bore'], [6, 'famille du carbone'], [7, 'famille de l\u2019azote'], [8, 'famille de l\u2019oxygène'], [9, 'halogènes'], [10, 'gaz nobles']].map(function (x) { return '<span><i style="background:' + clair(famille(x[0])[1], 0.3) + '"></i>' + x[1] + '</span>'; }).join('') },
-    condensee: { nom: 'Écriture condensée', sub: function (z) { return [cfgHTML(config(z), { condense: true, val: true }), true]; }, leg: '<span>[He], [Ne]&nbsp;: électrons de cœur, ceux du gaz noble qui précède</span>' },
-    periodes: { nom: 'Périodes', sub: function (z) { return [cfgHTML(config(z), { val: true }), true, 'n&nbsp;=&nbsp;' + position(z)[0]]; }, bg: function (z) { return ['#E0F2FE', '#FEF9C3', '#DCFCE7'][position(z)[0] - 1]; },
+    condensee: { nom: 'Écriture condensée', sub: function (z) { return [cfgHTML(config(z), { condense: true, val: true }), true, '', cfgMini(config(z))]; }, leg: '<span>[He], [Ne]&nbsp;: électrons de cœur, ceux du gaz noble qui précède</span>' },
+    periodes: { nom: 'Périodes', sub: function (z) { return [cfgHTML(config(z), { val: true }), true, '<span class="lg">n&nbsp;=&nbsp;</span><span class="sm">n=</span>' + position(z)[0]]; }, bg: function (z) { return ['#E0F2FE', '#FEF9C3', '#DCFCE7'][position(z)[0] - 1]; },
       leg: '<span><i style="background:#E0F2FE"></i>période 1&nbsp;: n&nbsp;=&nbsp;1</span><span><i style="background:#FEF9C3"></i>période 2&nbsp;: n&nbsp;=&nbsp;2</span><span><i style="background:#DCFCE7"></i>période 3&nbsp;: n&nbsp;=&nbsp;3</span>' },
-    nobles: { nom: 'Gaz nobles', sub: function (z) { return position(z)[1] === 18 ? [cfgHTML(config(z), { val: true }), true, 'saturée'] : ['', false]; }, bg: function (z) { return position(z)[1] === 18 ? '#F3E8FF' : '#FFFFFF'; }, dim: function (z) { return position(z)[1] !== 18; },
+    nobles: { nom: 'Gaz nobles', sub: function (z) { return position(z)[1] === 18 ? [cfgHTML(config(z), { val: true }), true, '<span class="lg">saturée</span>'] : ['', false]; }, bg: function (z) { return position(z)[1] === 18 ? '#F3E8FF' : '#FFFFFF'; }, dim: function (z) { return position(z)[1] !== 18; },
       leg: '<span><i style="background:#F3E8FF"></i>gaz nobles&nbsp;: couche de valence saturée (2 ou 8 électrons de valence)</span>' },
     ions: { nom: 'Ions', sub: function (z) { var I = ION[z]; return [I ? '<b>' + I[0] + '</b>' : '\u2014', false]; }, bg: function (z) { var I = ION[z]; return !I ? '#FFFFFF' : (I[1] > 0 ? (I[3] ? '#FFF1F2' : '#FFE4E6') : (I[3] ? '#EFF6FF' : '#DBEAFE')); },
       leg: '<span><i style="background:#FFE4E6"></i>cation (électrons perdus)</span><span><i style="background:#DBEAFE"></i>anion (électrons gagnés)</span><span><b style="color:#94A3B8">symbole en gris</b>&nbsp;: pas d\u2019ion monoatomique courant</span>' },
-    liaisons: { nom: 'Liaisons', sub: function (z) { var L = LIAIS[z]; if (L === undefined) { return ['', false, z === 5 ? '\u2014' : 'ions']; } return [L ? lewisMini(z) : '', false, L + '&nbsp;liaison' + (L > 1 ? 's' : '')]; }, bg: function (z) { var L = LIAIS[z]; return L === undefined ? '#F8FAFC' : ['#F1F5F9', '#FCE7F3', '#FAE8FF', '#EDE9FE', '#E0E7FF'][L]; },
+    liaisons: { nom: 'Liaisons', sub: function (z) { var L = LIAIS[z]; if (L === undefined) { return ['', false, z === 5 ? '\u2014' : 'ions']; } return [L ? lewisMini(z) : '', false, L + '<span class="lg">&nbsp;liaison' + (L > 1 ? 's' : '') + '</span>']; }, bg: function (z) { var L = LIAIS[z]; return L === undefined ? '#F8FAFC' : ['#F1F5F9', '#FCE7F3', '#FAE8FF', '#EDE9FE', '#E0E7FF'][L]; },
       leg: '<span><i style="background:#E0E7FF"></i>4 liaisons</span><span><i style="background:#EDE9FE"></i>3</span><span><i style="background:#FAE8FF"></i>2</span><span><i style="background:#FCE7F3"></i>1</span><span><i style="background:#F1F5F9"></i>0 (gaz nobles)</span><span><i style="background:#F8FAFC"></i>métaux (forment surtout des ions) et bore</span><span><b style="color:#D97706">\u2014</b>&nbsp;liaison, <b style="color:#0284C7">\u2014</b>&nbsp;doublet non liant</span>' },
     vide: { nom: '', sub: function () { return ['', false]; } }
   };
@@ -970,6 +992,23 @@ hidden = true
   function fiche(z, mode) {   /* texte détaillé sur un élément ; ions et liaisons ne sont détaillés que dans le tableau correspondant */
     var cf = config(z), p = position(z), f = famille(z), I = ION[z], L = LIAIS[z], v = nval(z), h = '', noble = p[1] === 18;
     h += '<p class="nt-tp-titre">' + EL[z][1].charAt(0).toUpperCase() + EL[z][1].slice(1) + ' (' + EL[z][0] + '), <i>Z</i>&nbsp;=&nbsp;' + z + '</p>';
+    if (mode === 'condensee') {
+      var k = coeur(cf), voy = /^[aeiouyéh]/i.test(EL[z][1]), nomEl = (voy ? 'l\u2019' : 'le ') + EL[z][1], deEl = (voy ? 'de l\u2019' : 'du ') + EL[z][1];
+      h += '<p>Configuration&nbsp;: ' + cfgHTML(cf, { val: true }) + '</p>';
+      if (k.ne) {
+        h += '<p>Écriture condensée&nbsp;: <span style="font-size:1.15em">' + cfgHTML(cf, { condense: true, val: true }) + '</span></p>';
+        h += '<p><span class="nt-cfg">[' + GAZ[k.ne] + ']</span> remplace <span class="nt-cfg">' + cfgHTML(cf.slice(0, k.i + 1)).replace(/^<span class="nt-cfg">|<\/span>$/g, '') + '</span>&nbsp;: les ' + k.ne + '&nbsp;électrons de cœur ' + deEl + ' sont disposés comme ceux ' + nomGazDe(k.ne) + ', le gaz noble qui le précède. Il ne reste à écrire que ' + (v > 1 ? 'ses ' + v + '&nbsp;électrons' : 'son unique électron') + ' de valence.</p>';
+      } else { h += '<p>Aucun gaz noble ne précède ' + nomEl + '&nbsp;: sa configuration ne se condense pas, tous ses électrons sont des électrons de valence.</p>'; }
+      h += '<p>Période ' + p[0] + ', colonne ' + p[1] + '.</p>';
+      return h;
+    }
+    if (mode === 'periodes') {
+      var n = nmax(cf), PREM = { 1: [1, 2], 2: [3, 10], 3: [11, 18] }[p[0]];
+      h += '<p>Configuration&nbsp;: ' + cfgHTML(cf, { val: true }) + '</p>';
+      h += '<p><b>Période ' + p[0] + '</b>&nbsp;: sa couche de valence, la couche la plus externe occupée, est la couche <b>n&nbsp;=&nbsp;' + n + '</b>. Elle porte ' + v + '&nbsp;électron' + (v > 1 ? 's' : '') + '.</p>';
+      h += '<p>Sur cette ligne, de ' + EL[PREM[0]][0] + ' à ' + EL[PREM[1]][0] + ', on remplit la couche n&nbsp;=&nbsp;' + n + '&nbsp;: d\u2019une case à la suivante, un électron de valence de plus' + (p[0] === 1 ? ' (2 au maximum sur la couche n&nbsp;=&nbsp;1)' : ', de 1 à 8') + '.</p>';
+      return h;
+    }
     h += '<p>Configuration&nbsp;: ' + cfgHTML(cf, { val: true }) + (z > 2 ? ', soit ' + cfgHTML(cf, { condense: true }) : '') + '</p>';
     h += '<p>' + v + '&nbsp;électron' + (v > 1 ? 's' : '') + ' de valence, sur la couche n&nbsp;=&nbsp;' + nmax(cf) + '.</p>';
     h += '<p>Période ' + p[0] + ', colonne ' + p[1] + ' (bloc ' + bloc(z) + ')&nbsp;; famille&nbsp;: ' + f[0] + '.</p>';
