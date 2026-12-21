@@ -19,7 +19,8 @@
     'button:disabled{background-color:#202328 !important;color:#7d858f !important}',
     'button:hover:not(:disabled){background-color:#343941 !important}',
     'code{background-color:#2a2e35 !important;color:#e6d9a8 !important}',
-    'a{color:#6cb2ff}'
+    'a{color:#6cb2ff}',
+    'img{background:#fff;border-radius:6px;padding:6px;box-sizing:border-box}'   /* schémas à traits noirs sur fond transparent */
   ].join('');
   function quiz(theme) {
     var q = document.querySelectorAll('.quizdown');

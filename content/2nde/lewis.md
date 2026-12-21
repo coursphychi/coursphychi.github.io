@@ -242,8 +242,8 @@ $(document).ready(function(){
 
 Tableau complet faisant apparaître les 4 blocs correspondant aux 4 sous-couches $s$, $p$, $d$, et $f$ :
 
-![](/tabperblocs.png)
+![](/tabperblocs.png?classes=transparent)
 
-![](/tabpertot.png)
+![](/tabpertot.png?classes=transparent)
 
 
