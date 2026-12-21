@@ -49,16 +49,12 @@
   display: flex !important; align-items: center; justify-content: center; gap: .6em; height: 100%; padding: .85em 1em;
   font-family: "Novacento Sans Wide", "Work Sans", sans-serif; font-weight: 200; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase;
   -webkit-text-stroke: .3px currentColor; color: var(--ch-ink);
-  transition: background-size .28s cubic-bezier(.4, 0, .2, 1), color .2s ease;
+  transition: background-color .25s ease, color .25s ease;
 }
 :root:has(.ch) #body .ch-acces a { color: var(--i); }
 :root:has(.ch) #body .ch-acces a:hover, :root:has(.ch) #body .ch-acces a:focus-visible { color: #ffffff; }
-/* survol : un aplat foncé balaie le bouton de gauche à droite (et repart en sens inverse à la sortie), texte et icône en blanc */
-:root:has(.ch) #body .ch .ch-acces li a.highlight, :root:has(.ch) #body .ch .ch-acces li a {
-  background-image: linear-gradient(var(--fonce), var(--fonce)) !important; background-repeat: no-repeat; background-position: left center; background-size: 0% 100%;
-}
-:root:has(.ch) #body .ch .ch-acces li a.highlight:hover, :root:has(.ch) #body .ch .ch-acces li a:hover,
-:root:has(.ch) #body .ch .ch-acces li a:focus-visible { background-size: 100% 100%; }
+/* survol : fondu vers un aplat foncé, texte et icône en blanc */
+:root:has(.ch) #body .ch-acces a:hover, :root:has(.ch) #body .ch-acces a:focus-visible { background-color: var(--fonce); }
 :root:has(.ch) #body .ch-acces i { font-size: .95em; color: inherit; -webkit-text-stroke: 0; }
 :root:has(.ch) .ch-acces li:has(.a-pres) { --p: #dce9fa; }
 :root:has(.ch) .ch-acces li:has(.a-cours) { --p: #ffecc8; }
