@@ -525,6 +525,12 @@ $C = \dfrac{n}{V} = \dfrac{\pu{1,2 mol}}{\pu{0,50 L}} = \pu{2,4 mol*L-1}$.</p>
 $\ce{[Cu^2+]} = C = \pu{2,4 mol*L-1}$ &nbsp; et &nbsp; $\ce{[Cl-]} = 2 \times C = \pu{4,8 mol*L-1}$.</p>
 </div>
 
+### Dissoudre, puis diluer {.nt-h3}
+
+<p>Dans cette vidéo, chaque bille représente $\pu{1 mmol}$. On y dissout un solide moléculaire, puis un solide ionique, et on dilue enfin une solution&nbsp;: à chaque étape, on peut compter les billes et retrouver la concentration annoncée.</p>
+
+{{< youtube-plus id="8du_PjM7CE4" ratio="16x9" width="500" shadow=true rounded=true end="1:14" >}}
+
 ### Faire varier une concentration {.nt-h3}
 
 <div class="nt-lab" id="lab-phet">

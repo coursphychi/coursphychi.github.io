@@ -126,6 +126,8 @@
 @media (max-width: 640px) {
   :root:has(.ch) .ch-acces { gap: 8px; }
   :root:has(.ch) #body .ch-acces a { white-space: nowrap; }
+  :root:has(.ch) .ch-acces:has(li:nth-child(3)) li { flex: 1 1 auto; }   /* trois boutons : largeur selon le texte */
+  :root:has(.ch) #body .ch-acces:has(li:nth-child(3)) a { letter-spacing: 0; padding-left: .3em; padding-right: .3em; }
   :root:has(.ch) #body .ch-acces a { font-size: .85rem; letter-spacing: .06em; padding: .75em .4em; gap: .45em; }
   :root:has(.ch) .ch-cat { grid-template-columns: 1fr; }
   :root:has(.ch) .ch-lab { border-right: 0; border-bottom: 1px solid var(--ch-line); padding: .35em .9em; }

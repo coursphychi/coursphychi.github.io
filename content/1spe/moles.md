@@ -20,42 +20,20 @@ td, th {
 }
 </style>
 
-# Composition du système initial
+# Quantité de matière
 
 <div class="ch">
 <ul class="ch-acces">
-<li><a class="a-pres" href="https://presentationssite.github.io/1spe/solutions"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/solutions" title="Les grandeurs à connaître en chimie des solutions"><i class="fas fa-person-chalkboard"></i>Diapos 1</a></li>
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/moles" title="Déterminer une quantité de matière"><i class="fas fa-person-chalkboard"></i>Diapos 2</a></li>
 <li><a class="a-cours" href="../cours/moles"><i class="fas fa-scroll"></i>Sur une page</a></li>
 </ul>
 </div>
 
-
 <div class="ch">
-<a class="ch-carte" href="/cm-introchim.pdf"><img src="/cm-introchim.png" alt="Carte mentale du chapitre"></a>
+<a class="ch-carte" href="/cm-introchim.pdf"><img src="/cm-introchim.png" alt="Carte mentale : les grandeurs de la chimie des solutions"></a>
+<a class="ch-carte" href="/cm-detn.pdf"><img src="/cm-detn.png" alt="Carte mentale : déterminer une quantité de matière"></a>
 </div>
-
-
-
-<br>
-
-# Déterminer une quantité de matière
-
-<div class="ch">
-<ul class="ch-acces">
-<li><a class="a-pres" href="https://presentationssite.github.io/1spe/moles"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
-<li><a class="a-cours" href="../cours/moles"><i class="fas fa-scroll"></i>Sur une page</a></li>
-</ul>
-</div>
-
-
-<div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
-<a href="/cm-detn.pdf"><img src="/cm-detn.png" style="border-radius: 50px;"></a>
-</div>
-
-
-<br>
-
-
 
 {{< documents >}}
 {{< categorie "Protocoles" >}}
@@ -76,7 +54,3 @@ td, th {
 {{< doc lien="/pictogrammes.pdf" titre="Pictogrammes internationaux de danger" >}}
 {{< /categorie >}}
 {{< /documents >}}
-
-<br>
-
-{{<youtube 8du_PjM7CE4>}}
