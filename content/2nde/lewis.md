@@ -189,12 +189,45 @@ Parmi les schéma de Lewis, le(s)quel(s) corresponde(nt) à un gain de stabilit�
 Le tableau ci-dessous est réduit aux 18 premiers éléments ($Z<18$).<br>
 Sont inscrits dans chaque case le symbole de l'élément, son numéro atomique, la configuration électronique stable de l'atome, et sa version condensée.
 
+<style>
+.vid-el { width: min(960px, 94vw); max-width: none; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #17191d; color: #dadee4; }
+.vid-el::backdrop { background: rgba(0, 0, 0, .7); }
+.vid-el iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+.vid-el p { display: flex; justify-content: space-between; align-items: center; gap: 1em; margin: 0; padding: .5em .9em; font-size: .95rem; }
+.vid-el a { color: #6cb2ff; }
+.vid-el button { padding: .3em .9em; border: 1px solid #4a515b; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.vid-el button:hover { background: #2a2e35; }
+td.clickable:focus-visible { outline: 3px solid #ffa601; outline-offset: -3px; }
+</style>
+<dialog class="vid-el" aria-label="Vidéo sur l'élément"><div></div><p><a href="#" target="_blank" rel="noopener">Ouvrir sur YouTube</a><button type="button" autofocus>Fermer</button></p></dialog>
 <script>
-$(document).ready(function(){
-  $("td").click(function(){
-   window.open($(this).find("a").attr("href"), '_blank'); 
-   return false;
+/* Cases du tableau : la vidéo s'ouvre dans la page, avec le lecteur intégré sans cookies (youtube-nocookie) et en
+   lecture automatique. YouTube réserve la publicité des lecteurs intégrés à ceux que l'on démarre par un clic
+   (https://support.google.com/youtube/answer/132596) : c'est ce qui limite les annonces, sans garantie absolue. */
+document.addEventListener('DOMContentLoaded', function () {
+  var boite = document.querySelector('dialog.vid-el'), zone = boite.querySelector('div'), lien = boite.querySelector('a');
+  function ouvre(td) {
+    var a = td.querySelector('a[href]'); if (!a) return;
+    var m = a.href.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/);
+    if (!m || !boite.showModal) { window.open(a.href, '_blank', 'noopener'); return; }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0';
+    f.title = 'Vidéo sur l\'élément ' + td.querySelector('.symbol').textContent;
+    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    zone.replaceChildren(f); lien.href = a.href; boite.showModal();
+  }
+  document.querySelectorAll('.table-responsive td').forEach(function (td) {
+    if (!td.querySelector('a[href]')) return;
+    td.addEventListener('click', function (e) { e.preventDefault(); ouvre(td); });
+    if (td.classList.contains('clickable')) {
+      td.tabIndex = 0; td.setAttribute('role', 'button');
+      td.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvre(td); } });
+    }
   });
+  boite.querySelector('button').addEventListener('click', function () { boite.close(); });
+  boite.addEventListener('click', function (e) { if (e.target === boite) boite.close(); });
+  boite.addEventListener('close', function () { zone.replaceChildren(); });   /* coupe le son */
 });
 </script>
 
