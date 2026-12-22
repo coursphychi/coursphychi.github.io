@@ -1,5 +1,9 @@
 /* Cycle des quintes : animation autonome (canvas + Web Audio) pour la page « Son et musique ».
-   Se place avec  <div id="quintes"></div>  (page_js = ["js/quintes.js"]). Aucune dépendance. */
+   Se place avec  <div id="quintes"></div>  (page_js = ["js/quintes.js"]). Aucune dépendance.
+   Deux cercles synchronisés montrent les mêmes notes, rangées de deux façons :
+     - cercle des quintes  : un cran = une quinte (grand saut à l'oreille) ;
+     - cercle des hauteurs : un cran = un demi-ton (petit écart à l'oreille), un tour = une octave.
+   Deux lectures : enchaîner les quintes (×3/2, puis ÷2 si on dépasse l'octave) ou jouer du grave à l'aigu. */
 (function () {
   'use strict';
   function init() {
@@ -8,101 +12,131 @@
     var NAMES = ['Fa', 'Do', 'Sol', 'Ré', 'La', 'Mi', 'Si', 'Fa♯', 'Do♯', 'Sol♯', 'Ré♯', 'La♯', 'Mi♯'];
     var COL = { penta: '#ffd166', dia: '#38f0c4', chro: '#a794ff', comma: '#ff6fb5', ink: '#eef1ff', mut: '#a9b2d6', blue: '#5cc8ff' };
     // rapports pythagoriciens : 3^k / 2^m ramené dans [1, 2[
-    var NODE = (function () { var a = [], k, num = 1, den = 1; for (k = 0; k <= 12; k++) { if (k) { num *= 3; while (num / den >= 2) den *= 2; } a.push({ k: k, num: num, den: den, r: num / den, cents: 1200 * Math.log(num / den) / Math.LN2 }); } return a; })();
+    var NODE = (function () { var a = [], k, num = 1, den = 1; for (k = 0; k <= 12; k++) { if (k) { num *= 3; while (num / den >= 2) den *= 2; } a.push({ num: num, den: den, r: num / den, tour: Math.log(num / den) / Math.LN2 }); } return a; })();
     function grp(k) { return k < 5 ? 'penta' : k < 7 ? 'dia' : k < 12 ? 'chro' : 'comma'; }
     function fmtFr(v, d) { return v.toFixed(d).replace('.', ','); }
+    function frac(a, b) { return b === 1 ? String(a) : a + '/' + b; }
+    function nom(k) { return '<b style="color:' + COL[grp(k)] + '">' + NAMES[k] + '</b>'; }
 
-    var state = { n: 0, view: 'quintes', anim: 1, auto: false, sound: true, lastAuto: 0 };
+    // n : nombre de quintes empilées ; run : lecture en cours ; mv : déplacement en cours
+    var n = 0, run = null, sound = true, mv = repos(0);
+    function repos(k) { return { kind: '', from: k, to: k, t: 9, dep: 0, arr: 0, fold: 0, fin: 0 }; }
+
     root.className = 'qt';
-    root.innerHTML = '<div class="qt-wrap"><canvas class="qt-cv"></canvas><div class="qt-side"><div class="qt-row" id="qt-views"></div><div class="qt-row" id="qt-btns"></div><div class="qt-row" id="qt-quick"></div><label class="qt-sl"><span>nombre de quintes</span><input type="range" min="0" max="12" step="1" value="0"><output>0</output></label><div class="qt-msg"></div><table class="qt-tab"><thead><tr><th>#</th><th>note</th><th>rapport</th><th>valeur</th></tr></thead><tbody></tbody></table></div></div>';
-    var cv = root.querySelector('canvas'), g = cv.getContext('2d'), msg = root.querySelector('.qt-msg'), tb = root.querySelector('tbody');
-    var sl = root.querySelector('input'), out = root.querySelector('output');
-    function mk(parent, cls, text, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', fn); document.getElementById(parent) ? document.getElementById(parent).appendChild(b) : root.querySelector('#' + parent).appendChild(b); return b; }
-    var vq = mk('qt-views', 'qt-chip on', 'Cercle des quintes', function () { setView('quintes'); });
-    var vh = mk('qt-views', 'qt-chip', 'Cercle des hauteurs', function () { setView('hauteurs'); });
-    function setView(v) { state.view = v; vq.classList.toggle('on', v === 'quintes'); vh.classList.toggle('on', v === 'hauteurs'); }
-    mk('qt-btns', 'qt-btn main', '＋ Quinte suivante', function () { step(); });
-    var bauto = mk('qt-btns', 'qt-btn', '▶ Lecture automatique', function () { state.auto = !state.auto; bauto.textContent = state.auto ? '⏸ Pause' : '▶ Lecture automatique'; if (state.auto && state.n >= 12) go(0); state.lastAuto = 0; });
-    mk('qt-btns', 'qt-btn', '↺ Recommencer', function () { state.auto = false; bauto.textContent = '▶ Lecture automatique'; go(0); });
-    var bsn = mk('qt-btns', 'qt-btn on', '🔊 Son', function () { state.sound = !state.sound; bsn.classList.toggle('on', state.sound); });
-    mk('qt-quick', 'qt-chip', '5 : pentatonique', function () { go(4); });
-    mk('qt-quick', 'qt-chip', '7 : diatonique', function () { go(6); });
-    mk('qt-quick', 'qt-chip', '12 : chromatique', function () { go(11); });
-    mk('qt-quick', 'qt-chip', '♪ Jouer la gamme', function () { playScale(); });
+    root.innerHTML =
+      '<div class="qt-duo">' +
+      '<div class="qt-fig"><div class="qt-leg"><b>Cercle des quintes</b>rangement par ordre de construction</div><canvas class="qt-cv" role="img" aria-label="Notes rangées de quinte en quinte"></canvas></div>' +
+      '<div class="qt-fig"><div class="qt-leg"><b>Cercle des hauteurs</b>rangement du grave à l’aigu</div><canvas class="qt-cv" role="img" aria-label="Notes rangées par hauteur"></canvas></div></div>' +
+      '<div class="qt-msg"></div><div class="qt-row qt-a"></div><div class="qt-row qt-b"></div>' +
+      '<label class="qt-sl"><span>nombre de quintes</span><input type="range" min="0" max="12" step="1" value="0"><output>0</output></label>' +
+      '<details class="qt-det"><summary>Rapports de fréquences</summary><table class="qt-tab"><thead><tr><th>quintes</th><th>note</th><th>rapport f / f<sub>Fa</sub></th><th>valeur</th></tr></thead><tbody></tbody></table></details>';
+    var cvs = root.querySelectorAll('canvas'), msg = root.querySelector('.qt-msg'), tb = root.querySelector('tbody'), sl = root.querySelector('input'), out = root.querySelector('output');
+    function mk(row, cls, text, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.addEventListener('click', fn); root.querySelector(row).appendChild(b); return b; }
+    var LQ = '▶ Enchaîner les quintes', LH = '▶ Jouer du grave à l’aigu';
+    var bq = mk('.qt-a', 'main', LQ, function () { if (run && run.kind === 'q') stop(); else playQ(); });
+    var bh = mk('.qt-a', 'main haut', LH, function () { if (run && run.kind === 'h') stop(); else playH(); });
+    mk('.qt-a', '', '＋ Une quinte', function () { stop(); if (n >= 12) go(0); else quinte(true); });
+    mk('.qt-b', 'g-penta', '5 notes : pentatonique', function () { go(4); });
+    mk('.qt-b', 'g-dia', '7 notes : diatonique', function () { go(6); });
+    mk('.qt-b', 'g-chro', '12 notes : chromatique', function () { go(11); });
+    mk('.qt-b', '', '↺ Recommencer', function () { go(0); });
+    var bsn = mk('.qt-a', 'on', '🔊 Son', function () { sound = !sound; bsn.classList.toggle('on', sound); bsn.textContent = sound ? '🔊 Son' : '🔇 Son'; if (!sound) hush(); });
 
     // ------------------------------------------------------------ son
-    var ctx = null, outG = null;
-    function audio() { if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); outG = ctx.createGain(); outG.gain.value = .3; var cp = ctx.createDynamicsCompressor(); outG.connect(cp); cp.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); return ctx; }
-    function note(f, at, dur) {
-      var c = audio(); if (!c) return; var t = (at || 0) + c.currentTime, e = c.createGain(); e.connect(outG);
-      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(1, t + .01); e.gain.exponentialRampToValueAtTime(.001, t + (dur || 1.1));
-      [1, .4, .18, .08].forEach(function (a, i) { var o = c.createOscillator(), ga = c.createGain(); o.frequency.value = f * (i + 1); ga.gain.value = a / 1.7; o.connect(ga); ga.connect(e); o.start(t); o.stop(t + (dur || 1.1) + .05); });
+    var ctx = null, outG = null, bus = null;
+    function audio() { if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); outG = ctx.createGain(); outG.gain.value = .3; var cp = ctx.createDynamicsCompressor(); outG.connect(cp); cp.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); if (!bus) { bus = ctx.createGain(); bus.connect(outG); } return ctx; }
+    function hush() { if (bus) { bus.gain.setTargetAtTime(0, ctx.currentTime, .02); bus = null; } }
+    function note(r, at, dur) {
+      if (!sound) return; var c = audio(); if (!c) return; var t = (at || 0) + c.currentTime + .01, e = c.createGain(); e.connect(bus);
+      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(1, t + .01); e.gain.exponentialRampToValueAtTime(.001, t + dur);
+      [1, .4, .18, .08].forEach(function (a, i) { var o = c.createOscillator(), ga = c.createGain(); o.frequency.value = F0 * r * (i + 1); ga.gain.value = a / 1.7; o.connect(ga); ga.connect(e); o.start(t); o.stop(t + dur + .05); });
     }
-    function playScale() { var ks = []; for (var k = 0; k <= state.n && k < 12; k++) ks.push(NODE[k]); ks.sort(function (a, b) { return a.r - b.r; }); ks.forEach(function (nd, i) { note(F0 * nd.r, i * .42, .9); }); note(F0 * 2, ks.length * .42, 1.2); }
 
-    // ------------------------------------------------------------ état
-    function go(n) { state.n = Math.max(0, Math.min(12, n)); state.anim = 1; sync(); if (state.sound && state.n > 0 && !state.auto) note(F0 * NODE[state.n].r); }
-    function step() { if (state.n >= 12) { go(0); return; } state.n++; state.anim = 0; sync(); if (state.sound) note(F0 * NODE[state.n].r); }
-    sl.addEventListener('input', function () { go(+sl.value); });
+    // ------------------------------------------------------------ lectures
+    function labels() { bq.textContent = run && run.kind === 'q' ? '⏸ Pause' : LQ; bh.textContent = run && run.kind === 'h' ? '■ Arrêter' : LH; }
+    function stop() { run = null; hush(); mv = repos(n); labels(); }
+    function go(k) { stop(); n = k; mv = repos(n); sync(); }
+    // une quinte de plus : ×3/2, puis ÷2 si la note sort de l'octave. avecDepart : on réentend d'abord la note de départ
+    function quinte(avecDepart) {
+      var a = NODE[n], raw = a.r * 1.5, d = avecDepart ? .5 : 0; n++;
+      mv = { kind: 'q', from: n - 1, to: n, t: 0, dep: d, arr: d + .4, fold: raw >= 2 ? d + 1 : 0, fin: d + 1.6 };
+      if (avecDepart) note(a.r, 0, .6);
+      note(raw, d + .3, raw >= 2 ? .75 : 1.2); if (raw >= 2) note(raw / 2, d + 1, 1);
+      sync();
+    }
+    function playQ() { stop(); if (n >= 12) n = 0; run = { kind: 'q' }; mv = repos(n); mv.t = 0; mv.fin = .8; note(NODE[n].r, 0, .9); labels(); sync(); }
+    function playH() {
+      stop(); if (n < 2) n = 4; var l = []; for (var k = 0; k <= Math.min(n, 11); k++) l.push(k);
+      l.sort(function (x, y) { return NODE[x].r - NODE[y].r; }); l.push(0); run = { kind: 'h', l: l, i: 0 }; labels(); pasH();
+    }
+    function pasH() {
+      var i = run.i, k = run.l[i], oct = i === run.l.length - 1; note(oct ? 2 : NODE[k].r, 0, oct ? 1.3 : .9);
+      mv = { kind: 'h', from: i ? run.l[i - 1] : k, to: k, oct: oct, t: 0, dep: 0, arr: i ? .16 : 0, fold: 0, fin: oct ? 1.3 : .62 }; sync();
+    }
+    function suite() { if (!run) return; if (run.kind === 'q') { if (n >= 12) { run = null; labels(); } else quinte(false); } else if (++run.i < run.l.length) pasH(); else { run = null; mv = repos(n); labels(); sync(); } }
+    sl.addEventListener('input', function () { go(+sl.value); note(NODE[n].r, 0, 1); });
+
+    // ------------------------------------------------------------ textes
     function sync() {
-      sl.value = state.n; out.textContent = state.n;
-      var rows = ''; for (var k = 0; k <= state.n; k++) { var nd = NODE[k]; rows += '<tr class="' + (k === state.n ? 'cur ' : '') + 'g-' + grp(k) + '"><td>' + k + '</td><td>' + NAMES[k] + '</td><td>' + (k ? nd.num + ' / ' + nd.den : '1') + '</td><td>' + fmtFr(nd.r, 4) + '</td></tr>'; }
-      tb.innerHTML = rows;
-      var n = state.n, m;
-      if (n === 0) m = 'Point de départ : un <b>Fa</b>. On monte d’une <b>quinte</b> : on multiplie la fréquence par <b>3/2</b> ; si on sort de l’octave, on divise par 2.';
-      else if (n < 4) m = 'Quinte n° ' + n + ' : <b>' + NAMES[n] + '</b>, rapport <b>' + NODE[n].num + '/' + NODE[n].den + '</b> = ' + fmtFr(NODE[n].r, 3) + '.';
-      else if (n === 4) m = '5 notes : la <b>gamme pentatonique</b> (Fa, Do, Sol, Ré, La).';
-      else if (n === 6) m = '7 notes : la <b>gamme diatonique</b> (touches blanches du piano) : 5 tons et 2 demi-tons.';
-      else if (n === 11) m = '12 notes : la <b>gamme chromatique</b> (toutes les touches du piano). Encore une quinte pour « boucler »…';
-      else if (n === 12) m = 'La 12<sup>e</sup> quinte retombe presque sur le Fa de départ, mais pas exactement : 3<sup>12</sup>/2<sup>19</sup> ≈ 1,0136. L’écart est le <b>comma pythagoricien</b> (≈ 23,5 cents). Le cycle ne se referme pas.';
-      else m = 'Quinte n° ' + n + ' : <b>' + NAMES[n] + '</b>, rapport ' + NODE[n].num + '/' + NODE[n].den + '.';
-      msg.innerHTML = m;
+      sl.value = n; out.textContent = n;
+      var rows = ''; for (var k = 0; k <= 12; k++) { var nd = NODE[k]; rows += '<tr class="' + (k === mv.to ? 'cur ' : '') + (k > n ? 'non ' : '') + 'g-' + grp(k) + '"><td>' + k + '</td><td>' + NAMES[k] + '</td><td>' + frac(nd.num, nd.den) + '</td><td>' + fmtFr(nd.r, 4) + '</td></tr>'; }
+      tb.innerHTML = rows; msg.innerHTML = '<p>' + pas() + '</p><p>' + etape() + '</p>';
+    }
+    function pas() {
+      if (mv.kind === 'h') {
+        if (mv.from === mv.to && !mv.oct) return 'Départ : ' + nom(0) + '. On joue les notes <b>du grave à l’aigu</b>.';
+        var e = Math.round(12 * ((mv.oct ? 1 : NODE[mv.to].tour) - NODE[mv.from].tour)), q = Math.abs(mv.to - mv.from);
+        return nom(mv.from) + ' → ' + nom(mv.to) + (mv.oct ? ' (à l’octave)' : '') + ' : on monte de <b>' + (e === 1 ? 'un demi-ton' : e === 2 ? 'un ton' : e === 3 ? 'un ton et demi' : e + ' demi-tons') + '</b>. Notes <b>voisines</b> sur le cercle des hauteurs, mais séparées de <b>' + q + ' quinte' + (q > 1 ? 's' : '') + '</b>.';
+      }
+      if (!n) return 'Départ : ' + nom(0) + '. Monter d’une quinte, c’est multiplier la fréquence par <b>3/2</b>.';
+      var a = NODE[n - 1], b = NODE[n], f = a.r * 1.5 >= 2, gr = n > 7;
+      return nom(n - 1) + ' → ' + nom(n) + ' : <b>un seul cran</b> sur le cercle des quintes, mais un <b>grand saut</b> à l’oreille (× 3/2). ' + (f ? 'On dépasse l’octave' + (gr ? '' : ' (' + frac(a.num * 3, a.den * 2) + ' &gt; 2)') + ' : on <b>divise par 2</b> et on entend la même note une octave plus bas' + (gr ? '.' : ' (' + frac(b.num, b.den) + ').') : 'On reste dans l’octave' + (gr ? '.' : ' (' + frac(b.num, b.den) + ').'));
+    }
+    function etape() {
+      if (n === 4) return '5 notes : la <b>gamme pentatonique</b>.';
+      if (n === 6) return '7 notes : la <b>gamme diatonique</b> (les touches blanches du piano).';
+      if (n === 11) return '12 notes : la <b>gamme chromatique</b> (toutes les touches du piano). Encore une quinte pour « boucler »…';
+      if (n === 12) return 'Le cycle <b>ne se referme pas</b> : 12 quintes dépassent un peu 7 octaves (3<sup>12</sup>/2<sup>19</sup> ≈ 1,0136). Cet écart est le <b>comma pythagoricien</b>, environ un quart de demi-ton.';
+      return n ? (n + 1) + ' notes construites.' : '';
     }
 
     // ------------------------------------------------------------ dessin
-    var S0 = 520, dpr = 1;
-    function fit() { var w = Math.min(520, cv.parentElement.clientWidth * (window.innerWidth > 820 ? .55 : 1)); w = Math.max(280, w); dpr = window.devicePixelRatio || 1; if (cv.width !== Math.round(w * dpr)) { cv.style.width = w + 'px'; cv.style.height = w + 'px'; cv.width = cv.height = Math.round(w * dpr); } g.setTransform(cv.width / S0, 0, 0, cv.height / S0, 0, 0); }
-    function ang(i, mode) { return mode === 'quintes' ? -Math.PI / 2 + i * TAU / 12 : -Math.PI / 2 + TAU * Math.log(NODE[i].r) / Math.LN2; }
-    function text(s, x, y, col, size, al, w) { g.font = (w || 600) + ' ' + size + 'px Outfit, sans-serif'; g.fillStyle = col; g.textAlign = al || 'center'; g.fillText(s, x, y); }
-    function dot(x, y, r, col) { g.save(); g.shadowColor = col; g.shadowBlur = r * 1.4; g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.restore(); }
-    function arc(cx, cy, R, a0, a1, col, lw, head) {
-      g.save(); g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, R, a0, a1, false); g.stroke();
-      if (head) { var x = cx + R * Math.cos(a1), y = cy + R * Math.sin(a1), tg = a1 + Math.PI / 2; g.fillStyle = col; g.beginPath(); g.moveTo(x + 8 * Math.cos(tg), y + 8 * Math.sin(tg)); g.lineTo(x + 6 * Math.cos(tg + 2.5), y + 6 * Math.sin(tg + 2.5)); g.lineTo(x + 6 * Math.cos(tg - 2.5), y + 6 * Math.sin(tg - 2.5)); g.fill(); }
-      g.restore();
+    var S0 = 400, C = S0 / 2, R = 126, g;
+    function fit(cv) { var w = Math.max(240, Math.min(400, cv.parentElement.clientWidth)), d = window.devicePixelRatio || 1; if (cv.width !== Math.round(w * d)) { cv.style.width = cv.style.height = w + 'px'; cv.width = cv.height = Math.round(w * d); } g = cv.getContext('2d'); g.setTransform(cv.width / S0, 0, 0, cv.height / S0, 0, 0); g.clearRect(0, 0, S0, S0); }
+    function ang(k, h) { return -TAU / 4 + TAU * (h ? NODE[k].tour : k / 12); }
+    function text(s, x, y, col, size, w) { g.font = (w || 600) + ' ' + size + 'px Outfit, sans-serif'; g.fillStyle = col; g.textAlign = 'center'; g.fillText(s, x, y); }
+    function cercle(x, y, r, col, lw) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); }
+    function fleche(r, a0, da, col, lw, tete) {
+      if (Math.abs(da) < .02) return; var s = da > 0 ? 1 : -1, a1 = a0 + da, x = C + r * Math.cos(a1), y = C + r * Math.sin(a1), tg = a1 + s * TAU / 4;
+      g.strokeStyle = g.fillStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.arc(C, C, r, a0, a1, da < 0); g.stroke();
+      if (tete) { g.beginPath(); g.moveTo(x + 10 * Math.cos(tg), y + 10 * Math.sin(tg)); g.lineTo(x + 8 * Math.cos(tg + 2.2), y + 8 * Math.sin(tg + 2.2)); g.lineTo(x + 8 * Math.cos(tg - 2.2), y + 8 * Math.sin(tg - 2.2)); g.fill(); }
+    }
+    function dessine(h) {
+      fit(cvs[h ? 1 : 0]); var k, a, u = mv.arr > mv.dep ? Math.max(0, Math.min(1, (mv.t - mv.dep) / (mv.arr - mv.dep))) : 1; u = u * u * (3 - 2 * u);
+      cercle(C, C, R, 'rgba(255,255,255,.2)', 1.5);
+      for (k = 0; k < 12; k++) { a = -TAU / 4 + k * TAU / 12; g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(C + (R - 7) * Math.cos(a), C + (R - 7) * Math.sin(a)); g.lineTo(C + (R + 7) * Math.cos(a), C + (R + 7) * Math.sin(a)); g.stroke(); }
+      if (h && n === 12 && u === 1) { g.strokeStyle = COL.comma; g.lineWidth = 8; g.lineCap = 'butt'; g.beginPath(); g.arc(C, C, R + 27, ang(0, 1), ang(12, 1)); g.stroke(); text('comma', C + 62, C - R - 14, COL.comma, 14, 800); }
+      // notes ; la 12e quinte (Mi♯) retombe à côté du Fa : elle est dessinée à l'intérieur du cercle
+      var hot = u >= 1 ? mv.to : u <= 0 ? mv.from : -1;
+      for (k = 0; k <= n; k++) {
+        var al = mv.kind === 'q' && k === n ? u : 1; if (al <= 0) continue; a = ang(k, h); var rr = k === 12 ? R - 44 : R, x = C + rr * Math.cos(a), y = C + rr * Math.sin(a), col = COL[grp(k)];
+        g.globalAlpha = al; g.save(); g.shadowColor = col; g.shadowBlur = k === hot ? 34 : 12; g.fillStyle = col; g.beginPath(); g.arc(x, y, k === hot ? 23 : 19, 0, TAU); g.fill(); g.restore();
+        text(NAMES[k], x, y + 5, '#06102a', NAMES[k].length > 3 ? 13.5 : 15, 800); if (k === hot) cercle(x, y, 25.5, '#fff', 2.5); g.globalAlpha = 1;
+      }
+      // trajet de la note précédente à la note jouée, à l'extérieur du cercle
+      if (mv.kind && (mv.from !== mv.to)) {
+        var da = mv.kind === 'q' ? TAU * (h ? Math.log(1.5) / Math.LN2 : 1 / 12) : h ? TAU * ((mv.oct ? 1 : NODE[mv.to].tour) - NODE[mv.from].tour) : TAU * (mv.to - mv.from) / 12;
+        fleche(R + 38, ang(mv.from, h), da * u, COL.blue, 4, u > .3);
+      }
+      if (h && mv.kind === 'q' && mv.fold && u === 1) { g.globalAlpha = mv.t >= mv.fold ? 1 : .55; text(mv.t >= mv.fold ? '÷ 2 : une octave plus bas' : 'octave dépassée', C, 18, COL.penta, 15, 800); g.globalAlpha = 1; }
+      var L = h ? ['1 cran = 1 demi-ton', 'petit écart à l’oreille', '1 tour = 1 octave'] : ['1 cran = 1 quinte', 'grand saut à l’oreille', ''];
+      text(L[0], C, C - 4, COL.ink, 16, 800); text(L[1], C, C + 17, COL.mut, 14, 600); text(L[2], C, C + 36, COL.mut, 13, 500);
     }
     var tPrev = 0;
     function frame(ms) {
-      requestAnimationFrame(frame); var dt = Math.min(.1, (ms - tPrev) / 1000); tPrev = ms; if (!cv.offsetParent) return;
-      if (state.anim < 1) state.anim = Math.min(1, state.anim + dt / .7);
-      if (state.auto && state.anim >= 1) { state.lastAuto += dt; if (state.lastAuto > .55) { state.lastAuto = 0; if (state.n >= 12) { state.auto = false; bauto.textContent = '▶ Lecture automatique'; } else step(); } }
-      fit(); g.clearRect(0, 0, S0, S0);
-      var cx = S0 / 2, cy = S0 / 2, R = 170, mode = state.view, n = state.n, k, i;
-      g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
-      if (mode === 'hauteurs') { for (i = 0; i < 12; i++) { var a = -Math.PI / 2 + i * TAU / 12; g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 1; g.beginPath(); g.moveTo(cx + (R - 9) * Math.cos(a), cy + (R - 9) * Math.sin(a)); g.lineTo(cx + (R + 9) * Math.cos(a), cy + (R + 9) * Math.sin(a)); g.stroke(); } }
-      // flèches (quinte k-1 -> k)
-      for (k = 1; k <= n; k++) {
-        var f = k === n ? state.anim : 1, a0 = ang(k - 1, mode), a1 = ang(k, mode);
-        if (mode === 'quintes') arc(cx, cy, R, a0 + .24, a0 + .24 + (a1 - a0 - .48) * f, grp(k) === 'comma' ? COL.comma : COL.blue, 2.4, f >= 1);
-        else { var p0 = [cx + R * Math.cos(a0), cy + R * Math.sin(a0)], p1 = [cx + R * Math.cos(a1), cy + R * Math.sin(a1)]; g.strokeStyle = k === n ? 'rgba(92,200,255,.85)' : 'rgba(92,200,255,.35)'; g.lineWidth = k === n ? 2.4 : 1.3; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f); g.stroke(); }
-      }
-      // comma (cercle des hauteurs)
-      if (mode === 'hauteurs' && n === 12) { var c0 = ang(0, mode), c1 = ang(12, mode); g.save(); g.strokeStyle = COL.comma; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, R + 16, c0, c1, false); g.stroke(); g.restore(); var am = (c0 + c1) / 2; text('comma', cx + (R + 42) * Math.cos(am), cy + (R + 42) * Math.sin(am) + 4, COL.comma, 14, 'center', 800); }
-      // notes
-      for (k = 0; k <= n; k++) {
-        var al = k === n ? state.anim : 1; if (al <= 0) continue; var a2 = ang(k, mode), col = COL[grp(k)];
-        var rr = mode === 'quintes' ? 21 : 13, off = (mode === 'quintes' && k === 12) ? 0 : 0, px = cx + R * Math.cos(a2), py = cy + R * Math.sin(a2);
-        g.globalAlpha = al; if (mode === 'quintes' && k === 12) { px = cx + (R + 0) * Math.cos(a2); py = cy + R * Math.sin(a2); }
-        if (!(mode === 'quintes' && k === 12)) dot(px, py, rr * (.6 + .4 * al), col);
-        else { g.strokeStyle = COL.comma; g.lineWidth = 3; g.setLineDash([4, 4]); g.beginPath(); g.arc(px, py, 27, 0, TAU); g.stroke(); g.setLineDash([]); }
-        if (mode === 'quintes') { if (k < 12) text(NAMES[k], px, py + 5, '#06102a', 14, 'center', 800); text(k < 12 ? (k ? NODE[k].num + '/' + NODE[k].den : '1') : '531441/524288 ≈ 1', cx + (R + (k === 12 ? 52 : 46)) * Math.cos(a2) + (k === 12 ? 36 : 0), cy + (R + (k === 12 ? 52 : 46)) * Math.sin(a2) + 4, k === 12 ? COL.comma : COL.mut, k >= 8 && k < 12 ? 10 : 11, 'center', 600); if (k === 12) text('Mi♯', cx + (R - 34) * Math.cos(a2), cy + (R - 34) * Math.sin(a2) + 4, COL.comma, 13, 'center', 800); }
-        else { var lr = R - 30 - (k === 12 ? 16 : 0); text(NAMES[k], cx + lr * Math.cos(a2), cy + lr * Math.sin(a2) + 4, col, 13, 'center', 800); }
-        g.globalAlpha = 1;
-      }
-      // centre
-      var ln = mode === 'quintes' ? ['Cercle des quintes', 'chaque pas : × 3/2', '(÷ 2 pour rester dans l’octave)'] : ['Cercle des hauteurs', 'angle = 360° × log₂(f / f₀)', 'octave = tour complet'];
-      text(ln[0], cx, cy - 18, COL.ink, 16, 'center', 800); text(ln[1], cx, cy + 6, COL.mut, 13, 'center', 600); text(ln[2], cx, cy + 24, COL.mut, 12, 'center', 500);
-      if (n >= 12 && mode === 'hauteurs') text('12 quintes = 7 octaves + comma', cx, cy + 52, COL.comma, 13, 'center', 800);
-      if (mode === 'hauteurs') text('graduations : 12 demi-tons égaux', cx, S0 - 12, COL.mut, 11, 'center', 500);
+      requestAnimationFrame(frame); var dt = Math.min(.1, (ms - tPrev) / 1000); tPrev = ms; if (!cvs[0].offsetParent) return;
+      mv.t += dt; if (run && mv.t >= mv.fin) suite();
+      dessine(0); dessine(1);
     }
     sync(); requestAnimationFrame(frame);
   }

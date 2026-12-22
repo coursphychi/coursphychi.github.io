@@ -45,6 +45,7 @@ page_js = ["js/quintes.js"]
 <h2>Pour aller plus loin</h2>
 <h3>Le cycle des quintes</h3>
 <p>Comment construire des notes à partir d'une seule&nbsp;? On monte d'une <b>quinte</b> (fréquence × 3/2), on ramène la note dans l'octave (÷ 2 si besoin), et on recommence.</p>
+<p>Les deux cercles montrent <b>les mêmes notes</b>, rangées différemment. Sur le <b>cercle des quintes</b>, deux notes voisines sont séparées d'une <b>quinte</b>&nbsp;: elles s'accordent bien, mais sont éloignées en hauteur. Sur le <b>cercle des hauteurs</b>, elles sont <b>proches à l'oreille</b>.</p>
 <div id="quintes"></div>
 <h3>Comprendre les gammes</h3>
 <p>Vidéo de David Louapre (ScienceEtonnante)&nbsp;:</p>
