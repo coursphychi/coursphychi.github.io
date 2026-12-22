@@ -45,7 +45,6 @@ td, th {
 {{< /categorie >}}
 {{< categorie "Appliquettes" >}}
 {{< doc lien="https://phet.colorado.edu/sims/html/beers-law-lab/latest/beers-law-lab_fr.html" titre="Expérience spectrophotométrie" >}}
-{{< doc lien="https://presentationssite.github.io/1spe/regression-spectro" titre="Tracé courbe d'étalonnage + régression linéaire" >}}
 {{< /categorie >}}
 {{< categorie "Articles" >}}
 {{< doc lien="https://culturesciences.chimie.ens.fr/thematiques/chimie-analytique/spectroscopies/introduction-a-la-spectroscopie-uv-visible" titre="Article de CultureSciences-Chimie sur la spectrophotométrie UV-Visible" >}}
