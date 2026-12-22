@@ -603,7 +603,7 @@ $${\color{#2563EB}g} = \pu{6,67E-11 N * m2 * kg-2} \times \dfrac{\pu{5,97E24 kg}
 <p class="nt-tag"><i class="fa-solid fa-earth-europe"></i>Animation</p>
 <p class="nt-lab-title">Le canon de Newton</p>
 <canvas role="img" aria-label="La Terre et un canon au sommet d'une tour de 400 km ; selon la vitesse de tir, le boulet retombe sur Terre ou tourne autour."></canvas>
-<div class="nt-btns"><span class="nt-note">Vitesse de tir&nbsp;:</span><button type="button" class="nt-btn" data-v="3">3 km·s⁻¹</button><button type="button" class="nt-btn" data-v="6">6 km·s⁻¹</button><button type="button" class="nt-btn nt-btn-main" data-v="7.67">7,7 km·s⁻¹</button><button type="button" class="nt-btn" data-v="8.5">8,5 km·s⁻¹</button><button type="button" class="nt-btn" data-act="effacer"><i class="fa-solid fa-eraser"></i>&nbsp; Effacer</button></div>
+<div class="nt-btns"><span class="nt-note">Vitesse de tir&nbsp;:</span><button type="button" class="nt-btn" data-v="3">3 km·s⁻¹</button><button type="button" class="nt-btn" data-v="6">6 km·s⁻¹</button><button type="button" class="nt-btn" data-v="7">7 km·s⁻¹</button><button type="button" class="nt-btn nt-btn-main" data-v="7.67">7,7 km·s⁻¹</button><button type="button" class="nt-btn" data-v="8.5">8,5 km·s⁻¹</button><button type="button" class="nt-btn" data-act="effacer"><i class="fa-solid fa-eraser"></i>&nbsp; Effacer</button></div>
 <p class="nt-msg" aria-live="polite"></p>
 </div>
 
@@ -658,7 +658,7 @@ $${\color{#2563EB}g} = \pu{6,67E-11 N * m2 * kg-2} \times \dfrac{\pu{5,97E24 kg}
 <p class="nt-tag"><i class="fa-solid fa-pen-ruler"></i>Animation pas à pas</p>
 <p class="nt-lab-title">Construire le vecteur variation de vitesse</p>
 <div class="nt-btns"><div class="nt-seg" role="radiogroup"><label><input type="radio" name="dv-m" value="chute" checked><span>Chute libre (balle lancée)</span></label><label><input type="radio" name="dv-m" value="cercle"><span>Mouvement circulaire uniforme</span></label></div></div>
-<canvas role="img" aria-label="Chronophotographie avec deux vecteurs vitesse successifs, ramenés au même point, et le vecteur variation de vitesse qui en résulte."></canvas>
+<canvas role="img" aria-label="Chronophotographie avec deux vecteurs vitesse successifs ; le premier est retourné puis placé au bout du second, ce qui donne le vecteur variation de vitesse."></canvas>
 <div class="nt-steps-nav"><button type="button" class="nt-btn" data-act="prec"><i class="fa-solid fa-chevron-left"></i>&nbsp; Étape précédente</button><span class="nt-pts" aria-hidden="true"></span><button type="button" class="nt-btn nt-btn-main" data-act="suiv">Étape suivante&nbsp; <i class="fa-solid fa-chevron-right"></i></button></div>
 <div class="nt-etape" aria-live="polite"></div>
 </div>
@@ -1005,10 +1005,13 @@ plt.show()
     ctx.restore();
   }
 
-  var ETOILES = []; for (var ie = 0; ie < 140; ie++) { ETOILES.push([(ie * 0.6180339) % 1, (ie * 0.3819660 * 7.13) % 1, 0.4 + (ie % 7) / 9, ie % 11 === 0]); }
+  /* tirage au hasard, mais toujours le même (les points ne sautent pas d'une image à l'autre) */
+  function hasard(g) { return function () { g = (g + 0x6D2B79F5) | 0; var t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  var ETOILES = (function () { var h = hasard(7), L = [], i, q; for (i = 0; i < 190; i++) { q = Math.pow(h(), 4); L.push([h(), h(), .3 + .35 * h() + .35 * q, .45 + .35 * h() + .9 * q]); } return L; })();   /* x, y, éclat, rayon : beaucoup de petites étoiles, peu de grosses */
+  function etoiles(ctx, W, H, al, k) { ETOILES.forEach(function (e) { ctx.fillStyle = 'rgba(255,255,255,' + e[2] * al + ')'; ctx.beginPath(); ctx.arc(e[0] * W, e[1] * H, e[3] * k, 0, 6.3); ctx.fill(); }); }
   function fondEspace(ctx, W, H) {
       var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#020617'); g.addColorStop(1, '#0F172A'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      ETOILES.forEach(function (e) { ctx.fillStyle = 'rgba(255,255,255,' + e[2] + ')'; var s = e[3] ? 2.2 : 1.2; ctx.fillRect(e[0] * W, e[1] * H, s, s); });
+      etoiles(ctx, W, H, 1, 1);
       var R = W * 1.6, cy = H + R - H * 0.12, ga = ctx.createRadialGradient(W * 0.5, cy, R * 0.98, W * 0.5, cy, R * 1.03);   /* limbe de la Terre */
       ga.addColorStop(0, 'rgba(56,189,248,0.0)'); ga.addColorStop(0.45, 'rgba(56,189,248,0.55)'); ga.addColorStop(1, 'rgba(56,189,248,0)'); ctx.fillStyle = ga; ctx.beginPath(); ctx.arc(W * 0.5, cy, R * 1.03, 0, 2 * Math.PI); ctx.fill();
       var gt = ctx.createLinearGradient(0, H * 0.86, 0, H); gt.addColorStop(0, '#1D4ED8'); gt.addColorStop(1, '#0B3B8C'); ctx.fillStyle = gt; ctx.beginPath(); ctx.arc(W * 0.5, cy, R, 0, 2 * Math.PI); ctx.fill();
@@ -1416,6 +1419,7 @@ plt.show()
   (function () {
     var root = document.getElementById('lab-palet'); if (!root) { return; }
     var msg = $(root, '.nt-msg'), surf = 'air', duree = 'court', t = 0, run = false, cnv, V0 = 3;
+    var TROUS = (function () { var h = hasard(41), L = []; for (var i = 0; i < 260; i++) { L.push([h(), h()]); } return L; })();   /* trous du coussin d'air */
     var SU = { air: [0.04, '#E0F2FE', 'coussin d\u2019air'], glace: [0.15, '#F0F9FF', 'glace'], parquet: [1.5, '#E7C99A', 'parquet'], moquette: [4, '#B8A9C9', 'moquette'] };
     function x(t) { var a = SU[surf][0], ts = V0 / a; return t < ts ? V0 * t - 0.5 * a * t * t : V0 * ts / 2; }
     function T() { return duree === 'court' ? 0.6 : 6; }
@@ -1423,7 +1427,7 @@ plt.show()
       var ctx = o.ctx, W = o.W, H = o.H, Lm = duree === 'court' ? 2.0 : 19, k = (W - 40) / Lm, x0 = 20, y = H * 0.55, s = SU[surf];
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = s[1]; rr(ctx, 6, H * 0.18, W - 12, H * 0.74, 12); ctx.fill();
       if (surf === 'parquet') { ctx.strokeStyle = 'rgba(146,64,14,0.25)'; for (var p = 6; p < W; p += 34) { ctx.beginPath(); ctx.moveTo(p, H * 0.18); ctx.lineTo(p, H * 0.92); ctx.stroke(); } }
-      if (surf === 'air') { ctx.fillStyle = 'rgba(14,116,144,0.18)'; for (var i = 0; i < 260; i++) { ctx.fillRect(10 + (i * 37) % (W - 20), H * 0.2 + (i * 53) % (H * 0.7), 2, 2); } }
+      if (surf === 'air') { ctx.fillStyle = 'rgba(14,116,144,0.18)'; TROUS.forEach(function (q) { ctx.beginPath(); ctx.arc(12 + q[0] * (W - 24), H * (0.2 + 0.7 * q[1]), 1.1, 0, 2 * Math.PI); ctx.fill(); }); }
       ctx.strokeStyle = 'rgba(15,23,42,0.25)'; ctx.lineWidth = 1; rr(ctx, 6, H * 0.18, W - 12, H * 0.74, 12); ctx.stroke();
       for (var m = 0; m <= Lm; m += (duree === 'court' ? 0.5 : 5)) { var xm = x0 + m * k; ctx.fillStyle = SLATE; ctx.fillRect(xm, H * 0.86, 1, 8); txt(ctx, fmt(m, duree === 'court' ? 1 : 0) + ' m', xm, H * 0.82, { size: 10, col: SLATE }); }
       var N = 10, dt = T() / N, prev = null, ecarts = [];
@@ -1692,12 +1696,8 @@ plt.show()
     tr('#1E293B', function () { ctx.rect(-6.3, 0.4, 13.7, 2.6); }); tr('#E2B34A', function () { ctx.rect(4.4, 0.7, 2.2, 2); });   /* ceinture */
     tr('rgba(255,255,255,0.92)', function () { ctx.moveTo(-3.2, -33.4); ctx.lineTo(4.8, -33.2); ctx.lineTo(7.2, -29); ctx.lineTo(3.6, -30.4); ctx.lineTo(-2.6, -31); ctx.closePath(); });   /* col */
     tr('#F8FAFC', function () { ctx.arc(6.3, -23.6, 1.7, 0, 2 * Math.PI); }); tr('#2563EB', function () { ctx.arc(6.3, -23.6, 1.1, 0, 2 * Math.PI); });   /* écusson de mission */
-    /* tête, de trois quarts */
+    /* tête : une simple silhouette, sans traits */
     tr(PEAU, function () { ctx.moveTo(-6, -47); ctx.bezierCurveTo(-6.4, -57.5, 10.4, -57.5, 10.2, -47.5); ctx.bezierCurveTo(10.5, -46, 11.6, -44.8, 11.3, -44); ctx.bezierCurveTo(11, -43.4, 10.1, -43.5, 9.9, -43); ctx.bezierCurveTo(9.6, -39.6, 7.6, -36.6, 4.8, -36.5); ctx.bezierCurveTo(0, -36.5, -5.4, -40, -6, -47); });
-    tr('rgba(240,120,110,0.28)', function () { ctx.ellipse(3.2, -41.8, 1.9, 1.2, 0, 0, 2 * Math.PI); });
-    [[4, 1.05], [8.1, 0.9]].forEach(function (q) { tr('#FFFFFF', function () { ctx.ellipse(q[0], -46, q[1] + 0.35, 1.75, 0, 0, 2 * Math.PI); }); tr('#1E293B', function () { ctx.ellipse(q[0] + 0.3, -45.9, q[1] * 0.85, 1.35, 0, 0, 2 * Math.PI); }); tr('#FFFFFF', function () { ctx.arc(q[0] + 0.6, -46.5, 0.4, 0, 2 * Math.PI); }); });
-    trait(CH, 0.8, function () { ctx.moveTo(2.4, -49); ctx.quadraticCurveTo(4, -50, 5.4, -49.2); ctx.moveTo(7.3, -49.3); ctx.quadraticCurveTo(8.4, -49.9, 9.3, -49.2); }); if (o.femme) { trait('#1E293B', 0.55, function () { ctx.moveTo(2.8, -47.1); ctx.quadraticCurveTo(4, -48.4, 5.4, -47.3); ctx.moveTo(7.2, -47.3); ctx.quadraticCurveTo(8.2, -48.2, 9.2, -47.1); }); }
-    trait(o.femme ? '#C2414F' : '#A8553A', 0.85, function () { ctx.moveTo(4.4, -40.7); ctx.quadraticCurveTo(6.6, -38.7, 8.6, -41); });
     /* cheveux de devant, oreille */
     if (o.femme) {
       tr(CH, function () { ctx.moveTo(10.3, -48.4); ctx.bezierCurveTo(9.6, -52, 6.6, -53, 4.4, -52.8); ctx.bezierCurveTo(1.4, -52.4, -1, -49.6, -1.7, -45.2); ctx.lineTo(-3, -41.4); ctx.bezierCurveTo(-8, -44, -9, -53, -4.4, -56.6); ctx.bezierCurveTo(0.6, -60.4, 8.6, -59.4, 10.8, -54.4); ctx.bezierCurveTo(11.6, -52.4, 11.4, -50, 10.3, -48.4); });
@@ -1776,7 +1776,7 @@ plt.show()
       var u = (W - Math.min(150, W * 0.16)) / 4, cx = W / 2, y = H * 0.46, xa = cx - d * u / 2, xb = cx + d * u / 2, ra = 13 + 7 * Math.cbrt(a), rb = 13 + 7 * Math.cbrt(b);
       var Lmax = u - 5, L = F / FMAX * Lmax;   /* même échelle pour toutes les forces : à 2 km avec 4E9 kg et 4E9 kg, les pointes se touchent presque ; ailleurs, elles ne peuvent pas se croiser */
       ctx.clearRect(0, 0, W, H); var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0B1026'); g.addColorStop(1, '#1E293B'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      ETOILES.forEach(function (e2) { ctx.fillStyle = 'rgba(255,255,255,' + e2[2] * 0.7 + ')'; ctx.fillRect(e2[0] * W, e2[1] * H, 1.2, 1.2); });
+      etoiles(ctx, W, H, 0.8, 1);
       var yd = y + Math.max(ra, rb) + 44; ctx.strokeStyle = 'rgba(203,213,225,0.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xa, yd - 6); ctx.lineTo(xa, yd + 6); ctx.moveTo(xb, yd - 6); ctx.lineTo(xb, yd + 6); ctx.stroke();
       vec(ctx, cx, yd, xa + 1, yd, 'rgba(203,213,225,0.8)', 1, 7); vec(ctx, cx, yd, xb - 1, yd, 'rgba(203,213,225,0.8)', 1, 7);
       pill(ctx, 'AB = ' + fmt(d, d % 1 ? 1 : 0) + ' km', cx, yd, { size: 11.5, col: '#E2E8F0', bg: '#1E293B' });
@@ -1866,11 +1866,11 @@ plt.show()
   /* =================== 15. Construire le vecteur variation de vitesse =================== */
   (function () {
     var root = document.getElementById('lab-dv'); if (!root) { return; }
-    var et = $(root, '.nt-etape'), pts = $(root, '.nt-pts'), bP = $(root, '[data-act="prec"]'), bS = $(root, '[data-act="suiv"]'), mode = 'chute', k = 0, a = 1, cnv;
+    var et = $(root, '.nt-etape'), pts = $(root, '.nt-pts'), bP = $(root, '[data-act="prec"]'), bS = $(root, '[data-act="suiv"]'), mode = 'chute', k = 0, a = 1, cnv, CY = 0.58, OPP = '#EA580C';   /* CY : hauteur du centre du cercle ; OPP : couleur du vecteur opposé */
     function P(o) {   /* positions successives (px) */
       var W = o.W, H = o.H, L = [];
       if (mode === 'chute') { for (var i = 0; i < 5; i++) { L.push([W * 0.18 + W * 0.13 * i, H * 0.78 - H * 0.3 * i + H * 0.07 * i * i]); } return L; }
-      var R = Math.min(W, H) * 0.34; for (var j = 0; j < 12; j++) { var an = -Math.PI * 0.9 + 2 * Math.PI * j / 12; L.push([W / 2 + R * Math.cos(an), H / 2 + R * Math.sin(an)]); } return L;
+      var R = Math.min(W, H) * 0.32; for (var j = 0; j < 12; j++) { var an = -Math.PI * 0.9 + 2 * Math.PI * j / 12; L.push([W / 2 + R * Math.cos(an), H * CY + R * Math.sin(an)]); } return L;
     }
     var IM = 1;   /* M = position n°1, M' = position n°2 */
     var E = {
@@ -1878,46 +1878,55 @@ plt.show()
         ['La chronophotographie', 'Une balle est lancée vers le haut et vers la droite&nbsp;; elle n\u2019est soumise qu\u2019à son poids (chute libre). On s\u2019intéresse aux points M et M\u2032, deux positions successives.'],
         ['Le vecteur vitesse en M', 'Comme au chapitre précédent, <span class="nt-v">$\\vec{v}_\\mathrm{M}$</span> a la direction et le sens du déplacement de M vers la position suivante, M\u2032.'],
         ['Le vecteur vitesse en M\u2032', '<span class="nt-v">$\\vec{v}_{\\mathrm{M\'}}$</span> a la direction et le sens du déplacement de M\u2032 vers la position suivante.'],
-        ['On reporte $\\vec{v}_\\mathrm{M}$ en M\u2032', 'Pour comparer les deux vecteurs, on les fait partir du même point&nbsp;: on recopie <span class="nt-v">$\\vec{v}_\\mathrm{M}$</span> (en pointillés) à partir de M\u2032, sans changer ni sa direction, ni son sens, ni sa longueur.'],
-        ['On trace $\\overrightarrow{\\Delta v}$', '<span class="nt-dv">$\\overrightarrow{\\Delta v} = \\vec{v}_{\\mathrm{M\'}} - \\vec{v}_\\mathrm{M}$</span> va de l\u2019extrémité de <span class="nt-v">$\\vec{v}_\\mathrm{M}$</span> à l\u2019extrémité de <span class="nt-v">$\\vec{v}_{\\mathrm{M\'}}$</span>&nbsp;: c\u2019est ce qu\u2019il faut ajouter à $\\vec{v}_\\mathrm{M}$ pour obtenir $\\vec{v}_{\\mathrm{M\'}}$.'],
+        ['On retourne $\\vec{v}_\\mathrm{M}$', 'Soustraire un vecteur, c\u2019est ajouter son <b>opposé</b>. On retourne donc <span class="nt-v">$\\vec{v}_\\mathrm{M}$</span>&nbsp;: $-\\vec{v}_\\mathrm{M}$ a la même direction et la même longueur, mais le sens contraire.'],
+        ['On place $-\\vec{v}_\\mathrm{M}$ au bout de $\\vec{v}_{\\mathrm{M\'}}$', 'On met les deux vecteurs bout à bout, pour les ajouter&nbsp;: <span class="nt-dv">$\\overrightarrow{\\Delta v} = \\vec{v}_{\\mathrm{M\'}} - \\vec{v}_\\mathrm{M} = \\vec{v}_{\\mathrm{M\'}} + (-\\vec{v}_\\mathrm{M})$</span>.'],
+        ['On trace $\\overrightarrow{\\Delta v}$', '<span class="nt-dv">$\\overrightarrow{\\Delta v}$</span> va du départ de <span class="nt-v">$\\vec{v}_{\\mathrm{M\'}}$</span> (le point M\u2032) à la pointe de $-\\vec{v}_\\mathrm{M}$.'],
         ['On compare avec les forces', '<span class="nt-dv">$\\overrightarrow{\\Delta v}$</span> est <b>vertical, vers le bas</b>&nbsp;: exactement comme le <span class="nt-force">poids $\\overrightarrow{P}$</span>, la seule force qui s\u2019exerce sur la balle en chute libre.']
       ],
       cercle: [
         ['La chronophotographie', 'Un objet tourne sur un cercle à vitesse constante (mouvement circulaire uniforme). On s\u2019intéresse aux points M et M\u2032, deux positions successives.'],
         ['Le vecteur vitesse en M', '<span class="nt-v">$\\vec{v}_\\mathrm{M}$</span> a la direction et le sens du déplacement de M vers M\u2032.'],
         ['Le vecteur vitesse en M\u2032', '<span class="nt-v">$\\vec{v}_{\\mathrm{M\'}}$</span> a la même longueur que $\\vec{v}_\\mathrm{M}$ (le mouvement est uniforme), mais pas la même direction.'],
-        ['On reporte $\\vec{v}_\\mathrm{M}$ en M\u2032', 'On recopie <span class="nt-v">$\\vec{v}_\\mathrm{M}$</span> (en pointillés) à partir de M\u2032, sans changer ni sa direction, ni son sens, ni sa longueur.'],
-        ['On trace $\\overrightarrow{\\Delta v}$', '<span class="nt-dv">$\\overrightarrow{\\Delta v}$</span> va de l\u2019extrémité de <span class="nt-v">$\\vec{v}_\\mathrm{M}$</span> à l\u2019extrémité de <span class="nt-v">$\\vec{v}_{\\mathrm{M\'}}$</span>. Il n\u2019est pas nul, bien que la vitesse soit constante&nbsp;!'],
+        ['On retourne $\\vec{v}_\\mathrm{M}$', 'Soustraire un vecteur, c\u2019est ajouter son <b>opposé</b>. On retourne donc <span class="nt-v">$\\vec{v}_\\mathrm{M}$</span>&nbsp;: $-\\vec{v}_\\mathrm{M}$ a la même direction et la même longueur, mais le sens contraire.'],
+        ['On place $-\\vec{v}_\\mathrm{M}$ au bout de $\\vec{v}_{\\mathrm{M\'}}$', 'On met les deux vecteurs bout à bout, pour les ajouter&nbsp;: <span class="nt-dv">$\\overrightarrow{\\Delta v} = \\vec{v}_{\\mathrm{M\'}} - \\vec{v}_\\mathrm{M} = \\vec{v}_{\\mathrm{M\'}} + (-\\vec{v}_\\mathrm{M})$</span>.'],
+        ['On trace $\\overrightarrow{\\Delta v}$', '<span class="nt-dv">$\\overrightarrow{\\Delta v}$</span> va du départ de <span class="nt-v">$\\vec{v}_{\\mathrm{M\'}}$</span> (le point M\u2032) à la pointe de $-\\vec{v}_\\mathrm{M}$. Il n\u2019est pas nul, bien que la valeur de la vitesse soit constante&nbsp;!'],
         ['On compare avec les forces', '<span class="nt-dv">$\\overrightarrow{\\Delta v}$</span> est dirigé <b>vers le centre du cercle</b>&nbsp;: la somme des forces aussi. Pour un objet qui tourne au bout d\u2019un fil, c\u2019est la force du fil, qui tire vers le centre.']
       ]
     };
-    function etiq(ctx, nom, ind, x1, y1, x2, y2, col, cote) {   /* étiquette de vecteur placée à côté de la flèche, jamais dessus */
+    function etiq(ctx, nom, ind, x1, y1, x2, y2, col, cote, moins) {   /* étiquette de vecteur placée à côté de la flèche, jamais dessus */
       var dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
-      if ((cote === 'haut' && ny > 0) || (cote === 'bas' && ny < 0) || (cote === 'droite' && nx < 0)) { nx = -nx; ny = -ny; }
-      var cx = (x1 + x2) / 2 + nx * 24, cy = (y1 + y2) / 2 + ny * 24;
-      ctx.save(); ctx.font = 'italic 15px Georgia, serif'; var wn = ctx.measureText(nom).width, wi = ind ? 13 : 0, w = wn + wi;
+      if ((cote === 'haut' && ny > 0) || (cote === 'bas' && ny < 0) || (cote === 'gauche' && nx > 0)) { nx = -nx; ny = -ny; }
+      var ec = moins ? 31 : 24, cx = (x1 + x2) / 2 + nx * ec, cy = (y1 + y2) / 2 + ny * ec;
+      ctx.save(); ctx.font = 'italic 15px Georgia, serif'; var wn = ctx.measureText(nom).width, wi = ind ? 13 : 0, wm = moins ? 12 : 0, w = wm + wn + wi;
       ctx.fillStyle = 'rgba(255,255,255,0.92)'; rr(ctx, cx - w / 2 - 6, cy - 18, w + 12, 27, 6); ctx.fill(); ctx.restore();
-      var xn = cx - w / 2 + wn / 2; nomVec(ctx, nom, xn, cy + 4, col, 15, true, false);
+      var xn = cx - w / 2 + wm + wn / 2; if (moins) { txt(ctx, '\u2212', cx - w / 2 + 4, cy - 1, { size: 15, serif: true, col: col }); } nomVec(ctx, nom, xn, cy + 4, col, 15, true, false);
       if (ind) { txt(ctx, ind, xn + wn / 2 + 1, cy + 7, { size: 9.5, serif: true, col: col, align: 'left' }); }
     }
     function draw(o) {
-      var ctx = o.ctx, W = o.W, H = o.H, L = P(o), M = L[IM], Mp = L[IM + 1], Mpp = L[IM + 2], e = a * a * (3 - 2 * a), SV = mode === 'chute' ? 1.4 : 2.1;
+      var ctx = o.ctx, W = o.W, H = o.H, L = P(o), M = L[IM], Mp = L[IM + 1], Mpp = L[IM + 2], e = a * a * (3 - 2 * a), SV = mode === 'chute' ? 1.4 : 1.7;
       var v1 = [(Mp[0] - M[0]) * SV, (Mp[1] - M[1]) * SV], v2 = [(Mpp[0] - Mp[0]) * SV, (Mpp[1] - Mp[1]) * SV];
       ctx.clearRect(0, 0, W, H); papier(ctx, 0, 0, W, H, 24);
-      if (mode === 'cercle') { ctx.save(); ctx.strokeStyle = TRAJ; ctx.globalAlpha = 0.5; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.arc(W / 2, H / 2, Math.min(W, H) * 0.34, 0, 2 * Math.PI); ctx.stroke(); ctx.restore(); ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(W / 2, H / 2, 3.5, 0, 2 * Math.PI); ctx.fill(); txt(ctx, 'centre', W / 2, H / 2 + 14, { size: 10.5, col: SLATE }); }
+      if (mode === 'cercle') { ctx.save(); ctx.strokeStyle = TRAJ; ctx.globalAlpha = 0.5; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.arc(W / 2, H * CY, Math.min(W, H) * 0.32, 0, 2 * Math.PI); ctx.stroke(); ctx.restore(); ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(W / 2, H * CY, 3.5, 0, 2 * Math.PI); ctx.fill(); txt(ctx, 'centre', W / 2, H * CY + 14, { size: 10.5, col: SLATE }); }
       else { ctx.save(); ctx.strokeStyle = TRAJ; ctx.globalAlpha = 0.5; ctx.setLineDash([4, 5]); ctx.beginPath(); L.forEach(function (p, i) { if (i) { ctx.lineTo(p[0], p[1]); } else { ctx.moveTo(p[0], p[1]); } }); ctx.stroke(); ctx.restore(); }
       L.forEach(function (p, i) { croix(ctx, p[0], p[1], i === IM || i === IM + 1 ? NAVY : '#E11D48', 5); });
-      txt(ctx, 'M', M[0] - 12, M[1] + 16, { size: 15, serif: true, col: NAVY }); txt(ctx, 'M\u2032', Mp[0] + 2, Mp[1] + 20, { size: 15, serif: true, col: NAVY });
-      if (k >= 1) { var g1 = k === 1 ? e : 1; vec(ctx, M[0], M[1], M[0] + v1[0] * g1, M[1] + v1[1] * g1, ORANGE, 2.8, 12); if (g1 > 0.95) { etiq(ctx, 'v', 'M', M[0], M[1], M[0] + v1[0], M[1] + v1[1], ORANGE_T, 'haut'); } }
-      if (k >= 2) { var g2 = k === 2 ? e : 1; vec(ctx, Mp[0], Mp[1], Mp[0] + v2[0] * g2, Mp[1] + v2[1] * g2, ORANGE, 2.8, 12); if (g2 > 0.95) { etiq(ctx, 'v', 'M\u2032', Mp[0], Mp[1], Mp[0] + v2[0], Mp[1] + v2[1], ORANGE_T, 'bas');   /* sous la flèche : la pointe de v_M, au-dessus, reste visible */ } }
-      if (k >= 3) { var g3 = k === 3 ? e : 1, ox = M[0] + (Mp[0] - M[0]) * g3, oy = M[1] + (Mp[1] - M[1]) * g3; ctx.save(); ctx.setLineDash([5, 4]); ctx.globalAlpha = 0.85; vec(ctx, ox, oy, ox + v1[0], oy + v1[1], ORANGE, 2, 11); ctx.restore(); }
-      if (k >= 4) { var g4 = k === 4 ? e : 1, sx0 = Mp[0] + v1[0], sy0 = Mp[1] + v1[1], ex = Mp[0] + v2[0], ey = Mp[1] + v2[1]; vec(ctx, sx0, sy0, sx0 + (ex - sx0) * g4, sy0 + (ey - sy0) * g4, DV, 3, 12); if (g4 > 0.95) { etiq(ctx, '\u0394v', '', sx0, sy0, ex, ey, DV_T, 'droite'); } }
-      if (k >= 5) {
-        if (mode === 'chute') { var px = Mp[0], g5 = k === 5 ? e : 1; vec(ctx, px, Mp[1] + 6, px, Mp[1] + 6 + 80 * g5, FORCE, 3, 12); if (g5 > 0.95) { txt(ctx, 'P', px - 14, Mp[1] + 64, { size: 15, serif: true, col: FORCE_T }); vec(ctx, px - 19, Mp[1] + 49, px - 8, Mp[1] + 49, FORCE_T, 1.1, 4.5); } }
-        else { ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = DV; ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.moveTo(Mp[0], Mp[1]); ctx.lineTo(W / 2, H / 2); ctx.stroke(); ctx.restore(); }
+      txt(ctx, 'M', M[0] - 12, M[1] + 16, { size: 15, serif: true, col: NAVY }); txt(ctx, 'M\u2032', Mp[0] - 15, Mp[1] + 19, { size: 15, serif: true, col: NAVY });
+      if (k >= 1) { var g1 = k === 1 ? e : 1, q1 = k >= 2 ? 0.5 : 1; ctx.save(); ctx.globalAlpha = k >= 4 ? 0.5 : 1; vec(ctx, M[0], M[1], M[0] + v1[0] * g1, M[1] + v1[1] * g1, ORANGE, 2.8, 12); if (g1 > 0.95) { etiq(ctx, 'v', 'M', M[0], M[1], M[0] + v1[0] * q1, M[1] + v1[1] * q1, ORANGE_T, 'haut'); } ctx.restore(); }
+      if (k >= 2) { var g2 = k === 2 ? e : 1; vec(ctx, Mp[0], Mp[1], Mp[0] + v2[0] * g2, Mp[1] + v2[1] * g2, ORANGE, 2.8, 12); if (g2 > 0.95) { etiq(ctx, 'v', 'M\u2032', Mp[0] + v2[0] * 0.4, Mp[1] + v2[1] * 0.4, Mp[0] + v2[0], Mp[1] + v2[1], ORANGE_T, 'haut'); } }
+      var dvx = v2[0] - v1[0], dvy = v2[1] - v1[1];   /* variation de vitesse, tracée à partir de M' */
+      if (k >= 6) {
+        if (mode === 'chute') { var g6 = k === 6 ? e : 1; vec(ctx, Mp[0], Mp[1], Mp[0], Mp[1] + dvy * 1.55 * g6, FORCE, 6.5, 17); if (g6 > 0.95) { nomVec(ctx, 'P', Mp[0] + 18, Mp[1] + dvy * 1.55 - 4, FORCE_T, 16, true, false); } }
+        else { ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = DV; ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.moveTo(Mp[0], Mp[1]); ctx.lineTo(W / 2, H * CY); ctx.stroke(); ctx.restore(); }
       }
+      if (k >= 3) {   /* soustraire v_M, c'est ajouter son opposé : on le retourne (k = 3), puis on le place au bout de v_M' (k = 4) */
+        var S = function (u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }, lon = Math.hypot(v1[0], v1[1]) || 1, an = Math.atan2(v1[1], v1[0]);
+        var ec = k === 3 ? S(a / 0.4) : 1, tour = k === 3 ? S((a - 0.4) / 0.6) : 1, va = k === 3 ? 0 : (k === 4 ? e : 1);
+        var c1x = M[0] + v1[0] / 2 + v1[1] / lon * 50 * ec, c1y = M[1] + v1[1] / 2 - v1[0] / lon * 50 * ec, ccx = c1x + (Mp[0] + v2[0] - v1[0] / 2 - c1x) * va, ccy = c1y + (Mp[1] + v2[1] - v1[1] / 2 - c1y) * va;
+        var ar = an - Math.PI * tour, ux = Math.cos(ar) * lon / 2, uy = Math.sin(ar) * lon / 2; vec(ctx, ccx - ux, ccy - uy, ccx + ux, ccy + uy, OPP, 2.8, 12);
+        if (tour > 0.97) { etiq(ctx, 'v', 'M', ccx - ux, ccy - uy, ccx + ux, ccy + uy, OPP, va > 0.5 ? 'bas' : 'haut', true); }
+      }
+      if (k >= 5) { var g5 = k === 5 ? e : 1, qa = mode === 'chute' ? 0.5 : 0.6, qb = mode === 'chute' ? 1.3 : 1.4; vec(ctx, Mp[0], Mp[1], Mp[0] + dvx * g5, Mp[1] + dvy * g5, DV, 3.2, 12); if (g5 > 0.95) { etiq(ctx, '\u0394v', '', Mp[0] + dvx * qa, Mp[1] + dvy * qa, Mp[0] + dvx * qb, Mp[1] + dvy * qb, DV_T, 'gauche'); } }
     }
-    var loop = Loop(root, function (dt) { a = Math.min(1, a + dt / 1.0); draw(cnv); return a < 1; });
+    var loop = Loop(root, function (dt) { a = Math.min(1, a + dt / (k === 3 ? 2.4 : (k === 4 ? 1.8 : 1))); draw(cnv); return a < 1; });
     cnv = Canvas($(root, 'canvas'), function (W) { return W < 520 ? 320 : 380; }, draw);
     function maj() {
       var L = E[mode]; et.innerHTML = '<b class="t">Étape ' + (k + 1) + ' sur ' + L.length + '&nbsp;: ' + L[k][0] + '</b>' + L[k][1]; typeset(et);
@@ -1977,7 +1986,7 @@ plt.show()
   (function () {
     var root = document.getElementById('lab-canon'); if (!root) { return; }
     var msg = $(root, '.nt-msg'), GM = 398600, R = 6371, H0 = 400, ACC = 700, TR = [], cur = null, cnv;   /* km, km³·s⁻², accélération du temps */
-    var COL = { 3: '#F97316', 6: '#EAB308', 7.67: '#22C55E', 8.5: '#38BDF8' };
+    var COL = { 3: '#F97316', 6: '#EAB308', 7: '#F472B6', 7.67: '#22C55E', 8.5: '#38BDF8' };
     function tir(v) { cur = { v: v, x: 0, y: R + H0, vx: v, vy: 0, t: 0, pts: [[0, R + H0]], ang: 0, fin: false, col: COL[v] }; TR.push(cur); if (TR.length > 5) { TR.shift(); } }
     function avance(dt) {
       if (!cur || cur.fin) { return; } var h = 5, n = Math.ceil(dt * ACC / h);
@@ -1993,14 +2002,14 @@ plt.show()
     }
     function fin() {
       var v = cur.v;
-      msg.innerHTML = v < 7 ? 'À ' + fmt(v, 0) + '&nbsp;km·s⁻¹, le boulet tombe et finit par toucher la Terre, d\u2019autant plus loin qu\u2019il est tiré vite.' :
+      msg.innerHTML = v < 7.5 ? 'À ' + fmt(v, 0) + '&nbsp;km·s⁻¹, le boulet tombe et finit par toucher la Terre, d\u2019autant plus loin qu\u2019il est tiré vite.' :
         (v < 8 ? 'À 7,7&nbsp;km·s⁻¹, la vitesse de l\u2019ISS, le boulet tombe sans cesse… mais la surface de la Terre, qui est courbe, «&nbsp;se dérobe&nbsp;» sous lui aussi vite qu\u2019il tombe&nbsp;: il tourne en rond, en <b>chute libre permanente</b>. C\u2019est exactement ce que fait la station, et tout ce qu\u2019elle contient.' :
         'Plus vite encore, le boulet s\u2019éloigne davantage avant de revenir&nbsp;: sa trajectoire est une ellipse. Au-delà d\u2019environ 11&nbsp;km·s⁻¹, il quitterait la Terre pour toujours.');
     }
     function draw(o) {
       var ctx = o.ctx, W = o.W, H = o.H, k = Math.min(W, H) * 0.27 / R, cx = W / 2, cy = H * 0.36, X = function (x) { return cx + x * k; }, Y = function (y) { return cy - y * k; };
       ctx.clearRect(0, 0, W, H); var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#020617'); g.addColorStop(1, '#0F172A'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      ETOILES.forEach(function (e) { ctx.fillStyle = 'rgba(255,255,255,' + e[2] * 0.8 + ')'; ctx.fillRect(e[0] * W, e[1] * H, 1.3, 1.3); });
+      etoiles(ctx, W, H, 0.9, 1);
       terreRealiste(ctx, cx, cy, R * k, { lon0: 15, lat0: 18 });
       ctx.fillStyle = '#CBD5E1'; ctx.fillRect(cx - 1.5, Y(R + H0), 3, H0 * k); ctx.fillStyle = '#475569'; rr(ctx, cx - 7, Y(R + H0) - 5, 14, 7, 2); ctx.fill();   /* tour de 400 km et canon */
       TR.forEach(function (tr) { ctx.strokeStyle = tr.col; ctx.lineWidth = 2.6; ctx.globalAlpha = tr === cur ? 1 : 0.8; ctx.beginPath(); tr.pts.forEach(function (q, i) { if (i) { ctx.lineTo(X(q[0]), Y(q[1])); } else { ctx.moveTo(X(q[0]), Y(q[1])); } }); ctx.stroke(); ctx.globalAlpha = 1; });
@@ -2008,7 +2017,7 @@ plt.show()
         var bx = X(cur.x), by = Y(cur.y); ctx.fillStyle = '#F8FAFC'; ctx.beginPath(); ctx.arc(bx, by, 4.5, 0, 2 * Math.PI); ctx.fill();
         if (!cur.fin) { var r = Math.hypot(cur.x, cur.y); vec(ctx, bx, by, bx - cur.x / r * 30, by + cur.y / r * 30, FORCE, 2.4, 9); vec(ctx, bx, by, bx + cur.vx * 4, by - cur.vy * 4, ORANGE, 2.4, 9); }
       }
-      pill(ctx, 'en rouge\u00A0: poids du boulet, toujours dirigé vers le centre de la Terre\u00A0; en orange\u00A0: sa vitesse', 10, H - 14, { size: 10.5, col: '#E2E8F0', bg: 'rgba(15,23,42,0.6)', align: 'left' });
+      pill(ctx, W < 520 ? 'en rouge\u00A0: poids du boulet\u00A0; en orange\u00A0: sa vitesse' : 'en rouge\u00A0: poids du boulet, toujours dirigé vers le centre de la Terre\u00A0; en orange\u00A0: sa vitesse', 10, H - 14, { size: 10.5, col: '#E2E8F0', bg: 'rgba(15,23,42,0.6)', align: 'left' });
     }
     var loop = Loop(root, function (dt) { if (!cur || cur.fin) { return false; } avance(Math.min(dt, 0.05)); draw(cnv); return !cur.fin; });
     cnv = Canvas($(root, 'canvas'), function (W) { return W < 520 ? 330 : 400; }, draw);
