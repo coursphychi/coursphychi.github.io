@@ -192,8 +192,9 @@
 /* encarts (définitions, notes…) : fond assombri teinté de leur couleur, texte clair */
 :root[data-theme="sombre"]:has(.ch) .notice { --notice-fond: color-mix(in srgb, var(--notice-accent) 16%, #17191d); }
 :root[data-theme="sombre"]:has(.ch) .notice__corps { color: #cfd4da; }
-/* schémas et images du contenu : posés sur un fond blanc arrondi, comme les cartes mentales */
-:root[data-theme="sombre"]:has(.ch) #body-inner img:not(.ch-carte img) { background: #ffffff; border-radius: 6px; color-scheme: only light; }
+/* schémas et images du contenu : posés sur un fond blanc arrondi, comme les cartes mentales
+   (sauf ceux qui se lisent sur fond sombre :  ![](/image.png?classes=transparent) ) */
+:root[data-theme="sombre"]:has(.ch) #body-inner img:not(.ch-carte img, .transparent) { background: #ffffff; border-radius: 6px; color-scheme: only light; }
 /* vidéos : légende lisible */
 :root[data-theme="sombre"]:has(.ch) .ch-video { background: #1f2227; }
 
