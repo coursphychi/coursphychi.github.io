@@ -3,11 +3,19 @@ title = "Numérisation"
 date = 2021-03-06T14:20:50+01:00
 weight = 6
 chapter = false
+page_css = "css/premiere-accueil.css"
 +++
 
 
 
 <style>
+  /* lisibilité sur le fond sombre du chapitre */
+  #body table th, #body table thead tr { background: rgba(255,255,255,.12) !important; color: #fff !important; }
+  #body table td { background: rgba(255,255,255,.04) !important; color: inherit; }
+  #body table { display: block; overflow-x: auto; max-width: 100%; }
+  #body table audio { width: 200px; }
+  #body blockquote, #body blockquote p { color: #cfd6f2 !important; }
+  #body #correc, #body #correc li, #body #correcsum { color: #7fe3d8 !important; }
  	#correc
   {
     color: #006C65;
@@ -30,11 +38,21 @@ chapter = false
 
 
 
-# Le son, une information à coder
+<div class="ter-accueil prem">
+<header class="ter-hero ter-banner ter-banner-court">
+<img src="/bandeau-numerisation.svg" alt="Un signal sonore et sa version numérisée, en marches d’escalier">
+<h1>Le son, une information à coder</h1>
+<p class="ter-sub">Comment une vibration devient-elle une suite de 0 et de 1&nbsp;?</p>
+</header>
+<nav class="ter-actions ter-pleine"><a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/numerisation/"><i class="fas fa-play"></i> Présentation<small>animations interactives avec son</small></a></nav>
+<ul class="ter-docs" style="--p:#6fe3a0;margin-bottom:8px">
+<li><a href="/act-debit.pdf"><i class="fas fa-file-pdf"></i><span>Activité : débit binaire et compression</span></a></li>
+</ul>
+</div>
 
 ## Analogique vs Numérique
 
-Avant les années 1990, le support sur lequel est enregistrée la musique était le plus souvent **analogique**, mais avec la démocratisation du Compact Disk, les supports **numériques** deviennent rapidement majoritaires.
+Jusqu’aux années 1980, le support sur lequel est enregistrée la musique était le plus souvent **analogique**, mais avec la démocratisation du Compact Disc (CD, 1982), les supports **numériques** deviennent rapidement majoritaires.
 
 > Définir les termes analogique et numérique.
 > Nommer et classer les supports suivants entre analogique et numérique.
@@ -88,11 +106,11 @@ Plus $f_e$ est grande et plus le signal restitué est fidèle.
 
 > Pour quelle valeur de $f_e$, le signal échantillonné est-il un signal carré (ou créneau) ayant la même fréquence que le signal sinusoïdal initial&nbsp;?
 
-On appelle cette fréquence la fréquence de Nyquist. C'est la fréquence d'échantillonnage minimale nécessaire pour que la fréquence du signal échantillonnée soit la même que celle du signal de départ.
+C'est un cas limite. D'après le **critère de Shannon-Nyquist**, un son n'est restitué fidèlement que si la fréquence d'échantillonnage est **strictement supérieure au double** de la plus haute fréquence qu'il contient : $f_e > 2\,f_{\max}$.
 
-> Sachant que l'oreille humaine est capable d'entendre des sons jusqu'à 20000&nbsp;Hz, à partir de quelle fréquence d'échantillonage est-on sûr d'enregistrer fidèlement un son&nbsp;?
+> Sachant que l'oreille humaine est capable d'entendre des sons jusqu'à 20000&nbsp;Hz, à partir de quelle fréquence d'échantillonnage est-on sûr d'enregistrer fidèlement un son&nbsp;?
 
-> Sur une ligne téléphonique, un son est échantillonnée à 8000&nbsp;Hz. Pourquoi est-ce suffisant&nbsp;?
+> Sur une ligne téléphonique, un son est échantillonné à 8000&nbsp;Hz. Pourquoi est-ce suffisant&nbsp;?
 
 
 
@@ -114,7 +132,7 @@ On considère un ensemble de valeurs obtenues par échantillonnage d’un son pu
 
 
 <div style="position:relative; width:640px; max-width:100%; height:480px; margin-left: auto; margin-right: auto;  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-<iframe width="640" height="480"  src="https://www.youtube.com/embed/lP9PaDs2xgQ" title="Ératosthène : mesure de la circonférence terrestre" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="max-width:100%"></iframe>
+<iframe width="640" height="480"  src="https://www.youtube.com/embed/lP9PaDs2xgQ" title="Les Shadoks : compter en base 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="max-width:100%"></iframe>
 </div>
 
 Les shadoks comptent en base 4, mais les ordinateurs, eux, préfèrent la base 2 car ils n'ont que deux chiffres à leur disposition : $1$ et $0$, ouvert ou fermé (un ordinateur n'est finalement qu'un ensemble d'interrupteurs !).
@@ -131,7 +149,7 @@ On voit ainsi qu’un octet, constitué de 8 bits, permet de représenter 256 no
 
 Les nombres positifs sont simplement écrits dans leur écriture binaire : ainsi le nombre 3 a-t-il pour écriture binaire $011$ sur 3 bits.
 
-La technique du complément à 2 permet de coder des nombres négatifs. Si l'espace de codage est de $p$ bits, alors cette technique permet de coder tous les nombres positifs de $0$ à $2^{p-1}$ et tous les nombres négatifs de $-2^p$ à $0$.
+La technique du complément à 2 permet de coder des nombres négatifs. Si l'espace de codage est de $p$ bits, alors cette technique permet de coder tous les entiers de $-2^{p-1}$ à $2^{p-1}-1$ (par exemple de $-4$ à $3$ sur 3 bits).
 
 Algorithme à suivre :
 
@@ -155,7 +173,7 @@ La courbe ci-dessous est obtenue après quantification de la courbe échantillon
 
 ![](/exo_num.png?width=800px)
 
-> Indiquer sur combien de bits sont codés les valeurs quantifiés.
+> Indiquer sur combien de bits sont codées les valeurs quantifiées.
 
 
 <div style=" position: relative;overflow: hidden;max-width: 1019px;
@@ -164,7 +182,9 @@ La courbe ci-dessous est obtenue après quantification de la courbe échantillon
 </div>
 
 
-## Exemple :
+## Exemple
+
+Pour choisir soi-même la fréquence d'échantillonnage et le nombre de bits, et comparer avec le téléphone, la Game Boy ou le CD : [studio de numérisation](https://presentationssite.github.io/1es/numerisation/#/4/1) (dans la présentation).
 
 Fichier sonore original (quantification sur 16 bits et échantillonnage de 48&nbsp;kHz)&nbsp;:
 
@@ -176,9 +196,9 @@ Fichier sonore original (quantification sur 16 bits et échantillonnage de 48&nb
 
 - Modification de la fréquence d'échantillonnage (en gardant la quantification sur 16&nbsp;bit)&nbsp;:
 
-| 16 kHz                                                       | 8 kHz                                                        | 4 kHz                                                        | 2 kHz                                                        |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <audio controls="controls"><br/>  <source type="audio/mp3" src="/ech16kHz16bit.mp3"></source><br/>  <p>Your browser does not support the audio element.</p><br/></audio> | <audio controls="controls"><br/>  <source type="audio/mp3" src="/ech8kHz16bit.mp3"></source><br/>  <p>Your browser does not support the audio element.</p><br/></audio> | <audio controls="controls"><br/>  <source type="audio/mp3" src="/ech4kHz16bit.mp3"></source><br/>  <p>Your browser does not support the audio element.</p><br/></audio> | <audio controls="controls"><br/>  <source type="audio/mp3" src="/ech4kHz16bit.mp3"></source><br/>  <p>Your browser does not support the audio element.</p><br/></audio> |
+| 16 kHz                                                       | 8 kHz                                                        | 4 kHz                                                        |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| <audio controls="controls"><br/>  <source type="audio/mp3" src="/ech16kHz16bit.mp3"></source><br/>  <p>Your browser does not support the audio element.</p><br/></audio> | <audio controls="controls"><br/>  <source type="audio/mp3" src="/ech8kHz16bit.mp3"></source><br/>  <p>Your browser does not support the audio element.</p><br/></audio> | <audio controls="controls"><br/>  <source type="audio/mp3" src="/ech4kHz16bit.mp3"></source><br/>  <p>Your browser does not support the audio element.</p><br/></audio> |
 
 - Modification de la quantification (en gardant l'échantillonnage à 48&nbsp;kHz)&nbsp;:
 
@@ -186,7 +206,7 @@ Fichier sonore original (quantification sur 16 bits et échantillonnage de 48&nb
 | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | <audio controls="controls"><br/>  <source type="audio/mp3" src="/ech48kHz8bit.mp3"></source><br/>  <p>Your browser does not support the audio element.</p><br/></audio> | <audio controls="controls"><br/>  <source type="audio/mp3" src="/ech48kHz6bit.mp3"></source><br/>  <p>Your browser does not support the audio element.</p><br/></audio> | <audio controls="controls"><br/>  <source type="audio/mp3" src="/ech48kHz4bit.mp3"></source><br/>  <p>Your browser does not support the audio element.</p><br/></audio> | <audio controls="controls"><br/>  <source type="audio/mp3" src="/ech48kHz2bit.mp3"></source><br/>  <p>Your browser does not support the audio element.</p><br/></audio> |
 
-Passage par ligne téléphonique (quantification sur 8&nbsp;bit et échantillonage à 8&nbsp;kHz)&nbsp;:
+Passage par ligne téléphonique (quantification sur 8&nbsp;bit et échantillonnage à 8&nbsp;kHz)&nbsp;:
 
 <audio controls="controls">
   <source type="audio/mp3" src="/ech8kHz8bit.mp3"></source>
@@ -203,42 +223,12 @@ Passage par ligne téléphonique (quantification sur 8&nbsp;bit et échantillona
 
 Le débit binaire mesure la quantité de données numériques transmises par unité de temps. L’unité utilisée est le bit par seconde (bit/s) et ses multiples kbit/s, Mbit/s ou Gbit/s. 
 
-Quelques débits binaires typiques :
+Pour un son numérisé, il est égal à $D=f_e\times p\times n$, avec $f_e$ la fréquence d'échantillonnage, $p$ le nombre de bits par échantillon et $n$ le nombre de voies (1 en mono, 2 en stéréo).
 
-- télégraphie morse : 40 bit/s
-- connexion bluetooth : 3 Mbit/s
-- connexion internet par fibre : de 100 Mbit/s à 2 Gbit/s
+Une compression est dite **sans perte** si elle permet de retrouver exactement les données d'origine (format FLAC). Elle est dite **avec perte** si elle supprime les sons peu audibles (formats MP3, AAC, Opus). Le **taux de compression** est le rapport entre la taille du fichier compressé et celle du fichier d'origine.
 
-
-Pour transmettre une voix sur une ligne téléphonique, celle-ci est échantillonnée avec une fréquence de 8000&nbsp;Hz et est codée sur 8&nbsp;bits. 
-
-> Quel débit nécessite la diffusion d'un son sur une ligne téléphonique (en bit/s)&nbsp;?
-
-Sur un disque audio numérique (CD), la musique est enregistrée en stéréo. Elle est codée sur 16&nbsp;bits avec une fréquence d’échantillonnage de 44,1&nbsp;kHz.
-
-> Quel espace de stockage (en octets) nécessite une seconde de musique sur un CD&nbsp;?
-
-Les services de musique en ligne proposent en téléchargement de la musique en diverses résolutions. L’un d’eux propose des fichiers « haute résolution » correspondant à un échantillonnage à 192&nbsp;kHz, un codage sur 24&nbsp;bits et un enregistrement stéréo.
-On fait l’hypothèse que les fichiers proposés ne sont pas compressés.
-
-> Quel est l’espace de stockage nécessaire (en octets) pour enregistrer une seconde de musique de cette qualité&nbsp;?
-> Une connexion ADSL à 8&nbsp;Mbit/s est-elle suffisante pour pouvoir streamer cet album&nbsp;?
-> Quelle est la taille d’un fichier pouvant contenir un enregistrement de cette qualité des six suites pour violoncelle de Bach, d’une durée totale de 2&nbsp;h&nbsp;15&nbsp;min&nbsp;?
-
-Pour réduire les difficultés liées au stockage et à la transmission de fichiers audio, on effectue des compressions des données. Il existe des techniques de compression sans perte et d’autres avec perte.
-
-Une compression est dite sans perte d’information si elle permet de récupérer, après décompression, l’intégralité des sons produits. Elle est réalisée par des algorithmes exploitant les redondances et la prévision de ces redondances dans les fichiers audio. Ainsi, le format FLAC permet de réduire de 30&nbsp;% à 70&nbsp;% la taille d’un fichier audio sans perte d’information.
-
-Dans le cas contraire, la compression est dite avec perte. La compression avec perte supprime les sons peu audibles. La compression est effectuée par des algorithmes. Un format très connu de compression de ce type est le MP3.
-
-Les services de musique en ligne proposent en streaming ou en téléchargement des fichiers MP3 à 128&nbsp;kbit/s. Cela signifie que, pour un tel fichier, une seconde de musique nécessite 128&nbsp;kbit de données.
-
-Comme pour un CD audio, une seconde de musique nécessite 1411 kbit de données, on en déduit que le taux de compression d’un CD audio vers un fichier MP3 à 128&nbsp;kbit/s est égal à $\frac{128}{1411}\approx0,091$.
-
-Le taux de compression est alors d’environ 9&nbsp;% ou encore dans le ratio de 1:11 puisque $0,9\approx1/11$.
-
-> Le fichier audio précédent contenant les suites de Bach est compressé en un fichier MP3 à 320&nbsp;kbit/s. Calculer le taux de compression pour passer d’un fichier à l’autre.
-> Quelle est la taille du fichier MP3 obtenu ?
-> Un mélomane possède dans son audiothèque de nombreux CD, tous enregistrés en stéréo, échantillonnés à 44,1 kHz et codés sur 16 bits. Il estime qu’en moyenne, chaque CD dure une heure et décide de stocker sa musique sous forme de fichiers MP3 à
->      320 kbit/s.
->      Combien peut-il stocker de fichiers MP3 sur un disque dur ayant une capacité de 1 To ?
+<div class="ter-accueil prem">
+<ul class="ter-docs" style="--p:#b69cff">
+<li><a href="/act-debit.pdf"><i class="fas fa-file-pdf"></i><span>Activité : débit binaire et compression</span></a></li>
+</ul>
+</div>
