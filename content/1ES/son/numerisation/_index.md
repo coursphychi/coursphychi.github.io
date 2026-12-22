@@ -44,7 +44,7 @@ page_css = "css/premiere-accueil.css"
 <h1>Le son, une information à coder</h1>
 <p class="ter-sub">Comment une vibration devient-elle une suite de 0 et de 1&nbsp;?</p>
 </header>
-<nav class="ter-actions ter-pleine"><a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/numerisation/"><i class="fas fa-play"></i> Présentation<small>animations interactives avec son</small></a></nav>
+<nav class="ter-actions ter-pleine"><a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/numerisation/"><i class="fas fa-play"></i> Présentation</a></nav>
 <ul class="ter-docs" style="--p:#6fe3a0;margin-bottom:8px">
 <li><a href="/act-debit.pdf"><i class="fas fa-file-pdf"></i><span>Activité : débit binaire et compression</span></a></li>
 </ul>
