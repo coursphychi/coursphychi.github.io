@@ -35,14 +35,6 @@ td, th {
 </div>
 
 
-{{%notice type="def" title="Concentration en quantité de matière" round="true"%}}
-Quantité de matière d’une espèce chimique dissoute par litre de solution.<br>
-La concentration en quantité de matière peut s’exprimer en $\pu{mol*L-1}$.
-{{%/notice%}}
-
-> Exemple :<br>
-Une solution de glucose de concentration en quantité de matière $\pu{0,10 mol*L-1}$ est obtenue en introduisant $\pu{0,10 mol}$ de glucose dans une fiole jaugée de $\pu{1,0 L}$ et en ajoutant de l’eau jusqu’à obtenir un volume final de mélange égal à $\pu{1,0 L}$.
-
 
 <br>
 

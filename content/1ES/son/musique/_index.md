@@ -28,7 +28,7 @@ page_js = ["js/quintes.js"]
 <p class="ter-sub">Qu'est-ce qui rend un son musical ?</p>
 </header>
 
-<nav class="ter-actions ter-pleine"><a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/son/"><i class="fas fa-play"></i> Présentation<small>animations interactives avec son</small></a></nav>
+<nav class="ter-actions ter-pleine"><a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/1es/son/"><i class="fas fa-play"></i> Présentation</a></nav>
 <ul class="ter-docs" style="--p:#5cc8ff;margin-bottom:8px">
 <li><a href="/actcorde.pdf"><i class="fas fa-file-pdf"></i><span>Activité corde : longueur, tension et masse linéique</span></a></li>
 </ul>
