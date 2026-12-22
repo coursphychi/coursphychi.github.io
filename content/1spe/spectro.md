@@ -20,29 +20,23 @@ td, th {
 }
 </style>
 
-<h1>Spectrophotométrie</h1>
-
+# Spectrophotométrie
 
 <div class="ch">
 <ul class="ch-acces">
 <li><a class="a-pres" href="https://presentationssite.github.io/1spe/spectro"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
+<li><a class="a-cours" href="../cours/spectro"><i class="fas fa-scroll"></i>Sur une page</a></li>
 </ul>
 </div>
 
 <div class="ch">
-<a class="ch-carte" href="/cm-spectro.pdf"><img src="/cm-spectro.png" alt="Carte mentale du chapitre"></a>
+<a class="ch-carte" href="/cm-spectro.pdf"><img src="/cm-spectro.png" alt="Carte mentale : la spectrophotométrie"></a>
 </div>
-
-
-{{%notice type="def" title="Dosage par étalonnage" round="true"%}}
-Méthode de détermination d’une concentration, généralement non destructive, utilisant une courbe de référence liant la valeur d’une grandeur physique (absorbance, conductivité, masse volumique, etc.) à la concentration (en masse ou en quantité de matière) d’un soluté.<br>
-La courbe de référence, appelée courbe d’étalonnage, doit être monotone sur l’intervalle de concentration encadrant la concentration inconnue. La courbe n’est pas nécessairement une droite, mais cette situation permet d’obtenir une précision constante quelle que soit la valeur de la concentration recherchée.
-{{%/notice%}}
 
 
 {{< documents >}}
 {{< categorie "TP" >}}
-{{< doc lien="/tp-beer.pdf" titre="Concentration d'un espèce colorée" >}}
+{{< doc lien="/tp-beer.pdf" titre="Concentration d'une espèce colorée" >}}
 {{< /categorie >}}
 {{< categorie "Activités" >}}
 {{< doc lien="/act-beer1.pdf" titre="La Bétadine" corrige="https://presentationssite.github.io/1spe/correc-beer/#/" >}}
@@ -58,5 +52,3 @@ La courbe de référence, appelée courbe d’étalonnage, doit être monotone s
 {{< doc lien="https://hal.science/hal-03885627/document" titre="Article du BUP qui explore les limites de validité de la loi de Beer-Lambert" autre="https://bupdoc.udppc.asso.fr/textes/fichierjoint/1048/10481043.zip | annexe" >}}
 {{< /categorie >}}
 {{< /documents >}}
-
-
