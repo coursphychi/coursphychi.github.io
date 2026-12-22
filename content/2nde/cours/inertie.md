@@ -1648,35 +1648,67 @@ plt.show()
 
 
   /* =================== 8. Un astronaute pousse un objet =================== */
-  function personne(ctx, x, y, s, o) {   /* personne flottante vue de profil, tournée vers la droite (o.dir = -1 : vers la gauche) ; (x, y) = hanches */
-    o = o || {}; var d = o.dir || 1, haut = o.haut || '#1E3A8A', bas = o.bas || '#334155';
-    ctx.save(); ctx.translate(x, y); ctx.scale(d, 1); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    function membre(pts, col, w) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) { ctx.lineTo(pts[i][0], pts[i][1]); } ctx.stroke(); }
-    var epaule = [3 * s, -27 * s], bras = o.mains ? o.mains.map(function (h) { return [(h[0] - x) * d, h[1] - y]; }) : null;
-    function brasIK(h, col) {   /* bras en deux segments, coude calculé pour que la main atteigne le point h */
-      var a = 15 * s, dx = h[0] - epaule[0], dy = h[1] - epaule[1], L = Math.min(Math.hypot(dx, dy), 2 * a - 0.01), an = Math.atan2(dy, dx), b = Math.acos(L / (2 * a)), cx = epaule[0] + a * Math.cos(an + b), cy = epaule[1] + a * Math.sin(an + b);
-      var hx = epaule[0] + L * Math.cos(an), hy = epaule[1] + L * Math.sin(an);
-      membre([epaule, [cx, cy], [hx, hy]], col, 5.5 * s);
-      ctx.fillStyle = o.mainsPeau ? '#F2C9A0' : '#0F172A'; ctx.beginPath(); ctx.arc(hx, hy, 3.4 * s, 0, 2 * Math.PI); ctx.fill(); if (o.mainsPeau) { ctx.strokeStyle = 'rgba(146,64,14,0.45)'; ctx.lineWidth = 0.8 * s; ctx.stroke(); }   /* mains (gantées, ou de la couleur du visage) */
+  function personne(ctx, x, y, s, o) {   /* personne flottante, tournée vers la droite (o.dir = -1 : vers la gauche) ; (x, y) = hanches ; hauteur ≈ 92 s */
+    o = o || {}; var d = o.dir || 1, haut = o.haut || '#1E3A8A', haut2 = o.haut2 || '#3B5BDB', PEAU = o.peau || '#F4CDA6', OMBRE = o.peauOmbre || '#DBA47A', CH = o.cheveux || '#7C2D12', PF = o.bas || '#2F3B57', PC = o.bas2 || '#4A5A80';
+    ctx.save(); ctx.translate(x, y); ctx.scale(d * s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    function tr(col, f) { ctx.fillStyle = col; ctx.beginPath(); f(); ctx.fill(); }
+    function trait(col, w, f) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); f(); ctx.stroke(); }
+    function effile(p, l, col) {   /* membre effilé : largeur l[i] au point p[i], articulations arrondies */
+      ctx.fillStyle = col;
+      for (var i = 0; i < p.length; i++) {
+        ctx.beginPath(); ctx.arc(p[i][0], p[i][1], l[i] / 2, 0, 2 * Math.PI); ctx.fill(); if (!i) { continue; }
+        var a = p[i - 1], b = p[i], D = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / D / 2, ny = (b[0] - a[0]) / D / 2, u = l[i - 1], v = l[i];
+        ctx.beginPath(); ctx.moveTo(a[0] + nx * u, a[1] + ny * u); ctx.lineTo(b[0] + nx * v, b[1] + ny * v); ctx.lineTo(b[0] - nx * v, b[1] - ny * v); ctx.lineTo(a[0] - nx * u, a[1] - ny * u); ctx.closePath(); ctx.fill();
+      }
     }
-    var m1 = o.haut2 ? haut : '#1E3A8A', m2 = o.haut2 || '#2B4BC0';   /* manches de la couleur du polo */
-    if (bras) { brasIK(bras[0], m1); } else { membre([epaule, [9 * s, -14 * s], [17 * s, -10 * s]], m1, 5.5 * s); }   /* bras arrière-plan */
-    membre([[-2 * s, 0], [7 * s, 14 * s], [1 * s, 30 * s]], bas, 7 * s); membre([[3 * s, 0], [12 * s, 12 * s], [9 * s, 29 * s]], bas, 7 * s);   /* jambes pliées, en apesanteur */
-    ctx.fillStyle = o.chaussons || '#E2E8F0'; ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 0.9 * s; rr(ctx, -4 * s, 27 * s, 12 * s, 6 * s, 3 * s); ctx.fill(); ctx.stroke(); rr(ctx, 4 * s, 26 * s, 12 * s, 6 * s, 3 * s); ctx.fill(); ctx.stroke();   /* chaussettes, bordées d'un trait fin pour se détacher du fond */
-    var gt = ctx.createLinearGradient(-9 * s, 0, 10 * s, 0); gt.addColorStop(0, haut); gt.addColorStop(1, o.haut2 || '#3B5BDB'); ctx.fillStyle = gt;
-    ctx.beginPath(); ctx.moveTo(-7 * s, 2 * s); ctx.lineTo(-8 * s, -26 * s); ctx.quadraticCurveTo(-6 * s, -33 * s, 2 * s, -33 * s); ctx.quadraticCurveTo(9 * s, -32 * s, 9 * s, -26 * s);
-    if (o.femme) { ctx.quadraticCurveTo(13 * s, -22 * s, 11.5 * s, -17 * s); ctx.quadraticCurveTo(10 * s, -14.5 * s, 8 * s, -14 * s); ctx.lineTo(7.5 * s, -6 * s); ctx.quadraticCurveTo(9 * s, -2 * s, 8.5 * s, 2 * s); } else { ctx.lineTo(8 * s, 2 * s); }   /* silhouette féminine : poitrine et taille marquée */
-    ctx.closePath(); ctx.fill();   /* torse (polo) */
-    ctx.fillStyle = '#F2C9A0'; ctx.fillRect(-1 * s, -37 * s, 5 * s, 5 * s);   /* cou */
-    ctx.beginPath(); ctx.ellipse(2 * s, -44 * s, 8 * s, 9 * s, 0, 0, 2 * Math.PI); ctx.fill();   /* tête */
-    ctx.fillStyle = o.cheveux || '#7C2D12';
-    if (o.femme) {   /* cheveux longs qui flottent vers le haut : il n'y a pas de pesanteur apparente dans la station */
-      ctx.beginPath(); ctx.moveTo(9 * s, -49 * s); ctx.bezierCurveTo(8 * s, -57 * s, 2 * s, -62 * s, -4 * s, -61 * s); ctx.bezierCurveTo(-9 * s, -66 * s, -16 * s, -63 * s, -15 * s, -57 * s); ctx.bezierCurveTo(-18 * s, -53 * s, -15 * s, -47 * s, -12 * s, -46 * s); ctx.bezierCurveTo(-14 * s, -42 * s, -11 * s, -38 * s, -8 * s, -39 * s); ctx.lineTo(-6 * s, -44 * s); ctx.closePath(); ctx.fill();   /* chevelure qui flotte en apesanteur, en un léger halo */
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1 * s; ctx.beginPath(); ctx.moveTo(-3 * s, -58 * s); ctx.quadraticCurveTo(-9 * s, -61 * s, -12 * s, -56 * s); ctx.stroke(); ctx.beginPath(); ctx.moveTo(2 * s, -56 * s); ctx.quadraticCurveTo(-2 * s, -58 * s, -5 * s, -55 * s); ctx.stroke();   /* reflets */
-    } else { ctx.beginPath(); ctx.ellipse(0, -48 * s, 8.5 * s, 6.5 * s, -0.2, Math.PI * 0.9, Math.PI * 2.05); ctx.fill(); }
-    ctx.fillStyle = '#1E293B'; ctx.beginPath(); ctx.arc(6.5 * s, -45 * s, 1.1 * s, 0, 2 * Math.PI); ctx.fill(); ctx.strokeStyle = '#B45309'; ctx.lineWidth = 1 * s; ctx.beginPath(); ctx.arc(6 * s, -40.5 * s, 2 * s, 0.2, 1.4); ctx.stroke();
-    if (o.femme) { ctx.fillStyle = '#FCD34D'; ctx.beginPath(); ctx.arc(1 * s, -41.5 * s, 1 * s, 0, 2 * Math.PI); ctx.fill(); }   /* boucle d'oreille */   /* œil et sourire */
-    if (bras) { brasIK(bras[1] || bras[0], m2); } else { membre([epaule, [10 * s, -18 * s], [18 * s, -14 * s]], m2, 5.5 * s); ctx.fillStyle = '#F2C9A0'; ctx.beginPath(); ctx.arc(18 * s, -14 * s, 3 * s, 0, 2 * Math.PI); ctx.fill(); }   /* bras au premier plan */
+    var EP = [1.5, -26.5], mains = o.mains ? o.mains.map(function (h) { return [(h[0] - x) * d / s, (h[1] - y) / s]; }) : null;
+    function bras(h, manche, peau, dec) {   /* manche courte, avant-bras nu ; coude calculé pour que la main atteigne h */
+      var e0 = [EP[0] + dec, EP[1]], a = 15, dx = h[0] - e0[0], dy = h[1] - e0[1], L = Math.min(Math.hypot(dx, dy), 2 * a - 0.01), an = Math.atan2(dy, dx), b = Math.acos(L / (2 * a));
+      var co = [e0[0] + a * Math.cos(an + b), e0[1] + a * Math.sin(an + b)], m = [e0[0] + L * Math.cos(an), e0[1] + L * Math.sin(an)], q = 0.62, f = [e0[0] + (co[0] - e0[0]) * q, e0[1] + (co[1] - e0[1]) * q];
+      effile([e0, co, m], [5, 4.6, 3.1], peau); effile([e0, f], [8, 7], manche); trait('rgba(255,255,255,0.35)', 0.7, function () { var ux = (co[1] - e0[1]) / a * 3.1, uy = -(co[0] - e0[0]) / a * 3.1; ctx.moveTo(f[0] + ux, f[1] + uy); ctx.lineTo(f[0] - ux, f[1] - uy); });
+      ctx.save(); ctx.translate(m[0], m[1]); if (!mains) { ctx.rotate(Math.atan2(m[1] - co[1], m[0] - co[0]) + 1.2); } tr(peau, function () { ctx.ellipse(-0.3, -0.6, 1.8, 3.3, 0, 0, 2 * Math.PI); }); tr(peau, function () { ctx.ellipse(-1.6, -1.4, 1, 2.1, -0.7, 0, 2 * Math.PI); }); ctx.restore();   /* paume et pouce */
+    }
+    function jambe(p, col, colP) {   /* pantalon, chaussette, chausson */
+      effile([[p[2][0], p[2][1] - 2], [p[2][0] - 0.4, p[2][1] + 2.6]], [4.6, 4.2], '#E7ECF7'); effile(p, [9.4, 7.4, 5.4], col);
+      ctx.save(); ctx.translate(p[2][0], p[2][1] + 4); ctx.rotate(0.28); tr(colP, function () { ctx.moveTo(-3, -2.4); ctx.quadraticCurveTo(0.5, -3.4, 3, -1.8); ctx.quadraticCurveTo(8.6, -0.8, 8.8, 1.4); ctx.quadraticCurveTo(8.8, 2.4, 7, 2.4); ctx.lineTo(-2, 2.4); ctx.quadraticCurveTo(-4, 1, -3, -2.4); }); trait('rgba(30,41,59,0.55)', 0.9, function () { ctx.moveTo(-2.4, 2.4); ctx.lineTo(7.6, 2.4); }); ctx.restore();
+    }
+    bras(mains ? mains[0] : [15.5, -13], haut, OMBRE, 2);   /* bras de derrière */
+    jambe([[-1.5, 0], [6, 15], [-3.5, 27]], PF, '#C3CDE0'); jambe([[1, 0], [11, 12.5], [5.5, 27]], PC, o.chaussons || '#FFFFFF');
+    trait('rgba(15,23,42,0.22)', 0.8, function () { ctx.moveTo(10, 15.5); ctx.quadraticCurveTo(7, 15, 6.4, 13); });   /* pli du genou */
+    /* cheveux de derrière : queue de cheval qui flotte (pas de pesanteur apparente dans la station) */
+    if (o.femme) {
+      tr(CH, function () { ctx.moveTo(-4, -53); ctx.bezierCurveTo(-9, -61, -17, -61, -21, -67); ctx.bezierCurveTo(-21.5, -61, -20, -58, -17.5, -56); ctx.bezierCurveTo(-20, -56, -22, -56.5, -24, -58.5); ctx.bezierCurveTo(-23, -52.5, -18, -50, -13, -50.4); ctx.bezierCurveTo(-15, -48.6, -17, -48, -19, -48.4); ctx.bezierCurveTo(-15, -44.6, -8, -45.5, -5, -48.5); ctx.closePath(); });
+      trait('rgba(255,255,255,0.2)', 0.7, function () { ctx.moveTo(-7, -53.5); ctx.quadraticCurveTo(-13, -57.5, -18, -59.5); ctx.moveTo(-7.5, -50.8); ctx.quadraticCurveTo(-13, -52.6, -18.5, -53.6); });
+    }
+    /* cou, puis polo */
+    tr(OMBRE, function () { ctx.moveTo(-2.4, -31); ctx.lineTo(-2.2, -40); ctx.lineTo(4, -38); ctx.lineTo(4.4, -31); ctx.closePath(); });
+    var g = ctx.createLinearGradient(-9, -20, 10, -16); g.addColorStop(0, haut); g.addColorStop(1, haut2);
+    tr(g, function () {
+      ctx.moveTo(-6.2, 1.5); ctx.bezierCurveTo(-7, -7, -8.8, -14, -8, -24); ctx.bezierCurveTo(-7.6, -29.5, -5, -32, -2, -32.6); ctx.lineTo(4.2, -32.4); ctx.bezierCurveTo(7.4, -31.4, 8.4, -28.6, 8.8, -25);
+      if (o.femme) { ctx.bezierCurveTo(10.4, -22.4, 10.8, -19, 9, -16.6); ctx.bezierCurveTo(7.4, -14.4, 6.2, -9.5, 6.6, -6); ctx.bezierCurveTo(6.8, -3, 7, -1, 7.2, 1.5); } else { ctx.bezierCurveTo(9.8, -18, 8.2, -8, 7.4, 1.5); }
+      ctx.closePath();
+    });
+    trait('rgba(15,23,42,0.2)', 0.8, function () { ctx.moveTo(-5.8, -5); ctx.quadraticCurveTo(-3, -3, 0, -4.4); ctx.moveTo(-6.6, -9.5); ctx.quadraticCurveTo(-4.6, -8, -2.6, -8.6); });   /* plis */
+    tr('#1E293B', function () { ctx.rect(-6.3, 0.4, 13.7, 2.6); }); tr('#E2B34A', function () { ctx.rect(4.4, 0.7, 2.2, 2); });   /* ceinture */
+    tr('rgba(255,255,255,0.92)', function () { ctx.moveTo(-3.2, -33.4); ctx.lineTo(4.8, -33.2); ctx.lineTo(7.2, -29); ctx.lineTo(3.6, -30.4); ctx.lineTo(-2.6, -31); ctx.closePath(); });   /* col */
+    tr('#F8FAFC', function () { ctx.arc(6.3, -23.6, 1.7, 0, 2 * Math.PI); }); tr('#2563EB', function () { ctx.arc(6.3, -23.6, 1.1, 0, 2 * Math.PI); });   /* écusson de mission */
+    /* tête, de trois quarts */
+    tr(PEAU, function () { ctx.moveTo(-6, -47); ctx.bezierCurveTo(-6.4, -57.5, 10.4, -57.5, 10.2, -47.5); ctx.bezierCurveTo(10.5, -46, 11.6, -44.8, 11.3, -44); ctx.bezierCurveTo(11, -43.4, 10.1, -43.5, 9.9, -43); ctx.bezierCurveTo(9.6, -39.6, 7.6, -36.6, 4.8, -36.5); ctx.bezierCurveTo(0, -36.5, -5.4, -40, -6, -47); });
+    tr('rgba(240,120,110,0.28)', function () { ctx.ellipse(3.2, -41.8, 1.9, 1.2, 0, 0, 2 * Math.PI); });
+    [[4, 1.05], [8.1, 0.9]].forEach(function (q) { tr('#FFFFFF', function () { ctx.ellipse(q[0], -46, q[1] + 0.35, 1.75, 0, 0, 2 * Math.PI); }); tr('#1E293B', function () { ctx.ellipse(q[0] + 0.3, -45.9, q[1] * 0.85, 1.35, 0, 0, 2 * Math.PI); }); tr('#FFFFFF', function () { ctx.arc(q[0] + 0.6, -46.5, 0.4, 0, 2 * Math.PI); }); });
+    trait(CH, 0.8, function () { ctx.moveTo(2.4, -49); ctx.quadraticCurveTo(4, -50, 5.4, -49.2); ctx.moveTo(7.3, -49.3); ctx.quadraticCurveTo(8.4, -49.9, 9.3, -49.2); }); if (o.femme) { trait('#1E293B', 0.55, function () { ctx.moveTo(2.8, -47.1); ctx.quadraticCurveTo(4, -48.4, 5.4, -47.3); ctx.moveTo(7.2, -47.3); ctx.quadraticCurveTo(8.2, -48.2, 9.2, -47.1); }); }
+    trait(o.femme ? '#C2414F' : '#A8553A', 0.85, function () { ctx.moveTo(4.4, -40.7); ctx.quadraticCurveTo(6.6, -38.7, 8.6, -41); });
+    /* cheveux de devant, oreille */
+    if (o.femme) {
+      tr(CH, function () { ctx.moveTo(10.3, -48.4); ctx.bezierCurveTo(9.6, -52, 6.6, -53, 4.4, -52.8); ctx.bezierCurveTo(1.4, -52.4, -1, -49.6, -1.7, -45.2); ctx.lineTo(-3, -41.4); ctx.bezierCurveTo(-8, -44, -9, -53, -4.4, -56.6); ctx.bezierCurveTo(0.6, -60.4, 8.6, -59.4, 10.8, -54.4); ctx.bezierCurveTo(11.6, -52.4, 11.4, -50, 10.3, -48.4); });
+      trait('rgba(255,255,255,0.22)', 0.8, function () { ctx.moveTo(8.4, -55.4); ctx.bezierCurveTo(4, -57.6, -2.4, -56, -5, -51); });
+      tr(haut2, function () { ctx.ellipse(-6, -51.2, 1.5, 2.8, -0.5, 0, 2 * Math.PI); });   /* élastique */
+    } else {
+      tr(CH, function () { ctx.moveTo(10.3, -49.6); ctx.bezierCurveTo(8.6, -51.4, 5.6, -51.4, 2.8, -52.4); ctx.bezierCurveTo(1, -51.6, -0.4, -49.6, -0.7, -47.4); ctx.lineTo(-1.8, -44.8); ctx.lineTo(-3.8, -41.8); ctx.bezierCurveTo(-8.4, -45.6, -8.6, -54.4, -3.4, -57.2); ctx.bezierCurveTo(0, -59.4, 4, -58.4, 6, -59.8); ctx.bezierCurveTo(10.6, -59.4, 12.6, -54.4, 10.3, -49.6); });
+      trait('rgba(255,255,255,0.18)', 0.8, function () { ctx.moveTo(8.6, -56); ctx.bezierCurveTo(4.6, -56.4, -1, -55.6, -4.4, -51.6); });
+    }
+    tr(PEAU, function () { ctx.ellipse(-2, -44.4, 1.7, 2.3, -0.15, 0, 2 * Math.PI); }); trait(OMBRE, 0.6, function () { ctx.arc(-1.9, -44.4, 0.9, 1.2, 4.6); }); if (o.femme) { tr('#FCD34D', function () { ctx.arc(-1.9, -41.5, 0.8, 0, 2 * Math.PI); }); }
+    bras(mains ? mains[1] || mains[0] : [17.5, -15], haut2, PEAU, 0);   /* bras de devant */
     ctx.restore();
   }
   (function () {
