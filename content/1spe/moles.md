@@ -25,6 +25,7 @@ td, th {
 <div class="ch">
 <ul class="ch-acces">
 <li><a class="a-pres" href="https://presentationssite.github.io/1spe/solutions"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
+<li><a class="a-cours" href="../cours/moles"><i class="fas fa-scroll"></i>Sur une page</a></li>
 </ul>
 </div>
 
@@ -125,7 +126,14 @@ Quelle est la concentration en sel du liquide physio&nbsp;?<br>
 
 <br>
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/1spe/moles">Déterminer une quantité de matière </a></p>
+# Déterminer une quantité de matière
+
+<div class="ch">
+<ul class="ch-acces">
+<li><a class="a-pres" href="https://presentationssite.github.io/1spe/moles"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
+<li><a class="a-cours" href="../cours/moles"><i class="fas fa-scroll"></i>Sur une page</a></li>
+</ul>
+</div>
 
 
 <div style="position: relative; max-width: 100%; margin-left: auto;margin-right: auto;border-radius: 50px;">
