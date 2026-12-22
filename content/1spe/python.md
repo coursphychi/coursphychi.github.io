@@ -40,7 +40,7 @@ import matplotlib.pyplot as plt
 
 ## INITIALISATION DES VARIABLES
 
-# coefficients stœchiométrique
+# coefficients stœchiométriques
 # aA A + aB B -> aC C + aD D
 aA = 2
 aB = 3
@@ -51,6 +51,11 @@ nA = 0.05
 nB = 0.06
 nC = 0.01
 nD = 0
+# avancement maximal : le plus petit des deux quotients
+xA = round(nA / aA, 12)     # avancement qui épuiserait A
+xB = round(nB / aB, 12)     # avancement qui épuiserait B
+xmax = min(xA, xB)
+
 x = 0           # Initialisation de l'avancement
 dx = 0.001      # Incrément d'avancement
 X = [x]         # Liste stockant les valeurs successives d'avancement
@@ -61,15 +66,15 @@ ND = [nD]       # Idem pour le produit D
 
 ## COEUR DU PROGRAMME
 
-while NA[-1] > 0 and NB[-1] > 0:
-    x = x + dx
+while x < xmax:
+    x = min(x + dx, xmax)   # le dernier pas s'arrête exactement à xmax
     X.append(x)
     NA.append(nA - aA * x)
     NB.append(nB - aB * x)
     NC.append(nC + aC * x)
     ND.append(nD + aD * x)
     
-## TRACÉS ET PRINT DES QUANTITÉ FINALES
+## TRACÉS
 
 plt.figure(figsize=(15,10),dpi=150)
 plt.plot(X, NA, label='nA')
@@ -82,12 +87,12 @@ plt.ylabel('n (mol)')
 plt.legend()
 plt.show()
 
-## PRINT DES QUANTITÉ FINALES
-print(f"\nL'avancement final vaut xmax = {x:.1E} mol")
-if NA[-1] > 0:
+## PRINT DES QUANTITÉS FINALES
+print(f"\nL'avancement final vaut xmax = {xmax:.1E} mol")
+if xA > xB:
     print("Le réactif limitant est B")
     NB[-1]=0
-elif NB[-1] > 0:
+elif xA < xB:
     print("Le réactif limitant est A")
     NA[-1]=0
 else:
@@ -102,10 +107,14 @@ ND = {ND[-1]:.1E} mol\n")
 
 Seule la boucle `while` est à comprendre.
 
-`while NA[-1] > 0 and NB[-1] > 0:` signifie qu'on continue à retourner dans la boucle tant qu'il reste des réactifs.<br>
-En effet, `NA` et `NB` sont respectivement les listes des quantités de matière du réactif A et du réactif B obtenues pour chaque valeur de l'avancement `x`.  `NA[-1]` et `NB[-1]` correspondent aux dernières valeurs ajoutées dans chacune des listes, celles ajoutées au dernier tour de boucle (`[-1]` permet de récupérer la dernière valeur d'une liste).
+`while x < xmax:` signifie qu'on retourne dans la boucle tant que l'avancement maximal n'est pas atteint, autrement dit tant qu'il reste des deux réactifs.<br>
+Le réactif A serait épuisé pour un avancement `nA / aA`, le réactif B pour un avancement `nB / aB`. La réaction s'arrête dès que l'un des deux manque&nbsp;: `xmax` est donc le plus petit de ces deux quotients (`round(…, 12)` efface les minuscules erreurs d'arrondi de la machine).
 
-Donc tant qu'il reste des réactifs, on continue à faire ce qu'il y a dans la boucle, c'est-à-dire augmenter l'avancement `x` de la petite valeur `dx`, puis ajouter la nouvelle valeur correspondante aux listes des quantités de matière des réactif et des produits. Cela revient finalement à ajouter une nouvelle ligne au tableau d'avancement à chaque tour de boucle&nbsp;!<br>
+À chaque tour de boucle, on augmente l'avancement `x` de la petite valeur `dx`, puis on ajoute les nouvelles quantités de matière des réactifs et des produits à la fin des listes `NA`, `NB`, `NC` et `ND`. Cela revient à ajouter une nouvelle ligne au tableau d'avancement&nbsp;!
+
+`x = min(x + dx, xmax)` empêche le dernier pas de dépasser `xmax`. Sans cette précaution, la boucle pourrait aller trop loin et donner une quantité de matière négative.
+
+`NA[-1]` désigne la dernière valeur de la liste `NA`, c'est-à-dire la quantité finale de A (`[-1]` permet de récupérer la dernière valeur d'une liste).<br>
 
 ![](/expythonav.png?width=600)
 
