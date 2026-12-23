@@ -1,0 +1,62 @@
+/*
+ * Accueil « Une histoire du vivant » (TES) : un arbre dont les trois branches mènent aux trois chapitres.
+ * Chaque carte porte le style de son chapitre : démographie (nuit), IA (trame de points), Bayes (tapis de jeu).
+ *
+ * Chargé uniquement par la page qui déclare  page_css = "css/vivant-accueil.css"  ; chaque règle est limitée à elle par  :root:has(.viv).
+ * Arbre et courbe : static/js/vivant-accueil.js · jetons : static/js/bayes-hero.js
+ */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;500;700&display=swap');
+
+:root:has(.viv) {
+  --encre: #2c2a22; --feuille: #3f7d4e; --mut: #6b6553;
+  --MAIN-TEXT-color: #2c2a22; --MAIN-TITLES-TEXT-color: #2c2a22; --MAIN-LINK-color: #2f6b3f; --MAIN-LINK-HOVER-color: #2c2a22; --MAIN-ANCHOR-color: #2f6b3f;
+  --MENU-HOME-LINK-color: #fff; --MENU-HOME-LINK-HOVERED-color: #fff;
+  --MENU-HEADER-BG-color: #3f7d4e; --MENU-HEADER-BORDER-color: #2f6b3f;
+  --MENU-SEARCH-BG-color: #fbf8ee; --MENU-SEARCH-BOX-color: #2c2a22; --MENU-SEARCH-BOX-ICONS-color: #2c2a22;
+  --MENU-SECTIONS-BG-color: #26331f; --MENU-SECTIONS-ACTIVE-BG-color: #304029; --MENU-SECTIONS-LINK-color: #dfe5d0; --MENU-SECTIONS-LINK-HOVER-color: #fff;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #26331f; --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #f5efdd; --MENU-SECTION-HR-color: rgba(255, 255, 255, .16); --MENU-VISITED-color: #a9d68d;
+  background: #f5efdd;
+}
+:root:has(.viv) body { background: radial-gradient(ellipse at 60% 0, #fffdf5, transparent 60%) fixed !important; font-family: 'Fraunces', Georgia, serif; font-weight: 500; }
+:root:has(.viv) #body, :root:has(.viv) #body-inner, :root:has(.viv) #body .padding { background: transparent !important; }
+:root:has(.viv) #body-inner { color: var(--encre); }
+:root:has(.viv) #top-bar { background: rgba(63, 125, 78, .12) !important; border: 0; border-radius: 12px; }
+:root:has(.viv) #top-bar, :root:has(.viv) #top-bar :is(a, i), :root:has(.viv) #breadcrumbs, :root:has(.viv) #breadcrumbs a { color: var(--encre) !important; }
+:root:has(.viv) #body .footline { color: var(--mut); border-color: rgba(44, 42, 34, .16); }
+:root:has(.viv) #navigation .nav { color: var(--encre); }
+
+:root:has(.viv) .viv { max-width: 1060px; margin: 0 auto; }
+:root:has(.viv) #body .viv a { background-image: none !important; text-decoration: none; border: 0; }
+:root:has(.viv) .viv header h1 { margin: 26px 0 0; padding: 0; font: 700 clamp(2.3rem, 7vw, 4.3rem)/1.04 'Fraunces', Georgia, serif; letter-spacing: -.02em; text-transform: none; text-align: center; text-wrap: balance; color: var(--encre); }
+:root:has(.viv) .viv header p { text-wrap: balance; margin: .45em 0 0; font: 500 1.35rem/1.4 'Fraunces', Georgia, serif; text-align: center; color: var(--mut); }
+:root:has(.viv) .viv header canvas { display: block; width: 100%; height: auto; margin: 6px 0 -6px; }
+
+:root:has(.viv) .viv-trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: stretch; margin-bottom: 40px; }
+:root:has(.viv) .viv-carte { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; transition: transform .18s, box-shadow .18s; }
+:root:has(.viv) .viv-carte:hover { transform: translateY(-5px); }
+:root:has(.viv) .viv-img { position: relative; height: 176px; display: grid; place-items: center; overflow: hidden; }
+:root:has(.viv) .viv-img canvas { display: block; width: 100%; height: auto; }
+:root:has(.viv) .viv-carte h2 { margin: 0; padding: 18px 22px 0; border: 0; font-size: 1.62rem; line-height: 1.1; text-align: left; text-transform: none; }
+:root:has(.viv) #body .viv-carte :is(h2, h2 a) { color: var(--t) !important; } :root:has(.viv) #body .viv-carte h2 a { position: static !important; }
+:root:has(.viv) #body .viv-carte h2 a::before { content: none; } :root:has(.viv) #body .viv-carte h2 a::after { display: block !important; width: auto; height: auto; transform: none; opacity: 1; background: none; content: ""; position: absolute; inset: 0; z-index: 1; }
+:root:has(.viv) .viv-carte ul { flex: 1; margin: .7em 0 1em; padding: 0 22px; list-style: none; font-size: 1.08rem; line-height: 1.35; } :root:has(.viv) .viv-carte li { position: relative; margin: 0 0 .4em; padding: 0 0 0 1.15em; }
+:root:has(.viv) .viv-carte li::before { content: ""; position: absolute; left: 0; top: .42em; width: .52em; height: .52em; background: var(--c); border-radius: 50%; }
+:root:has(.viv) .viv-carte .go { margin: 0 22px 22px; padding: .42em 1.1em; width: fit-content; font-weight: 700; font-size: 1.05rem; border-radius: 99px; }
+:root:has(.viv) #body .viv-carte h2 a:focus-visible { outline: 0; } :root:has(.viv) .viv-carte:has(a:focus-visible) { outline: 4px solid var(--c); outline-offset: 4px; }
+
+/* démographie : nuit, courbe lumineuse */
+:root:has(.viv) .viv-demo { --c: #5cc8ff; --t: #fff; color: #eaf3ff; background: linear-gradient(165deg, #14204a, #080d24); box-shadow: 0 16px 34px rgba(20, 32, 74, .35); }
+:root:has(.viv) .viv-demo :is(h2, h2 a, li, .go) { font-family: 'Outfit', sans-serif; } :root:has(.viv) .viv-demo h2 { font-weight: 700; color: #fff; } :root:has(.viv) .viv-demo ul { font-weight: 300; } :root:has(.viv) .viv-demo .go { color: #06122c; background: #5cc8ff; }
+/* IA : trame de points, traits à l'encre */
+:root:has(.viv) .viv-ia { --c: #ff5c4d; --t: #17173a; color: #17173a; background: #fff; border: 3.5px solid #17173a; box-shadow: 8px 8px 0 #3a5bff; }
+:root:has(.viv) .viv-ia :is(h2, h2 a, li, .go) { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 400; } :root:has(.viv) #body .viv-ia :is(h2, h2 a) { font-weight: 800; letter-spacing: -.03em; color: #17173a; } :root:has(.viv) .viv-ia li:nth-child(even)::before { background: #3a5bff; border-radius: 1px; } :root:has(.viv) .viv-ia .go { font-weight: 800; background: #ffd43b; border: 3px solid #17173a; }
+:root:has(.viv) .viv-ia .viv-img { border-bottom: 3.5px solid #17173a; background: radial-gradient(circle, #ff5c4d 0 3.4px, transparent 4px) 0 0 / 17px 17px, #ffd0c9; }
+:root:has(.viv) .viv-hal { position: relative; z-index: 2; width: 146px; height: 146px; padding: 0; border: 4px solid #17173a; border-radius: 50%; background: #000 url('/hal-rond.jpg') center / 103% no-repeat; cursor: pointer; transition: box-shadow .3s; } :root:has(.viv) .viv-hal.parle { animation: viv-hal .5s ease-in-out infinite alternate; } :root:has(.viv) .viv-hal:focus-visible { outline: 4px solid #3a5bff; outline-offset: 3px; }
+@keyframes viv-hal { from { box-shadow: 0 0 0 0 rgba(255, 60, 40, .7); } to { box-shadow: 0 0 0 16px rgba(255, 60, 40, .35); } }
+/* Bayes : tapis de jeu */
+:root:has(.viv) .viv-bayes { --c: #f2b632; --t: #fff4dc; color: #fff4dc; background: radial-gradient(ellipse at 50% 20%, #23704f, #11483a 75%); box-shadow: 0 16px 34px rgba(17, 72, 58, .4); }
+:root:has(.viv) .viv-bayes :is(h2, h2 a, li, .go) { font-family: 'Fraunces', Georgia, serif; } :root:has(.viv) .viv-bayes h2 { font-weight: 700; color: #fff4dc; } :root:has(.viv) .viv-bayes li:nth-child(odd)::before { background: #e04a35; } :root:has(.viv) .viv-bayes li:nth-child(even)::before { background: #5b93e6; } :root:has(.viv) .viv-bayes .go { color: #22202b; background: #f2b632; }
+:root:has(.viv) .viv-bayes .viv-img canvas { width: 86%; height: auto; }
+
+@media (max-width: 900px) { :root:has(.viv) .viv-trois { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { :root:has(.viv) .viv-carte { transition: none; } :root:has(.viv) .viv-hal.parle { animation: none; } }
