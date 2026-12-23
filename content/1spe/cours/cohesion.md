@@ -781,7 +781,7 @@ draft = false
       var g0 = g; g = Math.max(0, Math.min(1, g + (F > .05 ? 1 : F < -.05 || !vise ? -1 : 0) * v * 1.8)); if (c || g !== g0) { inp.value = d; dessin(); if (T.suite && d > .9) { T.suite(); } return true; } return false;
     }
     inp.addEventListener('input', function () { vise = d = +inp.value; dessin(); if (T.suite && d > .9) { T.suite(); } if (T.reveil) { T.reveil(); } });
-    el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } if (T.blur) { b.blur(); } vise = b.hasAttribute('data-choc') ? 1 : 0; if (T.reveil) { T.reveil(); } });
+    el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.closest('.nt-predi')) { return; } if (T.blur) { b.blur(); } vise = b.hasAttribute('data-choc') ? 1 : 0; if (T.reveil) { T.reveil(); } });
     dessin(); return { pas: pas };
   };
 
@@ -813,7 +813,7 @@ draft = false
       for (i = 0; i < n; i++) { F = P.map(function (p, j) { var o = P[1 - j], q = c * (1 - e); return [-w0 * w0 * p[0] + 2 * q * o[0], -w0 * w0 * p[1] - q * o[1]]; }); P.forEach(function (p, j) { for (k = 0; k < 2; k++) { p[k + 2] += F[j][k] * h - ga * p[k + 2] * h + s0 * w0 * Math.sqrt(2 * ga * h) * normale(); p[k] = Math.max(-.34, Math.min(.34, p[k] + p[k + 2] * h)); } }); }
       f += (2 * P[0][0] * P[1][0] - P[0][1] * P[1][1] - f) * Math.min(1, dt * 5); dessin(); return true;
     }
-    el.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) { return; } if (T.blur) { b.blur(); } if (b.dataset.m) { m = +b.dataset.m; pres = true; } if (b.hasAttribute('data-pres')) { pres = !pres; } maj(); });
+    el.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b || b.closest('.nt-predi')) { return; } if (T.blur) { b.blur(); } if (b.dataset.m) { m = +b.dataset.m; pres = true; } if (b.hasAttribute('data-pres')) { pres = !pres; } maj(); });
     e = 0; maj(); dessin(); return { pas: pas };
   };
 
@@ -869,7 +869,7 @@ draft = false
       m = [m, 'En solution&nbsp;: <b>' + p + '</b>&nbsp;' + fh(S[1]) + ' et <b>' + n + '</b>&nbsp;' + fh(S[2])]; if (m.join() !== der) { der = m.join(); msg.innerHTML = m[0]; cpt.innerHTML = m[1]; } if (T.suite && L.length > 1) { T.suite(); }
     }
     function pas(dt) { var i; dt = Math.min(dt, .05); for (i = 0; i < 2; i++) { pas1(dt / 2); } dessin(); maj(); return true; }
-    el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } if (T.blur) { b.blur(); } if (b.dataset.s) { s = +b.dataset.s; } if (b.dataset.v) { eau = b.dataset.v === '0'; } raz(); });
+    el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.closest('.nt-predi')) { return; } if (T.blur) { b.blur(); } if (b.dataset.s) { s = +b.dataset.s; } if (b.dataset.v) { eau = b.dataset.v === '0'; } raz(); });
     raz(); return { pas: pas, etat: function () { return I.filter(function (o) { return o.l; }).length + '/' + I.length + ' t=' + t.toFixed(0); } };
   };
 
@@ -934,7 +934,7 @@ draft = false
       else { m = 'Les deux liquides ne sont <b>pas miscibles</b>. ' + (u ? 'Les ions sont restés dans l\u2019<b>eau</b>&nbsp;: ' + SOLV[v][3] + ' ne les solvate pas.' : 'Presque tout le diiode est passé dans ' + SOLV[v][3] + ', où il est violet&nbsp;: on l\u2019a <b>extrait</b> de l\u2019eau.'); if (T.suite && v === 0 && !u) { T.suite(); } }
       if (m !== der) { der = m; msg.innerHTML = m; }
     }
-    el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } if (T.blur) { b.blur(); } if (b.dataset.v) { v = +b.dataset.v; raz(); } else if (b.dataset.u) { u = +b.dataset.u; raz(); } else if (b.hasAttribute('data-raz')) { raz(); } else { vu = true; choc = 1.3; repos = 0; fini = false; } if (T.reveil) { T.reveil(); } });
+    el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.closest('.nt-predi')) { return; } if (T.blur) { b.blur(); } if (b.dataset.v) { v = +b.dataset.v; raz(); } else if (b.dataset.u) { u = +b.dataset.u; raz(); } else if (b.hasAttribute('data-raz')) { raz(); } else { vu = true; choc = 1.3; repos = 0; fini = false; } if (T.reveil) { T.reveil(); } });
     raz(); return { pas: pas, etat: function () { return [net().toFixed(2), repos.toFixed(1), fini, S.filter(function (k) { return G[k] === 2; }).length].join(' '); } };
   };
 

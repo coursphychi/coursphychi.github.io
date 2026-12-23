@@ -740,7 +740,7 @@ plt.show()
   function deuxf(x1, x2, y, c, w) { var m = (x1 + x2) / 2; return fleche(m, y, x1, y, c, w) + fleche(m, y, x2, y, c, w); }
   function ligne(P) { return 'M' + P.map(function (p) { return f1(p[0]) + ' ' + f1(p[1]); }).join('L'); }
   function bosse(u) { return u <= 0 || u >= 1 ? 0 : Math.pow(Math.sin(Math.PI * u), 2); }
-  function clic(el, T, f) { el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } if (T.blur) { b.blur(); } f(b); if (T.reveil) { T.reveil(); } }); }
+  function clic(el, T, f) { el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.closest('.nt-predi')) { return; } if (T.blur) { b.blur(); } f(b); if (T.reveil) { T.reveil(); } }); }
   function montage(el, T, haut, alt, bas) { el.innerHTML = haut + '<svg class="le-svg on-large" role="img" aria-label="' + alt + '"></svg><p class="' + T.msg + '" aria-live="polite"></p><div class="' + T.rang + '">' + bas + '</div>'; }
 
   /* ---------- une chaîne de boules et de ressorts ---------- */
