@@ -454,6 +454,8 @@ plt.legend()
 plt.show()
 {{< /runpython >}}
 
+<p class="nt-note">Au moment du choc, la courbe verte plonge vers zéro. Ce creux n'est pas réel&nbsp;: la vitesse est calculée entre une image où la balle descend et une image où elle remonte, et les deux se compensent. Seuls les paliers, avant et après, ont un sens.</p>
+
 <div class="nt-lab nt-quizlab" id="tr-meca">
 <p class="nt-tag"><i class="fa-solid fa-dumbbell"></i>Entraînement</p>
 <p class="nt-lab-title">Énergie potentielle, énergie mécanique</p>
