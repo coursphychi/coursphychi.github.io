@@ -36,11 +36,6 @@ td, th {
 </div>
 
 
-<div style="max-width: 800px; margin: 2em auto;">
-{{< youtube id="yRIVOV0OIhU" title="Schéma de Lewis, géométrie, polarité, charge formelle" loading="lazy" >}}
-</div>
-
-
 {{< documents >}}
 {{< categorie "Rappels" >}}
 {{< doc lien="../../2nde/lewis" titre="Cours de seconde sur la configuration électronique" >}}
@@ -61,3 +56,8 @@ td, th {
 {{< doc lien="https://www.youtube.com/watch?v=M--6_0F62pQ" titre="I finally understood orbital shapes intuitively!" note="vidéo, en anglais" >}}
 {{< /categorie >}}
 {{< /documents >}}
+
+<br>
+
+{{< youtube-plus id="yRIVOV0OIhU" ratio="16x9" width="800" shadow="true" rounded="true" >}}
+
