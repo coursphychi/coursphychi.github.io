@@ -14,7 +14,6 @@ page_js = ["js/ia-hero.js"]
 <header class="ia-hero">
 <canvas id="ia-yeux" width="760" height="230" role="img" aria-label="Un œil humain et le même œil en pixels, qui suivent la souris"></canvas>
 <h1>Intelligence artificielle</h1>
-<p>Deux façons de voir le monde, et de s’y tromper.</p>
 </header>
 
 <section class="ia-duo">
@@ -33,7 +32,7 @@ page_js = ["js/ia-hero.js"]
 </section>
 
 <section class="ia-bloc">
-<h2>À vous de jouer</h2>
+<h2>Activités :</h2>
 <ol class="ia-act">
 <li><a href="/act-knn.pdf"><b>Activité 1</b><span>Les <i>k</i> plus proches voisins</span></a><a class="plus" href="https://presentationssite.github.io/tes/knn/">Dessiner un chiffre</a></li>
 <li><a href="/act-kmeans.pdf"><b>Activité 2</b><span>Les <i>k</i>-moyennes</span></a><a class="plus" href="https://youtu.be/cQQy4HGHzHQ">Correction</a></li>
@@ -49,7 +48,6 @@ page_js = ["js/ia-hero.js"]
 <li><a href="https://www.3blue1brown.com/lessons/neural-networks#title">Les réseaux de neurones</a>, 3Blue1Brown (en anglais)</li>
 <li><a href="https://vas3k.com/blog/machine_learning/">Panorama de l’apprentissage automatique</a>, en dessins (en anglais)</li>
 <li><a href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/">Que fait ChatGPT, et pourquoi ça marche</a>, Stephen Wolfram (en anglais)</li>
-<li><a href="https://arxiv.org/abs/2306.05836">Un LLM sait-il distinguer cause et corrélation&nbsp;?</a>, article de recherche (en anglais)</li>
 </ul>
 </section>
 

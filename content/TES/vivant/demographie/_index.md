@@ -34,30 +34,11 @@ page_js = ["js/demographie.js"]
 <section class="ter-part ter-p2">
 <h2><span class="num">01</span>Les croissances exponentielles</h2>
 <nav class="ter-actions ter-pleine"><a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/tes/exponentielle/"><i class="fas fa-play"></i> Présentation</a></nav>
-<h3>En vidéo</h3>
 <div class="ter-media">
 {{< youtube-plus id="DiMRTyl4538" ratio="16x9" width="800" shadow=true rounded=true >}}
 </div>
-<h3>Quand s’inquiéter&nbsp;?</h3>
 <figure>
 <img src="/expgrowth.png" alt="Dessin : la même courbe exponentielle commentée par la santé publique (« en baisse », « sous contrôle », « croissance exponentielle ! ») et par les scientifiques (« croissance exponentielle » à chaque étape)">
-</figure>
-<h3>La fortune de l’inventeur du jeu d’échecs</h3>
-<p>1 centime sur la première case de l’échiquier, puis le double à chaque case&nbsp;:</p>
-
-{{< runpython lang="python" mode="toggle" >}}
-somme = 0.01
-nb_pieces = 1
-for i in range(2,65):
-    nb_pieces *= 2
-    somme += nb_pieces*0.01
-    print(f"À la case {i}, on possède {somme:_.2f} €")
-{{< /runpython >}}
-
-<h3>Question bonus</h3>
-<p>Pourquoi la longueur des cordes d’un piano suit-elle une progression géométrique, comme dans le dessin ci-dessous (réinvestissement du programme de 1ES)&nbsp;? Quelle est la raison de la suite&nbsp;?</p>
-<figure class="ter-nofr" style="max-width:300px">
-<img src="/pianoexp2.png" alt="Piano à queue vu de dessus : la longueur des cordes dessine une courbe exponentielle">
 </figure>
 </section>
 
