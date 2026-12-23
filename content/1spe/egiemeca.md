@@ -5,35 +5,18 @@ weight : 14
 draft: false
 ---
 
-<style>
-ul {
-  text-align: left;
-}
-table {
-  border-collapse: collapse;
-  border: 0;
-}
-td, th {
-  border-collapse: collapse;
-  text-align: center;
-  vertical-align: middle;
-}
-</style>
-
-# Énergie mécanique
+<h1>Énergie mécanique</h1>
 
 <div class="ch">
 <ul class="ch-acces">
 <li><a class="a-pres" href="https://presentationssite.github.io/1spe/egiemeca"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
+<li><a class="a-cours" href="../cours/egiemeca"><i class="fas fa-scroll"></i>Sur une page</a></li>
 </ul>
 </div>
 
-
 <div class="ch">
-<a class="ch-carte" href="/cm-egiemeca.pdf"><img src="/cm-egiemeca.png" alt="Carte mentale du chapitre" style="border-radius:10px;"></a>
+<a class="ch-carte" href="/cm-egiemeca.pdf"><img src="/cm-egiemeca.png" alt="Carte mentale du chapitre"></a>
 </div>
-
-
 
 {{< documents >}}
 {{< categorie "Activités" >}}
@@ -50,6 +33,3 @@ td, th {
 {{< doc lien="https://www.edumedia.com/fr/media/228-travail-d-une-force-constante?auth=e76d0e034007069639ecd748dd6e3099/75935" titre="Travail d'une force constante" >}}
 {{< /categorie >}}
 {{< /documents >}}
-
-
-
