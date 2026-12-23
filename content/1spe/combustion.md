@@ -5,27 +5,12 @@ weight : 10
 draft: false
 ---
 
-<style>
-ul {
-  text-align: left;
-}
-table {
-  border-collapse: collapse;
-  border: 0;
-}
-td, th {
-  border-collapse: collapse;
-  text-align: center;
-  vertical-align: middle;
-}
-</style>
-
-# Combustions
-
+<h1>Combustions</h1>
 
 <div class="ch">
 <ul class="ch-acces">
 <li><a class="a-pres" href="https://presentationssite.github.io/1spe/combustion"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
+<li><a class="a-cours" href="../cours/combustion"><i class="fas fa-scroll"></i>Sur une page</a></li>
 </ul>
 </div>
 
@@ -35,19 +20,6 @@ td, th {
 </div>
 
 
-{{%notice type="def" title="Transformation exothermique/endothermique" round="true"%}}
-Une transformation est dite **exothermique** si le système siège de cette transformation **cède de l’énergie** sous forme transfert thermique au milieu extérieur, **endothermique** s’il en **reçoit** de la part du milieu extérieur.
-{{%/notice%}}
-
-{{%notice type="def" title="Énergie de liaison" round="true"%}}
-Énergie minimale à fournir pour dissocier de manière homolytique, et à l’état gazeux, une mole de liaisons A-B.
-{{%/notice%}}
-
-> Exemple :<br>
-L’énergie de la liaison H-H est de $\pu{435 kJ.mol^-1}$. Dissocier 1 mole de dihydrogène gazeux nécessite d’apporter $\pu{435 kJ}$ ; former 2 moles de dihydrogène gazeux à partir de 4 moles d’atomes d’hydrogène gazeux libère $\pu{870 kJ}$.
-
-
-
 {{< documents >}}
 {{< categorie "Activités" >}}
 {{< doc lien="/act-combu.pdf" titre="Hindenburg" >}}
@@ -55,5 +27,3 @@ L’énergie de la liaison H-H est de $\pu{435 kJ.mol^-1}$. Dissocier 1 mole de 
 {{< doc lien="/act-combu3.pdf" titre="Biomasse" >}}
 {{< /categorie >}}
 {{< /documents >}}
-
-

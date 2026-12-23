@@ -401,7 +401,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: utiliser une ampoule à décanter</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Robinet fermé, verser la solution, puis le solvant extracteur</span>, dans l'ampoule posée sur son support.</p>
 <p class="nt-ece">Placer un bécher sous l'ampoule, en cas de fuite. Verser à l'aide d'un entonnoir, sans dépasser les deux tiers de l'ampoule&nbsp;: il faut de la place pour agiter.</p></li>

@@ -127,7 +127,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: chauffer à reflux</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Introduire dans le ballon les réactifs, le catalyseur et quelques grains de pierre ponce</span>.</p>
 <p class="nt-ece">Porter gants et lunettes, travailler sous la hotte. Remplir le ballon à moitié au plus. Ne jamais ajouter de pierre ponce dans un liquide déjà chaud&nbsp;: il déborderait.</p></li>
@@ -159,7 +159,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: filtrer sous vide</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Placer un filtre dans l'entonnoir Büchner et l'humecter</span> avec le solvant.</p>
 <p class="nt-ece">Le filtre couvre tous les trous sans remonter sur les bords. Mouillé, il adhère au fond.</p></li>
@@ -352,7 +352,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: mesurer une température de fusion au banc Kofler</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Étalonner le banc avec une espèce de référence</span>, dont la température de fusion est connue et proche de celle attendue.</p>
 <p class="nt-ece">Faire coïncider l'index avec la limite solide-liquide, puis régler le curseur sur la valeur connue.</p></li>
