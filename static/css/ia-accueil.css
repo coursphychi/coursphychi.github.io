@@ -75,7 +75,7 @@
 :root:has(.ia-accueil) .ia-liens li { position: relative; margin: 0 0 .55em; padding: 0 0 0 1.5em; color: var(--mut); }
 :root:has(.ia-accueil) .ia-liens li::before { content: ""; position: absolute; left: 0; top: .42em; width: .68em; height: .68em; background: var(--bleu); border-radius: 1px; }
 :root:has(.ia-accueil) .ia-liens li:nth-child(odd)::before { background: var(--corail); border-radius: 50%; }
-:root:has(.ia-accueil) #body .ia-liens a { font-weight: 600; color: var(--encre); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:root:has(.ia-accueil) #body .ia-liens a { font-weight: 600; color: var(--encre); text-decoration: none; border: 0; transition: color .15s; }
 :root:has(.ia-accueil) #body .ia-liens a:hover { color: #2f4fe0; }
 :root:has(.ia-accueil) .ia-accueil a:focus-visible { outline: 4px solid var(--jaune); outline-offset: 3px; }
 

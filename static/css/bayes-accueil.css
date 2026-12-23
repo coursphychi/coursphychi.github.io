@@ -1,0 +1,67 @@
+/*
+ * Page « Inférences bayésiennes » (TES) : style « Tapis de jeu », celui de la présentation presentationssite.github.io/tes/bayes
+ * (static/css/bayes.css de l'autre dépôt). Feutrine verte, cartes crème, jetons rouges et bleus.
+ *
+ * Chargé uniquement par la page qui déclare  page_css = "css/bayes-accueil.css"  ; chaque règle est limitée à elle par  :root:has(.by-accueil).
+ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;600;700;800&display=swap');
+
+:root:has(.by-accueil) {
+  --encre: #22202b; --papier: #fffaf0; --creme: #fff4dc; --or: #f2b632; --rouge: #e04a35; --bleu: #2f73d6; --vert: #1f7a55;
+  --MAIN-TEXT-color: #fff4dc; --MAIN-TITLES-TEXT-color: #fff4dc; --MAIN-LINK-color: #ffd36b; --MAIN-LINK-HOVER-color: #fff; --MAIN-ANCHOR-color: #ffd36b;
+  --MENU-HOME-LINK-color: #22202b; --MENU-HOME-LINK-HOVERED-color: #22202b;
+  --MENU-HEADER-BG-color: #f2b632; --MENU-HEADER-BORDER-color: #0a3125;
+  --MENU-SEARCH-BG-color: #fffaf0; --MENU-SEARCH-BOX-color: #22202b; --MENU-SEARCH-BOX-ICONS-color: #22202b;
+  --MENU-SECTIONS-BG-color: #0c3b2d; --MENU-SECTIONS-ACTIVE-BG-color: #124a39; --MENU-SECTIONS-LINK-color: #e6ddc8; --MENU-SECTIONS-LINK-HOVER-color: #fff;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #22202b; --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #f2b632; --MENU-SECTION-HR-color: rgba(255, 244, 220, .18); --MENU-VISITED-color: #ffd36b;
+  background: #14533f;
+}
+/* ---- feutrine ---- */
+:root:has(.by-accueil) body { background: transparent !important; font-family: 'Figtree', 'Work Sans', sans-serif; font-weight: 400; }
+:root:has(.by-accueil) body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5; background:
+  radial-gradient(ellipse at 55% 35%, rgba(255, 255, 255, .2), transparent 62%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"); }
+
+/* ---- structure du thème ---- */
+:root:has(.by-accueil) #body, :root:has(.by-accueil) #body-inner, :root:has(.by-accueil) #body .padding { background: transparent !important; }
+:root:has(.by-accueil) #body-inner { color: var(--creme); }
+:root:has(.by-accueil) #top-bar { background: rgba(0, 0, 0, .22) !important; border: 0; border-radius: 12px; }
+:root:has(.by-accueil) #top-bar, :root:has(.by-accueil) #top-bar :is(a, i), :root:has(.by-accueil) #breadcrumbs, :root:has(.by-accueil) #breadcrumbs a { color: var(--creme) !important; }
+:root:has(.by-accueil) #body .footline { color: rgba(255, 244, 220, .75); border-color: rgba(255, 244, 220, .2); }
+:root:has(.by-accueil) #navigation .nav { color: var(--creme); }
+
+/* ---- contenu ---- */
+:root:has(.by-accueil) .by-accueil { max-width: 880px; margin: 0 auto; font-size: 1.12rem; line-height: 1.45; }
+:root:has(.by-accueil) .by-accueil :is(p, li, b, span, a) { font-family: 'Figtree', 'Work Sans', sans-serif; }
+:root:has(.by-accueil) #body .by-accueil a { background-image: none !important; text-decoration: none; border: 0; }
+:root:has(.by-accueil) .by-accueil :is(h1, h2) { font-family: 'Fraunces', Georgia, serif; font-weight: 700; text-transform: none; letter-spacing: -.015em; color: var(--creme); text-shadow: 0 2px 8px rgba(0, 0, 0, .3); }
+:root:has(.by-accueil) .by-hero { padding: 26px 0 40px; text-align: center; }
+:root:has(.by-accueil) .by-hero canvas { display: block; width: 100%; height: auto; }
+:root:has(.by-accueil) .by-hero h1 { margin: .25em 0 0; padding: 0; font-size: clamp(2.1rem, 7vw, 3.9rem); line-height: 1.05; text-align: center; }
+:root:has(.by-accueil) .by-hero p { margin: .5em 0 1.3em; font-size: 1.35rem; text-align: center; }
+:root:has(.by-accueil) #body .by-jouer { display: inline-block !important; padding: .55em 1.7em; font-size: 1.25rem; font-weight: 800; color: var(--encre) !important; background: var(--or) !important; border-radius: 99px; box-shadow: 0 5px 0 #a87612, 0 12px 22px rgba(0, 0, 0, .35); transition: transform .12s, box-shadow .12s; }
+:root:has(.by-accueil) #body .by-jouer:hover { transform: translateY(3px); box-shadow: 0 2px 0 #a87612, 0 6px 12px rgba(0, 0, 0, .35); }
+:root:has(.by-accueil) .by-jouer i { margin-right: .4em; font-size: .8em; }
+
+:root:has(.by-accueil) .by-bloc { margin: 0 0 46px; }
+:root:has(.by-accueil) .by-bloc h2 { margin: 0 0 .6em; padding: 0; border: 0; font-size: 1.95rem; line-height: 1.15; }
+:root:has(.by-accueil) .by-act { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 0; padding: 0; list-style: none; }
+:root:has(.by-accueil) .by-act li { --c: var(--rouge); display: flex; flex-direction: column; margin: 0; padding: 0; overflow: hidden; background: var(--papier); border-top: 9px solid var(--c); border-radius: 14px; box-shadow: 0 10px 24px rgba(0, 0, 0, .34); }
+:root:has(.by-accueil) .by-act li:nth-child(2) { --c: var(--bleu); } :root:has(.by-accueil) .by-act li:nth-child(3) { --c: var(--or); }
+:root:has(.by-accueil) #body .by-act a { display: block !important; flex: 1; padding: 14px 18px 16px; color: var(--encre); transition: background .15s; }
+:root:has(.by-accueil) #body .by-act a:hover { background: color-mix(in srgb, var(--c) 16%, #fffaf0) !important; }
+:root:has(.by-accueil) #body .by-act a b { display: block !important; margin-bottom: .2em; font: 700 1.3rem/1.2 'Fraunces', Georgia, serif; }
+:root:has(.by-accueil) #body .by-act a.plus { flex: none; padding: 9px 18px; font-size: 1rem; font-weight: 700; border-top: 1.5px solid #e4d7bb; }
+:root:has(.by-accueil) .by-act a.plus::before { content: "▸ "; color: var(--c); }
+:root:has(.by-accueil) .by-videos { display: grid; gap: 26px; }
+:root:has(.by-accueil) .by-videos > div { padding: 9px; background: var(--papier); border-radius: 14px; box-shadow: 0 10px 24px rgba(0, 0, 0, .34); }
+:root:has(.by-accueil) .by-videos > div > div { margin: 0 !important; }
+:root:has(.by-accueil) .by-videos p { margin: 0; padding: .45em .4em .55em; font-weight: 700; color: var(--encre); }
+:root:has(.by-accueil) .by-liens { margin: 0; padding: 0; list-style: none; }
+:root:has(.by-accueil) .by-liens li { position: relative; margin: 0 0 .6em; padding: 0 0 0 1.6em; color: rgba(255, 244, 220, .84); }
+:root:has(.by-accueil) .by-liens li::before { content: ""; position: absolute; left: 0; top: .3em; width: .85em; height: .85em; box-sizing: border-box; background: var(--rouge); border: 3px dashed var(--creme); border-radius: 50%; }
+:root:has(.by-accueil) .by-liens li:nth-child(even)::before { background: var(--bleu); }
+:root:has(.by-accueil) #body .by-liens a { font-weight: 700; color: #ffd36b; } :root:has(.by-accueil) #body .by-liens a:hover { color: #fff; }
+:root:has(.by-accueil) .by-accueil a:focus-visible { outline: 4px solid var(--or); outline-offset: 3px; }
+@media (max-width: 760px) { :root:has(.by-accueil) .by-act { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { :root:has(.by-accueil) #body .by-jouer { transition: none; } }

@@ -8,8 +8,8 @@ page_js = ["js/demographie.js"]
 +++
 
 <!--
-  Chapitre « Modèles démographiques ». La présentation « Croissances exponentielles » est sur presentationssite.github.io/tes/exponentielle.
-  Style : static/css/premiere-accueil.css (qui importe terre-accueil.css) : bannière .ter-banner, parties .ter-p1 à .ter-p5, médias .ter-media.
+  Chapitre « Modèles démographiques ». Présentations : presentationssite.github.io/tes/exponentielle et /tes/demographie (activités corrigées).
+  Style : static/css/premiere-accueil.css (qui importe terre-accueil.css) : titre sur le fond .demo-hero, parties .ter-p1 à .ter-p5, médias .ter-media.
   Graphiques : static/js/demographie.js (données de population et Chart.js).
 -->
 
@@ -25,10 +25,9 @@ page_js = ["js/demographie.js"]
 
 <div class="ter-accueil prem">
 
-<header class="ter-hero ter-banner ter-banner-court">
-<img src="/bandeau-exponentielle.svg" alt="Des points de plus en plus nombreux sous une courbe exponentielle">
+<header class="ter-hero demo-hero">
 <h1>Les modèles démographiques</h1>
-<p class="ter-sub">Une population peut-elle croître indéfiniment&nbsp;?</p>
+<p class="ter-sub">Une population peut-elle<br>croître indéfiniment&nbsp;?</p>
 </header>
 
 <section class="ter-part ter-p2">
@@ -44,36 +43,24 @@ page_js = ["js/demographie.js"]
 
 <section class="ter-part ter-p1">
 <h2><span class="num">02</span>La croissance démographique</h2>
-<h3>Le modèle de Malthus</h3>
-<p>Selon <b>Malthus</b> (<i>Essai sur le principe de population</i>, 1798), en l’absence de limitation par la quantité de ressources disponibles, toute population croîtrait selon une <b>progression géométrique</b>. Et c’est bien ce que l’on observe un peu partout dans le monde aux 19<sup>e</sup> et 20<sup>e</sup> siècles.</p>
-<p>Malthus prévoyait par ailleurs que les moyens de subsistance ne pouvaient croître que de manière <b>arithmétique</b>, rendant inéluctable le croisement entre ces deux croissances (population et ressources). L’économiste britannique prophétisait alors une paupérisation générale des populations si aucune politique de restriction des naissances n’était appliquée.</p>
-<h3>Une prédiction démentie</h3>
-<p>Ces idées ont eu un fort retentissement et sont parfois encore présentées comme du bon sens aujourd’hui, bien que la réalité ait violemment battu en brèche le pronostic pessimiste de Malthus&nbsp;:</p>
-<ul>
-<li><b>1960</b>&nbsp;: 3 milliards d’habitants, 2 milliards souffrant de malnutrition (soit 66&nbsp;%)</li>
-<li><b>2000</b>&nbsp;: 6 milliards d’habitants, 800 millions souffrant de malnutrition (soit 13,3&nbsp;%)</li>
-</ul>
-<p class="ter-note"><i class="fas fa-seedling"></i> Est-ce que cela nous assure pour autant que les ressources resteront suffisantes à l’avenir&nbsp;? Réchauffement climatique, pollution, appauvrissement génétique des cultures, etc., peuvent malheureusement rebattre les cartes.</p>
-<h3>La fin de l’exponentielle</h3>
-<p>L’évolution des populations humaines au 21<sup>e</sup> siècle vient elle aussi contredire Malthus, puisqu’on observe partout un <b>décrochage</b> par rapport aux croissances exponentielles du 20<sup>e</sup> siècle, indépendant des moyens de subsistance.</p>
-<div class="demo-graphe"><canvas id="graphe-monde" role="img" aria-label="Évolution de la population mondiale"></canvas></div>
-<p class="demo-choix"><button type="button" data-demo="-10000" aria-pressed="false">depuis −10 000</button><button type="button" data-demo="0" aria-pressed="false">depuis l’an 0</button><button type="button" data-demo="1700" class="on" aria-pressed="true">depuis 1700</button><button type="button" data-demo="1950" aria-pressed="false">depuis 1950</button></p>
+<nav class="ter-actions ter-pleine"><a class="ter-btn ter-btn-main" href="https://presentationssite.github.io/tes/demographie/"><i class="fas fa-play"></i> Présentation</a></nav>
+<p>En 1798, <b>Malthus</b> annonce l’inévitable&nbsp;: la population double à intervalles réguliers, la nourriture non. Deux siècles plus tard, la population a bien explosé… puis sa croissance a ralenti, partout, sans que la nourriture manque davantage.</p>
+<div class="demo-graphe"><canvas id="graphe-monde" role="img" aria-label="Population mondiale : 1 milliard d’habitants vers 1804, 2 en 1927, 4 en 1975, 8 en 2022, maximum prévu de 10,3 milliards vers 2084"></canvas></div>
+<p class="demo-choix"><button type="button" data-demo="-10000" aria-pressed="false">depuis −10 000</button><button type="button" data-demo="0" aria-pressed="false">depuis l’an 0</button><button type="button" data-demo="1700" class="on" aria-pressed="true">depuis 1700</button><button type="button" data-demo="1950" aria-pressed="false">depuis 1950</button><button type="button" id="demo-log" class="log" aria-pressed="false">échelle logarithmique</button></p>
+<div class="demo-graphe" id="demo-taux"><canvas id="graphe-taux" role="img" aria-label="Taux de croissance annuel de la population mondiale : maximum de 2,3 % en 1963, nul vers 2084 selon les projections"></canvas></div>
 <div class="demo-graphe"><canvas id="graphe-continents" role="img" aria-label="Population par continent de 1500 à 2100"></canvas></div>
+<p class="demo-src">Avant 1950&nbsp;: estimations HYDE et Gapminder, réunies par <a href="https://ourworldindata.org/population-sources">Our World in Data</a> (très incertaines avant 1700). Depuis 1950&nbsp;: <a href="https://population.un.org/wpp/">ONU, World Population Prospects 2024</a>. En pointillés, les projections&nbsp;; la bande claire a 95&nbsp;% de chances de contenir la valeur réelle.</p>
 </section>
 
 <section class="ter-part ter-p5">
 <h2><span class="num">03</span>Et demain ?</h2>
-<p><a href="https://ourworldindata.org/world-population-growth-past-future">Petit article en anglais</a> qui décrit l’évolution de la population mondiale de 1700 à aujourd’hui, puis jusqu’à la fin du siècle grâce aux prédictions de l’ONU.</p>
-<figure>
-<img src="/datapopfutur.png" alt="Population mondiale et taux de croissance annuel de 1700 à 2100 (Our World in Data)">
-</figure>
-<ul class="ter-docs" style="margin-bottom:22px">
-<li><a href="https://colab.research.google.com/drive/1Yr7roqIeHO5NIdHjDhFUMbfi-CM1mFEq?usp=sharing"><i class="fas fa-code"></i><span>Correction (notebook Python)</span></a></li>
-<li><a href="https://culturemath.ens.fr/thematiques/lycee/comment-construire-un-modele-logistique"><i class="fas fa-chart-line"></i><span>Pour les matheux curieux&nbsp;: les modèles logistiques (CultureMath)</span></a></li>
-</ul>
 <figure style="max-width:500px">
 <img src="/sabliertemps.png" alt="Sablier : les humains vivants aujourd’hui et ceux qui ont vécu avant nous (Our World in Data)">
 </figure>
+<ul class="ter-docs" style="margin-bottom:22px">
+<li><a href="https://ourworldindata.org/world-population-growth-past-future"><i class="fas fa-globe-europe"></i><span>Deux siècles de croissance rapide touchent à leur fin (Our World in Data, en anglais)</span></a></li>
+<li><a href="https://culturemath.ens.fr/thematiques/lycee/comment-construire-un-modele-logistique"><i class="fas fa-chart-line"></i><span>Pour les matheux curieux&nbsp;: les modèles logistiques (CultureMath)</span></a></li>
+</ul>
 <h3>À écouter, à regarder</h3>
 <iframe class="demo-radio" src="https://embed.radiofrance.fr/franceculture/diffusion/b6e0bae4-bf5c-4e46-a1b8-e9c9dcd611ad" title="Émission de France Culture" loading="lazy"></iframe>
 <div class="ter-media">
@@ -86,31 +73,11 @@ page_js = ["js/demographie.js"]
 
 <section class="ter-part ter-p4">
 <h2><span class="num">04</span>Activités</h2>
-<div class="demo-act">
-<div>
-<h3>Maths et croissance</h3>
 <ul class="ter-docs">
-<li><a href="/actdemo1.pdf"><i class="fas fa-file-pdf"></i><span>Activité</span></a></li>
-<li><a href="https://www.geogebra.org/m/uetyvjer"><i class="fas fa-sliders-h"></i><span>Appliquette GeoGebra</span></a></li>
+<li><a href="/actdemo1.pdf"><i class="fas fa-file-pdf"></i><span>1. Maths et croissance</span></a><a class="ter-corr" href="https://presentationssite.github.io/tes/demographie/#/1">corrigé animé</a></li>
+<li><a href="/actdemo2.pdf"><i class="fas fa-file-pdf"></i><span>2. Le modèle de Malthus</span></a><a class="ter-corr" href="https://presentationssite.github.io/tes/demographie/#/2">corrigé animé</a></li>
+<li><a href="/actdemo3.pdf"><i class="fas fa-file-pdf"></i><span>3. Le Japon, au-delà de Malthus</span></a><a class="ter-corr" href="https://presentationssite.github.io/tes/demographie/#/3">corrigé animé</a></li>
 </ul>
-</div>
-<div>
-<h3>Modèle de Malthus</h3>
-<ul class="ter-docs">
-<li><a href="/actdemo2.pdf"><i class="fas fa-file-pdf"></i><span>Activité</span></a></li>
-<li><a href="https://www.geogebra.org/m/bhuustyj"><i class="fas fa-sliders-h"></i><span>Appliquette GeoGebra</span></a></li>
-</ul>
-</div>
-<div>
-<h3>Japon</h3>
-<ul class="ter-docs">
-<li><a href="/actdemo3.pdf"><i class="fas fa-file-pdf"></i><span>Activité</span></a></li>
-<li><a href="https://www.geogebra.org/m/vyyahdpq"><i class="fas fa-sliders-h"></i><span>Appliquette GeoGebra 1</span></a></li>
-<li><a href="https://www.geogebra.org/m/tf3qeh4z"><i class="fas fa-sliders-h"></i><span>Appliquette GeoGebra 2</span></a></li>
-<li><a href="https://www.geogebra.org/m/eean6ute"><i class="fas fa-sliders-h"></i><span>Appliquette GeoGebra 3</span></a></li>
-</ul>
-</div>
-</div>
 </section>
 
 </div>
