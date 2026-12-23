@@ -43,7 +43,7 @@
   position: absolute; right: 22px; top: 22px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; font-size: 1.45rem;
   color: var(--p); background: rgba(255, 255, 255, .06); border: 1.5px solid color-mix(in srgb, var(--p) 55%, transparent); box-shadow: 0 0 26px -4px var(--p);
 }
-:root:has(.ter-accueil.prem) .ter-grid .ter-part h2 { margin-bottom: .35em; padding-right: 66px; }
+:root:has(.ter-accueil.prem) .ter-grid .ter-part h2 { margin-bottom: .2em; padding-right: 66px; }
 :root:has(.ter-accueil.prem) #body .ter-grid .ter-part h2 a::after { content: ""; position: absolute; inset: 0; z-index: 2; } /* toute la carte est cliquable */
 :root:has(.ter-accueil.prem) .ter-lead { margin: 0 0 .9em; font-size: 1rem; line-height: 1.4; color: #c9d1f5; font-weight: 300; }
 :root:has(.ter-accueil.prem) .ter-grid .ter-sommaire { margin: 0 0 18px; flex: 1; align-content: flex-start; }
@@ -128,7 +128,7 @@
 :root:has(.ter-accueil.prem) .demo-radio { display: block; width: 100%; height: 180px; margin: 0 0 22px; border: 0; border-radius: 16px; }
 /* titre et image posés directement sur le fond de la page : les points se pressent sous la vraie courbe de la population mondiale (1700-2100) */
 :root:has(.ter-accueil.prem) .demo-hero { display: block; min-height: 0; aspect-ratio: 1600 / 700; margin: 0 0 26px; padding: 34px 0 0; text-align: left; background: url('/demographie-points.svg') bottom / 100% auto no-repeat; }
-:root:has(.ter-accueil.prem) .demo-hero h1 { max-width: 11.5em; margin: 0; font-size: clamp(2rem, 5.2vw, 3.3rem); line-height: 1.08; text-align: left; text-wrap: balance; }
+:root:has(.ter-accueil.prem) .demo-hero h1 { max-width: 11.5em; margin: 0 0 -.22em; font-size: clamp(2rem, 5.2vw, 3.3rem); line-height: 1.08; text-align: left; text-wrap: balance; }
 :root:has(.ter-accueil.prem) .demo-hero .ter-sub { max-width: none; margin: .7em 0 0; text-align: left; }
 :root:has(.ter-accueil.prem) .demo-choix button.log { border-style: dashed; }
 :root:has(.ter-accueil.prem) .demo-choix button.log.on { background: #ffd166; box-shadow: 0 0 20px -2px #ffd166; }

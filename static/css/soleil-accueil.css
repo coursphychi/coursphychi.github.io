@@ -113,7 +113,7 @@
   animation: sol-spin 90s linear infinite;
 }
 :root:has(.sol-accueil) .sol-hero h1 {
-  max-width: 440px; margin: 0; font-size: clamp(1.9rem, 5.6vw, 3.1rem); line-height: 1.08; font-weight: 800; letter-spacing: -.01em; text-transform: none;
+  max-width: 440px; margin: 0 0 -.22em; padding: 0 0 .22em; /* le dégradé doit couvrir les jambages : g, p, q */ font-size: clamp(1.9rem, 5.6vw, 3.1rem); line-height: 1.08; font-weight: 800; letter-spacing: -.01em; text-transform: none;
   background: linear-gradient(100deg, var(--sol-acc), var(--sol-acc2) 60%, var(--sol-acc)); background-size: 200% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 22px rgba(255, 150, 60, .55)); animation: sol-shine 9s linear infinite;
@@ -141,7 +141,7 @@
 :root:has(.sol-accueil) .sol-p2 { --p: #5cc8ff; --p2: #38f0c4; }
 :root:has(.sol-accueil) .sol-p3 { --p: #b69cff; --p2: #ff7ac8; }
 :root:has(.sol-accueil) .sol-part h2 {
-  display: flex; align-items: center; gap: .55em; margin: 0 0 .9em; padding: 0; border: 0; text-transform: none; font-size: 1.9rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.1;
+  display: flex; align-items: center; gap: .55em; margin: 0 0 .75em; padding: 0 0 .15em; border: 0; text-transform: none; font-size: 1.9rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.1;
   background: linear-gradient(100deg, var(--p), var(--p2) 60%, var(--p)); background-size: 200% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: sol-shine 9s linear infinite;
 }
