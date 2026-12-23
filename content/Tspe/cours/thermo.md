@@ -809,7 +809,7 @@ Où on a utilisé la loi de Newton, $\Phi=hS\left(T_\mathrm{ext}-T\right)$.</p><
   /* texte avec halo blanc ; le style de tracé est rétabli ensuite (sinon les lignes suivantes deviendraient blanches) */
   function txt(c, s, x, y, color, font, align) { c.save(); c.font = font || '12px system-ui, sans-serif'; c.textAlign = align || 'center'; c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.92)'; c.strokeText(s, x, y); c.fillStyle = color; c.fillText(s, x, y); c.restore(); }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-  function watch(cv, cb) { if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { cb(es[0].isIntersecting); }).observe(cv); } else { cb(true); } }
+  function watch(cv, cb) { if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { cb(es[es.length - 1].isIntersecting); }).observe(cv); } else { cb(true); } }
   /* couleur d'une température (bleu froid → rouge chaud), u entre 0 et 1 */
   function chaud(u) { u = Math.max(0, Math.min(1, u)); var a = [[37, 99, 235], [147, 197, 253], [253, 230, 138], [249, 115, 22], [220, 38, 38]], k = u * 4, i = Math.min(3, Math.floor(k)), f = k - i; return 'rgb(' + [0, 1, 2].map(function (j) { return Math.round(a[i][j] + (a[i + 1][j] - a[i][j]) * f); }).join(',') + ')'; }
   function axes(c, L, R, T, B, xs, ys, xl, yl) {

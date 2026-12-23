@@ -395,7 +395,7 @@ draft = false
   }
   function loopVisible(cv, btn, f) {
     var st = { playing: !RM, visible: true, last: null };
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { st.visible = es[0].isIntersecting; }).observe(cv); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { st.visible = es[es.length - 1].isIntersecting; }).observe(cv); }
     if (btn) { playLabel(btn, st.playing); btn.addEventListener('click', function () { st.playing = !st.playing; playLabel(btn, st.playing); }); }
     (function step(ts) { var dt = st.last === null ? 0 : Math.min(0.05, (ts - st.last) / 1000); st.last = ts; if (st.visible) { f(st.playing ? dt : 0); } requestAnimationFrame(step); })(performance.now());
     return st;

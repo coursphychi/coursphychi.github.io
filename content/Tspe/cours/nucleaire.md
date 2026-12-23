@@ -881,7 +881,7 @@ print(f"t1/2 théorique : {log(2)/lbda:.2f} s")</code></pre>
     rst.addEventListener('click', function () { ev = []; nEv = 0; makeLayer(); });
     cbL.addEventListener('change', draw);
     function setup() { S = canvasCtx(cv); makeLayer(); draw(); }
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cv); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; }).observe(cv); }
     playLabel(btn, playing); setup(); onResize(setup); requestAnimationFrame(step);
   })();
 })();

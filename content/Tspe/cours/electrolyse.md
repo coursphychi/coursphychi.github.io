@@ -325,7 +325,7 @@ draft = false
     btn.addEventListener('click', function () { playing = !playing; playLabel(btn, playing); });
     $$(root, '[data-u]').forEach(function (b) { b.addEventListener('click', function () { rU.value = b.getAttribute('data-u'); phi = 0; draw(0); }); });
     function setup() { S = canvasCtx(cv); draw(0); }
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cv); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; }).observe(cv); }
     playLabel(btn, playing); setup(); onResize(setup);
     (function step(ts) { var dt = last === null ? 0 : Math.min(0.05, (ts - last) / 1000); last = ts; if (visible) { draw(dt); } requestAnimationFrame(step); })(performance.now());
   })();

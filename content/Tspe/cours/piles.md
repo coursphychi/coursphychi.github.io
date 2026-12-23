@@ -618,7 +618,7 @@ $\pu{1,0 mA*h} = \pu{1E-3 A}\times\pu{3600 s} = \pu{3,6 C}$
     $(root, '[data-act="reset"]').addEventListener('click', function () { phi = 0; draw(0); });
     btn.addEventListener('click', function () { playing = !playing; playLabel(btn, playing); });
     function setup() { S = canvasCtx(cv); draw(0); }
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cv); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; }).observe(cv); }
     playLabel(btn, playing); upd(); setup(); onResize(setup);
     (function step(ts) { var dt = last === null ? 0 : Math.min(0.05, (ts - last) / 1000); last = ts; if (visible) { draw(dt); } requestAnimationFrame(step); })(performance.now());
   })();

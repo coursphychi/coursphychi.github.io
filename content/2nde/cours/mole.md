@@ -404,7 +404,7 @@ $n_{\ce{O2}} = \dfrac{\pu{7,7E26}}{\pu{6,02E23 mol-1}} \approx \pu{1,3E3 mol}$ e
       requestAnimationFrame(frame);
     }
     function kick() { want = true; if (on) { return; } on = true; last = 0; requestAnimationFrame(frame); }
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && want) { kick(); } }).observe(el); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis && want) { kick(); } }).observe(el); }
     return { kick: kick, stop: function () { want = false; on = false; } };
   }
   function rr(ctx, x, y, w, h, r) {

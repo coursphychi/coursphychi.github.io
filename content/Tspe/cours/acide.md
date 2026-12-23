@@ -676,7 +676,7 @@ $$
       cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; auto = false; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
       cv.addEventListener('pointermove', function (e) { if (!drag) { return; } ry += (e.clientX - drag[0]) * 0.01; rx += (e.clientY - drag[1]) * 0.01; drag = [e.clientX, e.clientY]; draw(); });
       cv.addEventListener('pointerup', function () { drag = null; cv.style.cursor = 'grab'; });
-      var visible = true; if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(box); }
+      var visible = true; if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; }).observe(box); }
       size(); draw(); window.addEventListener('resize', function () { size(); draw(); });
       (function spin() { if (auto && visible) { ry += 0.006; draw(); } requestAnimationFrame(spin); })();
     });

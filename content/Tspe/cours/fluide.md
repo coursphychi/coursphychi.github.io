@@ -420,7 +420,7 @@ Les condensats de Bose-Einstein sont aussi superfluides, et le plasma de quarks 
   }
   function loop(cv, btn, f) {
     var st = { playing: !RM, visible: true, last: null };
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { st.visible = es[0].isIntersecting; }).observe(cv); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { st.visible = es[es.length - 1].isIntersecting; }).observe(cv); }
     if (btn) { playLabel(btn, st.playing); btn.addEventListener('click', function () { st.playing = !st.playing; playLabel(btn, st.playing); }); }
     (function step(ts) { var dt = st.last === null ? 0 : Math.min(0.05, (ts - st.last) / 1000); st.last = ts; if (st.visible) { f(st.playing ? dt : 0); } requestAnimationFrame(step); })(performance.now());
   }
@@ -535,7 +535,7 @@ Les condensats de Bose-Einstein sont aussi superfluides, et le plasma de quarks 
     $$(root, 'input[name="liq"]').forEach(function (x) { x.addEventListener('change', function () { liq = x.value; vMax = 0; drops = []; rP.value = 0; draw(0); }); });
     $(root, '[data-act="reset"]').addEventListener('click', function () { vMax = 0; drops = []; rP.value = 0; draw(0); });
     function setup() { S = canvasCtx(cv); draw(0); }
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cv); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; }).observe(cv); }
     setup(); onResize(setup);
     /* animation des gouttes ; un dernier dessin efface la dernière goutte arrivée */
     (function step(ts) {

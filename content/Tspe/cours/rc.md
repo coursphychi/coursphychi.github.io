@@ -414,7 +414,7 @@ $$u_C(t) = A\,\mathrm{e}^{-t/RC} + E$$</p></li>
   function nb(x, sig) { if (x === 0) { return '0'; } var a = Math.abs(x), d = Math.max(0, (sig || 3) - 1 - Math.floor(Math.log10(a))); var s = x.toFixed(Math.min(d, 6)), p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f'); return p.join(',').replace('-', '\u2212'); }
   function canvasCtx(cv) { var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return { ctx: ctx, w: w, h: h }; }
   function onResize(fn) { var t = null; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fn, 150); }); }
-  function watch(cv, cb) { if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { cb(es[0].isIntersecting); }).observe(cv); } else { cb(true); } }
+  function watch(cv, cb) { if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { cb(es[es.length - 1].isIntersecting); }).observe(cv); } else { cb(true); } }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function num(s) { return parseFloat(String(s).replace(',', '.').replace(/\s/g, '')); }
   function bilanTxt(r) { return r === 1 ? 'Parfait&nbsp;!' : (r >= 0.75 ? 'Très bien&nbsp;!' : (r >= 0.5 ? 'C\u2019est un bon début&nbsp;: relisez les cas manqués.' : 'Relisez le cours, puis recommencez.')); }

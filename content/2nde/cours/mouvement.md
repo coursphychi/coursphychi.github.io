@@ -583,7 +583,7 @@ plt.show()
       requestAnimationFrame(frame);
     }
     function kick() { want = true; if (on) { return; } on = true; last = 0; requestAnimationFrame(frame); }
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && want) { kick(); } }).observe(el); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis && want) { kick(); } }).observe(el); }
     return { kick: kick, stop: function () { want = false; on = false; } };
   }
   function rr(ctx, x, y, w, h, r) {
@@ -1009,7 +1009,7 @@ plt.show()
     [chkC, chkT].forEach(function (c) { c.addEventListener('change', function () { draw(cnv); }); });
     $(root, '[data-act="replay"]').addEventListener('click', lance);
     msg.innerHTML = MSG[mode]; t = TT; draw(cnv);
-    if ('IntersectionObserver' in window) { var vu = false; new IntersectionObserver(function (es) { if (es[0].isIntersecting && !vu) { vu = true; lance(); } }).observe(root); }
+    if ('IntersectionObserver' in window) { var vu = false; new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting && !vu) { vu = true; lance(); } }).observe(root); }
   })();
 
   /* =================== 5. Direction, sens, norme =================== */

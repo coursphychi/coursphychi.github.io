@@ -880,7 +880,7 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
       requestAnimationFrame(frame);
     }
     function kick() { want = true; if (on) { return; } on = true; last = 0; requestAnimationFrame(frame); }
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && want) { kick(); } }).observe(el); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis && want) { kick(); } }).observe(el); }
     return { kick: kick, stop: function () { want = false; on = false; } };
   }
   function rr(ctx, x, y, w, h, r) {
@@ -1173,7 +1173,7 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
         [o1, o2, lfo].forEach(function (o) { o.start(); }); snd = { ac: ac, g: gg, osc: [o1, o2, lfo] }; setMsg();
       } else if (snd) { var s = snd; snd = null; s.g.gain.setTargetAtTime(0, s.ac.currentTime, 0.03); setTimeout(function () { s.osc.forEach(function (o) { o.stop(); }); }, 200); }
     });
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { if (!es[0].isIntersecting && snd) { chk.checked = false; chk.dispatchEvent(new Event('change')); } }).observe(root); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { if (!es[es.length - 1].isIntersecting && snd) { chk.checked = false; chk.dispatchEvent(new Event('change')); } }).observe(root); }
     setMsg();
   })();
 
@@ -1872,7 +1872,7 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
       });
     });
     bP.addEventListener('click', function () { if (playing) { stopTout(); } else if (estNote()) { joueNote(); } else { continu(); } });
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { if (!es[0].isIntersecting && playing) { stopTout(); } }).observe(root); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { if (!es[es.length - 1].isIntersecting && playing) { stopTout(); } }).observe(root); }
     sliderFromF(); lab(); etiquette(); draw(cnv);
   })();
 
@@ -2026,7 +2026,7 @@ Attention, certains haut-parleurs ne reproduisent pas les fréquences les plus a
       }, 40);
     }
     $$(box, 'button[data-n]').forEach(function (b) { b.addEventListener('click', function () { lance(parseInt(b.getAttribute('data-n'), 10)); }); });
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { if (!es[0].isIntersecting) { finLibre(); } }).observe(root); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { if (!es[es.length - 1].isIntersecting) { finLibre(); } }).observe(root); }
   })();
 
   /* =================== 12. Échelle des niveaux d'intensité sonore =================== */

@@ -29,7 +29,7 @@
     var lon = -25, last = 0, vis = true, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     render(lon);
     if (reduce) return;
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }, { threshold: 0 }).observe(box);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; }, { threshold: 0 }).observe(box);
     (function tick(ms) {
       requestAnimationFrame(tick);
       if (!vis || document.hidden || ms - last < 32) return;

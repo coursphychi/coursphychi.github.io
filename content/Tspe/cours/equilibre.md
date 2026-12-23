@@ -488,7 +488,7 @@ draft = false
     rst.addEventListener('click', reset);
     btn.addEventListener('click', function () { playing = !playing; playLabel(btn, playing); });
     function setup() { S = canvasCtx(cv); SG = canvasCtx(cg); if (!P.length) { reset(); } }
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cv); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; }).observe(cv); }
     playLabel(btn, playing); setup(); onResize(setup); requestAnimationFrame(step);
   })();
 })();

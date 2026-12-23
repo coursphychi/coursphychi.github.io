@@ -545,7 +545,7 @@ hidden = true
     btn.addEventListener('click', function () { playing = !playing; label(); });
     [rA, rF].forEach(function (r) { r.addEventListener('input', draw); });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cv);
+      new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; }).observe(cv);
     }
     label(); setup(); onResize(setup);
     requestAnimationFrame(step);

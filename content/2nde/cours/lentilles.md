@@ -544,7 +544,7 @@ details.nt-d pre { overflow-x: auto; margin: 0.6em 0 !important; padding: 0.7em 
       requestAnimationFrame(frame);
     }
     function kick() { want = true; if (on) { return; } on = true; last = 0; requestAnimationFrame(frame); }
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && want) { kick(); } }).observe(el); }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis && want) { kick(); } }).observe(el); }
     return { kick: kick, stop: function () { want = false; on = false; } };
   }
   function rr(ctx, x, y, w, h, r) {

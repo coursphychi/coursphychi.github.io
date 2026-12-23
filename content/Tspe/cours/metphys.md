@@ -578,7 +578,7 @@ Pourtant son nombre d'onde est bien dans l'infrarouge 🧐
   function onResize(fn) { var t = null; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fn, 150); }); }
   function watchVisible(el, cb) {
     if (!('IntersectionObserver' in window)) { cb(true); return; }
-    new IntersectionObserver(function (es) { cb(es[0].isIntersecting); }).observe(el);
+    new IntersectionObserver(function (es) { cb(es[es.length - 1].isIntersecting); }).observe(el);
   }
   function playLabel(btn, playing) { btn.innerHTML = playing ? '<i class="fa-solid fa-pause"></i>&nbsp; Pause' : '<i class="fa-solid fa-play"></i>&nbsp; Lecture'; }
   function lambdaRGB(nm) {
