@@ -826,7 +826,7 @@ draft = false
 
   /* ------------------------------------------------------------------ l'atelier : construire une molécule atome par atome ; o.cibles : molécules à dessiner d'après leur nom */
   Or.atelier = function (el, T, o) {
-    o = o || {}; var W = 600, H = 300, U = 78, V = 66, m, vue = 0, outil = 0, defi = 0, trouves = {}, ry = .5, rx = .25, M3 = null, tire = null, org = null, but = null, cib = -1, score = 0, fini = false, der = '', K = o.cibles;
+    o = o || {}; var W = 600, H = 300, U = 78, V = 62, m, vue = 0, outil = 0, defi = 0, trouves = {}, ry = .5, rx = .25, M3 = null, tire = null, org = null, but = null, cib = -1, score = 0, fini = false, der = '', K = o.cibles;
     var DEFIS = [null, ['C5H12', 3, 'isomères'], ['C4H10O', 4, 'alcools'], ['C3H6O', 2, 'molécules']];
     el.innerHTML = (K ? '<p class="or-cible"></p>' : '<div class="le-deuxch">' + choixDe(T, 'v', ['semi-développée', 'développée', 'dans l\u2019espace']) + '</div>')
       + '<svg class="le-svg" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Zone de construction de la molécule"></svg><p class="' + T.msg + '" aria-live="polite"></p>'
