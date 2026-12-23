@@ -5,36 +5,18 @@ weight : 11
 draft: false
 ---
 
-<style>
-ul {
-  text-align: left;
-}
-table {
-  border-collapse: collapse;
-  border: 0;
-}
-td, th {
-  border-collapse: collapse;
-  text-align: center;
-  vertical-align: middle;
-}
-</style>
-
-# Description d'un fluide au repos
-
+<h1>Description d'un fluide au repos</h1>
 
 <div class="ch">
 <ul class="ch-acces">
 <li><a class="a-pres" href="https://presentationssite.github.io/1spe/pression"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
+<li><a class="a-cours" href="../cours/pression"><i class="fas fa-scroll"></i>Sur une page</a></li>
 </ul>
 </div>
-
 
 <div class="ch">
 <a class="ch-carte" href="/cm-pression1spe.pdf"><img src="/cm-pression1spe.png" alt="Carte mentale du chapitre"></a>
 </div>
-
-
 
 {{< documents >}}
 {{< categorie "TP" >}}
@@ -54,9 +36,3 @@ td, th {
 {{< doc lien="https://www.physics-chemistry-interactive-flash-animation.com/matter_change_state_measurement_mass_volume/pressure_volume_boyle_mariotte_law_ideal_gas_closed_system_MCQ_flash.htm" titre="Loi de Mariotte" >}}
 {{< /categorie >}}
 {{< /documents >}}
-
-
-
-
-
-
