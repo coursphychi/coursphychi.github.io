@@ -34,7 +34,7 @@ page_js = ["js/ia-hero.js"]
 <section class="ia-bloc">
 <h2>Activités :</h2>
 <ol class="ia-act">
-<li><a href="/act-knn.pdf"><b>Activité 1</b><span>Les <i>k</i> plus proches voisins</span></a><a class="plus" href="https://presentationssite.github.io/tes/knn/">Dessiner un chiffre</a></li>
+<li><a href="/act-knn.pdf"><b>Activité 1</b><span>Les <i>k</i> plus proches voisins</span></a><a class="plus" href="https://presentationssite.github.io/tes/ia/#/2/7">Dessiner un chiffre</a></li>
 <li><a href="/act-kmeans.pdf"><b>Activité 2</b><span>Les <i>k</i>-moyennes</span></a><a class="plus" href="https://youtu.be/cQQy4HGHzHQ">Correction</a></li>
 <li><a href="/act-renforcement.pdf"><b>Activité 3</b><span>L’apprentissage par renforcement</span></a></li>
 </ol>

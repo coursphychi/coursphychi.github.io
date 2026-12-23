@@ -126,6 +126,16 @@
 :root:has(.ter-accueil.prem) .demo-choix button:hover { background: rgba(255, 255, 255, .16); }
 :root:has(.ter-accueil.prem) .demo-choix button.on { color: #0a0c20; background: var(--p); border-color: transparent; box-shadow: 0 0 20px -2px var(--p); }
 :root:has(.ter-accueil.prem) .demo-radio { display: block; width: 100%; height: 180px; margin: 0 0 22px; border: 0; border-radius: 16px; }
-:root:has(.ter-accueil.prem) .demo-act { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 22px; }
-:root:has(.ter-accueil.prem) .demo-act .ter-docs { grid-template-columns: 1fr; }
-:root:has(.ter-accueil.prem) .demo-act h3 { margin-top: .2em; }
+/* titre et image posés directement sur le fond de la page : les points se pressent sous la vraie courbe de la population mondiale (1700-2100) */
+:root:has(.ter-accueil.prem) .demo-hero { display: block; min-height: 0; aspect-ratio: 1600 / 700; margin: 0 0 26px; padding: 34px 0 0; text-align: left; background: url('/demographie-points.svg') bottom / 100% auto no-repeat; }
+:root:has(.ter-accueil.prem) .demo-hero h1 { max-width: 11.5em; margin: 0; font-size: clamp(2rem, 5.2vw, 3.3rem); line-height: 1.08; text-align: left; text-wrap: balance; }
+:root:has(.ter-accueil.prem) .demo-hero .ter-sub { max-width: none; margin: .7em 0 0; text-align: left; }
+:root:has(.ter-accueil.prem) .demo-choix button.log { border-style: dashed; }
+:root:has(.ter-accueil.prem) .demo-choix button.log.on { background: #ffd166; box-shadow: 0 0 20px -2px #ffd166; }
+:root:has(.ter-accueil.prem) .ter-part .demo-src { margin: 0; font-size: .84rem; line-height: 1.45; color: #a9b2d6; }
+:root:has(.ter-accueil.prem) .ter-p5 figure:first-of-type { margin-top: 8px; }
+@media (max-width: 760px) {
+  :root:has(.ter-accueil.prem) .demo-hero { aspect-ratio: auto; padding: 14px 0 38vw; }
+  :root:has(.ter-accueil.prem) .demo-hero h1, :root:has(.ter-accueil.prem) .demo-hero .ter-sub { max-width: none; }
+  :root:has(.ter-accueil.prem) .demo-graphe { padding: 8px 4px 6px; }
+}
