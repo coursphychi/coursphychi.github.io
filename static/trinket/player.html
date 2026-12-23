@@ -194,7 +194,7 @@
     background:var(--tk-bg);border-radius:5px;padding:2px 10px;color:var(--tk-accent)}
   .tk-file-copy:hover{background:var(--tk-subtle-hover)}
   .tk-file-btns{display:flex;gap:6px;flex:0 0 auto}
-  .tk-file-view{display:block;width:100%;height:440px;border:0;background:#fff}
+  .tk-file-view{display:block;width:100%;height:460px;border:0;background:#fff}
   .tk-file-content{display:block;width:100%;box-sizing:border-box;border:0;resize:vertical;
     font-family:var(--tk-mono);font-size:12.5px;line-height:1.4;padding:6px 8px;min-height:54px;
     max-height:240px;background:var(--tk-bg);color:inherit;white-space:pre}
@@ -1415,7 +1415,8 @@ function renderFiles(files){
     box.appendChild(head); box.appendChild(area);
     if (/\.html?$/i.test(name)){              // page HTML (carte folium…) : affichée au lieu de son code source
       var view = el("iframe", {class:"tk-file-view", title:name});
-      view.srcdoc = content;                  // srcdoc : garde le référent, exigé par les fonds de carte OpenStreetMap
+      view.srcdoc = content + "<style>.animation img{max-width:100%;height:auto}@media(max-width:420px){.animation button{width:26px!important;margin:0!important}.animation input[type=range]{width:220px!important}}</style>";  // (animations matplotlib)
+                                              // srcdoc : garde le référent, exigé par les fonds de carte OpenStreetMap
       area.style.display = "none";
       box.appendChild(view);
     }
@@ -1490,7 +1491,7 @@ var PYO_BOOT =
   "    r = {}\n" +
   "    for n in sorted(os.listdir('/tmp/tk-run')):\n" +
   "        p = os.path.join('/tmp/tk-run', n)\n" +
-  "        if os.path.isfile(p) and os.path.getsize(p) <= 300000:\n" +
+  "        if os.path.isfile(p) and os.path.getsize(p) <= (3000000 if n.endswith('.html') else 300000):\n" +
   "            try:\n" +
   "                with open(p, encoding='utf-8') as f: r[n] = f.read()\n" +
   "            except Exception: pass\n" +   // fichier binaire (image…) : ignoré

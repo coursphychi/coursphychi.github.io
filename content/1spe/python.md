@@ -61,6 +61,23 @@ Utiliser un langage de programmation pour effectuer le bilan énergétique d'un 
 <a href="#ski">📒</a>
 </td>
 </tr>
+<tr>
+<th rowspan="2">Ondes mécaniques</th>
+<td style="text-align:left;font-style:italic;">
+Représenter un signal périodique et illustrer l'influence de ses caractéristiques (période, amplitude) sur sa représentation.
+</td>
+<td>
+<a href="#signal">📒</a>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;font-style:italic;">
+Simuler à l'aide d'un langage de programmation, la propagation d'une onde périodique.
+</td>
+<td>
+<a href="#onde">📒</a>
+</td>
+</tr>
 </table>
 
 <br>
@@ -689,6 +706,170 @@ plt.show()
 ---
 
 ### Ondes mécaniques {#ondes}
+
+#### Signal périodique {#signal}
+
+{{% notice type="info" title="Au programme" round="true" %}}
+<i>Représenter un signal périodique et illustrer l'influence de ses caractéristiques (période, amplitude) sur sa représentation.</i>
+{{% /notice %}}
+
+Comment la période et l'amplitude modifient-elles l'allure d'un signal sinusoïdal&nbsp;?
+
+{{< runpython lang="pyodide" height="auto" theme="dark" >}}
+import numpy as np
+import matplotlib.pyplot as plt
+
+def signal(t, A, T):                    # signal sinusoïdal d'amplitude A et de période T
+    return A * np.sin(2*np.pi * t/T)
+
+t = np.linspace(0, 10, 1000)            # 1000 dates entre 0 et 10 ms
+
+# Signal de référence
+A = 2.0     # amplitude en V
+T = 4.0     # période en ms
+
+plt.figure(figsize=(9,8))
+
+# Influence de la période
+plt.subplot(2, 1, 1)
+plt.plot(t, signal(t, A, T), 'b-', label=f'A = {A} V, T = {T} ms')
+plt.plot(t, signal(t, A, T/2), 'r--', label=f'A = {A} V, T = {T/2} ms')
+plt.title('Même amplitude, deux périodes')
+plt.ylabel('tension (V)')
+plt.ylim(-5, 5)
+plt.grid(True)
+plt.legend(loc='upper right')
+
+# Influence de l'amplitude
+plt.subplot(2, 1, 2)
+plt.plot(t, signal(t, A, T), 'b-', label=f'A = {A} V, T = {T} ms')
+plt.plot(t, signal(t, A/2, T), 'r--', label=f'A = {A/2} V, T = {T} ms')
+plt.title('Même période, deux amplitudes')
+plt.xlabel('temps (ms)')
+plt.ylabel('tension (V)')
+plt.ylim(-5, 5)
+plt.grid(True)
+plt.legend(loc='upper right')
+
+plt.tight_layout()
+plt.show()
+{{< /runpython >}}
+
+Tout tient dans la fonction `signal`&nbsp;:
+
+- quand `t` augmente d'une période `T`, le quotient `t/T` augmente de 1 et l'angle `2*np.pi*t/T` augmente de $2\pi$, c'est-à-dire d'un tour complet&nbsp;: le sinus reprend la même valeur. Diviser `T` par deux, c'est donc faire tenir deux fois plus de motifs dans la même durée&nbsp;;
+- le sinus reste compris entre -1 et 1&nbsp;: le multiplier par `A` donne une courbe comprise entre `-A` et `A`.
+
+#### Onde périodique {#onde}
+
+{{% notice type="info" title="Au programme" round="true" %}}
+<i>Simuler à l'aide d'un langage de programmation, la propagation d'une onde périodique.</i>
+{{% /notice %}}
+
+On secoue régulièrement l'extrémité d'une longue corde. Chaque point refait le mouvement de cette source, mais plus tard&nbsp;: la perturbation, qui se déplace à la célérité `c`, met une durée `x/c` pour atteindre le point d'abscisse `x`. Le mouvement de ce point à la date `t` est donc celui qu'avait la source à la date `t - x/c`&nbsp;:
+
+```python
+def onde(x, t):
+    return source(t - x/c)
+```
+
+Cette fonction dépend de deux variables. On peut donc fixer la date et regarder toute la corde, ou bien fixer un point et le suivre au cours du temps&nbsp;:
+
+{{< runpython lang="pyodide" height="auto" theme="dark" >}}
+import numpy as np
+import matplotlib.pyplot as plt
+
+A = 2.0     # amplitude en cm
+T = 0.8     # période en s
+c = 2.0     # célérité en m/s
+xM = 1.2    # abscisse du point M en m
+
+def source(t):                          # mouvement de la source, placée en x = 0
+    return A * np.sin(2*np.pi * t/T)
+
+# Le point d'abscisse x imite la source avec un retard x/c
+def onde(x, t):
+    return source(t - x/c)
+
+plt.figure(figsize=(9,8))
+
+# Photographie : toute la corde, à la date t = 0
+x = np.linspace(0, 5, 1000)             # abscisses en m
+plt.subplot(2, 1, 1)
+plt.plot(x, onde(x, 0), 'b-')
+plt.title('Photographie de la corde à la date t = 0')
+plt.xlabel('x (m)')
+plt.ylabel('y (cm)')
+plt.grid(True)
+
+# Film du point M : un seul point, à toutes les dates
+t = np.linspace(0, 2.5, 1000)           # dates en s
+plt.subplot(2, 1, 2)
+plt.plot(t, onde(xM, t), 'r-')
+plt.title(f'Mouvement du point M (x = {xM} m)')
+plt.xlabel('t (s)')
+plt.ylabel('y (cm)')
+plt.grid(True)
+
+plt.tight_layout()
+plt.show()
+{{< /runpython >}}
+
+Les deux courbes se ressemblent, mais leurs axes horizontaux diffèrent&nbsp;: sur la première, un motif s'étend sur une longueur d'onde, $\lambda=\pu{1,6 m}$&nbsp;; sur la seconde, il dure une période, $T=\pu{0,8 s}$. On retrouve $\lambda = c\times T$&nbsp;: pendant une période, l'onde avance d'une longueur d'onde.
+
+Il reste à enchaîner les photographies pour voir l'onde se propager (le calcul des images prend quelques secondes&nbsp;; le bouton «&nbsp;▶&nbsp;» lance ensuite l'animation)&nbsp;:
+
+{{< runpython lang="pyodide" height="auto" theme="dark" >}}
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+
+A = 2.0     # amplitude en cm
+T = 0.8     # période en s
+c = 2.0     # célérité en m/s
+xM = 1.2    # abscisse du point M en m
+
+def source(t):                          # mouvement de la source, placée en x = 0
+    return A * np.sin(2*np.pi * t/T)
+
+# Le point d'abscisse x imite la source avec un retard x/c
+def onde(x, t):
+    return source(t - x/c)
+
+x = np.linspace(0, 5, 300)              # abscisses en m
+N = 20                                  # nombre d'images pour une période
+
+figure = plt.figure(figsize=(8,4), dpi=90)
+
+def image(i):                           # dessine la corde à la date t = i*T/N
+    t = i * T/N
+    plt.cla()                           # efface l'image précédente
+    plt.plot(x, onde(x, t), 'b-')
+    plt.plot(0, onde(0, t), 'ko', label='source')
+    plt.plot(xM, onde(xM, t), 'ro', label='point M')
+    plt.ylim(-2*A, 2*A)
+    plt.xlabel('x (m)')
+    plt.ylabel('y (cm)')
+    plt.legend(loc='upper right')
+    plt.grid(True)
+    plt.tight_layout()
+
+# Les N images défilent en boucle, à la vitesse réelle
+animation = FuncAnimation(figure, image, frames=N, interval=1000*T/N)
+with open('onde.html', 'w') as fichier:
+    fichier.write(animation.to_jshtml())
+plt.close()
+{{< /runpython >}}
+
+L'onde avance, mais le point M ne fait que monter et descendre&nbsp;: la corde n'est pas emportée par l'onde.
+
+{{% notice type="tip" title="À essayer" round="true" %}}
+
+- Doubler la période `T`&nbsp;: que devient la longueur d'onde&nbsp;? Et si l'on double plutôt la célérité `c`&nbsp;?
+- Placer M en `xM = 1.6`, puis en `xM = 0.8`&nbsp;: comparer son mouvement à celui de la source.
+- Remplacer `t - x/c` par `t + x/c`&nbsp;: dans quel sens l'onde se propage-t-elle&nbsp;?
+
+{{% /notice %}}
 
 #### Activité «&nbsp;[Épicentre](/act-seisme.pdf)&nbsp;» {#epicentre}
 
