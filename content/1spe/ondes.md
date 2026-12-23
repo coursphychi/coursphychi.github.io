@@ -5,35 +5,18 @@ weight : 15
 draft: false
 ---
 
-<style>
-ul {
-  text-align: left;
-}
-table {
-  border-collapse: collapse;
-  border: 0;
-}
-td, th {
-  border-collapse: collapse;
-  text-align: center;
-  vertical-align: middle;
-}
-</style>
-
-# Ondes mécaniques progressives
-
+<h1>Ondes mécaniques progressives</h1>
 
 <div class="ch">
 <ul class="ch-acces">
 <li><a class="a-pres" href="https://presentationssite.github.io/1spe/ondes"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
+<li><a class="a-cours" href="../cours/ondes"><i class="fas fa-scroll"></i>Sur une page</a></li>
 </ul>
 </div>
-
 
 <div class="ch">
 <a class="ch-carte" href="/cm-ondesmeca.pdf"><img src="/cm-ondesmeca.png" alt="Carte mentale du chapitre"></a>
 </div>
-
 
 {{< documents >}}
 {{< categorie "Activités" >}}
