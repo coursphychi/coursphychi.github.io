@@ -8,7 +8,7 @@ hidden: true
 
 <style>
 .video-container {
-  height: 60vh; /* limite la hauteur à 80% de la fenêtre */
+  height: 60vh; /* limite la hauteur à 60% de la fenêtre */
   width: calc(60vh * 9 / 16); /* largeur en fonction du ratio portrait */
   margin: 0 auto;
   position: relative;
@@ -43,7 +43,7 @@ La situation à filmer est une chute libre comme sur le schéma suivant. Le smar
 Pour pointer la vidéo et obtenir les données, suivre le petit tuto ci-dessous (des choses ont changé dans l'application mais vous devriez pouvoir vous y retrouver).
 
 <div class="video-container">
-  <iframe src="https://www.youtube.com/embed/sZdndmHefH8?si= hdO9s0fH0SFR4wk6"
+  <iframe src="https://www.youtube.com/embed/sZdndmHefH8"
           title="YouTube Short"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -70,7 +70,7 @@ X = [-0.037,-0.007,0.022,0.052,0.081,0.110,0.139,0.170,0.201,0.230,0.259,0.289,0
 Y = [0.383,0.527,0.659,0.781,0.893,0.994,1.082,1.164,1.233,1.291,1.338,1.376,1.402,1.418,1.422,1.416,1.399,1.372,1.334,1.285,1.226,1.156,1.074,0.984,0.882,0.769,0.645,0.511]
 ```
 
-Une fois vos propres mesures copiées, pensez à exécuter la cellule les contenant. Les cellules de code devront être exécutées les unes après les autres (ce ne sont pas des programmes indépendants ; une fois qu'une liste est en mémoire, elles l'est pour toutes les cellules exécutées ultérieurement).
+Une fois vos propres mesures copiées, pensez à exécuter la cellule les contenant. Les cellules de code devront être exécutées les unes après les autres (ce ne sont pas des programmes indépendants ; une fois qu'une liste est en mémoire, elle l'est pour toutes les cellules exécutées ultérieurement).
 
 Si on a beaucoup de points, il peut être judicieux de n'en prendre qu'un sur deux pour rendre les résultats plus lisibles. C'est la mission de la cellule suivante.
 
@@ -104,7 +104,7 @@ Le vecteur déplacement $\overrightarrow{MM'}$ entre $M$ et $M'$ est ici décomp
 
 On ne veut pas qu'un seul vecteur déplacement mais plutôt les vecteurs déplacements entre chaque paire de points consécutifs.<br>
 Pour ça, on crée d'abord deux listes de $N-1$ éléments remplis de zéros ($N-1$ car on a $N$ points et donc $N-1$ déplacements entre ces points) appelées `MMprime_x` et `MMprime_y`.<br>
-Puis, à l'aide d'une boucle où la variable `i` parcourt les entiers de $0$ à $N-1$, on remplace chaque élément `MMprime_x[i]` (valant jusqu'ici $0$) de la liste `MMprime_x` par `X[i+1]-X[i]` et chaque élément `MMprime_y[i]` par `Y[i+1]-Y[i]`.
+Puis, à l'aide d'une boucle où la variable `i` parcourt les entiers de $0$ à $N-2$, on remplace chaque élément `MMprime_x[i]` (valant jusqu'ici $0$) de la liste `MMprime_x` par `x[i+1]-x[i]` et chaque élément `MMprime_y[i]` par `y[i+1]-y[i]`.
 
 <video  controls style="display:block;max-width:100%;position:relative;margin-left:auto;margin-right: auto; ">
   <source src="https://presentationssite.github.io/vecded2.mp4" type="video/mp4">
@@ -186,7 +186,7 @@ plt.ylim(min(y+finVy)-0.1, max(y+finVy)+0.1)
 ## Vecteurs variation de vitesse
 
 On va maintenant étudier et tracer le **vecteur "variation de vitesse"** (différence entre le vecteur vitesse du point suivant et celui du point considéré). L'idée est d'étudier comment varie le vecteur vitesse puisque cette variation témoigne directement de l'action subie :
-> **une force modifie le vecteur vitesse dans sa direction et son sens.**
+> **la variation du vecteur vitesse a la même direction et le même sens que la somme des forces.**
 
 <video  controls style="display:block;max-width:100%;position:relative;margin-left:auto;margin-right: auto; ">
   <source src="https://presentationssite.github.io/vecded3.mp4" type="video/mp4">
@@ -194,7 +194,7 @@ On va maintenant étudier et tracer le **vecteur "variation de vitesse"** (diff�
 
 2. Compléter le code permettant de calculer `DV_x[i]` et `DV_y[i]`.
 
-Aide : inspirez-vous du code ayant permis d'obtenir les vecteurs déplacements horizontaux et verticaux à partir des listes `X` et `Y`.
+Aide : inspirez-vous du code ayant permis d'obtenir les vecteurs déplacements horizontaux et verticaux à partir des listes `x` et `y`.
 
 ```python
 # Calcul des vecteurs "variation de la vitesse" :
@@ -237,7 +237,7 @@ import math
 
 liste_g = [0 for i in range(N-2)]
 for i in range(N-2):
-    liste_g[i] = math.sqrt(DVx[i]**2+DVy[i]**2) / Dt
+    liste_g[i] = math.sqrt(DV_x[i]**2+DV_y[i]**2) / Dt
 print(liste_g)
 ```
 
@@ -256,7 +256,7 @@ print(M / (N-2))
 
 `9.827302974387981`
 
-5. Qu'est calculé dans la cellule précédente. Que cela permet-il de confirmer ?
+5. Qu'est-ce qui est calculé dans la cellule précédente&nbsp;? Que cela permet-il de confirmer ?
 
 Théoriquement, nous aurions dû obtenir la figure suivante :
 
