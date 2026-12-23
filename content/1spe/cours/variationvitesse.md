@@ -790,7 +790,7 @@ plt.show()
     function pas(dt) { if (a < 1) { a = CALME ? 1 : Math.min(1, a + dt / (e === 3 ? .6 : .9)); if (a >= 1 && e === 4) { fini[k + '-' + i] = 1; } } if (tout) { tout -= dt; if (tout <= 0) { fini[k + '-' + i] = 1; i++; if (i < S[k].length - 2) { tout = .16; } else { i = 0; tout = 0; e = 0; a = 1; } } } dessin(); return true; }
     function raz() { i = 0; e = 0; a = 1; tout = 0; Object.keys(fini).forEach(function (x) { if (x[0] === String(k)) { delete fini[x]; } }); }
     el.addEventListener('click', function (ev) {
-      var b = ev.target.closest('button'), n; if (!b) { return; } if (T.blur) { b.blur(); }
+      var b = ev.target.closest('button'), n; if (!b || b.closest('.nt-predi')) { return; } if (T.blur) { b.blur(); }
       if (b.hasAttribute('data-s')) { k = +b.getAttribute('data-s'); actif(el, 's', k); raz(); }
       else { n = b.getAttribute('data-n'); if (n === '2') { raz(); tout = .16; if (k > 0 && T.suite) { T.suite(); } } else if (e === 4) { fini[k + '-' + i] = 1; if (i < S[k].length - 3) { i++; e = 1; a = 0; } else { e = 0; i = 0; } } else { if (e === 0) { raz(); } e++; a = 0; } }
       dessin(); if (T.reveil) { T.reveil(); }
@@ -822,7 +822,7 @@ plt.show()
       dessin(); return true;
     }
     glisser(svg, function (a, b) { return b < H - 62 ? 0 : null; }, function (_, a, b) { main = [a, b]; if (T.suite) { T.suite(); } }, function () { main = null; mode = 0; actif(el, 'f', 0); });
-    el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } if (T.blur) { b.blur(); } if (b.hasAttribute('data-f')) { mode = +b.getAttribute('data-f'); actif(el, 'f', mode); lance(); if (mode === 3 && T.suite) { T.suite(); } } else if (b.hasAttribute('data-m')) { mi = +b.getAttribute('data-m'); actif(el, 'm', mi); lance(); } else { lance(); } F = force(); dessin(); if (T.reveil) { T.reveil(); } });
+    el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.closest('.nt-predi')) { return; } if (T.blur) { b.blur(); } if (b.hasAttribute('data-f')) { mode = +b.getAttribute('data-f'); actif(el, 'f', mode); lance(); if (mode === 3 && T.suite) { T.suite(); } } else if (b.hasAttribute('data-m')) { mi = +b.getAttribute('data-m'); actif(el, 'm', mi); lance(); } else { lance(); } F = force(); dessin(); if (T.reveil) { T.reveil(); } });
     actif(el, 'f', 0); actif(el, 'm', 0); lance(); dessin(); return { pas: pas, etat: function () { return 'f' + mode + ' m' + M[mi] + ' v' + v.map(function (q) { return q.toFixed(2); }) + ' x' + x.toFixed(1) + ' y' + y.toFixed(1) + ' dv ' + (tr.length > 1 ? tr[tr.length - 2][2].map(function (q) { return q.toFixed(2); }) : ''); } };
   };
 
@@ -846,7 +846,7 @@ plt.show()
     }
     function pas(dt) { if (auto) { ac += dt; var h = Math.max(.012, LD[kd] * .8); while (ac > h && !fin()) { ac -= h; un(); } if (fin()) { auto = 0; } dessin(); } else if (estLarge(el) !== L) { dessin(); } return true; }
     r.addEventListener('input', function () { kd = +r.value; raz(); auto = 1; ac = 0; if (kd > 2 && !vu) { vu = 1; if (T.suite) { T.suite(); } } dessin(); if (T.reveil) { T.reveil(); } });
-    el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } if (T.blur) { b.blur(); } if (b.hasAttribute('data-f')) { f = +b.getAttribute('data-f'); actif(el, 'f', f); raz(); } else if (b.getAttribute('data-n') === '1') { if (fin()) { raz(); } else { un(); } } else { raz(); auto = 1; ac = 0; } dessin(); if (T.reveil) { T.reveil(); } });
+    el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.closest('.nt-predi')) { return; } if (T.blur) { b.blur(); } if (b.hasAttribute('data-f')) { f = +b.getAttribute('data-f'); actif(el, 'f', f); raz(); } else if (b.getAttribute('data-n') === '1') { if (fin()) { raz(); } else { un(); } } else { raz(); auto = 1; ac = 0; } dessin(); if (T.reveil) { T.reveil(); } });
     raz(); actif(el, 'f', 1); dessin(); return { pas: pas, etat: function () { var p = pts[n]; return 'f' + f + ' dt' + LD[kd] + ' n' + n + ' fin ' + p.map(function (q) { return q.toFixed(2); }); } };
   };
 
