@@ -34,6 +34,7 @@
 :root:has(.by-accueil) .by-accueil { max-width: 880px; margin: 0 auto; font-size: 1.12rem; line-height: 1.45; }
 :root:has(.by-accueil) .by-accueil :is(p, li, b, span, a) { font-family: 'Figtree', 'Work Sans', sans-serif; }
 :root:has(.by-accueil) #body .by-accueil a { background-image: none !important; text-decoration: none; border: 0; }
+:root:has(.by-accueil) #body .by-accueil a :is(b, span) { background-image: none !important; } /* le thème souligne aussi le texte placé dans les liens */
 :root:has(.by-accueil) .by-accueil :is(h1, h2) { font-family: 'Fraunces', Georgia, serif; font-weight: 700; text-transform: none; letter-spacing: -.015em; color: var(--creme); text-shadow: 0 2px 8px rgba(0, 0, 0, .3); }
 :root:has(.by-accueil) .by-hero { padding: 26px 0 40px; text-align: center; }
 :root:has(.by-accueil) .by-hero canvas { display: block; width: 100%; height: auto; }
