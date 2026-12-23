@@ -128,8 +128,8 @@
 }
 :root:has(.sol-accueil) #body .sol-btn small { display: none; }
 :root:has(.sol-accueil) #body .sol-btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .16) !important; box-shadow: 0 0 26px -2px rgba(111, 211, 255, .6); }
-:root:has(.sol-accueil) #body .sol-btn-main { padding: .7em 2em; color: #0a0c20 !important; background: linear-gradient(90deg, #ffb938, #ff7a5c) !important; border-color: transparent !important; box-shadow: 0 0 34px -4px rgba(255, 150, 60, .8); flex-wrap: wrap; justify-content: center; }
-:root:has(.sol-accueil) #body .sol-btn-main:hover { color: #0a0c20 !important; background: linear-gradient(90deg, #ffc65e, #ff8d70) !important; box-shadow: 0 0 44px -2px rgba(255, 150, 60, .95); }
+:root:has(.sol-accueil) #body .sol-btn-main { padding: .7em 2em; color: #0a0c20 !important; background: linear-gradient(90deg, #ffb938, #ff7a5c) border-box !important; border-color: transparent !important; box-shadow: 0 0 34px -4px rgba(255, 150, 60, .8); flex-wrap: wrap; justify-content: center; }
+:root:has(.sol-accueil) #body .sol-btn-main:hover { color: #0a0c20 !important; background: linear-gradient(90deg, #ffc65e, #ff8d70) border-box !important; box-shadow: 0 0 44px -2px rgba(255, 150, 60, .95); }
 :root:has(.sol-accueil) #body .sol-btn-main small { display: block; flex-basis: 100%; margin-top: -.15em; font-size: .72em; font-weight: 400; opacity: .8; text-align: center; }
 
 /* photo du système solaire */

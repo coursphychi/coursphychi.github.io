@@ -93,9 +93,9 @@
 :root:has(.ter-accueil.prem) .qt-row { display: flex; flex-wrap: wrap; gap: 8px; }
 :root:has(.ter-accueil.prem) .qt button { font: 600 .92rem 'Outfit', sans-serif; color: #eef1ff; padding: .4em 1em; border-radius: 99px; background: rgba(255, 255, 255, .08); border: 1.5px solid rgba(255, 255, 255, .22); cursor: pointer; transition: background .2s, box-shadow .2s; }
 :root:has(.ter-accueil.prem) .qt button:hover { background: rgba(255, 255, 255, .16); }
-:root:has(.ter-accueil.prem) .qt button.on { color: #0a0c20; background: linear-gradient(90deg, #ffd166, #ffb36b); border-color: transparent; }
-:root:has(.ter-accueil.prem) .qt button.main { color: #0a0c20; background: linear-gradient(90deg, #a794ff, #ff6fb5); border-color: transparent; box-shadow: 0 0 22px -4px #b69cff; }
-:root:has(.ter-accueil.prem) .qt button.haut { background: linear-gradient(90deg, #5cc8ff, #38f0c4); box-shadow: 0 0 22px -4px #5cc8ff; }
+:root:has(.ter-accueil.prem) .qt button.on { color: #0a0c20; background: linear-gradient(90deg, #ffd166, #ffb36b) border-box; border-color: transparent; }
+:root:has(.ter-accueil.prem) .qt button.main { color: #0a0c20; background: linear-gradient(90deg, #a794ff, #ff6fb5) border-box; border-color: transparent; box-shadow: 0 0 22px -4px #b69cff; }
+:root:has(.ter-accueil.prem) .qt button.haut { background: linear-gradient(90deg, #5cc8ff, #38f0c4) border-box; box-shadow: 0 0 22px -4px #5cc8ff; }
 :root:has(.ter-accueil.prem) .qt button.g-penta { border-color: #ffd166; }
 :root:has(.ter-accueil.prem) .qt button.g-dia { border-color: #38f0c4; }
 :root:has(.ter-accueil.prem) .qt button.g-chro { border-color: #a794ff; }

@@ -124,8 +124,8 @@
 }
 :root:has(.ter-accueil) #body .ter-btn small { display: none; }
 :root:has(.ter-accueil) #body .ter-btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .16) !important; box-shadow: 0 0 26px -2px rgba(111, 211, 255, .6); }
-:root:has(.ter-accueil) #body .ter-btn-main { padding: .7em 2em; color: #0a0c20 !important; background: linear-gradient(90deg, #5cc8ff, #38f0c4) !important; border-color: transparent !important; box-shadow: 0 0 34px -4px rgba(92, 200, 255, .75); flex-wrap: wrap; justify-content: center; }
-:root:has(.ter-accueil) #body .ter-btn-main:hover { color: #0a0c20 !important; background: linear-gradient(90deg, #7fd8ff, #5ff5d2) !important; box-shadow: 0 0 44px -2px rgba(92, 200, 255, .95); }
+:root:has(.ter-accueil) #body .ter-btn-main { padding: .7em 2em; color: #0a0c20 !important; background: linear-gradient(90deg, #5cc8ff, #38f0c4) border-box !important; border-color: transparent !important; box-shadow: 0 0 34px -4px rgba(92, 200, 255, .75); flex-wrap: wrap; justify-content: center; }
+:root:has(.ter-accueil) #body .ter-btn-main:hover { color: #0a0c20 !important; background: linear-gradient(90deg, #7fd8ff, #5ff5d2) border-box !important; box-shadow: 0 0 44px -2px rgba(92, 200, 255, .95); }
 :root:has(.ter-accueil) #body .ter-btn-main small { display: block; flex-basis: 100%; margin-top: -.15em; font-size: .72em; font-weight: 400; opacity: .8; text-align: center; }
 
 /* photo du système solaire */
