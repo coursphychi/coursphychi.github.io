@@ -5,35 +5,18 @@ weight : 13
 draft: false
 ---
 
-<style>
-ul {
-  text-align: left;
-}
-table {
-  border-collapse: collapse;
-  border: 0;
-}
-td, th {
-  border-collapse: collapse;
-  text-align: center;
-  vertical-align: middle;
-}
-</style>
-
-# Énergie électrique
+<h1>Énergie électrique</h1>
 
 <div class="ch">
 <ul class="ch-acces">
 <li><a class="a-pres" href="https://presentationssite.github.io/1spe/elec"><i class="fas fa-person-chalkboard"></i>En diapos</a></li>
+<li><a class="a-cours" href="../cours/elec"><i class="fas fa-scroll"></i>Sur une page</a></li>
 </ul>
 </div>
-
 
 <div class="ch">
 <a class="ch-carte" href="/cm-elec1spe.pdf"><img src="/cm-elec1spe.png" alt="Carte mentale du chapitre"></a>
 </div>
-
-
 
 {{< documents >}}
 {{< categorie "Activités" >}}
