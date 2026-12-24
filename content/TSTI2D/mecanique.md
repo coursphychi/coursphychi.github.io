@@ -5,76 +5,61 @@ weight : 12
 draft: false
 ---
 
-# Mécanique
+{{< sti2d-tete >}}
 
+<div class="ch"><a class="ch-carte" href="/cm-meca.pdf"><img src="/cm-meca.png" alt="Carte mentale : mécanique"></a></div>
 
+## Savoir et savoir-faire
 
-<p style="text-align:center;font-size: 25px"><a href="https://presentationssite.github.io/tsti/mecanique">Cours méca 1<sup>re</sup> partie</a></p>
-
-
-<p style="text-align:center;font-size: 25px"><a href="https://presentationssite.github.io/tsti/mecarot">Cours méca 2<sup>e</sup> partie (rotations)</a></p>
-
-[![](/cm-meca.png)](/cm-meca.pdf)
-
-
-## Savoir et savoir faire
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> Déterminer la **résultante des forces** appliquées à un système dont le mouvement est rectiligne **à partir de l’accélération** en utilisant le **principe fondamental de la mécanique** (PFD).
-<br><br>
-<input type="checkbox"> Déterminer les caractéristiques de l’**accélération** d’un système dans le cas d’un mouvement rectiligne **à partir des forces extérieures** appliquées en utilisant le PFD.
-<br><br>
-<input type="checkbox"> Exploiter numériquement des résultats expérimentaux pour valider le **modèle de la chute libre**.
-<br><br>
-<input type="checkbox"> Exploiter des mesures pour modéliser une **force de résistance aérodynamique** lors d’un déplacement d’un solide à vitesse constante.
-<br><br>
-<input type="checkbox"> Exploiter la relation entre la **variation d’énergie cinétique** d’un solide en translation et le **travail des forces** extérieures appliquées (TEC) pour déterminer une force de frottement supposée constante (frottement solide-solide)
-<br><br>
-<input type="checkbox"> Écrire et exploiter la relation entre **vitesse linéaire** et **vitesse angulaire**
-<br><br>
-<input type="checkbox"> Définir et calculer le **moment d’une force** et d’un **couple de forces**
-<br><br>
-<input type="checkbox"> Exploiter graphiquement la **caractéristique mécanique d'un moteur** pour déterminer le **point de fonctionnement** d’un ensemble moteur-charge en régime permanent
+{{%notice type="coeur"%}}
+- [ ] Déterminer la **résultante des forces** à partir de l'**accélération**, pour un mouvement rectiligne, avec le **principe fondamental de la dynamique**. <span class="f">$\sum \vec{F}_{\text{ext}} = m \vec{a}$</span>
+- [ ] Inversement, déterminer l'**accélération** à partir des forces extérieures.
+- [ ] Exploiter des résultats expérimentaux pour valider le **modèle de la chute libre**. <span class="f">$a = g$</span>
+- [ ] Exploiter des mesures pour modéliser une **force de résistance aérodynamique** à vitesse constante.
+- [ ] Relier la **variation d'énergie cinétique** d'un solide en translation au **travail des forces**, pour trouver une force de frottement constante. <span class="f">$\Delta E_c = \sum W(\vec{F})$</span>
+- [ ] Relier **vitesse linéaire** et **vitesse angulaire**. <span class="f">$v = R \omega$</span>
+- [ ] Définir et calculer le **moment d'une force** et d'un **couple de forces**. <span class="f">$M = F \times d$</span>
+- [ ] Exploiter la **caractéristique mécanique d'un moteur** pour trouver le **point de fonctionnement** d'un ensemble moteur-charge en régime permanent.
 {{%/notice%}}
 
-{{%notice type="note" round="true"%}}
-On appelle aussi la **force d'un fluide sur un solide** qui se déplace à travers lui une **force de résistance aérodynamique**.
+<div class="sti-duo">
+
+{{%notice type="piege" title="La « chute libre » du parachutiste"%}}
+Avant même d'ouvrir son parachute, il subit les frottements de l'air. Ce n'est donc pas une chute libre au sens du physicien, où le poids agit **seul**.
 {{%/notice%}}
 
-{{%notice type="piege" round="true"%}}
-La "chute libre" d'un parachutiste avant qu'il ouvre son parachute n'est pas physiquement une chute libre&nbsp;!
+{{%notice type="note" title="Résistance aérodynamique"%}}
+C'est la force qu'un fluide, l'air par exemple, exerce sur un solide qui s'y déplace : un frottement fluide.
 {{%/notice%}}
 
-<br>
+</div>
 
-## TP/TD
-
-- [**Sur le principe fondamental de la dynamique**](https://presentationssite.github.io/tsti/tdpfd/#/)
-- [**Sur les forces de frottement**](https://presentationssite.github.io/tsti/tdmecafrott/#/)
-
-<br>
-
-## Exercices
-
-<!-- - [**pfd - taxiage d'un avion** (extrait sujet 2022 Mayotte-Liban)](/exomecataxiage.pdf)-->
-- [**chute libre - profondeur d'un trou de forage** (sujet 2021 candidat libre)](/exomecaglacier.pdf) - <a href="https://presentationssite.github.io/tsti/correc-chutelibre/#/" style="font-weight:bold;color:green">Correction</a>
-- [**pfd + travail - remonte pente** (sujet 0)](/exomecaremontepente.pdf)
-- <a href="https://presentationssite.github.io/tsti/correc-meca" style="font-weight:bold;color:green">Correction DS</a>
-- [**Enola Gay**](/colle4-enolagay.pdf)
-- [**activité changer une roue**](/actmoment.pdf)
-- [**activité moteur**](/actmoteur.pdf)
-
-
-
-<br>
+{{< documents >}}
+{{< categorie "TD" "tp" "fa-people-group" >}}
+{{< doc lien="https://presentationssite.github.io/tsti/tdpfd/" titre="Principe fondamental de la dynamique" note="parachutiste, coup de poing, skieur" >}}
+{{< doc lien="https://presentationssite.github.io/tsti/tdfrotte/" titre="Forces de frottement" note="goutte, pièce de 5 centimes, TGV" >}}
+{{< /categorie >}}
+{{< categorie "Activités" >}}
+{{< doc lien="/actmoment.pdf" titre="Changer une roue" >}}
+{{< doc lien="/actmoteur.pdf" titre="Moteur" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/exomecaglacier.pdf" titre="Profondeur d'un trou de forage" note="chute libre, sujet 2021, candidat libre" corrige="https://presentationssite.github.io/tsti/correc-chutelibre/" >}}
+{{< doc lien="/exomecaremontepente.pdf" titre="Remonte-pente" note="principe fondamental et travail, sujet zéro" >}}
+{{< doc lien="/colle4-enolagay.pdf" titre="Enola Gay" >}}
+{{< /categorie >}}
+{{< categorie "DS" >}}
+{{< doc lien="https://presentationssite.github.io/tsti/correc-meca/" titre="Correction du DS" note="taxiage d'un avion, VTT électrique" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#0a6f8c"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -82,7 +67,7 @@ shuffle_questions: false
 
 ##
 
-Un drone de masse 700 g s'élève avec une acclération $a = \pu{10 m*s-2}$.<br>
+Un drone de masse 700 g s'élève avec une accélération $a = \pu{10 m*s-2}$.<br>
 Il est soumis à des forces dont la résultante vaut&nbsp;:
 
 - [x] $F = \pu{7,0 N}$
@@ -105,7 +90,7 @@ On représente les forces appliquées à un système.<br>
 L'accélération du système est&nbsp;:
 
 - [ ] nulle
-- [x] dirrigée horizontalement
+- [x] dirigée horizontalement
 - [ ] dirigée verticalement
 
 
@@ -113,7 +98,7 @@ L'accélération du système est&nbsp;:
 
 On représente les forces appliquées à un système.<br>
 ![](/quizvoitqu.png)<br>
-Quelle évolution de la vitesse de la voiture peut provoquer ces forces&nbsp;?
+Quelle évolution de la vitesse de la voiture peuvent provoquer ces forces&nbsp;?
 
 - [x] de 40 km/h à 25 km/h vers l'avant
 - [x] de 0 km/h à 15 km/h vers l'arrière 
@@ -130,7 +115,7 @@ Choisir parmi les illustrations celles qui correspondent à un corps en chute li
 - [x] (b)
 > En négligeant les frottements.
 - [ ] (c)
-> Là, c'est difficile de négliger les frottements puisque le design du volant de badmington joue justement avec.
+> Là, c'est difficile de négliger les frottements puisque le design du volant de badminton joue justement avec.
 - [ ] (d)
 - [x] (e)
 - [x] (f)
@@ -170,7 +155,7 @@ Une force de frottement&nbsp;:
 
 - [x] a la même direction que le mouvement
 - [ ] a le même sens que le mouvement
-- [x] est opposé au mouvement
+- [x] est opposée au mouvement
 
 
 ##
@@ -202,3 +187,5 @@ L'énergie cinétique d'un système diminue de $\pu{500 kJ}$ en $\pu{100 m}$ en 
 
 
 {{< /quizdown >}}
+
+{{< sti2d-suite >}}

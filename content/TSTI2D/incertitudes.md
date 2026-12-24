@@ -5,71 +5,48 @@ weight : 11
 draft: false
 ---
 
-# Incertitudes
+{{< sti2d-tete >}}
 
+<div class="sti-media">
 
-<br>
+{{< youtube WqFWG7i-JC4 >}}
 
-{{<youtube WqFWG7i-JC4>}}
+</div>
 
-<br>
+## Savoir et savoir-faire
 
-## Petite expérience
-
-[**Qui a le plus faible temps de réaction&nbsp;? Comment être sûr&nbsp;?**](https://presentationssite.github.io/tsti/incertitudes)
-
-<br>
-
-## Utilisation de la calculette
-
-Calcul de la moyenne et de l'écart-type expérimental :
-
-[**Petites vidéos expliquant les manips sur les différentes calculettes.**](https://presentationssite.github.io/tsti/calculette)
-
-<br>
-
-## Savoir et savoir faire
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> Procéder à l’évaluation d’une **incertitude-type** par une approche statistique (**type A**).
-<br><br>
-<input type="checkbox"> Savoir utiliser sa **calculette** pour déterminer la moyenne et l'écart-type expérimental d'une série de données.
-<br><br>
-<input type="checkbox"> Procéder à l’évaluation d’une incertitude-type associée à une mesure unique en exploitant une relation fournie (**type B**).
-<br><br>
-<input type="checkbox"> Comparer le poids des différentes sources d’erreur, à partir de l’incertitude-type associée à chacune d’elles.
-<br><br>
-<input type="checkbox"> Faire des propositions pour améliorer un protocole de mesure.
-<br><br>
-<input type="checkbox"> Évaluer le nombre d’incertitudes-types séparant le résultat d’une mesure de la valeur de référence (z-score).
-<br><br>
-<input type="checkbox"> Discuter selon le contexte de la validité d’un résultat de mesure en fonction du nombre d’incertitudes-types le séparant d’une valeur de référence.
-<br><br>
-<input type="checkbox"> Maîtriser l’usage des **chiffres significatifs** et l’écriture scientifique pour écrire un résultat avec l’incertitude associée et l’unité correspondante.
-<br><br>
-<input type="checkbox"> **Arrondir** un résultat d’une mesure en cohérence avec l’incertitude associée.
+{{%notice type="coeur"%}}
+- [ ] Évaluer une **incertitude-type** par une approche statistique (**type A**) à partir de $n$ mesures. <span class="f">$u(x) = \dfrac{s}{\sqrt{n}}$</span>
+- [ ] Utiliser sa **calculatrice** pour déterminer la moyenne et l'écart-type expérimental d'une série de données.
+- [ ] Évaluer l'incertitude-type d'une mesure unique à l'aide d'une relation fournie (**type B**).
+- [ ] Comparer le poids des différentes sources d'erreur, à partir de l'incertitude-type de chacune.
+- [ ] Proposer des améliorations d'un protocole de mesure.
+- [ ] Calculer le nombre d'incertitudes-types qui séparent une mesure de la valeur de référence (**z-score**). <span class="f">$z = \dfrac{|x - x_{\text{ref}}|}{u(x)}$</span>
+- [ ] En déduire, selon le contexte, si le résultat est compatible avec la référence.
+- [ ] Écrire un résultat avec son incertitude et son unité, en maîtrisant les **chiffres significatifs** et l'écriture scientifique.
+- [ ] **Arrondir** un résultat en cohérence avec son incertitude.
 {{%/notice%}}
 
-
-
-<br>
-
-## Exercices
-
-- [**Dégivrage** (extrait sujet 2022 Mayotte-Liban)](/extraitSujIncert.pdf) - <a href="/correcgivre.pdf" style="font-weight:bold; color:#0a0">Correction</a>
-- [**Tempéature** (sujet 0)](/extraitSuj0Incert.pdf)- <a href="/correcinc.pdf" style="font-weight:bold; color:#0a0">Correction</a>
-
-
-<br>
-
+{{< documents >}}
+{{< categorie "Expérience" "tp" "fa-stopwatch" >}}
+{{< doc lien="https://presentationssite.github.io/tsti/incertitudes/" titre="Qui a le plus petit temps de réaction ?" note="et comment en être sûr" >}}
+{{< /categorie >}}
+{{< categorie "Vidéos" >}}
+{{< doc lien="https://presentationssite.github.io/tsti/calculette/" titre="Moyenne et écart-type à la calculatrice" note="TI, NumWorks, Casio" type="video" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/extraitSujIncert.pdf" titre="Dégivrage" note="extrait du sujet 2022, Mayotte-Liban" corrige="/correcgivre.pdf" >}}
+{{< doc lien="/extraitSuj0Incert.pdf" titre="Température" note="sujet zéro" corrige="/correcinc.pdf" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#b3245f"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -123,3 +100,5 @@ Quelle est l'écriture du résultat ?
 - [ ] 12,3 ± 0,5 °C
 
 {{< /quizdown >}}
+
+{{< sti2d-suite >}}

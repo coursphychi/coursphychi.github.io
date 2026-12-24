@@ -1,0 +1,7 @@
+{{- /* En-tête d'un chapitre de Terminale STI2D : {{< sti2d-tete >}} en haut de la page. Tout vient de data/sti2d.yaml (titre, couleur, dessin, présentations). */ -}}
+{{- $nom := .Page.File.ContentBaseName -}}{{- $noms := dict "matiere" "Matière" "energie" "Énergie" "ondes" "Ondes et signaux" "mouvement" "Mouvement" "mesure" "Mesure" -}}
+{{- range $i, $c := hugo.Data.sti2d }}{{ if eq $c.page $nom }}
+<div class="ch sti sti-{{ $c.theme }}" data-sti="{{ $c.page }}"><header class="sti-tete plan"><div class="sti-tete-txt"><p class="sti-cart"><b>Tle STI2D</b><span>Chapitre {{ add $i 1 }}</span><span class="t">{{ index $noms $c.theme }}</span></p><h1>{{ $c.titre | safeHTML }}</h1><p class="sti-sous">{{ $c.sous | safeHTML }}</p><ul class="sti-acces">
+{{- range $c.diapos }}{{ $p := split . "|" }}<li><a href="https://presentationssite.github.io/tsti/{{ trim (index $p 0) " " }}/"><i class="fas fa-person-chalkboard" aria-hidden="true"></i>{{ trim (index $p 1) " " | safeHTML }}</a></li>{{ end -}}
+</ul></div><div class="sti-tete-fig">{{ readFile (printf "static/sti2d/%s.svg" $c.dessin) | safeHTML }}</div></header></div>
+{{ end }}{{ end -}}

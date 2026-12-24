@@ -1,0 +1,9 @@
+{{- /* Pied d'un chapitre de Terminale STI2D : {{< sti2d-suite >}} en bas de la page (chapitres précédent et suivant, d'après data/sti2d.yaml). */ -}}
+{{- $nom := .Page.File.ContentBaseName -}}{{- $l := hugo.Data.sti2d -}}
+{{- range $i, $c := $l }}{{ if eq $c.page $nom }}
+<nav class="ch sti-suite" aria-label="Autres chapitres">
+{{- if gt $i 0 }}{{ with index $l (sub $i 1) }}<a class="av sti-{{ .theme }}" href="../{{ .page }}/"><small>Chapitre {{ $i }}</small>{{ .titre | safeHTML }}</a>{{ end }}{{ else }}<span></span>{{ end -}}
+<a class="tous" href="../"><i class="fas fa-table-cells-large" aria-hidden="true"></i><span>Tous les chapitres</span></a>
+{{- if lt (add $i 1) (len $l) }}{{ with index $l (add $i 1) }}<a class="ap sti-{{ .theme }}" href="../{{ .page }}/"><small>Chapitre {{ add $i 2 }}</small>{{ .titre | safeHTML }}</a>{{ end }}{{ else }}<span></span>{{ end -}}
+</nav>
+{{ end }}{{ end -}}

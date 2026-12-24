@@ -5,62 +5,60 @@ weight : 17
 draft: false
 ---
 
-# Transport de l'électricité
+{{< sti2d-tete >}}
 
+<div class="ch"><a class="ch-carte" href="/pylones.png"><img src="/pylones.png" alt="Câbles, pylônes et cartes du réseau : très haute, haute, moyenne et basse tension"></a></div>
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tsti/transport"> Cours </a></p>
+## Savoir et savoir-faire
 
-
-![](/pylones.png)
-
-## Savoir et savoir faire
-
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> Savoir schématiser l’organisation du **transport** et de la **distribution** de l’**énergie électrique** pour une ligne monophasée.<br><br>
-<input type="checkbox"> Distinguer et citer les caractéristiques essentielles du **réseau de distribution électrique**.<br><br>
-<input type="checkbox"> Relier qualitativement le **facteur de puissance** d’un équipement de puissance donnée aux **pertes dans les lignes** d’alimentation.<br><br>
-<input type="checkbox"> Citer les rôles du **transformateur** (élévation de tension, diminution de tension, isolation galvanique).<br><br>
-<input type="checkbox"> Relier qualitativement l’**augmentation**, pour une charge donnée, **de la tension** de distribution à la **diminution des pertes** dans les lignes d’alimentation.<br><br>
-<input type="checkbox"> Exploiter des documents mettant en évidence les **seuils de dangerosité du courant électrique**.<br><br>
-<input type="checkbox"> Citer des **dispositifs de protection des individus contre les risques du courant électrique** : **isolation**, **alimentation en très basse tension** et **disjoncteur différentiel** dans une installation domestique.<br><br>
-<input type="checkbox"> Citer des **dispositifs de protection des matériels contre les risques du courant électrique** : **fusible** et **disjoncteur**.<br><br>
+{{%notice type="coeur"%}}
+- [ ] Schématiser l'organisation du **transport** et de la **distribution** de l'**énergie électrique** pour une ligne monophasée.
+- [ ] Citer les caractéristiques essentielles du **réseau de distribution**. <span class="f">230 V, 50 Hz</span>
+- [ ] Relier le **facteur de puissance** d'un équipement aux **pertes en ligne** : à puissance égale, plus $k$ est petit, plus le courant est grand. <span class="f">$I = \dfrac{P}{k U}$</span>
+- [ ] Citer les rôles du **transformateur** : élever la tension, l'abaisser, isoler (isolation galvanique). <span class="f">$m = \dfrac{U_2}{U_1} = \dfrac{N_2}{N_1}$</span>
+- [ ] Expliquer pourquoi **augmenter la tension** de distribution **diminue les pertes** dans les lignes. <span class="f">$P_J = R I^2$</span>
+- [ ] Exploiter des documents sur les **seuils de dangerosité** du courant électrique.
+- [ ] Citer des dispositifs de **protection des personnes** : isolation, très basse tension, **disjoncteur différentiel**.
+- [ ] Citer des dispositifs de **protection des matériels** : **fusible** et **disjoncteur**.
 {{%/notice%}}
 
+{{%notice type="piege" title="Faut-il augmenter ou diminuer U ?"%}}
+Avec $P_J = R I^2$, il faut diminuer $I$, donc **augmenter** $U$. Mais on peut aussi écrire $P_J = \dfrac{U_R^2}{R}$ : faudrait-il alors diminuer la tension ?
 
-{{%notice type="piege" round="true"%}}
-On a vu que la puissance dissipée par effet Joule s'écrit $P_J = RI^2$. Cette formule s'obtient en écrivant que la puissance électrique dissipée par un dipôle ohmique est $P_J=U_R\times I = R\times I\times I$ où on a utilisé la loi d'Ohm aux bornes du dipôle ohmique $U_R = R\times I$.<br>
-Pour une puissance transportée $P=UI$ donnée, minimiser les pertes $P_J$ suppose donc de minimiser $I$ (et $R$).<br>
-Mais on aurait aussi très bien pu remplacer $I$ par $\frac{U_R}{R}$ dans la formule de la puissance dissipée par effet Joule pour obtenir $P_J=\frac{U_R^2}{R}$. Cela semble alors imposer une conclusion inverse que précédemment&nbsp;; il faudrait diminuer $U$ et augmenter $R$.<br><br>
-Mais alors, il faut augmenter ou diminuer $U$ ? 🤔<br><br>
-Comme on a bien fait attention de l'indiquer, il s'agit de $U_R$ (la tension aux bornes de la résistance) dans la formule de $P_J$, et non de $U$ (la tension de la ligne électrique) qui est la tension qu'on utilise dans le calcul de la puissance $P=UI$ transportée.<br>
-Montrons sur un exemple qu'en utilisant la formule $P_J=\frac{U_R^2}{R}$, on aboutit bien encore à la conclusion qu'**il faut augmenter $U$ pour diminuer les pertes**.<br><br>
-Imaginons  une ligne électrique sous une tension efficace de $\pu{1000 V}$ et traversée par une intensité efficace de $\pu{10 A}$ qui transporte donc une puissance de $\pu{10 kW}$ (on suppose ici pour simplifier que le facteur de puissance vaut 1). Pour un tronçon de câble présentant une résistance de $\pu{1 \Omega}$, la chute de tension $U_R$ vaut $R\times I = \pu{10 V}$, soit 1% de la tension de la ligne. Cela représente une puissance dissipée valant $P_J=\frac{U_R^2}{R}=\pu{100 W}$, 1% de la puissance transportée.<br>
-Si on élève la tension d'un facteur 100, on se retrouve avec une intensité divisée par 100 (on transporte toujours la même puissance $U\times I$). La chute de tension $U_R$ vaut alors $\pu{0,1 V}$ et $P_J$ passe à seulement $\frac{0,1^2}{1}=\pu{10 mW}$, donc seulement un millionième de la puissance transportée.<br>
+Non, car $U_R$ n'est pas la tension $U$ de la ligne. C'est la petite tension **perdue le long du câble** : $U_R = R I$.
+
+| pour transporter 10 kW, câble de $\pu{1 \Omega}$ | ligne à 1 000 V | ligne à 100 000 V |
+|---|---|---|
+| courant $I = P/U$ | 10 A | 0,1 A |
+| tension perdue $U_R = RI$ | 10 V | 0,1 V |
+| puissance perdue $U_R^2/R$ | 100 W | 0,01 W |
+
+Une tension 100 fois plus grande, des pertes 10 000 fois plus petites.
 {{%/notice%}}
 
-<br>
-
-## Documents
-
-
-- [**10 règles élémentaires de sécurité**](https://www.inrs.fr/dms/inrs/CataloguePapier/ED/TI-ED-6344/ed6344.pdf)
-- [**Document plus complet sur l'électricité et ses dangers**](https://www.inrs.fr/dms/inrs/CataloguePapier/ED/TI-ED-6345/ed6345.pdf)
-- [**Article plutôt complet sur le transport de l'électricité**](https://culturesciencesphysique.ens-lyon.fr/ressource/chiffres-energie-transport-elec.xml)
-- [**Activité lignes à haute tension**](/acttransport.pdf)
-- [**TP transformateur**](/tptransfo.pdf)
-
-
-
-<br>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tptransfo.pdf" titre="Transformateur" >}}
+{{< /categorie >}}
+{{< categorie "Activité" >}}
+{{< doc lien="/acttransport.pdf" titre="Lignes à haute tension" >}}
+{{< /categorie >}}
+{{< categorie "Sécurité" "plus" "fa-bolt" >}}
+{{< doc lien="https://www.inrs.fr/dms/inrs/CataloguePapier/ED/TI-ED-6344/ed6344.pdf" titre="10 règles élémentaires de sécurité" note="INRS" >}}
+{{< doc lien="https://www.inrs.fr/dms/inrs/CataloguePapier/ED/TI-ED-6345/ed6345.pdf" titre="L'électricité et ses dangers" note="INRS, plus complet" >}}
+{{< /categorie >}}
+{{< categorie "Pour creuser" >}}
+{{< doc lien="https://culturesciencesphysique.ens-lyon.fr/ressource/chiffres-energie-transport-elec.xml" titre="Le transport de l'électricité en chiffres" note="ENS de Lyon" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#c8500a"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -91,7 +89,7 @@ Le transport de l'énergie électrique se fait à haute tension pour&nbsp;:
 
 ##
 
-Une ligne de longueur $\pu{4,0 km}$ a une résistance de $\pu{0,45 \Omega*km-1}$.<br> Elle est parcourue par un courant d'intensité efficace $\pu{I = 134 A}$.<br>La puissance dissipée par effet joule est égale à&nbsp;:
+Une ligne de longueur $\pu{4,0 km}$ a une résistance de $\pu{0,45 \Omega*km-1}$.<br> Elle est parcourue par un courant d'intensité efficace $\pu{I = 134 A}$.<br>La puissance dissipée par effet Joule est égale à&nbsp;:
 
 - [x] $\pu{32 kW}$
 - [ ] $\pu{2,4E2 W}$
@@ -105,7 +103,7 @@ Pour passer d'une tension de 20&nbsp;kV à 400&nbsp;kV, on utilise&nbsp;:
 - [ ] un poste de distribution
 - [ ] un interrupteur à haute tension 
 
-> https://presentationssite.github.io/tsti/transport/#/7
+> https://presentationssite.github.io/tsti/transport/#/3
 
 
 ##
@@ -169,3 +167,4 @@ Dans une salle de TP, la valeur efficace de la tension de sécurité vaut&nbsp;:
 
 {{< /quizdown >}}
 
+{{< sti2d-suite >}}

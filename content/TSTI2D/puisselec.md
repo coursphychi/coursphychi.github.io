@@ -5,100 +5,38 @@ weight : 8
 draft: false
 ---
 
-<style>
-details summary { 
-	cursor:pointer;
-	color: #006C65;
-}
+{{< sti2d-tete >}}
 
-details summary::-webkit-details-marker { display:none; } /* WebKit */
-details summary { list-style:none; }                      /* Firefox */
+## Savoir et savoir-faire
 
-/* triangle personnalisé AVANT le texte */
-details summary::before {
-  content:"▸";
-  display:inline-block;
-  margin-right:0.4em;
-  font-size:0.8em;
-  transition:transform .2s ease;
-}
-
-details[open] > summary::before {
-  transform:rotate(90deg);
-}
-</style>
-
-# Puissance en régime sinusoïdal
-
-
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tsti/puisselec"> Cours </a></p>
-
-<br>
-
-## Rappels
-
-<details>
-<summary>En régime alternatif, que mesurent le voltmètre et l'ampèremètre en mode continu (DC ou ⎓)&nbsp;?</summary>
-<blockquote>
-La tension et l'intensité <span style="font-weight:bold">moyenne</span>.
-</blockquote>
-</details>
-
-<br>
-
-<details>
-<summary>Et en mode alternatif (AC ou ∿), que mesurent-ils&nbsp;?</summary>
-<blockquote>
-La tension et l'intensité <span style="font-weight:bold">efficace</span>.
-</blockquote>
-</details>
-
-<br>
-
-<details>
-<summary>Comment obtient-on $U_{eff}$ à partir de $U_{max}$ en <span style="font-weight:bold">régime sinusoïdal</span>&nbsp;?</summary>
-<blockquote>
-<div style="display: flex;justify-content: left;">
-<div style = "border:solid red 2px;width:min-content;padding: 0px 10px 0px 10px;">
-$$U_{eff}=\frac{U_{max}}{\sqrt{2}}$$
-</div></div>
-</blockquote>
-</details>
-
-<br>
-
-## Savoir et savoir faire
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> Savoir définir la **puissance apparente** $S$.
-<br><br>
-<input type="checkbox"> Savoir que la **puissance apparente** est une **grandeur de dimensionnement** d'une installation ou d'un équipement électrique.
-<br><br>
-<input type="checkbox"> Savoir définir la **puissance active** $P$.
-<br><br>
-<input type="checkbox"> Calculer le **facteur de puissance** $k=P/S$ d'un récepteur en régime sinusoïdal.
+{{%notice type="coeur"%}}
+- [ ] Passer de la valeur maximale à la valeur **efficace** en régime sinusoïdal. <span class="f">$U_{\text{eff}} = \dfrac{U_{\text{max}}}{\sqrt{2}}$</span>
+- [ ] Définir la **puissance apparente** $S$, en voltampères. <span class="f">$S = U \times I$</span>
+- [ ] Savoir que la puissance apparente est une **grandeur de dimensionnement** d'une installation ou d'un équipement électrique.
+- [ ] Définir la **puissance active** $P$, en watts : la valeur moyenne de $u(t)\times i(t)$. <span class="f">$P = k \times U \times I$</span>
+- [ ] Calculer le **facteur de puissance** $k$ d'un récepteur en régime sinusoïdal. <span class="f">$k = \dfrac{P}{S}$</span>
 {{%/notice%}}
 
-<br>
+{{%notice type="note" title="Que lit-on sur un multimètre ?"%}}
+En mode continu (DC, ⎓), le voltmètre et l'ampèremètre donnent la valeur **moyenne** : 0 V sur une prise du secteur. En mode alternatif (AC, ∿), ils donnent la valeur **efficace** : 230 V.
+{{%/notice%}}
 
-## TP
-
-- [**TP facteur de puissance**](/tpfactpuiss.pdf)<br>
-
-Comment calculer numériquement la valeur de la puissance active d’un système à partir des évolutions temporelles de la tension et de l’intensité du courant&nbsp;?<br>
-[**Lien vers l'exercice sur Colab**](https://colab.research.google.com/drive/1dnu9TQhB5rtaSxEl4LWKIe76ZJp0BzTU?usp=sharing) (il faut vous connecter à un compte Google pour pouvoir exécuter le code).
-
-
-
-<br>
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/tpfactpuiss.pdf" titre="Facteur de puissance" >}}
+{{< /categorie >}}
+{{< categorie "Python" "tp" "fa-code" >}}
+{{< doc lien="https://colab.research.google.com/drive/1dnu9TQhB5rtaSxEl4LWKIe76ZJp0BzTU?usp=sharing" titre="Calculer une puissance active, notebook Colab" note="à partir des enregistrements de la tension et de l'intensité ; compte Google nécessaire" type="code" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#c8500a"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -130,7 +68,7 @@ La relation qui permet de calculer le facteur de puissance est&nbsp;:
 
 ##
 
-Dans les relations donnant la puissance active $P$ et la puissance efficace $S$, les valeurs de la tension et de l'intensité sont&nbsp;:
+Dans les relations donnant la puissance active $P$ et la puissance apparente $S$, les valeurs de la tension et de l'intensité sont&nbsp;:
 
 - [x] les valeurs efficaces
 - [ ] les valeurs moyennes
@@ -184,7 +122,7 @@ Pour ce dipôle, l'intensité efficace vaut&nbsp;:
 
 ##
 
-Que vaut la puissance efficace&nbsp;:
+Que vaut la puissance apparente&nbsp;:
 
 - [ ] $S = \pu{1760 VA}$
 - [x] $S = \pu{880 VA}$
@@ -236,3 +174,5 @@ Pour mesurer une puissance apparente, on utilise&nbsp;:
 - [ ] un ohmmètre
 
 {{< /quizdown >}}
+
+{{< sti2d-suite >}}

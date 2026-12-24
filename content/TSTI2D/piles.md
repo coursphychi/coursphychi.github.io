@@ -5,101 +5,62 @@ weight : 2
 draft: false
 ---
 
+{{< sti2d-tete >}}
 
+<div class="ch"><a class="ch-carte" href="/cm-piles.pdf"><img src="/cm-piles.png" alt="Carte mentale : piles, accumulateurs et piles à combustible"></a></div>
 
-# Piles, accumulateurs et piles à combustible
+## Rappels d'oxydoréduction
 
+<div class="ch"><a class="ch-carte" href="/Redox-cm.pdf"><img src="/Redox-cm.png" alt="Carte mentale : réaction d'oxydoréduction"></a></div>
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tsti/piles"> Cours </a></p>
-
-<br>
-
-## Rappels
-
-
-Réactions d'oxydoréduction&nbsp;:
-![](/Redox-cm.png)
-
-{{%notice type="info" round="true"%}}
-Il y a  **échanges d'électrons** lors d'une réaction d'**oxydoréduction** (alors que ce sont des **échanges de protons** dans les réactions **acidobasiques**).
+{{%notice type="info" title="Électrons ou protons ?"%}}
+Une réaction d'**oxydoréduction** est un échange d'**électrons**. Une réaction **acido-basique** est un échange de **protons**.
 {{%/notice%}}
 
-<br>
+## Savoir et savoir-faire
 
-{{<youtube GT4yJjJ9OKE>}}
-
-<br>
-
-[![](/cm-piles.png)](/cm-piles.pdf)
-
-## Savoir et savoir faire
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> Équilibrer les **demi-équations** redox
-<br><br>
-<input type="checkbox"> Déterminer une **équation bilan** à partir des demi-équations
-<br><br>
-<input type="checkbox"> Décrire ce qui se passe à chaque électrode pendant une décharge et pendant une charge
-<br><br>
-<input type="checkbox"> Lier une demi-équation à une électrode (**cathode** ou **anode**)
-<br><br>
-<input type="checkbox"> Différentier et définir une **pile**, un **accumulateur** et une **batterie**
-<br><br>
-<input type="checkbox"> Calculer l’**énergie totale stockée**
-<br><br>
-<input type="checkbox"> Exploiter les principales caractéristiques des piles ou accumulateurs (**tension à vide**, **capacité**, **énergies massique** et **volumique**, **nombre de cycles de charge et décharge**) pour les utiliser dans des applications spécifiques.
+{{%notice type="coeur"%}}
+- [ ] Équilibrer les **demi-équations** redox. <span class="f">$\ce{Ox + n e- = Red}$</span>
+- [ ] Déterminer une **équation bilan** à partir des demi-équations.
+- [ ] Décrire ce qui se passe à chaque électrode pendant une décharge et pendant une charge.
+- [ ] Lier une demi-équation à une électrode : **réduction à la cathode**, **oxydation à l'anode**.
+- [ ] Différencier et définir une **pile**, un **accumulateur** et une **batterie**.
+- [ ] Calculer l'**énergie totale stockée**. <span class="f">$E = Q \times U$</span>
+- [ ] Exploiter les principales caractéristiques d'une pile ou d'un accumulateur (**tension à vide**, **capacité**, **énergies massique** et **volumique**, **nombre de cycles**) pour choisir celui qui convient à un usage.
 {{%/notice%}}
 
+{{%notice type="piege" title="Ampères-heures et coulombs"%}}
+La capacité $Q$ mesure la quantité d'électricité que la pile peut fournir. Elle est souvent donnée en $\pu{A\*h}$ ou en $\pu{mA\*h}$. Un ampère, c'est un coulomb **par seconde** : on convertit les heures en secondes.
 
-{{%notice type="piege" round="true"%}}
-Une capacité $Q$ (la "charge") (qui mesure la "quantité d'électricité" dans la pile) est souvent donnée en ampères-heures $\pu{A\*h}$ ou milli ampères-heures $\pu{mA\*h}$.<br>
-On convertit alors en coulombs en passant des heures aux secondes&nbsp;:<br>
-$\pu{1,0 A\*h}=\pu{3,6E3 C}$<br>
-$\pu{1,0 mA*h}=\pu{3,6 C}$
+$\pu{1,0 A\*h} = 1{,}0 \times 3600 = \pu{3,6E3 C}$ &nbsp; et &nbsp; $\pu{1,0 mA\*h} = \pu{3,6 C}$
 {{%/notice%}}
 
+{{%notice type="piege" title="H⁺, HO⁻ et H₂O dans les couples"%}}
+Équilibrer une demi-équation peut demander des ions $\ce{H+}$ ou $\ce{HO-}$, selon le pH, et des molécules d'eau. Au bac, ces demi-équations sont au minimum données à compléter.
 
-{{%notice type="piege" round="true"%}}
-Équilibrer les demi-éqautions redox peut nécessiter d'utiliser des ions $\ce{H+}$ ou $\ce{OH-}$ suivant le pH et des molécules d'eau $\ce{H2O}$.<br>
-Si c'est le cas, les demi-équations seront au minimum données précomplétées au bac 😅.<br>
-Cependant, il faut savoir que pour l'écriture des couples $\ce{(Ox/Red)}$, on ne prend en compte ni $\ce{H+}$, ni $\ce{OH-}$, ni $\ce{H2O}$.<br>
-Exemple&nbsp;:<br>
-Le couple correspondant à la demi-équation $\ce{NiOOH + H2O + e- = Ni(OH)2 + HO-}$ est $\ce{(NiOOH/Ni(OH)2)}$.
-
+Mais on n'écrit ni $\ce{H+}$, ni $\ce{HO-}$, ni $\ce{H2O}$ dans le **couple**. Par exemple, à la demi-équation $\ce{NiOOH + H2O + e- = Ni(OH)2 + HO-}$ correspond le couple $\ce{NiOOH/Ni(OH)2}$.
 {{%/notice%}}
 
-
-{{%notice type="note" round="true"%}}
-La tension nominale d'une pile est sa tension à vide (en circuit ouvert), aussi appelée f.e.m. (pour force électro motrice), lorsqu'elle est neuve.
+{{%notice type="note" title="Tension nominale"%}}
+C'est la tension à vide (en circuit ouvert) d'une pile neuve, aussi appelée f.é.m., pour force électromotrice.
 {{%/notice%}}
 
-
-<br>
-
-
-
-## Exercices :
-
-- Sur l'oxydoréduction :
-
-[**Lessive** (extrait sujet 2022 métropole)](/redox-exo-bac.pdf)
-
-- Sur les piles :
-
-[**Pile saline** (extrait sujet 2023 Mayotte-Liban)](/exobacpilesaline.pdf)<br>
-[**Pile à combustible** (adapté du Livre Scolaire)](/pile-exo-methanol.pdf)<br>
-[**Robot d'assistance à la personne** (extrait sujet 2022 Mayotte-Liban)](/exo-piles-robot.pdf) -- [<span style="font-weight:bold;color:green">correction</span>](https://presentationssite.github.io/tsti/correc-pile/)<br>
-<!--[**Voiture télécommandée** (extrait d'un sujet 0)](/pile-exo-sujet0.pdf)<br>-->
-
-<br>
+{{< documents >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/redox-exo-bac.pdf" titre="Lessive" note="oxydoréduction, extrait du sujet 2022, métropole" >}}
+{{< doc lien="/exobacpilesaline.pdf" titre="Pile saline" note="extrait du sujet 2023, Mayotte-Liban" >}}
+{{< doc lien="/pile-exo-methanol.pdf" titre="Pile à combustible" note="adapté du Livre Scolaire" >}}
+{{< doc lien="/exo-piles-robot.pdf" titre="Robot d'assistance à la personne" note="extrait du sujet 2022, Mayotte-Liban" corrige="https://presentationssite.github.io/tsti/correc-pile/" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#0b7a50"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -119,7 +80,7 @@ Un accumulateur peut fonctionner comme :
 
 - [x] récepteur électrique
 - [x] générateur électrique
-- [ ] transformateur electrique
+- [ ] transformateur électrique
 
 ## 
 
@@ -158,7 +119,7 @@ Lorsque l'un des réactifs est épuisé :
 Lors de sa recharge, un accumulateur :
 
 - [x] reçoit de l'énergie
-- [x] joue le rôle d'un récepteur electrique
+- [x] joue le rôle d'un récepteur électrique
 - [ ] fournit de l'énergie
 
 ## 
@@ -290,3 +251,5 @@ Le bilan de matière d'une pile à combustible dépend&nbsp;:
 - [x] de l'énergie qu'elle a fournie
 
 {{< /quizdown >}}
+
+{{< sti2d-suite >}}

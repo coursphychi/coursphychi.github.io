@@ -57,6 +57,14 @@
   {{ $css = or $css "css/chapitre.css" }}
 {{ end }}
 
+{{- /* Terminale STI2D : toute la section (accueil et chapitres) a son propre style, ajouté à celui des pages de chapitre */ -}}
+{{ $sti2d := eq (lower .Section) "tsti2d" }}
+{{ if $sti2d }}
+  {{ $css = "css/chapitre.css" }}
+  {{ $js = cond (reflect.IsSlice $js) $js (cond (ne (printf "%v" (or $js "")) "") (slice $js) slice) }}
+  {{ $js = $js | append "js/sti2d.js" }}
+{{ end }}
+
 {{- /* Pages de chapitre : mode sombre (interrupteur soleil / lune). Le thème est posé sur <html> avant l'affichage, sans flash. */ -}}
 {{ if eq $css "css/chapitre.css" }}
   {{ $js = cond (reflect.IsSlice $js) $js (cond (ne (printf "%v" (or $js "")) "") (slice $js) slice) }}
@@ -83,3 +91,6 @@
 {{ end }}
 
 <link rel="stylesheet" href="{{ "css/notice.css" | relURL }}">
+{{ if $sti2d }}
+<link rel="stylesheet" href="{{ "css/sti2d.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/sti2d.css")) 0 10 }}">
+{{ end }}
