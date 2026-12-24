@@ -3,4 +3,4 @@ title = "Incertitudes"
 draft = false
 +++
 
-{{< copie "/1spe/cours/incertitudes" >}}
+{{% copie "/1spe/cours/incertitudes" %}}
