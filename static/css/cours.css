@@ -534,3 +534,9 @@ li:has(mjx-container), td:has(mjx-container), .nt-f-units > span:has(mjx-contain
 .nt-embed.nt-169 { aspect-ratio: 16 / 9; }
 .nt-embed.nt-large { max-width: 900px; aspect-ratio: 16 / 10; }
 .nt-embed.nt-bandeau { aspect-ratio: 16 / 8; }
+
+/* --- Point clé : le résultat surprenant ou nouveau, sous l'animation --- */
+.nt-cle { display: flex; align-items: center; gap: 0.9em; margin: 1em 0 0; padding: 0.7em 1.1em; border-radius: 14px; background: linear-gradient(100deg, #FFF4DA, #FFFBF1 70%); border: 1px solid #F8DFA6; line-height: 1.5; color: #4A3412; }
+.nt-cle > i { flex: none; display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #F59E0B, #EA580C); box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3); }
+.nt-cle b { color: #9A3412; }
+@media (max-width: 600px) { .nt-cle { align-items: flex-start; padding: 0.7em 0.8em; } }

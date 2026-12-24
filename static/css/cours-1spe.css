@@ -1,6 +1,6 @@
 /* ==================================================================
    cours-1spe.css — habillage des cours de 1re spécialité, chargé après cours.css
-   - animations : en-tête sur une ligne, scène, réglages, message, point clé (.nt-cle)
+   - animations : en-tête sur une ligne, scène, réglages, message (le point clé .nt-cle est dans cours.css)
    - schémas    : fond de carte, volume des objets
    Aucune page de seconde ou de terminale n'est concernée (sauf Incertitudes, commune aux deux niveaux).
    ================================================================== */
@@ -42,11 +42,6 @@
 .nt-lab.v2 input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.45); }
 .nt-lab.v2 input[type="range"]:disabled { opacity: 0.45; cursor: default; }
 
-/* --- Point clé : le résultat surprenant ou nouveau, sous l'animation --- */
-.nt-cle { display: flex; align-items: center; gap: 0.9em; margin: 1em 0 0; padding: 0.7em 1.1em; border-radius: 14px; background: linear-gradient(100deg, #FFF4DA, #FFFBF1 70%); border: 1px solid #F8DFA6; line-height: 1.5; color: #4A3412; }
-.nt-cle > i { flex: none; display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #F59E0B, #EA580C); box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3); }
-.nt-cle b { color: #9A3412; }
-
 /* --- Schémas --- */
 svg.nt-svg.v2 { width: calc(100% - 28px); margin: 1.9em auto; border-radius: 6px; }
 svg.nt-svg.v2:not(:has(rect[fill="#F8FAFC"][stroke="#E2E8F0"])) { background: #FBFDFF; box-shadow: 0 0 0 13px #FBFDFF, 0 0 0 14px #E1EAF5; }
@@ -59,7 +54,6 @@ svg.nt-svg.v2 + .nt-cap { margin-top: -0.4em !important; }
 @media (max-width: 620px) {
   .nt-lab.v2 { padding: 0.9em 0.9em 1em; } .nt-lab.v2 > .nt-tag { padding: 0.35em 0.6em; }
   .nt-lab.v2 :is(.le-svg, .ox-svg, .ti-svg) { width: calc(100% - 12px); margin: 8px auto !important; box-shadow: 0 0 0 6px #F8FBFE, 0 0 0 7px #E1EAF5; }
-  .nt-cle { align-items: flex-start; padding: 0.7em 0.8em; }
 }
 
 /* fiches formules côte à côte : même largeur */
