@@ -4,11 +4,11 @@ date = 2026-12-05T12:00:00+01:00
 weight = 19
 chapter = false
 hidden = true
-page_css = "css/fiche-v3.css"
+page_css = "css/fiche-aquarelle.css"
 +++
 
-<div class="fm-page v3">
-<header class="fm-hero v3-hero"><p class="fm-kicker">Fiche de synthèse · MPSI</p><h1>Thermodynamique : principes et machines</h1></header>
+<div class="fm-page v3 aq t-thermo">
+<header class="fm-hero v3-hero"><p class="fm-kicker">Fiche de synthèse · MPSI</p><h1>Thermodynamique : principes et machines</h1><img class="aq-croquis" src="/colles/croquis/thermodynamique.svg" alt="" width="120" height="120"></header>
 <nav class="fm-nav"><a href="#idees">Idées-forces</a><a href="#diag">Reconnaître</a><a href="#formulaire">Formulaire</a><a href="#methodes">Méthodes</a><a href="#estimer">Estimer</a><a href="#pieges">Pièges</a><a href="#sujets">Sujets</a></nav>
 <h2 class="v3-h2" id="idees"><i class="fa-solid fa-lightbulb"></i>Le chapitre en cinq idées</h2>
 <ol class="v3-ideas"><li><span class="v3-n">1</span><b>Le système avant tout</b><span>Bien délimité (fermé), il fait disparaître les échanges internes : prendre ensemble tout ce qui est calorifugé.</span></li><li><span class="v3-n">2</span><b>Deux principes, deux bilans</b><span>Énergie : $\Delta U+\Delta E_c=W+Q$. Entropie : $\Delta S=S_e+S_c$ avec $S_c\ge0$.</span></li><li><span class="v3-n">3</span><b>États contre chemins</b><span>$\Delta U$, $\Delta H$, $\Delta S$ ne dépendent que des états extrêmes ; $W$, $Q$ et $S_e$ dépendent du chemin suivi.</span></li><li><span class="v3-n">4</span><b>L'irréversibilité se mesure</b><span>$S_c&gt;0$ pour toute évolution réelle ; le réversible est la limite idéale (Laplace, Carnot).</span></li><li><span class="v3-n">5</span><b>Un cycle ne garde rien</b><span>Sur un cycle, $\Delta U=\Delta S=0$ : Clausius, Carnot et Raveau en sortent directement.</span></li></ol>

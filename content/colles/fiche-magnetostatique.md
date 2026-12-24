@@ -4,11 +4,11 @@ date = 2026-12-05T12:00:00+01:00
 weight = 17
 chapter = false
 hidden = true
-page_css = "css/fiche-v3.css"
+page_css = "css/fiche-aquarelle.css"
 +++
 
-<div class="fm-page v3">
-<header class="fm-hero v3-hero"><p class="fm-kicker">Fiche de synthèse · MP</p><h1>Magnétostatique</h1></header>
+<div class="fm-page v3 aq t-em">
+<header class="fm-hero v3-hero"><p class="fm-kicker">Fiche de synthèse · MP</p><h1>Magnétostatique</h1><img class="aq-croquis" src="/colles/croquis/magnetostatique.svg" alt="" width="120" height="120"></header>
 <nav class="fm-nav"><a href="#idees">Idées-forces</a><a href="#diag">Reconnaître</a><a href="#formulaire">Formulaire</a><a href="#methodes">Méthodes</a><a href="#estimer">Estimer</a><a href="#pieges">Pièges</a><a href="#sujets">Sujets</a></nav>
 <h2 class="v3-h2" id="idees"><i class="fa-solid fa-lightbulb"></i>Le chapitre en cinq idées</h2>
 <ol class="v3-ideas"><li><span class="v3-n">1</span><b>$\vec B$ est un pseudo-vecteur</b><span>Ses règles de symétrie sont <b>inversées</b> par rapport à $\vec E$ : perpendiculaire aux plans de symétrie des courants.</span></li><li><span class="v3-n">2</span><b>Ampère comme Gauss</b><span>$\oint\vec B\cdot d\vec\ell=\mu_0I_{\mathrm{enl}}$ : toujours vrai, exploitable seulement si la symétrie fixe $B$ sur le contour.</span></li><li><span class="v3-n">3</span><b>Lignes fermées</b><span>Pas de charge magnétique : les lignes de $\vec B$ se referment autour des courants (main droite).</span></li><li><span class="v3-n">4</span><b>Tout courant subit Laplace</b><span>$d\vec F=I\,d\vec\ell\wedge\vec B$ : deux courants de même sens s’attirent ; un fluide conducteur est comprimé.</span></li><li><span class="v3-n">5</span><b>Une spire est un dipôle</b><span>Loin d’elle, tout tient dans $\vec m=IS\vec n$ : couple $\vec m\wedge\vec B$, énergie $-\vec m\cdot\vec B$, comme le dipôle électrique.</span></li></ol>

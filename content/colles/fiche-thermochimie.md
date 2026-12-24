@@ -4,11 +4,11 @@ date = 2026-12-05T12:00:00+01:00
 weight = 12
 chapter = false
 hidden = true
-page_css = "css/fiche-v3.css"
+page_css = "css/fiche-aquarelle.css"
 +++
 
-<div class="fm-page v3">
-<header class="fm-hero v3-hero"><p class="fm-kicker">Fiche de synthèse · MP</p><h1>Thermochimie</h1></header>
+<div class="fm-page v3 aq t-chim">
+<header class="fm-hero v3-hero"><p class="fm-kicker">Fiche de synthèse · MP</p><h1>Thermochimie</h1><img class="aq-croquis" src="/colles/croquis/thermochimie.svg" alt="" width="120" height="120"></header>
 <nav class="fm-nav"><a href="#idees">Idées-forces</a><a href="#diag">Reconnaître</a><a href="#formulaire">Formulaire</a><a href="#methodes">Méthodes</a><a href="#estimer">Estimer</a><a href="#pieges">Pièges</a><a href="#sujets">Sujets</a></nav>
 <h2 class="v3-h2" id="idees"><i class="fa-solid fa-lightbulb"></i>Le chapitre en cinq idées</h2>
 <ol class="v3-ideas"><li><span class="v3-n">1</span><b>Tout part des tables</b><span>Hess : produits − réactifs, pondérés par les nombres stœchiométriques ; $\Delta_rH^\circ$, $\Delta_rS^\circ$, $\Delta_rG^\circ$ en découlent.</span></li><li><span class="v3-n">2</span><b>$K^\circ$ ne dépend que de $T$</b><span>$\Delta_rG^\circ=-RT\ln K^\circ$ : la pression, les quantités et les ajouts ne changent que $Q$.</span></li><li><span class="v3-n">3</span><b>$Q$ contre $K^\circ$</b><span>Le sens d’évolution se lit en comparant $Q$ à $K^\circ$ : c’est la seule preuve d’un déplacement d’équilibre.</span></li><li><span class="v3-n">4</span><b>La température passe par $\Delta_rH^\circ$</b><span>Van’t Hoff : une réaction endothermique est favorisée à chaud ; deux valeurs de $K^\circ$ donnent $\Delta_rH^\circ$.</span></li><li><span class="v3-n">5</span><b>Le gaz porte l'entropie</b><span>$\Delta_rS^\circ$ a le signe de $\Delta\nu_{\mathrm{gaz}}$, et la pression agit à travers lui : de quoi prévoir sans calcul.</span></li></ol>
