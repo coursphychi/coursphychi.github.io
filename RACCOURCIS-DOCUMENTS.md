@@ -106,4 +106,5 @@ Toute la section `content/TSTI2D/` a son propre style (`static/css/sti2d.css`, `
   ```
 
 - **Encarts** : `type="piege"`, `"note"` ou `"info"`, toujours avec un titre : `{{%notice type="piege" title="Condensation"%}}`. Pour en placer deux côte à côte, les entourer de `<div class="sti-duo">` … `</div>`, avec une ligne vide avant et après.
+- **Image dans une question de quiz** : juste après l'énoncé, `<span class="q-img"><img src="/diamant.png" alt="Diamant"></span>`. Elle se place dans une colonne à droite, centrée en hauteur (sous l'énoncé sur téléphone).
 - Dans une formule en markdown, écrire `\*` et non `*` (`$\pu{m2\*K\*W-1}$`).

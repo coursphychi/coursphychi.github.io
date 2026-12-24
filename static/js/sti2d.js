@@ -52,10 +52,15 @@
   /* Quiz (quizdown, shadow DOM) : en mode sombre, bleu de plan au lieu du gris de theme-sombre.js */
   var BLEU = '.quizdown-content{--quizdown-color-secondary:#1d3f5f !important;--quizdown-color-text:#eaf4fb !important;--quizdown-color-primary:ACC !important;color:#eaf4fb !important}' +
     '.card{background:#17344f !important;box-shadow:0 0 0 1px #45698a !important}button{background-color:#21507a !important;color:#eaf4fb !important}button:disabled{background-color:#1b4267 !important;color:#7f9db5 !important}button:hover:not(:disabled){background-color:#2d6d9c !important}code{background-color:#1d3f5f !important}';
+  /* Image d'une question, <span class="q-img"><img …></span> après l'énoncé : colonne à droite, centrée en hauteur ; sur téléphone, centrée sous l'énoncé */
+  var IMAGES = '.q-img{display:flex;align-items:center;justify-content:center}.q-img img{display:block;max-width:100%;max-height:215px;margin:0}' +
+    '@media (min-width:761px){.animated:has(.q-img){position:relative;padding-right:215px;min-height:235px}.q-img{position:absolute;top:0;bottom:0;right:10px;width:180px}}' +
+    '@media (max-width:760px){.q-img{margin:14px 0 4px}.q-img img{max-width:62%;max-height:150px}.q-img a{display:contents}.row button{padding:.5rem .6rem !important}}';
   function quiz() {
     var sombre = document.documentElement.getAttribute('data-theme') === 'sombre';
     document.querySelectorAll('.quizdown').forEach(function (q) {
       var r = q.shadowRoot; if (!r) return;
+      if (!r.getElementById('quiz-images')) { var im = document.createElement('style'); im.id = 'quiz-images'; im.textContent = IMAGES; r.appendChild(im); }
       var st = r.getElementById('quiz-sti'); if (st) st.remove();
       if (!sombre) return;
       st = document.createElement('style'); st.id = 'quiz-sti'; st.textContent = BLEU.replace('ACC', getComputedStyle(document.documentElement).getPropertyValue('--acc') || '#7cc0ff'); r.appendChild(st);

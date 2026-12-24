@@ -77,9 +77,8 @@ shuffle_answers: false
 
 ---
 
-<img align="left" src="/diamant.png" width="50%" >
-
 Combien un diamant de 24 carats contient-il de moles de carbone&nbsp;?
+<span class="q-img"><img src="/diamant.png" alt="Diamant taillé" style="max-width:130px"></span>
 
 > Donnée : 1 carat = 0,20 g
 
@@ -91,9 +90,7 @@ Combien un diamant de 24 carats contient-il de moles de carbone&nbsp;?
 ## Dune du Pilat
 
 La dune du Pilat compte-t-elle plus de grains de sable qu'un diamant d'1 mm<sup>3</sup> compte d'atomes&nbsp;?
-
-<img align="right" src="/pyla.png" style="border-radius:50%">
-
+<span class="q-img"><img src="/pyla.png" alt="La dune du Pilat vue du ciel" style="border-radius:50%"></span>
 
 > Données : <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;volume de la dune : 55 millions de m<sup>3</sup><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;densité du diamant : 3,51
 
@@ -106,11 +103,9 @@ La dune du Pilat compte-t-elle plus de grains de sable qu'un diamant d'1 mm<sup>
 
 ## Liquide physio
 
-<img align="right" src="/physio.png" >
-
 Pour créer du liquide physiologique, on dissout 0,90 g de sel (NaCl) dans 100 mL d’eau distillée.<br>
-Quelle est la concentration massique en sel du liquide physio&nbsp;?<br>
-
+Quelle est la concentration massique en sel du liquide physio&nbsp;?
+<span class="q-img"><img src="/physio.png" alt="Dosette de liquide physiologique"></span>
 
 - [ ] 11 L.g<sup>-1</sup>
 - [ ] 90 g.L<sup>-1</sup>
@@ -119,10 +114,9 @@ Quelle est la concentration massique en sel du liquide physio&nbsp;?<br>
 
 ## Liquide physio 2
 
-<img align="right" src="/physio.png" >
-
 Pour créer du liquide physiologique, on dissout 0,90 g de sel (NaCl) dans 100 mL d’eau distillée.<br>
 Quelle est sa concentration molaire en ions chlorure  $[\text{Cl}^{-}]$&nbsp;?
+<span class="q-img"><img src="/physio.png" alt="Dosette de liquide physiologique"></span>
 
 > Données :<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;M(Na) = 23,0 g.mol<sup>-1</sup><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;M(Cl) = 35,5 g.mol<sup>-1</sup>  
 
@@ -133,9 +127,8 @@ Quelle est sa concentration molaire en ions chlorure  $[\text{Cl}^{-}]$&nbsp;?
 
 ## Éthanol
 
-Combien de mol d’éthanol (dont la molécule est représentée ci-contre) sont contenues dans 5 mL&nbsp;?
-
-<img align="left" src="/ethanol.png" height="300px" >
+Combien de mol d’éthanol (dont la molécule est représentée ci&#8209;contre) sont contenues dans 5&nbsp;mL&nbsp;?
+<span class="q-img"><img src="/ethanol.png" alt="Formule développée de l'éthanol"></span>
 
 > Données :<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;masse volumique de l'éthanol : $\rho=\pu{7,9E2 kg * m-3}$ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$\text{M(O)} = \pu{16 g * mol-1}$ 
 
