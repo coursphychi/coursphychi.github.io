@@ -1,0 +1,7 @@
+{{- /*
+  Affiche le contenu d'une autre page du site : une seule source pour deux pages identiques.
+  Usage : {{< copie "/1spe/cours/incertitudes" >}}
+  Les liens de la page copiée doivent partir de la racine du site (/…) ou être complets (https://…).
+*/ -}}
+{{- $p := site.GetPage (.Get 0) -}}
+{{- with $p }}{{ .Content }}{{ else }}{{ errorf "copie : page introuvable (%s)" (.Get 0) }}{{ end -}}
