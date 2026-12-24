@@ -267,3 +267,12 @@
 .v3 .v3-sfig img[src$="/ond-s1.svg"] { width: 364px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/ond-s2.svg"] { width: 401px !important; max-height: none; }
 /* fin */
+/* auto:dispersion */
+.v3 .v3-sfig img[src$="/dsp-s1.svg"] { width: 392px !important; max-height: none; }
+/* fin */
+/* auto:cavites */
+.v3 .v3-sfig img[src$="/cav-s1.svg"] { width: 309px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cav-s2.svg"] { width: 323px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cav-s3.svg"] { width: 281px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cav-s4.svg"] { width: 188px !important; max-height: none; }
+/* fin */
