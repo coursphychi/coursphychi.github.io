@@ -1,111 +1,143 @@
 /* ==================================================================
-   colles.css — page d'accueil « Colles » (MP et TSI1) : préfixe cl-
+   colles.css — page d'accueil « Colles » (MP, TSI1, petites énigmes) : préfixe cl-
    Chargée uniquement par content/colles/_index.md  (page_css = "css/colles.css").
-   Même palette que cours.css / fiche-meta.css ; MP en bleu marine, TSI1 en turquoise.
 
    Composants
-   - .cl-level (.cl-mp | .cl-tsi)   un niveau, avec son bandeau .cl-head
-   - .cl-sub                         sous-titre de section
-   - .cl-fiches > a.cl-fiche         cartes des fiches, colorées par thème (t-meca t-chim t-elec t-em t-thermo)
-   - .cl-grid  > .cl-cat             une carte par thème, avec la liste de ses sujets
+   - .cl-hero                        titre de la page et accès direct aux sections
+   - .cl-level                       une section (MP, TSI1, énigmes), titrée par un h2
+   - .cl-table > .cl-row.t-…         une ligne par thème ; la classe t-… fixe la couleur de TOUTE la ligne
+                                     (étiquette h3, fiches a.cl-fiche, sujets a.cl-s)
+       .cl-table.cl-3                trois colonnes : thème | fiches .cl-cf | sujets .cl-cs
+       .cl-g > .cl-gl                sous-groupe de sujets et son intitulé (<em>sup</em> : programme de première année)
+   - .cl-enigmes > .cl-enigme        énigmes, réponse repliée dans details.cl-rep
+
+   Ajouter un sujet : un <li><a class="cl-s" href="./page">Titre</a></li> dans la ligne de son thème.
    ================================================================== */
 
-.cl-page { --ink: #1E293B; --muted: #64748B; --line: #E2E8F0; --navy: #12305A; --blue: #2A6BC4; --teal: #0E7490; container-type: inline-size; color: var(--ink); }
-/* le thème réserve 96 px de marge de chaque côté : on élargit la colonne pour les cartes */
-:root:has(.cl-page) #body .padding { padding: 2rem 1.6rem 3rem !important; }
-.cl-page { max-width: 1180px; margin-left: auto; margin-right: auto; }
+.cl-page { --ink: #1E293B; --muted: #55637A; --line: #E2E8F0; --navy: #12305A; container-type: inline-size; max-width: 1180px; margin: 0 auto; color: var(--ink); }
 .cl-page *, .cl-page *::before, .cl-page *::after { box-sizing: border-box; }
 .cl-page p { margin: 0; }
+/* le thème réserve 96 px de marge de chaque côté : on élargit la colonne */
+:root:has(.cl-page) #body .padding { padding: 2rem 1.6rem 3rem !important; }
+:root:has(.cl-page) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { :root:has(.cl-page) { scroll-behavior: auto; } .cl-page * { transition: none !important; } }
 
-/* couleur des fiches selon le thème du programme */
+/* ---------------------------------------------------------------- code couleur des thèmes */
 .cl-page .t-meca   { --c: #0E7F8C; --bg: #EAF7F8; }   /* mécanique */
-.cl-page .t-chim   { --c: #047857; --bg: #ECFDF5; }   /* chimie */
-.cl-page .t-elec   { --c: #B26B00; --bg: #FFF6E5; }   /* électronique : électrocinétique, signal */
+.cl-page .t-elec   { --c: #A86400; --bg: #FFF6E5; }   /* électronique : électrocinétique, signal */
 .cl-page .t-em     { --c: #2A6BC4; --bg: #EEF5FE; }   /* électromagnétisme */
 .cl-page .t-thermo { --c: #C8402F; --bg: #FFF1EE; }   /* thermodynamique */
+.cl-page .t-chim   { --c: #047857; --bg: #ECFDF5; }   /* chimie */
+.cl-page .t-opt    { --c: #7445C7; --bg: #F5F0FE; }   /* ondes et optique */
+.cl-page .t-trans  { --c: #52606D; --bg: #F1F5F9; }   /* méthode, transversal */
 
-.cl-level { margin: 0 0 3rem; --acc: #2A6BC4; --acc-bg: #EEF5FE; --link: #2A6BC4; --grad: linear-gradient(135deg, #12305A 0%, #1F4E8F 55%, #2F7BD8 100%); }
-.cl-level.cl-tsi { --acc: #0E7490; --acc-bg: #ECFEFF; --link: #0E7490; --grad: linear-gradient(135deg, #0B4A5E 0%, #0E7490 55%, #22A6C8 100%); }
+/* ---------------------------------------------------------------- titre et accès direct */
+.cl-hero {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; margin: 0 0 1.6rem; padding: 1.1rem 1.4rem; border-radius: 16px;
+  color: #fff; background: linear-gradient(135deg, #12305A 0%, #1F4E8F 60%, #2F7BD8 100%);
+}
+.cl-page .cl-hero h1 {
+  margin: 0 !important; padding: 0 !important; border: 0 !important; text-align: left !important; text-transform: none !important; font-variant: normal !important;
+  font-family: "Work Sans", sans-serif !important; font-size: clamp(1.4rem, 3.4vw, 1.9rem) !important; font-weight: 700 !important; letter-spacing: -.02em !important; line-height: 1.15 !important; color: #fff !important;
+}
+.cl-hero nav { display: flex; flex-wrap: wrap; gap: .45rem; }
+#body .cl-page .cl-hero nav a { padding: .35rem .85rem; border-radius: 999px; font-size: .92rem; font-weight: 600; line-height: 1.3; color: #fff !important; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .38); transition: background .15s, color .15s; }
+#body .cl-page .cl-hero nav a:hover { color: var(--navy) !important; background: #fff; }
 
-/* ---------------------------------------------------------------- bandeau de niveau */
-.cl-head {
-  display: flex; align-items: center; gap: 1rem; margin: 0 0 1.4rem; padding: 1.1rem 1.5rem; border-radius: 16px;
-  color: #fff; background: var(--grad); box-shadow: 0 8px 24px rgba(18, 48, 90, .25);
+/* ---------------------------------------------------------------- sections */
+.cl-level { margin: 0 0 2.4rem; scroll-margin-top: 4.6rem; }
+.cl-page .cl-level > h2 {
+  margin: 0 0 .7rem !important; padding: 0 !important; border: 0 !important; text-align: left !important; text-transform: none !important;
+  font-size: 1.45rem !important; font-weight: 700 !important; letter-spacing: -.02em !important; line-height: 1.2 !important; color: var(--navy) !important;
 }
-.cl-badge {
-  flex: none; display: grid; place-items: center; min-width: 3.3rem; height: 3.3rem; padding: 0 .6rem; border-radius: 14px;
-  background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35); font-weight: 800; font-size: 1.15rem; letter-spacing: .04em;
-}
-.cl-page .cl-head h1 {
-  margin: 0 !important; padding: 0 !important; border: 0 !important; text-align: left !important; text-transform: none !important;
-  font-size: clamp(1.35rem, 3vw, 1.9rem) !important; font-weight: 800 !important; line-height: 1.15 !important; color: #fff !important;
-}
-.cl-head p { margin-top: .15rem; font-size: .92rem; color: #D6E6FB; }
 
-/* ---------------------------------------------------------------- sous-titres */
-.cl-page h2.cl-sub {
-  display: flex; align-items: center; gap: .55em; margin: 1.8rem 0 .5rem !important; padding: 0 0 0 .75em !important;
-  font-size: 1.25rem !important; font-weight: 800 !important; color: var(--navy) !important; text-transform: none !important; text-align: left !important;
-  border: 0 !important; border-left: 4px solid var(--acc) !important; line-height: 1.25 !important;
+/* ---------------------------------------------------------------- tableau par thème */
+.cl-table { display: grid; gap: 6px; }
+.cl-th { display: none; }
+.cl-row { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 12px; overflow: hidden; background: var(--bg); border: 1px solid color-mix(in srgb, var(--c) 28%, #fff); }
+.cl-page .cl-row h3 {
+  display: flex; align-items: center; gap: .55rem; margin: 0 !important; padding: .4rem .6rem !important; border: 0 !important; background: var(--c);
+  font-size: .98rem !important; font-weight: 700 !important; letter-spacing: 0 !important; line-height: 1.2 !important; color: #fff !important; text-transform: none !important; text-align: left !important;
 }
-.cl-lead { margin: 0 0 1rem !important; color: var(--muted); font-size: .95rem; }
+.cl-row h3 i { flex: none; width: 1.3em; text-align: center; }
+.cl-cf, .cl-cs { padding: .42rem .6rem; }
+.cl-cf { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: center; }
+.cl-cf.cl-vide { display: none; }
+.cl-cs { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; align-content: center; }
+.cl-lab { grid-column: 1 / -1; flex: 0 0 100%; font-size: .78rem; font-weight: 600; color: var(--muted); line-height: 1.2; }
+.cl-cf + .cl-cs { border-top: 1px dashed color-mix(in srgb, var(--c) 35%, #fff); }
+.cl-cf.cl-vide + .cl-cs { border-top: 0; }
 
-/* ---------------------------------------------------------------- fiches méta (MP) */
-.cl-fiches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 .5rem; }
-@container (min-width: 860px) { .cl-fiches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@container (max-width: 480px) { .cl-fiches { grid-template-columns: minmax(0, 1fr); } }
+/* fiche : titre et contenu, serrés */
 #body .cl-page a.cl-fiche {
-  position: relative !important; display: flex !important; flex-direction: column; gap: .2rem; padding: 1rem 1rem .9rem; border-radius: 14px; text-decoration: none !important;
-  background: var(--bg); border: 1px solid color-mix(in srgb, var(--c) 30%, #fff); border-top: 5px solid var(--c);
-  box-shadow: 0 2px 10px rgba(30, 41, 59, .06); color: var(--ink) !important; transition: transform .15s, box-shadow .15s;
+  display: flex !important; flex-direction: column; justify-content: center; padding: .3rem .65rem .36rem; border-radius: 9px;
+  background: #fff; border: 1px solid color-mix(in srgb, var(--c) 28%, #fff); color: var(--c) !important; transition: border-color .15s, box-shadow .15s;
 }
-#body .cl-page a.cl-fiche:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(30, 41, 59, .16); }
-.cl-fiche i.cl-ico {
-  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: .35rem; border-radius: 12px;
-  color: #fff; background: var(--c); font-size: 1.1rem;
-}
-#body .cl-page a.cl-fiche .cl-k { display: block !important; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--c); opacity: .75; margin-bottom: -.2rem; }
-#body .cl-page a.cl-fiche .cl-t { display: block !important; font-size: 1.12rem; font-weight: 800; color: var(--c); line-height: 1.2; }
-#body .cl-page a.cl-fiche .cl-d { display: block !important; font-size: .86rem; color: #475569; line-height: 1.4; }
-#body .cl-page a.cl-fiche .cl-go { display: block !important; margin-top: auto; padding-top: .6rem; font-size: .84rem; font-weight: 800; color: var(--c); }
-.cl-fiche .cl-go i { transition: transform .15s; }
-.cl-fiche:hover .cl-go i { transform: translateX(4px); }
+#body .cl-page a.cl-fiche:hover { border-color: var(--c); box-shadow: 0 3px 10px color-mix(in srgb, var(--c) 25%, transparent); }
+#body .cl-page a.cl-fiche .cl-t { font-size: .94rem; font-weight: 700; line-height: 1.2; color: var(--c); }
+#body .cl-page a.cl-fiche .cl-d { margin-top: .08rem; font-size: .77rem; font-weight: 400; line-height: 1.25; color: var(--muted); }
 
-/* ---------------------------------------------------------------- thèmes et sujets */
-.cl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: .9rem 0 0; align-items: start; }
-@container (min-width: 560px) { .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container (min-width: 900px) { .cl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.cl-cat { border-radius: 12px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--acc); box-shadow: 0 2px 10px rgba(30, 41, 59, .05); overflow: hidden; }
-.cl-cat h3 {
-  display: flex; align-items: baseline; gap: .5rem; margin: 0 !important; padding: .55rem .9rem .35rem !important; border: 0 !important;
-  font-size: .98rem !important; font-weight: 800 !important; color: var(--navy) !important; text-transform: none !important; text-align: left !important; line-height: 1.25 !important;
+/* sujets : pastilles à la couleur du thème */
+.cl-page .cl-cs ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.cl-page .cl-cs li { margin: 0 !important; padding: 0 !important; max-width: 100%; }
+.cl-gl { display: block; margin: 0 0 .16rem; font-size: .77rem; font-weight: 500; line-height: 1.2; color: var(--muted); }
+.cl-gl em { display: inline-block; padding: 0 .45em; border-radius: 999px; font-style: normal; font-weight: 600; font-size: .92em; color: var(--c); background: color-mix(in srgb, var(--c) 14%, #fff); }
+#body .cl-page a.cl-s {
+  display: inline-flex !important; align-items: center; gap: .4em; padding: .2rem .58rem; border-radius: 8px; font-size: .88rem; font-weight: 600; line-height: 1.3;
+  color: var(--c) !important; background: #fff; border: 1px solid color-mix(in srgb, var(--c) 40%, #fff); transition: background .15s, color .15s, border-color .15s;
 }
-.cl-tag { font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .05rem .5rem; border-radius: 999px; color: var(--acc); background: var(--acc-bg); }
-.cl-page .cl-cat ul { list-style: none !important; margin: 0 !important; padding: 0 0 .4rem !important; }
-.cl-page .cl-cat li { margin: 0 !important; padding: 0 !important; }
-.cl-page .cl-cat li a,
-#body .cl-page .cl-cat li a.highlight {
-  display: block !important; position: relative !important; padding: .32rem .9rem .32rem 1.7rem; font-weight: 600; font-size: .94rem; line-height: 1.35;
-  color: var(--link) !important; text-decoration: none !important; border-radius: 0; transition: background .12s;
+#body .cl-page a.cl-s:hover { color: #fff !important; background: var(--c); border-color: var(--c); }
+#body .cl-page a.cl-s b { font-size: .8em; font-weight: 700; color: inherit; opacity: .8; font-variant-numeric: tabular-nums; }
+#body .cl-page a:focus-visible, .cl-rep > summary:focus-visible { outline: 3px solid var(--c, #2A6BC4); outline-offset: 2px; }
+#body .cl-page .cl-hero a:focus-visible { outline-color: #fff; }
+
+@container (min-width: 520px) {
+  .cl-cf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #body .cl-page a.cl-fiche:last-child:nth-child(even) { grid-column: 1 / -1; }   /* .cl-lab est le 1er enfant : fiche seule sur sa rangée */
 }
-.cl-cat li a::before { content: "▸"; position: absolute; left: .85rem; color: var(--acc); }
-#body .cl-page .cl-cat li a:hover { background: var(--acc-bg); }
-.cl-cat.cl-wide { grid-column: 1 / -1; }
-.cl-cat.cl-wide ul { columns: 1; }
-@container (min-width: 560px) { .cl-cat.cl-wide ul { columns: 2; } }
-@container (min-width: 900px) { .cl-cat.cl-wide ul { columns: 3; } }
-.cl-cat.cl-wide li { break-inside: avoid; }
-.cl-cat.cl-wide li a::before { content: attr(data-n); font-size: .78rem; font-weight: 800; color: var(--acc); left: .7rem; top: .42rem; }
-#body .cl-page .cl-cat.cl-wide li a.highlight, #body .cl-page .cl-cat.cl-wide li a { padding-left: 2.1rem; }
+@container (min-width: 640px) {
+  .cl-row { grid-template-columns: 9.7rem minmax(0, 1fr); }
+  .cl-page .cl-row:has(.cl-fiche) h3 { grid-row: 1 / 3; }
+  .cl-row > .cl-cs { grid-column: 2; }
+}
+@container (min-width: 900px) {
+  .cl-3 .cl-row, .cl-3 .cl-th { display: grid; grid-template-columns: 9.7rem minmax(0, 1.42fr) minmax(0, 1fr); }
+  .cl-3 .cl-th { font-size: .88rem; font-weight: 600; line-height: 1.2; color: var(--muted); }
+  .cl-3 .cl-th span { padding: 0 .6rem; }
+  .cl-3 .cl-lab { display: none; }
+  .cl-page .cl-3 .cl-row:has(.cl-fiche) h3 { grid-row: 1; }
+  .cl-3 .cl-row > .cl-cs { grid-column: 3; border-top: 0; }
+  .cl-3 .cl-cf.cl-vide { display: block; }
+}
 
-/* liens jamais soulignés */
-:root:has(.cl-page) #body-inner a, :root:has(.cl-page) #body-inner a:hover { text-decoration: none !important; }
-/* le thème dessine le soulignement des liens avec un dégradé d'arrière-plan, y compris sur les éléments internes (span) */
-:root:has(.cl-page) #body-inner a, :root:has(.cl-page) #body-inner a *, :root:has(.cl-page) #body-inner a:hover, :root:has(.cl-page) #body-inner a:hover * { background-image: none !important; text-shadow: none !important; }
-
-/* ---------------------------------------------------------------- vidéos : petites, en grille quand la place le permet */
-.cl-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; align-items: start; margin: 1rem 0 1.5rem; }
-.cl-videos .yt-plus { width: 100% !important; margin: 0 !important; }
-.cl-tiktok { width: min(325px, 100%); height: 578px; margin: .5rem auto 1.5rem; border-radius: .75rem; overflow: hidden; background: #000; box-shadow: 0 10px 30px rgba(0, 0, 0, .30); }
+/* ---------------------------------------------------------------- énigmes */
+.cl-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 14px; margin: 0 0 14px; }
+.cl-videos .yt-plus { width: 100% !important; margin: 0 !important; box-shadow: none !important; }
+.cl-enigmes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.cl-enigme { padding: 1rem 1.1rem 1.1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.cl-page .cl-enigme h3 { margin: 0 0 .6rem !important; padding: 0 !important; border: 0 !important; font-size: 1.1rem !important; font-weight: 700 !important; letter-spacing: -.01em !important; line-height: 1.25 !important; color: var(--navy) !important; text-transform: none !important; text-align: left !important; }
+.cl-enigme p { font-size: 1rem; line-height: 1.5; text-align: left; }
+.cl-duo { display: grid; gap: .8rem 1.1rem; align-items: center; }
+.cl-page .cl-duo img { display: block; width: auto !important; max-width: min(320px, 100%) !important; height: auto !important; margin: 0 auto !important; border-radius: 9px; box-shadow: none !important; background: none; }
+.cl-tiktok { width: min(325px, 100%); height: 578px; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #000; }
 .cl-tiktok iframe { display: block; width: 100%; height: 100%; border: 0; }
-.cl-tiktok-lien { margin: -.9rem 0 1.5rem !important; text-align: center; font-size: .88rem; }
+.cl-page .cl-tiktok-lien { margin: .5rem 0 0; text-align: center; font-size: .86rem; }
+#body .cl-page .cl-tiktok-lien a { font-weight: 500; color: #2A6BC4; }
+@container (min-width: 520px) { .cl-duo { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+@container (min-width: 820px) {
+  .cl-enigmes { grid-template-columns: 361px minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+  .cl-e-video { grid-row: 1 / 4; }
+}
+
+/* réponse repliée */
+.cl-rep { margin: .9rem 0 0; border-radius: 9px; color: #04594F; background: #EDF8F6; --c: #006C65; }
+.cl-rep > summary { display: flex; align-items: center; justify-content: space-between; padding: .45rem .85rem; border-radius: 9px; font-weight: 600; line-height: 1.3; color: var(--c); cursor: pointer; list-style: none; }
+.cl-rep > summary::-webkit-details-marker { display: none; }
+.cl-rep > summary::after { content: ""; width: .5em; height: .5em; margin-right: .2em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.12em) rotate(45deg); transition: transform .15s; }
+.cl-rep[open] > summary::after { transform: translateY(.12em) rotate(225deg); }
+.cl-rep > summary:hover { background: #DDF1EE; }
+.cl-rep > div { padding: .3rem .85rem .85rem; font-size: .98rem; line-height: 1.6; overflow-x: auto; }
+
+/* le thème dessine le soulignement des liens avec un dégradé d'arrière-plan, y compris sur les éléments internes */
+:root:has(.cl-page) #body-inner a, :root:has(.cl-page) #body-inner a:hover { text-decoration: none !important; }
+:root:has(.cl-page) #body-inner a, :root:has(.cl-page) #body-inner a *, :root:has(.cl-page) #body-inner a:hover, :root:has(.cl-page) #body-inner a:hover * { background-image: none !important; text-shadow: none !important; }
