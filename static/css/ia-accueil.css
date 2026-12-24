@@ -30,6 +30,7 @@
 :root:has(.ia-accueil) #body-inner { color: var(--encre); }
 :root:has(.ia-accueil) #top-bar { background: #fff !important; border: 2.5px solid var(--encre); border-radius: 12px; box-shadow: 4px 4px 0 var(--encre); }
 :root:has(.ia-accueil) #top-bar, :root:has(.ia-accueil) #top-bar :is(a, i), :root:has(.ia-accueil) #breadcrumbs, :root:has(.ia-accueil) #breadcrumbs a { color: var(--encre) !important; }
+:root:has(.ia-accueil) { --mp-fond: #fff; --mp-texte: #17173a; --mp-actif-fond: #ffd43b; --mp-actif-texte: #17173a; --mp-bord: 2.5px solid #17173a; --mp-ombre: 5px 5px 0 #17173a; }
 :root:has(.ia-accueil) #body .footline { color: var(--mut); border-color: rgba(23, 23, 58, .18); }
 :root:has(.ia-accueil) #body hr { border: 0; height: 3px; background: var(--encre); }
 :root:has(.ia-accueil) #navigation .nav { color: var(--encre); }
@@ -83,4 +84,18 @@
   :root:has(.ia-accueil) .ia-duo, :root:has(.ia-accueil) .ia-act { grid-template-columns: 1fr; }
   :root:has(.ia-accueil) #body .ia-porte { min-height: 220px; }
 }
-@media (prefers-reduced-motion: reduce) { :root:has(.ia-accueil) #body .ia-porte { transition: none; } }
+/* ---- au survol (à la place du soulignement) : les cartes se soulèvent, les puces passent du rond au carré et inversement ---- */
+:root:has(.ia-accueil) .ia-act li { transition: transform .2s ease-out, box-shadow .2s ease-out; }
+:root:has(.ia-accueil) .ia-act li:is(:hover, :focus-within) { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--c); }
+:root:has(.ia-accueil) .ia-act a.plus::before, :root:has(.ia-accueil) .ia-porte .go i { display: inline-block; white-space: pre; transition: transform .2s ease-out; }
+:root:has(.ia-accueil) .ia-act a.plus:is(:hover, :focus-visible)::before, :root:has(.ia-accueil) .ia-porte:is(:hover, :focus-visible) .go i { transform: translateX(3px); }
+:root:has(.ia-accueil) .ia-liens li { transition: transform .22s ease-out; }
+:root:has(.ia-accueil) .ia-liens li::before { transition: transform .3s ease-out, border-radius .3s ease-out, background .3s; }
+:root:has(.ia-accueil) .ia-liens li:has(a:is(:hover, :focus-visible)) { transform: translateX(6px); }
+:root:has(.ia-accueil) #body .ia-liens a:hover { margin-left: -10px; padding-left: 10px; } /* zone sensible élargie : le lien ne s'échappe pas de sous la souris en glissant */
+:root:has(.ia-accueil) .ia-liens li:has(a:is(:hover, :focus-visible))::before { transform: rotate(90deg) scale(1.3); border-radius: 50%; background: var(--corail); }
+:root:has(.ia-accueil) .ia-liens li:nth-child(odd):has(a:is(:hover, :focus-visible))::before { border-radius: 1px; background: var(--bleu); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.ia-accueil) #body .ia-porte, :root:has(.ia-accueil) .ia-act li, :root:has(.ia-accueil) .ia-liens li, :root:has(.ia-accueil) .ia-liens li::before, :root:has(.ia-accueil) .ia-act a.plus::before, :root:has(.ia-accueil) .ia-porte .go i { transition: none; transform: none !important; }
+}

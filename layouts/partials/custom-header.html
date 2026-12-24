@@ -76,5 +76,10 @@
 {{- $f := printf "static/%s" (strings.TrimPrefix "/" .) }}{{ $v := "" }}{{ if fileExists $f }}{{ $v = printf "?v=%s" (substr (md5 (os.ReadFile $f)) 0 10) }}{{ end }}
 <link rel="stylesheet" href="{{ . | relURL }}{{ $v }}">
 {{ end }}
+{{- /* Menu des parties de la page (icône de la barre du haut), sur toutes les pages qui montrent cette icône */ -}}
+{{ if not (or .IsHome .Params.disableToc .Params.chapter) }}
+<link rel="stylesheet" href="{{ "css/menu-page.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/menu-page.css")) 0 10 }}">
+<script defer src="{{ "js/menu-page.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/menu-page.js")) 0 10 }}"></script>
+{{ end }}
 
 <link rel="stylesheet" href="{{ "css/notice.css" | relURL }}">

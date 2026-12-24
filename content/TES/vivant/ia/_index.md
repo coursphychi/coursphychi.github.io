@@ -16,7 +16,7 @@ page_js = ["js/ia-hero.js"]
 <h1>Intelligence artificielle</h1>
 </header>
 
-<section class="ia-duo">
+<section class="ia-duo" data-menu="Présentations">
 <a class="ia-porte ia-humain" href="https://presentationssite.github.io/tes/biais/">
 <span class="num">1</span>
 <b>Le cerveau et ses biais</b>
