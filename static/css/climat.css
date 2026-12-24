@@ -1,0 +1,99 @@
+/*
+ * Page « Science, climat et société » (TES) : papier clair, encre marine, du bleu au rouge des bandes de réchauffement.
+ * Chargée par  page_css = "css/climat.css"  ; chaque règle est limitée à la page par  :root:has(.clim).
+ */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap');
+
+:root:has(.clim) {
+  --encre: #14213d; --mut: #4d5b72; --bleu: #1b5fa3; --rouge: #b3202a; --trait: #dbe3ec;
+  --MAIN-TEXT-color: #14213d; --MAIN-TITLES-TEXT-color: #14213d; --MAIN-LINK-color: #1b5fa3; --MAIN-LINK-HOVER-color: #b3202a; --MAIN-ANCHOR-color: #1b5fa3;
+  --MENU-HOME-LINK-color: #fff; --MENU-HOME-LINK-HOVERED-color: #fff;
+  --MENU-HEADER-BG-color: linear-gradient(90deg, #08306b, #2171b5 30%, #c6dbef 52%, #fc9272 70%, #a50f15); --MENU-HEADER-BORDER-color: #0b1a35;
+  --MENU-SEARCH-BG-color: #fff; --MENU-SEARCH-BOX-color: #14213d; --MENU-SEARCH-BOX-ICONS-color: #14213d;
+  --MENU-SECTIONS-BG-color: #14213d; --MENU-SECTIONS-ACTIVE-BG-color: #1e2f54; --MENU-SECTIONS-LINK-color: #d5deec; --MENU-SECTIONS-LINK-HOVER-color: #fff;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #14213d; --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #f3f7fb; --MENU-SECTION-HR-color: rgba(255, 255, 255, .16); --MENU-VISITED-color: #fc9272;
+  --mp-fond: #fff; --mp-texte: #14213d; --mp-actif-fond: #b3202a; --mp-actif-texte: #fff; --mp-bord: 1px solid #dbe3ec; --mp-ombre: 0 12px 28px rgba(20, 33, 61, .2);
+  background: #f3f7fb;
+}
+:root:has(.clim) body { background: transparent !important; font-family: 'Archivo', 'Work Sans', sans-serif; font-weight: 400; }
+:root:has(.clim) :is(#body, #body-inner, #body .padding) { background: transparent !important; }
+:root:has(.clim) #body-inner { color: var(--encre); }
+:root:has(.clim) #top-bar { background: #fff !important; border: 1px solid var(--trait); border-radius: 12px; }
+:root:has(.clim) :is(#top-bar, #top-bar a, #top-bar i, #breadcrumbs, #breadcrumbs a) { color: var(--encre) !important; }
+:root:has(.clim) #body .footline { color: var(--mut); border-color: var(--trait); }
+:root:has(.clim) #navigation .nav { color: var(--encre); }
+
+/* ---- textes ---- */
+:root:has(.clim) .clim { max-width: 1080px; margin: 0 auto; font-size: 1.12rem; line-height: 1.5; }
+:root:has(.clim) .clim :is(h1, h2, h3, h4, p, li, b, span, a, button, label, input, figcaption) { font-family: 'Archivo', 'Work Sans', sans-serif; }
+:root:has(.clim) .clim :is(h1, h2, h3) { color: var(--encre); text-align: left; text-transform: none; text-wrap: balance; border: 0; padding: 0; }
+:root:has(.clim) .clim h1 { margin: 24px 0 .45em; font-size: clamp(2.1rem, 6.4vw, 4.1rem); font-weight: 800; font-stretch: 112%; line-height: 1.02; letter-spacing: -.035em; }
+:root:has(.clim) .clim h2 { margin: 0 0 .7em; font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 750; font-stretch: 108%; line-height: 1.12; letter-spacing: -.025em; }
+:root:has(.clim) .clim h3 { margin: 2.1em 0 .8em; font-size: 1.45rem; font-weight: 700; letter-spacing: -.015em; }
+:root:has(.clim) .clim p { margin: 0 0 .7em; text-align: left; text-wrap: pretty; }
+:root:has(.clim) #body .clim a { color: var(--bleu); font-weight: 600; text-decoration: none; background-image: none !important; border: 0; transition: color .15s; }
+:root:has(.clim) #body .clim a:hover { color: var(--rouge); } :root:has(.clim) #body .clim a::after { display: none; }
+:root:has(.clim) .clim :focus-visible { outline: 3px solid #f0a020; outline-offset: 3px; }
+:root:has(.clim) .cl-part { margin: 74px 0 0; } :root:has(.clim) .clim h2 { scroll-margin-top: 90px; }
+:root:has(.clim) .clim .cl-src { margin: .9em 0 0; font-size: .95rem; color: var(--mut); }
+
+/* ---- bandes ---- */
+:root:has(.clim) .cl-lit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; min-height: 62px; }
+:root:has(.clim) #cl-an { font-size: 2.6rem; font-weight: 400; font-variant-numeric: tabular-nums; line-height: 1.2; } :root:has(.clim) #cl-val { font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; min-width: 4.6em; } :root:has(.clim) #cl-dit { color: var(--mut); }
+:root:has(.clim) #cl-bandes { display: block; width: 100%; height: clamp(230px, 38vw, 400px); border-radius: 14px; cursor: crosshair; touch-action: pan-y; box-shadow: 0 14px 34px rgba(20, 33, 61, .16); }
+:root:has(.clim) #cl-curseur { display: block; width: 100%; margin: 14px 0 10px; accent-color: var(--encre); cursor: pointer; }
+:root:has(.clim) .cl-regl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 0 0 6px; } :root:has(.clim) .clim .cl-regl p { margin: 0; flex: 1 1 300px; min-height: 1.5em; }
+:root:has(.clim) .cl-seg { display: inline-flex; padding: 4px; background: #e3eaf2; border-radius: 99px; }
+:root:has(.clim) .cl-seg button { padding: .38em 1.1em; font-size: 1rem; font-weight: 650; color: var(--mut); background: none; border: 0; border-radius: 99px; cursor: pointer; transition: background .15s, color .15s; } :root:has(.clim) .cl-seg button[aria-pressed="true"] { color: #fff; background: var(--encre); }
+:root:has(.clim) .cl-regl label { display: inline-flex; align-items: center; gap: .6em; margin: 0; font-weight: 600; } :root:has(.clim) #cl-naissance { width: 5.2em; margin: 0; padding: .32em .5em; font-size: 1.1rem; font-weight: 700; color: var(--encre); background: #fff; border: 1.5px solid #aebccd; border-radius: 9px; box-shadow: none; }
+
+/* ---- dix mille molécules ---- */
+:root:has(.clim) .cl-air { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 38px; align-items: center; }
+:root:has(.clim) canvas#cl-air { display: block; width: 100%; aspect-ratio: 1; padding: 0; background: #fff; border-radius: 14px; box-shadow: 0 10px 28px rgba(20, 33, 61, .1); }
+:root:has(.clim) .clim .cl-lead { font-size: 1.5rem; font-weight: 700; letter-spacing: -.015em; }
+:root:has(.clim) .cl-gaz { margin: 0 0 1em; padding: 0; list-style: none; } :root:has(.clim) .cl-gaz li { margin: 0; }
+:root:has(.clim) .cl-gaz button { display: flex; align-items: baseline; gap: .6em; width: 100%; padding: .34em .6em; font-size: 1.12rem; color: var(--encre); text-align: left; background: none; border: 0; border-radius: 10px; cursor: pointer; transition: background .15s; }
+:root:has(.clim) .cl-gaz button::before { content: ""; flex: none; align-self: center; width: .85em; height: .85em; background: var(--g); border-radius: 50%; } :root:has(.clim) .cl-gaz b { min-width: 3em; font-size: 1.3rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; } :root:has(.clim) .cl-gaz button:hover { background: #e6edf5; } :root:has(.clim) .cl-gaz button[aria-pressed="true"] { background: #d9e4f0; }
+:root:has(.clim) .cl-fig { max-width: 760px; margin: 44px auto 34px; } :root:has(.clim) #body .cl-fig img { display: block; width: 100%; margin: 0; padding: 18px; background: #fff; border-radius: 14px; box-shadow: 0 10px 28px rgba(20, 33, 61, .1); } :root:has(.clim) .cl-fig figcaption { margin: .7em 0 0; font-weight: 600; text-align: center; }
+
+/* ---- vidéos, liens ---- */
+:root:has(.clim) .cl-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; } :root:has(.clim) .cl-videos.une { grid-template-columns: minmax(0, 640px); }
+:root:has(.clim) .cl-videos > div > div { margin: 0 !important; } :root:has(.clim) .clim .cl-videos p { margin: .6em 0 0; font-weight: 600; }
+:root:has(.clim) .cl-liens { margin: 1.6em 0 0; padding: 0; list-style: none; } :root:has(.clim) .cl-liens li { position: relative; margin: 0 0 .55em; padding: 0 0 0 1.5em; color: var(--mut); transition: transform .22s ease-out; }
+:root:has(.clim) .cl-liens li::before { content: ""; position: absolute; left: 0; top: .22em; width: .8em; height: 1.05em; border-radius: 2px; background: linear-gradient(90deg, #2171b5 0 25%, #c6dbef 0 50%, #fc9272 0 75%, #a50f15 0); transition: transform .25s ease-out; }
+:root:has(.clim) .cl-liens li:has(a:is(:hover, :focus-visible)) { transform: translateX(6px); } :root:has(.clim) .cl-liens li:has(a:is(:hover, :focus-visible))::before { transform: scaleY(1.3); } :root:has(.clim) #body .cl-liens a:hover { margin-left: -10px; padding-left: 10px; }
+:root:has(.clim) .cl-fil { display: flex; justify-content: center; margin: 28px 0 0; }
+
+/* ---- frise ---- */
+:root:has(.clim) #cl-frise { margin: 14px 0 0; overflow-x: auto; background: #fff; border: 1px solid var(--trait); border-radius: 16px; } :root:has(.clim) #cl-frise svg { display: block; width: 100%; min-width: 900px; height: auto; padding: 8px 10px; box-sizing: border-box; font-family: 'Archivo', sans-serif; }
+:root:has(.clim) #cl-frise text { font-size: 13px; fill: var(--encre); } :root:has(.clim) #cl-frise .gr { stroke: #edf1f6; } :root:has(.clim) #cl-frise .an { text-anchor: middle; fill: var(--mut); }
+:root:has(.clim) #cl-frise .ge { text-anchor: end; fill: #45648a; } :root:has(.clim) #cl-frise .gt { text-anchor: start; fill: var(--rouge); } :root:has(.clim) #cl-frise .ge.t { text-anchor: start; font-weight: 650; } :root:has(.clim) #cl-frise .gt.t { text-anchor: end; font-weight: 650; }
+:root:has(.clim) #cl-frise .ba { fill: #7fa6cf; transition: fill .2s; } :root:has(.clim) #cl-frise .ba.av { fill: #c9d9ea; } :root:has(.clim) #cl-frise .ba.proj { fill: #e4edf6; stroke: #7fa6cf; stroke-width: 1.5; stroke-dasharray: 4 3; }
+:root:has(.clim) #cl-frise :is(.co, .halo) { fill: none; stroke: #c62a2a; stroke-width: 3; stroke-linejoin: round; } :root:has(.clim) #cl-frise .halo { stroke: #fff; stroke-width: 7; } :root:has(.clim) #cl-frise .co.proj { stroke-dasharray: 5 4; } :root:has(.clim) #cl-frise .pt { fill: #c62a2a; stroke: #fff; stroke-width: 1.2; } :root:has(.clim) #cl-frise .pt.proj { fill: #fff; stroke: #c62a2a; stroke-width: 2.4; }
+:root:has(.clim) #cl-frise .paris { stroke: #a50f15; stroke-dasharray: 7 5; opacity: .55; } :root:has(.clim) #cl-frise :is(.em, .te) { transition: opacity .25s; } :root:has(.clim) #cl-frise svg.sans-em .em, :root:has(.clim) #cl-frise svg.sans-te .te { opacity: 0; }
+:root:has(.clim) #cl-frise .fil { stroke: var(--encre); stroke-width: 2; pointer-events: none; } :root:has(.clim) #cl-frise .rang { font-size: 15px; font-weight: 800; }
+:root:has(.clim) #cl-frise .ev.giec { --k: #14213d; } :root:has(.clim) #cl-frise .ev { cursor: pointer; outline: none; } :root:has(.clim) #cl-frise .zone { fill: transparent; } :root:has(.clim) #cl-frise .mq { fill: var(--k); stroke: #fff; stroke-width: 2; transition: stroke .15s, stroke-width .15s; } :root:has(.clim) #cl-frise .nom { font-weight: 550; } :root:has(.clim) #cl-frise .ev:is(:hover, .on) .nom { font-weight: 800; } :root:has(.clim) #cl-frise .ev.on .mq { stroke: var(--encre); stroke-width: 3.5; } :root:has(.clim) #cl-frise .ev.giec.on .mq { fill: #f0a020; } :root:has(.clim) #cl-frise .ev:focus-visible .mq { stroke: #f0a020; stroke-width: 4; }
+:root:has(.clim) .clim .tenue { --k: #1f8a5b; } :root:has(.clim) .clim .partie { --k: #d99a00; } :root:has(.clim) .clim .retard { --k: #e0662a; } :root:has(.clim) .clim .non { --k: #b3202a; } :root:has(.clim) .clim .cours { --k: #6b7a90; }
+:root:has(.clim) .cl-nav { display: flex; justify-content: space-between; margin: 16px 0 10px; } :root:has(.clim) .cl-nav button { padding: .45em 1.1em; font-size: 1.02rem; font-weight: 650; color: #fff; background: var(--encre); border: 0; border-radius: 99px; cursor: pointer; } :root:has(.clim) .cl-nav button:hover { background: #2a4377; } :root:has(.clim) .cl-nav button:disabled { opacity: .28; cursor: default; }
+:root:has(.clim) .cl-fiche { min-height: 268px; padding: 22px 26px 20px; background: #fff; border: 1px solid var(--trait); border-radius: 16px; }
+:root:has(.clim) .clim .tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6em; margin: 0 0 .7em; font-size: 1.6rem; line-height: 1.2; } :root:has(.clim) .tete .an { font-weight: 400; color: var(--mut); } :root:has(.clim) .tete b { font-weight: 780; letter-spacing: -.02em; }
+:root:has(.clim) .blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 32px; } :root:has(.clim) .clim .blocs h4 { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .7em; margin: 0 0 .35em; min-height: 1.75em; font-size: 1.05rem; font-weight: 700; letter-spacing: 0; text-align: left; color: var(--mut); } :root:has(.clim) .clim .blocs p { margin: 0; }
+:root:has(.clim) .etat { padding: .14em .75em .18em; font-size: .92rem; font-weight: 700; color: #fff; background: color-mix(in srgb, var(--k) 82%, #000); border-radius: 99px; }
+:root:has(.clim) .jauge { height: 15px; margin: .3em 0 .55em; overflow: hidden; background: #e3eaf2; border-radius: 99px; } :root:has(.clim) .jauge i { display: block; height: 100%; background: linear-gradient(90deg, #2171b5, #a50f15); border-radius: 99px; animation: cl-jauge .7s ease-out; } @keyframes cl-jauge { from { width: 0; } }
+:root:has(.clim) .clim .bilan { margin: 1.1em 0 0; padding-top: .8em; border-top: 1px solid var(--trait); }
+
+/* ---- où mènent les promesses ---- */
+:root:has(.clim) .cl-ou { --u: calc((100% - 260px) / 3.9); position: relative; padding: 34px 0 6px; } :root:has(.clim) .cl-ou .zone { position: absolute; top: 0; bottom: 0; left: calc(260px + 1.5 * var(--u)); width: calc(.5 * var(--u)); background: #d6ecdf; border-radius: 8px; } :root:has(.clim) .cl-ou .zone span { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); font-size: .95rem; font-weight: 650; white-space: nowrap; color: #17613f; }
+:root:has(.clim) .clim .cl-ou p { position: relative; display: flex; align-items: center; margin: 0 0 9px; line-height: 1.2; } :root:has(.clim) .cl-ou p span { flex: none; box-sizing: border-box; width: 260px; padding-right: 14px; } :root:has(.clim) .cl-ou p::after { content: ""; order: 1; flex: none; width: calc(var(--v) * (100% - 260px) / 3.9); height: 26px; background: var(--c); border-radius: 0 8px 8px 0; } :root:has(.clim) .cl-ou p b { order: 2; padding-left: .55em; font-weight: 800; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  :root:has(.clim) .cl-air, :root:has(.clim) .cl-videos, :root:has(.clim) .cl-videos.une { grid-template-columns: minmax(0, 1fr); }
+  :root:has(.clim) :is(#cl-an, #cl-val) { font-size: 2.1rem; } :root:has(.clim) .cl-part { margin-top: 56px; } :root:has(.clim) .cl-fiche { padding: 18px; }
+  :root:has(.clim) .cl-ou { --u: calc((100% - 130px) / 3.9); } :root:has(.clim) .cl-ou .zone { left: calc(130px + 1.5 * var(--u)); } :root:has(.clim) .cl-ou p span { width: 130px; font-size: .95rem; } :root:has(.clim) .cl-ou p::after { width: calc(var(--v) * (100% - 130px) / 3.9); }
+}
+@media (prefers-reduced-motion: reduce) { :root:has(.clim) .cl-liens li, :root:has(.clim) .cl-liens li::before { transition: none; transform: none !important; } :root:has(.clim) .jauge i { animation: none; } }
+
+/* ---- légende de la frise ---- */
+:root:has(.clim) .clim .cl-leg { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 12px 0 0; font-size: 1rem; color: var(--mut); } :root:has(.clim) .cl-leg span { display: inline-flex; align-items: center; gap: .45em; }
+:root:has(.clim) .cl-leg span::before { content: ""; width: .85em; height: .85em; background: var(--k); border-radius: 50%; } :root:has(.clim) .clim .cl-leg .giec { --k: #14213d; } :root:has(.clim) .cl-leg .giec::before { border-radius: 3px; }
+:root:has(.clim) .cl-seg { gap: 4px; } :root:has(.clim) .cl-seg .s-em[aria-pressed="true"] { background: #3a6ea5; } :root:has(.clim) .cl-seg .s-te[aria-pressed="true"] { background: #c62a2a; }
