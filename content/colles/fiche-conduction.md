@@ -4,11 +4,11 @@ date = 2026-12-05T12:00:00+01:00
 weight = 16
 chapter = false
 hidden = true
-page_css = "css/fiche-v3.css"
+page_css = "css/fiche-aquarelle.css"
 +++
 
-<div class="fm-page v3">
-<header class="fm-hero v3-hero"><p class="fm-kicker">Fiche de synthèse · MP</p><h1>Conduction électrique</h1></header>
+<div class="fm-page v3 aq t-em">
+<header class="fm-hero v3-hero"><p class="fm-kicker">Fiche de synthèse · MP</p><h1>Conduction électrique</h1><img class="aq-croquis" src="/colles/croquis/conduction.svg" alt="" width="120" height="120"></header>
 <nav class="fm-nav"><a href="#idees">Idées-forces</a><a href="#diag">Reconnaître</a><a href="#formulaire">Formulaire</a><a href="#methodes">Méthodes</a><a href="#estimer">Estimer</a><a href="#pieges">Pièges</a><a href="#sujets">Sujets</a></nav>
 <h2 class="v3-h2" id="idees"><i class="fa-solid fa-lightbulb"></i>Le chapitre en cinq idées</h2>
 <ol class="v3-ideas"><li><span class="v3-n">1</span><b>Le courant est un flux</b><span>$I=\iint\vec j\cdot d\vec S$ ; $I=jS$ seulement si $\vec j$ est uniforme et normal à la section.</span></li><li><span class="v3-n">2</span><b>La charge se conserve</b><span>En régime stationnaire, $\mathrm{div}\,\vec j=0$ : même $I$ à travers toutes les sections d’un tube de courant.</span></li><li><span class="v3-n">3</span><b>Ohm local</b><span>$\vec j=\gamma\vec E$ : le champ pousse les porteurs, les collisions les freinent (Drude).</span></li><li><span class="v3-n">4</span><b>Un conducteur reste neutre</b><span>Toute charge volumique disparaît en $\frac{\varepsilon_0}\gamma\sim10^{-19}\,\pu{s}$ : $\rho=0$ à l’intérieur.</span></li><li><span class="v3-n">5</span><b>Électrostatique déguisée</b><span>Même équation que l’électrostatique, avec $\gamma$ au lieu de $\varepsilon_0$ : $RC=\frac{\varepsilon_0}\gamma$ pour une même géométrie.</span></li></ol>

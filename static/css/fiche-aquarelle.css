@@ -1,0 +1,157 @@
+/* ==================================================================
+   fiche-aquarelle.css — habillage aquarelle des fiches de synthèse (page_css des content/colles/fiche-*.md)
+   La structure reste celle de fiche-v3.css ; ce fichier n'en change que l'apparence.
+   <div class="fm-page v3 aq t-…"> : t-… donne le pigment du chapitre (bandeau, titres, sujets) ;
+   --c, posé sur chaque bloc, donne celui de la famille de méthodes.
+   ================================================================== */
+@import url("fiche-v3.css");
+@import url("aquarelle.css");
+
+.fm-page.aq { --ink: var(--encre); --muted: var(--encre-2); --hd: var(--encre); --hl: var(--p); --brown: var(--p); --brown-d: var(--encre); --line: rgba(38, 49, 77, .13); --soft: transparent; --c-ink: var(--encre);
+  --c: var(--p); font-size: 1.05rem; }
+.fm-page.aq :is(p, li, span, td, b, summary, h1, h2, h3):not([class*="fa-"], mjx-container *) { font-family: var(--aq-serif) !important; }
+.fm-page.aq :is(h1, h2, h3) { font-variant: normal !important; letter-spacing: 0 !important; }
+.fm-page.aq :is(p, li, td, .v3-ideas li > span) { font-weight: 400; }
+.fm-page.aq :is(b, strong) { color: inherit; font-weight: 700; }
+
+/* lavis posé derrière un bloc : --lavis choisit la texture, --force son intensité */
+.aq :is(.fm-hero, .v3-h2, .v3-f, .v3-mmap > div, .v3-pieges li, .v3-eb, .v3-quick, .v3-est, .v3-keep, .v3-m > header, .v3-c > header, .v3-s > header, .v3-id, .v3-n, .v3-r, .v3-pdf a, .fm-back a, .v3-dr, .v3-sol > summary, .v3-steps li) { position: relative !important; isolation: isolate; }
+.aq :is(.fm-hero, .v3-h2, .v3-f, .v3-mmap > div, .v3-pieges li, .v3-eb, .v3-quick, .v3-est, .v3-keep, .v3-m > header, .v3-c > header, .v3-s > header, .v3-id, .v3-n, .v3-r, .v3-pdf a, .fm-back a, .v3-dr, .v3-sol > summary)::before {
+  content: "" !important; position: absolute !important; inset: 0; z-index: -1; width: auto; height: auto; margin: 0 !important; transform: none !important; pointer-events: none;
+  background: var(--teinte, var(--c)); opacity: var(--force, .25); -webkit-mask: var(--lavis) center / 100% 100% no-repeat; mask: var(--lavis) center / 100% 100% no-repeat; }
+
+#body .aq :is(.v3-pdf, .fm-back) a { position: relative !important; }   /* le thème annule la position des liens */
+
+/* bandeau */
+.aq .fm-hero { --lavis: url("/colles/aquarelle/lavis-1.webp"); --teinte: var(--peint); --force: .8; display: grid; grid-template: 2fr 3fr / minmax(0, 1fr) auto; column-gap: 1.5rem; margin: -.3rem -.6rem .5rem; padding: 1.5rem 3.2rem 1.7rem; color: var(--encre); background: none; box-shadow: none; border-radius: 0; }
+.aq .fm-kicker { align-self: end; font-size: .98rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--encre); }
+.fm-page.aq .fm-hero h1 { grid-column: 1; align-self: start; margin: 0 !important; font-size: clamp(1.7rem, 4.4cqw, 2.6rem) !important; font-weight: 700 !important; line-height: 1.12 !important; color: var(--encre) !important; }
+.aq .fm-hero > :last-child { grid-column: 2; grid-row: 1 / 3; align-self: center; }   /* le thème enveloppe l'image dans un lien */
+.aq .fm-hero a { pointer-events: none; }
+.aq .fm-hero .aq-croquis { display: block; width: 7.2rem !important; height: auto !important; margin: 0 !important; box-shadow: none !important; background: none !important; }
+.aq .fm-nav { gap: .15rem 1.5rem; margin: 0 0 1.2rem; padding: 0 1rem; }
+.fm-page.aq .fm-nav a { padding: .1rem 0; border: 0; border-bottom: 2px solid color-mix(in srgb, var(--p) 45%, transparent); border-radius: 0; font-size: 1rem; font-weight: 700; color: var(--encre) !important; background: none !important; }
+.fm-page.aq .fm-nav a:hover { transform: none; box-shadow: none; border-color: var(--p); }
+
+/* titres de section : un coup de pinceau */
+.aq.v3 h2.v3-h2, .aq.v3 #sujets.v3-h2, .aq.v3 #pieges.v3-h2 { --lavis: url("/colles/aquarelle/trait-1.webp"); --teinte: var(--peint); --force: .7; width: fit-content; max-width: 100%; margin: 2.4rem 0 .8rem !important; padding: .4rem 4rem .45rem 1rem !important; font-size: 1.6rem !important; font-weight: 700 !important; color: var(--encre) !important; border: 0 !important; border-image: none !important; }
+.aq.v3 h2.v3-h2:nth-of-type(even) { --lavis: url("/colles/aquarelle/trait-2.webp"); }
+.aq.v3 h2.v3-h2 > i { display: none; }
+.aq.v3 .v3-lead { color: var(--encre-2); }
+
+/* repères : pastilles peintes, texte à l'encre */
+.aq.v3 .v3-id { --lavis: url("/colles/aquarelle/tache-3.webp"); --force: .8; min-width: 2.7em; height: 2.35em; margin: -.35em 0; padding: 0; border-radius: 0; font-size: .86em; font-weight: 700; color: var(--encre); background: none; }
+.aq.v3 .v3-id::before { inset: -.25em; }
+.aq.v3 a.v3-ref { padding: 0 .45em; border: 0; border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; font-weight: 700; color: color-mix(in srgb, var(--rc, var(--hl)) 72%, #1B2440) !important; background: color-mix(in srgb, var(--rc, var(--hl)) 17%, transparent) !important; }
+.aq.v3 a.v3-ref:hover { color: #fff !important; background: var(--rc, var(--hl)) !important; }
+
+/* idées-forces, diagnostic, étapes : plus de cadres, de l'air */
+.aq.v3 :is(.v3-ideas, .v3-diag) { border: 0; border-radius: 0; overflow: visible; }
+.aq.v3 .v3-ideas li, .aq.v3 .v3-ideas li:nth-child(odd) { grid-template-columns: 2.2em 13em minmax(0, 1fr); padding: .45em 0; background: none; }
+.aq.v3 .v3-ideas .v3-n { --lavis: url("/colles/aquarelle/tache-1.webp"); --teinte: var(--peint); --force: .8; width: 2em; height: 2em; border-radius: 0; color: var(--encre); font-weight: 700; background: none; }
+.aq.v3 .v3-ideas li:nth-child(even) .v3-n { --lavis: url("/colles/aquarelle/tache-3.webp"); }
+.aq.v3 .v3-ideas .v3-n::before { inset: -.25em; }
+.aq.v3 .v3-ideas b { color: var(--encre); }
+.aq.v3 .v3-ideas li > span:last-child { font-size: 1em; }
+.aq.v3 .v3-dh { padding: .2em 0 .35em 1.6em; font-size: .88em; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--encre-2); background: none; }
+.aq.v3 .v3-dr { --lavis: url("/colles/aquarelle/tache-4.webp"); --force: .9; padding: .5em 0 .5em 1.6em; border-left: 0; }
+.aq.v3 .v3-dr::before { inset: 50% auto auto 0; width: 1.25em; height: 1.25em; margin-top: -.62em !important; }
+.aq.v3 .v3-ind { font-size: 1em; font-style: normal; color: var(--encre); }
+.aq.v3 .v3-typ { color: color-mix(in srgb, var(--c) 72%, #1B2440); font-weight: 700; }
+.aq.v3 .v3-steps { gap: .4rem 1.4rem; margin-top: 1.3rem; }
+.aq.v3 .v3-steps li { padding: .3em 0 .3em 2.6em; background: none; border: 0; font-size: .96em; }
+.aq.v3 .v3-steps li::before { left: 0; top: .1em; width: 2em; height: 2em; border-radius: 0; font-family: var(--aq-serif); font-weight: 700; font-size: 1em; color: var(--encre); background: none; }
+.aq.v3 .v3-steps li::after { content: ""; position: absolute; left: -.2em; top: -.1em; z-index: -1; width: 2.4em; height: 2.4em; background: var(--peint); opacity: .7; -webkit-mask: url("/colles/aquarelle/tache-2.webp") center / 100% 100%; mask: url("/colles/aquarelle/tache-2.webp") center / 100% 100%; }
+.aq.v3 .v3-steps b { color: var(--encre); }
+
+/* formulaire et familles de méthodes : lavis pâles */
+.aq.v3 .v3-forms { gap: .7rem .8rem; }
+.aq.v3 .v3-f { --lavis: url("/colles/aquarelle/lavis-1.webp"); --force: .27; padding: 1em 1.2em 1.1em; background: none; border: 0; border-radius: 0; }
+.aq.v3 .v3-f:nth-child(even) { --lavis: url("/colles/aquarelle/lavis-2.webp"); }
+.fm-page.aq.v3 .v3-ft { font-size: 1em; font-weight: 700; color: var(--encre); }
+.aq.v3 .v3-fn { font-size: .9em; color: var(--encre-2); }
+.aq.v3 .v3-mmap { gap: .7rem .8rem; }
+.aq.v3 .v3-mmap > div { --lavis: url("/colles/aquarelle/lavis-2.webp"); --force: .27; padding: 1.2em 1.2em 1.5em; background: none; border: 0; border-radius: 0; }
+.fm-page.aq.v3 .v3-mmap p { font-size: 1.02em; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--encre); }
+.aq.v3 .v3-mmap li { font-size: .95em; }
+.aq.v3 h3.v3-fam { margin: 2em 0 .7em !important; font-size: 1.2em !important; font-weight: 700 !important; text-transform: none !important; color: color-mix(in srgb, var(--c) 72%, #1B2440) !important; }
+.aq.v3 h3.v3-fam::after { background: color-mix(in srgb, var(--c) 40%, transparent); }
+
+/* cartes de méthode et sujets : en-tête en bande de lavis, corps à même le papier */
+.aq.v3 :is(.v3-m, .v3-c, .v3-s) { margin: 0 0 1.6rem; border: 0; border-radius: 0; overflow: visible; background: none; }
+.aq.v3 :is(.v3-m, .v3-c, .v3-s) > header { --lavis: url("/colles/aquarelle/bande-1.webp"); --force: .5; padding: .62em 1.1em; background: none; }
+.aq.v3 :is(.v3-m, .v3-s):nth-of-type(even) > header { --lavis: url("/colles/aquarelle/bande-2.webp"); }
+.aq.v3 :is(.v3-m, .v3-s):nth-of-type(3n) > header { --lavis: url("/colles/aquarelle/bande-3.webp"); }
+.aq.v3 .v3-s { --c: var(--p); }
+.aq.v3 .v3-s > header { --teinte: var(--peint); }
+.aq.v3 :is(.v3-m, .v3-c, .v3-s) > header h3 { font-size: 1.2em !important; font-weight: 700 !important; color: var(--encre) !important; }
+.aq.v3 .v3-idea { padding: .5em 1.1em; font-size: 1.02em; border-bottom: 0; }
+.aq.v3 .v3-idea b { color: inherit; }
+.aq.v3 .v3-mb { padding: .2em 1.1em .6em; }
+.fm-page.aq.v3 .v3-lab, .fm-page.aq.v3 .v3-ex p.v3-exc { font-size: .92em; font-weight: 700; letter-spacing: 0; text-transform: none; color: color-mix(in srgb, var(--c) 72%, #1B2440); }
+.aq.v3 .v3-reco { font-size: .97em; color: var(--encre-2); }
+.aq.v3 .v3-reco span { font-style: normal; }
+.aq.v3 .v3-reco b { color: color-mix(in srgb, var(--c) 72%, #1B2440); }
+.aq.v3 :is(.v3-meth, .v3-var) li { font-size: 1em; }
+.aq.v3 .v3-ex { padding: .6em .85em; border: 0; border-radius: 22px 14px 26px 12px / 14px 24px 12px 22px; background: color-mix(in srgb, var(--c) 7%, transparent); }
+.aq.v3 .v3-ex p { font-size: .98em; }
+.aq.v3 .v3-mfoot { padding: .3em 1.1em; font-size: .95em; background: none; border-top: 1px solid var(--line); }
+.aq.v3 .v3-mp { color: #8F3024; }
+.aq.v3 .v3-styp { padding: 0; font-size: .95em; font-weight: 400; color: var(--encre); background: none; border: 0; }
+.aq.v3 .v3-path { padding: .4em 1.1em .1em; border-bottom: 0; }
+.aq.v3 .v3-path > span:first-child { font-size: .95em; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--encre-2); }
+.aq.v3 .v3-sb { padding: .3em 1.1em .2em; font-size: 1em; }
+.aq.v3 .v3-src { color: var(--encre); background: none; padding: 0; font-weight: 700; font-size: .9em; }
+.aq.v3 .v3-tab th { background: color-mix(in srgb, var(--p) 14%, transparent) !important; }
+.aq.v3 .v3-tab :is(th, td) { border-color: var(--line) !important; background-color: transparent; }
+
+/* encadrés courts : jaune de Naples */
+.aq.v3 :is(.v3-quick, .v3-est, .v3-eb) { --teinte: #E2A21E; --force: .34; background: none; border: 0; border-radius: 0; }
+.aq.v3 .v3-quick { --lavis: url("/colles/aquarelle/bande-1.webp"); margin: .6em 1.1em .5em !important; padding: .65em 1.1em; font-size: 1em; }
+.aq.v3 .v3-est { --lavis: url("/colles/aquarelle/bande-3.webp"); padding: .5em .9em; }
+.aq.v3 .v3-eb { --lavis: url("/colles/aquarelle/lavis-2.webp"); --force: .3; padding: 1em 1.3em 1.1em; }
+.fm-page.aq.v3 :is(.v3-et, .v3-eb td:first-child) { color: var(--encre); font-weight: 700; }
+.aq.v3 .v3-eb td { border-top: 1px solid rgba(38, 49, 77, .1) !important; }
+.aq.v3 .v3-keep { --lavis: url("/colles/aquarelle/bande-2.webp"); --force: .24; padding: .7em 1em; background: none; border: 0; }
+
+/* pièges : garance */
+.aq.v3 .v3-pieges { gap: .7rem .8rem; }
+.aq.v3 .v3-pieges li { --lavis: url("/colles/aquarelle/lavis-1.webp"); --teinte: #C44A38; --force: .22; padding: .95em 1.2em 1em; background: none; border: 0; border-radius: 0; font-size: .98em; }
+.aq.v3 .v3-pieges li:nth-child(even) { --lavis: url("/colles/aquarelle/lavis-2.webp"); }
+.aq.v3 .v3-pieges .v3-id { --teinte: #C44A38; --force: .75; --lavis: url("/colles/aquarelle/tache-2.webp"); margin-top: -.2em; flex: none; }
+
+/* corrections */
+.aq.v3 details.v3-sol { margin: .4em 1.1em .8em; border: 0; background: none; }
+.aq.v3 details.v3-sol > summary { --lavis: url("/colles/aquarelle/bande-1.webp"); --teinte: var(--peint); --force: .38; display: flex; align-items: center; gap: .7em; width: fit-content; padding: .4em 1.1em; font-weight: 700; color: var(--encre); }
+.aq.v3 details.v3-sol > summary:hover { --force: .7; }
+.aq.v3 details.v3-sol > summary::after { content: ""; width: .5em; height: .5em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.12em) rotate(45deg); transition: transform .2s; }
+.aq.v3 details.v3-sol[open] > summary::after { transform: translateY(.12em) rotate(225deg); }
+.aq.v3 details.v3-sol ul.v3-solq { padding: .5em 0 .4em !important; }
+.aq.v3 ul.v3-solq > li { font-size: 1em; }
+.aq.v3 .v3-ql { font-size: .8em; font-weight: 700; color: var(--encre); background: color-mix(in srgb, var(--p) 24%, transparent); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; }
+
+/* sujets en PDF, retour */
+#body .aq.v3 .v3-pdf a, #body .fm-page.aq .fm-back a { --lavis: url("/colles/aquarelle/bande-2.webp"); --teinte: var(--peint); --force: .4; padding: .6em 1.3em; color: var(--encre) !important; background: none !important; border: 0 !important; border-radius: 0; box-shadow: none; }
+#body .aq.v3 .v3-pdf a:hover, #body .fm-page.aq .fm-back a:hover { --force: .7; transform: none; box-shadow: none; background: none !important; }
+.aq.v3 .v3-pdf :is(i, small), #body .aq.v3 .v3-pdf a.v3-dl i { color: var(--encre); }
+.aq .fm-back { border-top: 0; }
+
+/* vidéos, simulations et images jointes aux sujets */
+.aq .v3-media { margin: .9em auto; max-width: 560px; }
+.aq .v3-media.v3-haut { max-width: 250px; }
+.aq .v3-media.v3-code { max-width: 760px; }
+.aq .v3-media .yt-plus { margin: 0 !important; }
+.aq .v3-media iframe { max-width: 100%; }
+.aq .v3-media .v3-video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: .75rem; }
+.aq .v3-media img { display: block; max-width: 100%; height: auto; margin: 0 auto !important; border-radius: .75rem; box-shadow: none !important; }
+.aq .v3-media figcaption, .aq .v3-media > p { margin: .4em 0 0 !important; font-size: .92em; text-align: center; color: var(--encre-2); }
+
+@container (max-width: 760px) { .aq.v3 .v3-dr { row-gap: .1em; } .aq.v3 .v3-dr::before { top: 1.1em; margin-top: -.2em !important; } }
+@container (max-width: 600px) {
+  .aq.v3 .v3-ideas li, .aq.v3 .v3-ideas li:nth-child(odd) { grid-template-columns: 2.2em minmax(0, 1fr); }
+  .aq .fm-hero { grid-template-columns: minmax(0, 1fr) auto; padding: 1.3rem 1.5rem 1.5rem; }
+  .aq .fm-hero .aq-croquis { width: 5rem !important; }
+  .aq.v3 :is(.v3-idea, .v3-mb, .v3-mfoot, .v3-path, .v3-sb) { padding-left: .3em; padding-right: .3em; }
+  .aq.v3 :is(.v3-quick, details.v3-sol) { margin-left: 0 !important; margin-right: 0 !important; }
+  .aq.v3 h2.v3-h2 { font-size: 1.35rem !important; }
+}

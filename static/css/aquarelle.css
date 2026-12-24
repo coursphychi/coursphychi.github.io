@@ -1,0 +1,46 @@
+/* ==================================================================
+   aquarelle.css — habillage commun à la page des colles et à ses fiches : préfixe aq-
+   Importée par colles.css et fiche-aquarelle.css.
+
+   Principe : les textures de /colles/aquarelle/ (lavis, taches, traits, bandes) sont des masques
+   transparents ; la couleur vient de la CSS (--p et sa voisine --p2), donc une seule image sert à tous les thèmes.
+       lavis-1, -2    grands aplats (bandeaux, encadrés)      tache-1 … -4   taches rondes (croquis, pastilles)
+       trait-1, -2    coups de pinceau (titres)               bande-1 … -3   bandes (en-têtes de cartes)
+   Les croquis à l'encre sont dans /colles/croquis/.
+   ================================================================== */
+@font-face { font-family: "Averia Serif Libre"; font-weight: 400; font-display: swap; src: url("/colles/polices/averia-serif-libre-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Averia Serif Libre"; font-weight: 700; font-display: swap; src: url("/colles/polices/averia-serif-libre-latin-700-normal.woff2") format("woff2"); }
+
+.aq {
+  --encre: #26314D; --encre-2: #56607A; --papier: #FCFCFA;
+  --p: #2F5FB3; --p2: #7591E0;                                /* pigment courant et teinte voisine */
+  --peint: radial-gradient(120% 160% at 88% 10%, var(--p2), transparent 62%), var(--p);
+  --aq-serif: "Averia Serif Libre", Georgia, serif;
+  font-family: var(--aq-serif); font-weight: 400; color: var(--encre);
+}
+/* un pigment par thème du programme */
+.aq.t-meca,   .aq .t-meca   { --p: #14858C; --p2: #45B59B; }   /* mécanique */
+.aq.t-elec,   .aq .t-elec   { --p: #C9821A; --p2: #EDC04A; }   /* électronique */
+.aq.t-em,     .aq .t-em     { --p: #2F5FB3; --p2: #7591E0; }   /* électromagnétisme */
+.aq.t-thermo, .aq .t-thermo { --p: #C44A38; --p2: #F0935F; }   /* thermodynamique */
+.aq.t-chim,   .aq .t-chim   { --p: #3A8450; --p2: #9BBF4E; }   /* chimie */
+.aq.t-opt,    .aq .t-opt    { --p: #7350B5; --p2: #C56DB0; }   /* ondes et optique */
+.aq.t-trans,  .aq .t-trans  { --p: #5E6B7C; --p2: #93A4B8; }   /* méthode, transversal */
+.aq [class*="t-"], .aq[class*="t-"] { --peint: radial-gradient(120% 160% at 88% 10%, var(--p2), transparent 62%), var(--p); }
+
+/* ---------------------------------------------------------------- la feuille de papier */
+:root:has(.aq) body, :root:has(.aq) #body, :root:has(.aq) #top-bar { background: #FCFCFA url("/colles/aquarelle/papier.webp") !important; }
+:root:has(.aq) #body-inner, :root:has(.aq) #body .padding { background: transparent !important; }
+:root:has(.aq) #top-bar { font-family: "Averia Serif Libre", Georgia, serif; box-shadow: none !important; border: 0 !important; }
+:root:has(.aq) {
+  --MENU-HEADER-BG-color: #3F5688; --MENU-HEADER-BORDER-color: #5A72A6; --MENU-SEARCH-BG-color: #4B6397; --MENU-SEARCH-BOX-color: #7F94C2; --MENU-SEARCH-BOX-ICONS-color: #DCE4F5;
+  --MENU-HOME-LINK-color: #F4F6FB; --MENU-HOME-LINK-HOVER-color: #FFFFFF; --MENU-HOME-LINK-HOVERED-color: #FFFFFF;
+  --MENU-SECTIONS-BG-color: #26314D; --MENU-SECTIONS-ACTIVE-BG-color: #1F2942; --MENU-SECTIONS-LINK-color: #D5DBE8; --MENU-SECTIONS-LINK-HOVER-color: #FFFFFF;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #26314D; --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #FCFCFA; --MENU-SECTION-HR-color: #35415F;
+}
+
+/* le thème souligne les liens par un dégradé d'arrière-plan */
+.aq a, .aq a:hover, .aq a:focus { text-decoration: none !important; }
+.aq a, .aq a *, .aq a:hover, .aq a:hover * { background-image: none !important; text-shadow: none !important; }
+@media (prefers-reduced-motion: reduce) { .aq *, .aq *::before, .aq *::after { transition: none !important; animation: none !important; } }
+@media print { .aq *::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
