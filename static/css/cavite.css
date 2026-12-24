@@ -1,0 +1,53 @@
+/* cavite.css — simulation « Deux plans puis un troisième » (content/colles/cavite.md, js/cavite.js) : préfixe cv- */
+@import url("aquarelle.css");
+
+.cv { max-width: 1080px; margin: 0 auto; font-size: 1.03rem; }
+.cv :is(p, span, b, i, h1, button, label, figcaption, output, a) { font-family: var(--aq-serif) !important; }
+.cv i { font-style: italic; }
+.cv-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1.5rem; margin: .2rem 0 .9rem; }
+.cv-tete h1 { margin: 0 !important; text-align: left !important; font-size: clamp(1.6rem, 3.6vw, 2.3rem) !important; font-weight: 700 !important; font-variant: normal !important; text-transform: none !important; letter-spacing: 0 !important; line-height: 1.15 !important; color: var(--encre) !important; }
+.cv-tete a { color: var(--encre) !important; border-bottom: 2px solid color-mix(in srgb, var(--p) 45%, transparent); }
+
+.cv button { position: relative; isolation: isolate; padding: .3em .85em; border: 0; background: none; color: var(--encre); font-size: 1rem; line-height: 1.35; white-space: normal; cursor: pointer; }
+.cv button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--peint); opacity: .16; transition: opacity .3s;
+  -webkit-mask: url("/colles/aquarelle/bande-2.webp") center / 100% 100% no-repeat; mask: url("/colles/aquarelle/bande-2.webp") center / 100% 100% no-repeat; }
+.cv button:hover::before { opacity: .35; }
+.cv button[aria-pressed="true"]::before { opacity: .62; }
+.cv button:focus-visible, .cv input:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
+.cv button:disabled { opacity: .4; cursor: default; }
+
+.cv-etapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.cv-etapes button { padding: .55em .8em; font-size: 1.08rem; font-weight: 700; }
+.cv-etapes button::before { -webkit-mask-image: url("/colles/aquarelle/bande-1.webp"); mask-image: url("/colles/aquarelle/bande-1.webp"); }
+.cv-etapes b { margin-right: .55em; opacity: .65; }
+
+.cv canvas { display: block; width: 100%; }
+#cv-3d { height: clamp(250px, 46vw, 440px); cursor: grab; touch-action: pan-y; }
+#cv-3d:active { cursor: grabbing; }
+.cv-etat { display: flex; align-items: baseline; gap: .8em; min-height: 3.2em; margin: 0 !important; line-height: 1.45; }
+#cv-badge { flex: none; padding: .1em .7em; border-radius: 1em; background: color-mix(in srgb, var(--etat, var(--p)) 20%, transparent); font-weight: 700; }
+
+.cv-reglages { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 2rem; margin: .6rem 0 1.2rem; }
+.cv-reglages label { flex: 1 1 230px; max-width: 330px; margin: 0; }
+.cv-reglages label > span { display: flex; gap: .35em; }
+.cv-reglages output { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cv input[type="range"] { width: 100%; margin: .25rem 0 0; accent-color: var(--p); cursor: pointer; }
+.cv-choix { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; }
+.cv-choix > span { margin-right: .3em; }
+.cv [hidden] { display: none !important; }
+
+.cv-graphes { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem 2rem; }
+.cv figure { margin: 0; min-width: 0; }
+.cv figcaption { font-weight: 700; text-align: left; }
+#cv-axe, #cv-disp { height: 270px; }
+#cv-disp { cursor: ns-resize; touch-action: none; }
+.cv-note { margin: .8rem 0 0 !important; font-size: .95rem; color: var(--encre-2); }
+
+@media (max-width: 760px) {
+  .cv-graphes { grid-template-columns: minmax(0, 1fr); }
+  .cv-etapes button { padding: .5em .3em; font-size: .95rem; }
+  .cv-etapes b { display: none; }
+  .cv-etat { flex-direction: column; gap: .35em; min-height: 7.6em; }
+  .cv-reglages label { max-width: none; }
+  #cv-axe, #cv-disp { height: 230px; }
+}

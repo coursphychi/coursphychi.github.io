@@ -44,7 +44,7 @@
 .cl-fiches { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem 1.2rem; }
 #body .cl-page a.cl-fiche { display: grid !important; grid-template-columns: 5.9rem minmax(0, 1fr); gap: .65rem; align-items: center; min-height: 6.1rem; color: var(--encre) !important; }
 #body .cl-page .cl-tache { position: relative !important; isolation: isolate; display: grid !important; place-items: center; place-content: center; width: 5.9rem; height: 5.9rem; }
-.cl-tache::before { content: ""; position: absolute; --repos: .87; inset: -.85rem; z-index: -1; background: var(--peint); opacity: .78; transform: scale(var(--repos)); transition: transform .7s cubic-bezier(.3, .1, .2, 1), opacity .7s ease-out; will-change: transform, opacity;
+.cl-tache::before { content: ""; position: absolute; --repos: .87; inset: -.85rem; z-index: -1; background: var(--peint); opacity: .78; transform: scale(var(--repos)); transition: transform .5s cubic-bezier(.3, .1, .2, 1), opacity .5s ease-out; will-change: transform, opacity;
   -webkit-mask: url("/colles/aquarelle/tache-1.webp") center / 100% 100% no-repeat; mask: url("/colles/aquarelle/tache-1.webp") center / 100% 100% no-repeat; }
 .cl-fiche:nth-child(4n+2) .cl-tache::before { -webkit-mask-image: url("/colles/aquarelle/tache-3.webp"); mask-image: url("/colles/aquarelle/tache-3.webp"); }
 .cl-fiche:nth-child(4n+3) .cl-tache::before { -webkit-mask-image: url("/colles/aquarelle/tache-2.webp"); mask-image: url("/colles/aquarelle/tache-2.webp"); }
@@ -69,7 +69,7 @@
 .cl-page .cl-tsi li { margin: 0 !important; padding: 0 !important; }
 #body .cl-page a.cl-s { display: grid !important; grid-template-columns: 2.3rem minmax(0, 1fr); gap: .45rem; align-items: center; min-height: 2.35rem; font-size: 1.02rem; line-height: 1.2; color: var(--encre) !important; }
 #body .cl-page a.cl-s b { position: relative !important; isolation: isolate; display: grid !important; place-items: center; width: 2.3rem; height: 2.3rem; font-size: .92rem; font-weight: 700; color: var(--encre); }
-.cl-s b::before { content: ""; position: absolute; --repos: .8; inset: -.47rem; z-index: -1; background: var(--peint); opacity: .72; transform: scale(var(--repos)); transition: transform .6s cubic-bezier(.3, .1, .2, 1), opacity .6s ease-out; will-change: transform, opacity; -webkit-mask: url("/colles/aquarelle/tache-3.webp") center / 100% 100% no-repeat; mask: url("/colles/aquarelle/tache-3.webp") center / 100% 100% no-repeat; }
+.cl-s b::before { content: ""; position: absolute; --repos: .8; inset: -.47rem; z-index: -1; background: var(--peint); opacity: .72; transform: scale(var(--repos)); transition: transform .5s cubic-bezier(.3, .1, .2, 1), opacity .5s ease-out; will-change: transform, opacity; -webkit-mask: url("/colles/aquarelle/tache-3.webp") center / 100% 100% no-repeat; mask: url("/colles/aquarelle/tache-3.webp") center / 100% 100% no-repeat; }
 .cl-page .cl-tsi li:nth-child(even) .cl-s b::before { -webkit-mask-image: url("/colles/aquarelle/tache-1.webp"); mask-image: url("/colles/aquarelle/tache-1.webp"); rotate: 120deg; }
 .cl-page .cl-tsi li:nth-child(3n) .cl-s b::before { rotate: 220deg; }
 #body .cl-page a.cl-s:hover b::before { transform: scale(1); opacity: 1; }
