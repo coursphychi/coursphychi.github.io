@@ -324,3 +324,16 @@
 .v3 .v3-sfig img[src$="/qu-s3.svg"] { width: 307px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/qu-s4.svg"] { width: 274px !important; max-height: none; }
 /* fin */
+/* auto:electrochimie */
+.v3 .v3-sfig img[src$="/ec-s1.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ec-s2.svg"] { width: 325px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ec-s3.svg"] { width: 343px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ec-s4.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ec-s5.svg"] { width: 389px !important; max-height: none; }
+/* fin */
+/* auto:chimiesup */
+.v3 .v3-sfig img[src$="/cs-s1.svg"] { width: 411px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cs-s2.svg"] { width: 486px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cs-s3.svg"] { width: 475px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cs-s4.svg"] { width: 500px !important; max-height: none; }
+/* fin */
