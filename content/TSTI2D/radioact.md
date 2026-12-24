@@ -31,7 +31,7 @@ Il faut garder beaucoup de chiffres significatifs dans le calcul : la différenc
 {{< categorie "Expériences" "tp" >}}
 {{< doc lien="https://presentationssite.github.io/tsti/expradioact/" titre="La classe se désintègre" diaporama="https://presentationssite.github.io/tsti/tirage-sort/ | tirage au sort | fa-dice" >}}
 {{< doc lien="/tpbulle.pdf" titre="Durée de vie d'une bulle" python="https://colab.research.google.com/drive/1F0u6pqUlRtyq1wKS-_8ng5zUdr9cYDl1?usp=sharing | régression linéaire" >}}
-{{< doc lien="https://expop.irsn.fr/" titre="Estimer son exposition annuelle à la radioactivité" >}}
+{{< doc lien="https://expop.asnr.fr/" titre="Estimer son exposition annuelle à la radioactivité" >}}
 {{< /categorie >}}
 {{< categorie "Activités" >}}
 {{< doc lien="/act-radioact.pdf" titre="Datation au carbone 14" >}}

@@ -11,20 +11,20 @@ draft: false
 
 {{%notice type="coeur"%}}
 - [ ] Définir un **flux thermique** et le calculer. <span class="f">$\Phi = \dfrac{Q}{\Delta t}$</span>
-- [ ] Savoir comment le flux évolue avec l'**écart de température** et la **résistance thermique**. <span class="f">$\Phi = \dfrac{S \Delta\theta}{R}$</span>
-- [ ] Calculer la **résistance thermique** d'une paroi à partir de son épaisseur et de la conductivité du matériau. <span class="f">$R = \dfrac{e}{\lambda}$</span>
-- [ ] Calculer la résistance thermique d'une paroi à **plusieurs couches**. <span class="f">$R = R_1 + R_2 + \dots$</span>
+- [ ] Savoir comment le flux évolue avec l'**écart de température** et la **résistance thermique**. <span class="f">$\Phi = \dfrac{S \Delta\theta}{R_{th}}$</span>
+- [ ] Calculer la **résistance thermique** d'une paroi à partir de son épaisseur et de la conductivité du matériau. <span class="f">$R_{th} = \dfrac{e}{\lambda}$</span>
+- [ ] Calculer la résistance thermique d'une paroi à **plusieurs couches**. <span class="f">$R_{th} = R_1 + R_2 + \dots$</span>
 {{%/notice%}}
 
 {{%notice type="piege" title="Deux résistances thermiques"%}}
 | | utilisée dans le bâtiment et au bac | définition générale |
 |---|---|---|
 | nom exact | résistance thermique **surfacique** | résistance thermique |
-| calcul | $R = \dfrac{e}{\lambda}$ | $R_{th} = \dfrac{e}{\lambda S}$ |
+| calcul | $R_{th} = \dfrac{e}{\lambda}$ | $R_{th} = \dfrac{e}{\lambda S}$ |
 | unité | $\pu{m2\*K\*W-1}$ | $\pu{K\*W-1}$ |
-| flux | $\Phi = \dfrac{S \Delta\theta}{R}$ | $\Phi = \dfrac{\Delta\theta}{R_{th}}$ |
+| flux | $\Phi = \dfrac{S \Delta\theta}{R_{th}}$ | $\Phi = \dfrac{\Delta\theta}{R_{th}}$ |
 
-Le programme appelle la première « résistance thermique » tout court. L'**unité** donnée par l'énoncé dit toujours de laquelle il s'agit.
+Même nom et même symbole pour deux grandeurs. L'**unité** donnée par l'énoncé dit de laquelle il s'agit.
 {{%/notice%}}
 
 {{%notice type="note" title="Mesurer une résistance thermique"%}}
