@@ -75,15 +75,6 @@ details.nt-d.nt-rep { --c: var(--emerald); --bg: var(--emerald-bg); --c-ink: #06
 .nt-checklist { list-style: none; padding-left: 0.2em; margin: 0.4em 0; }
 .nt-checklist li { margin: 0.35em 0; color: #9A3412; } .nt-checklist label { display: flex; gap: 0.6em; align-items: flex-start; cursor: pointer; }
 .nt-checklist input { margin-top: 0.35em; accent-color: #EA580C; width: 1.05em; height: 1.05em; flex: none; }
-.nt-predi { margin: 0.6em auto; max-width: 640px; padding: 0.6em 0.9em; border-radius: 12px; background: #FFF7ED; border: 1.5px dashed #FDBA74; text-align: center; }
-.nt-predi p { margin: 0 0 0.4em !important; font-weight: 600; color: #9A3412; }
-.nt-predi .nt-btn[aria-pressed="true"] { background: #EA580C; border-color: #EA580C; color: #fff; }
-.nt-predi.fait { background: #F8FAFC; border-color: var(--line); } .nt-predi.fait p { color: var(--ink); }
-.nt-predi .nt-btn:disabled { opacity: 0.45; cursor: default; }
-.nt-predi-res { display: flex; gap: 0.8em; align-items: center; max-width: 640px; margin: 0.8em auto 0.2em; padding: 0.75em 1em; border-radius: 14px; font-size: 1.02em; }
-.nt-predi-res > i { font-size: 2em; flex: none; } .nt-predi-res div { display: flex; flex-direction: column; gap: 0.15em; } .nt-predi-res b { font-size: 1.12em; }
-.nt-predi-res.ok { background: #DCFCE7; border: 2px solid #22C55E; color: #14532D; } .nt-predi-res.ok > i { color: #16A34A; }
-.nt-predi-res.ko { background: #FFE4E6; border: 2px solid #F43F5E; color: #881337; } .nt-predi-res.ko > i { color: #E11D48; }
 .nt-piege { margin: 0.6em auto 0.2em; max-width: 680px; }
 .nt-dirs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 1em 0; }
 @media (max-width: 560px) { .nt-dirs { grid-template-columns: 1fr; } }
@@ -279,6 +270,7 @@ details.nt-d pre { overflow-x: auto; margin: 0.6em 0 !important; padding: 0.7em 
 <canvas role="img" aria-label="À gauche, l'échantillon d'eau dans le four, à l'état solide, liquide ou gazeux ; à droite, la courbe de la température en fonction du temps, avec deux paliers."></canvas>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="go"><i class="fa-solid fa-play"></i>&nbsp; Chauffer</button><button type="button" class="nt-btn" data-act="pause" disabled><i class="fa-solid fa-pause"></i>&nbsp; Pause</button><button type="button" class="nt-btn" data-act="reset"><i class="fa-solid fa-rotate-left"></i>&nbsp; Recommencer</button></div>
 <p class="nt-msg" aria-live="polite"></p>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>On chauffe toujours, et pourtant la température cesse de monter.</b> Pendant la fusion, puis pendant l'ébullition, l'énergie reçue sert à changer d'état.</div></div>
 </div>
 
 <div class="nt-b nt-prop">
@@ -568,20 +560,6 @@ details.nt-d pre { overflow-x: auto; margin: 0.6em 0 !important; padding: 0.7em 
     ctx.fillStyle = 'rgba(120,90,40,0.35)'; for (var p = Math.floor((cam - 20) / 2.5) * 2.5; p < cam + W / k + 20; p += 2.5) { var xp = sx(p); if (xp > -20 && xp < W + 20) { ctx.fillRect(xp, sol + 9, 16, 2.5); } }
   }  var FORCE = '#E5484D', FORCE_T = '#B42318', DV = '#7C3AED', DV_T = '#6D28D9';
   function ciel(ctx, W, H) { var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0B1026'); g.addColorStop(1, '#1E293B'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); for (var i = 0; i < 60; i++) { var x = (i * 97.3) % W, y = (i * 53.7) % H; ctx.fillStyle = 'rgba(255,255,255,' + (0.3 + (i % 5) / 8) + ')'; ctx.fillRect(x, y, 1.5, 1.5); } }
-  function Prediction(root, avant, question, choix, bon, quand) {   /* « prédire avant d'observer » : boutons de choix, puis bilan après l'observation */
-    var d = document.createElement('div'), P = { choix: -1 }; d.className = 'nt-predi';
-    d.innerHTML = '<p><i class="fa-solid fa-lightbulb"></i>&nbsp; Avant d\u2019observer, faites une prédiction&nbsp;: ' + question + '</p><div class="nt-btns"></div>';
-    var bx = d.querySelector('.nt-btns');
-    choix.forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-btn'; b.textContent = c; b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () { if (P.choix >= 0) { return; } P.choix = i; $$(bx, 'button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); x.disabled = x !== b; }); d.classList.add('fait'); if (quand) { quand(i); } }); bx.appendChild(b); });   /* une seule prédiction, définitive */
-    avant.parentNode.insertBefore(d, avant);
-    P.el = d;
-    var res = document.createElement('div'); res.className = 'nt-predi-res'; res.hidden = true; var m = root.querySelector('.nt-msg'); m.parentNode.insertBefore(res, m.nextSibling);   /* verdict, séparé de l'explication et placé dessous */
-    P.montrer = function () { if (P.choix < 0 || P.vu) { return; } P.vu = true; var ok = P.choix === bon; res.className = 'nt-predi-res ' + (ok ? 'ok' : 'ko'); res.innerHTML = '<i class="fa-solid fa-' + (ok ? 'circle-check' : 'circle-xmark') + '"></i><div><b>' + (ok ? 'Prédiction confirmée&nbsp;!' : 'Prédiction infirmée') + '</b><span>Vous aviez prédit&nbsp;: «&nbsp;' + choix[P.choix] + '&nbsp;»' + (ok ? '' : '. La bonne réponse&nbsp;: «&nbsp;' + choix[bon] + '&nbsp;».') + '</span></div>'; res.hidden = false; };
-    P.cacher = function () {};   /* le verdict, une fois donné, reste affiché */
-    P.bilan = function () { if (P.choix < 0) { return ''; } return P.choix === bon ? '<b>Votre prédiction («&nbsp;' + choix[P.choix] + '&nbsp;») était juste&nbsp;!</b>' : '<b>Vous aviez prédit «&nbsp;' + choix[P.choix] + '&nbsp;»</b>&nbsp;: ce n\u2019est pas ce qu\u2019on observe.'; };
-    return P;
-  }
   /* =================== quiz à choix =================== */
   function Quiz(root, BANQUE, nb, fabrique) {
     var qEl = $(root, '.nt-ql-q'), bx = $(root, '.nt-ql-btns'), Q = [];
@@ -831,14 +809,12 @@ details.nt-d pre { overflow-x: auto; margin: 0.6em 0 !important; padding: 0.7em 
     function phase() { return t < t1 ? 0 : t < t2 ? 1 : t < t3 ? 2 : t < t4 ? 3 : 4; }
     var TXT = ['La glace se réchauffe&nbsp;: sa température monte vite.', '<b>Palier de fusion</b>&nbsp;: la glace fond, la température reste à 0&nbsp;°C, bien que le four continue de chauffer&nbsp;! L\u2019énergie reçue sert à faire fondre la glace.', 'L\u2019eau liquide se réchauffe, de 0&nbsp;°C à 100&nbsp;°C.', '<b>Palier d\u2019ébullition</b>&nbsp;: l\u2019eau bout à 100&nbsp;°C. Ce palier est près de sept fois plus long que celui de la fusion&nbsp;: vaporiser l\u2019eau demande beaucoup plus d\u2019énergie que la faire fondre.', 'Toute l\u2019eau est vaporisée&nbsp;: la vapeur se réchauffe à son tour.'];
     var der = -1;
-    var loop = Loop(root, function (dt) { if (!run) { return false; } t = Math.min(t5, t + dt * ACC); var ph = phase(); if (ph !== der) { der = ph; msg.innerHTML = TXT[ph]; } if (t >= t5) { run = false; bG.disabled = true; bP.disabled = true; pred.montrer(); msg.innerHTML = 'La courbe présente deux <b>paliers</b>, aux températures de changement d\u2019état&nbsp;: 0&nbsp;°C pour la fusion, 100&nbsp;°C pour l\u2019ébullition. Durée totale&nbsp;: environ ' + Math.round(t5 / 60) + '&nbsp;minutes.'; } draw(cnv); return run; });
+    var loop = Loop(root, function (dt) { if (!run) { return false; } t = Math.min(t5, t + dt * ACC); var ph = phase(); if (ph !== der) { der = ph; msg.innerHTML = TXT[ph]; } if (t >= t5) { run = false; bG.disabled = true; bP.disabled = true; msg.innerHTML = 'La courbe présente deux <b>paliers</b>, aux températures de changement d\u2019état&nbsp;: 0&nbsp;°C pour la fusion, 100&nbsp;°C pour l\u2019ébullition. Durée totale&nbsp;: environ ' + Math.round(t5 / 60) + '&nbsp;minutes.'; } draw(cnv); return run; });
     cnv = Canvas($(root, 'canvas'), function (W) { return W < 600 ? 520 : 330; }, draw);
-    var pred = Prediction(root, $(root, 'canvas'), 'à quoi va ressembler la courbe $T = f(t)$&nbsp;?', ['une droite qui monte régulièrement', 'une courbe qui monte, avec des paliers horizontaux', 'une courbe qui monte de plus en plus vite'], 1, function () { bG.disabled = false; });
-    bG.disabled = true;
-    bG.addEventListener('click', function () { if (t >= t5) { return; } run = true; bP.disabled = false; bG.disabled = true; if (RM) { t = t5; run = false; draw(cnv); pred.montrer(); return; } loop.kick(); });
+    bG.addEventListener('click', function () { if (t >= t5) { return; } run = true; bP.disabled = false; bG.disabled = true; if (RM) { t = t5; run = false; draw(cnv); return; } loop.kick(); });
     bP.addEventListener('click', function () { run = false; bP.disabled = true; bG.disabled = false; });
-    $(root, '[data-act="reset"]').addEventListener('click', function () { run = false; t = 0; der = -1; bG.disabled = pred.choix < 0; bP.disabled = true; msg.textContent = 'Faites votre prédiction, puis lancez le chauffage.'; draw(cnv); });
-    msg.textContent = 'Faites votre prédiction, puis lancez le chauffage.'; draw(cnv);
+    $(root, '[data-act="reset"]').addEventListener('click', function () { run = false; t = 0; der = -1; bG.disabled = false; bP.disabled = true; msg.textContent = 'La glace sort du congélateur, à \u221218\u00A0°C. Lancez le chauffage.'; draw(cnv); });
+    msg.textContent = 'La glace sort du congélateur, à \u221218\u00A0°C. Lancez le chauffage.'; draw(cnv);
   })();
 
   /* =================== 6. Entraînement : Q = m × L =================== */

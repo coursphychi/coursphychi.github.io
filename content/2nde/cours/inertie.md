@@ -75,15 +75,6 @@ details.nt-d.nt-rep { --c: var(--emerald); --bg: var(--emerald-bg); --c-ink: #06
 .nt-checklist { list-style: none; padding-left: 0.2em; margin: 0.4em 0; }
 .nt-checklist li { margin: 0.35em 0; color: #9A3412; } .nt-checklist label { display: flex; gap: 0.6em; align-items: flex-start; cursor: pointer; }
 .nt-checklist input { margin-top: 0.35em; accent-color: #EA580C; width: 1.05em; height: 1.05em; flex: none; }
-.nt-predi { margin: 0.6em auto; max-width: 640px; padding: 0.6em 0.9em; border-radius: 12px; background: #FFF7ED; border: 1.5px dashed #FDBA74; text-align: center; }
-.nt-predi p { margin: 0 0 0.4em !important; font-weight: 600; color: #9A3412; }
-.nt-predi .nt-btn[aria-pressed="true"] { background: #EA580C; border-color: #EA580C; color: #fff; }
-.nt-predi.fait { background: #F8FAFC; border-color: var(--line); } .nt-predi.fait p { color: var(--ink); }
-.nt-predi .nt-btn:disabled { opacity: 0.45; cursor: default; }
-.nt-predi-res { display: flex; gap: 0.8em; align-items: center; max-width: 640px; margin: 0.8em auto 0.2em; padding: 0.75em 1em; border-radius: 14px; font-size: 1.02em; }
-.nt-predi-res > i { font-size: 2em; flex: none; } .nt-predi-res div { display: flex; flex-direction: column; gap: 0.15em; } .nt-predi-res b { font-size: 1.12em; }
-.nt-predi-res.ok { background: #DCFCE7; border: 2px solid #22C55E; color: #14532D; } .nt-predi-res.ok > i { color: #16A34A; }
-.nt-predi-res.ko { background: #FFE4E6; border: 2px solid #F43F5E; color: #881337; } .nt-predi-res.ko > i { color: #E11D48; }
 .nt-piege { margin: 0.6em auto 0.2em; max-width: 680px; }
 .nt-dirs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 1em 0; }
 @media (max-width: 560px) { .nt-dirs { grid-template-columns: 1fr; } }
@@ -209,9 +200,10 @@ details.nt-d pre { overflow-x: auto; margin: 0.6em 0 !important; padding: 0.7em 
 <p class="nt-lab-title">Une balle lâchée depuis un vélo</p>
 <div class="nt-btns"><span class="nt-note">Observer depuis&nbsp;:</span><div class="nt-seg" role="radiogroup"><label><input type="radio" name="vl-ref" value="sol" checked><span>le sol</span></label><label><input type="radio" name="vl-ref" value="velo"><span>le vélo</span></label></div></div>
 <canvas role="img" aria-label="Un cycliste roule à vitesse constante et lâche une balle de tennis au milieu de la scène ; on suit sa chute dans le référentiel choisi."></canvas>
-<div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="reset"><i class="fa-solid fa-rotate-left"></i>&nbsp; Recommencer</button></div>
+<div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="reset"><i class="fa-solid fa-play"></i>&nbsp; Lancer</button></div>
 <div class="nt-btns"><label class="nt-check"><input type="checkbox" data-in="inertie" checked> Principe d'inertie</label><label class="nt-check"><input type="checkbox" data-in="traj" checked> Trajectoire</label><label class="nt-check"><input type="checkbox" data-in="ralenti"> Ralenti</label></div>
 <p class="nt-msg" aria-live="polite"></p>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Lâchée d'un vélo qui roule, la balle tombe à côté du cycliste.</b> Aucune action horizontale ne s'exerce sur elle (l'air mis à part)&nbsp;: elle continue d'avancer à la vitesse du vélo.</div></div>
 </div>
 
 <div class="nt-b nt-demo-box">
@@ -230,6 +222,7 @@ details.nt-d pre { overflow-x: auto; margin: 0.6em 0 !important; padding: 0.7em 
 <canvas role="img" aria-label="Coupe d'un module de la station avec un astronaute et des objets qui flottent ; les moteurs s'allument et la station accélère."></canvas>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="boost"><i class="fa-solid fa-fire"></i>&nbsp; Allumer les moteurs</button><button type="button" class="nt-btn" data-act="reset"><i class="fa-solid fa-rotate-left"></i>&nbsp; Recommencer</button></div>
 <p class="nt-msg" aria-live="polite"></p>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Vus de la station, les objets partent vers l'arrière sans que rien ne les pousse.</b> Vus des étoiles, ils n'ont pas bougé&nbsp;: c'est la station qui accélère.</div></div>
 </div>
 
 <p>Dans le référentiel de la station, pendant la poussée des moteurs, les objets se mettent en mouvement vers l'arrière alors que rien n'agit sur eux&nbsp;: le principe d'inertie <b>n'y est plus vérifié</b>. Observée depuis les étoiles, la scène redevient simple&nbsp;: ce sont les objets qui gardent leur vitesse, et la station qui accélère autour d'eux.</p>
@@ -621,6 +614,7 @@ $${\color{#2563EB}g} = \pu{6,67E-11 N * m2 * kg-2} \times \dfrac{\pu{5,97E24 kg}
 <canvas role="img" aria-label="Une boule de bowling et une plume lâchées ensemble ; chronophotographie de leurs chutes, dans l'air ou dans le vide."></canvas>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="lacher"><i class="fa-solid fa-play"></i>&nbsp; Lâcher</button><label class="nt-check"><input type="checkbox" data-in="chrono" checked> Chronophotographie</label></div>
 <p class="nt-msg" aria-live="polite"></p>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Dans le vide, la boule et la plume touchent le sol en même temps.</b> Dans l'air, seuls les frottements retardent la plume.</div></div>
 </div>
 
 <div class="nt-b nt-prop">
@@ -896,20 +890,6 @@ plt.show()
     ctx.fillStyle = 'rgba(120,90,40,0.35)'; for (var p = Math.floor((cam - 20) / 2.5) * 2.5; p < cam + W / k + 20; p += 2.5) { var xp = sx(p); if (xp > -20 && xp < W + 20) { ctx.fillRect(xp, sol + 9, 16, 2.5); } }
   }  var FORCE = '#E5484D', FORCE_T = '#B42318', DV = '#7C3AED', DV_T = '#6D28D9';
   function ciel(ctx, W, H) { var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0B1026'); g.addColorStop(1, '#1E293B'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); for (var i = 0; i < 60; i++) { var x = (i * 97.3) % W, y = (i * 53.7) % H; ctx.fillStyle = 'rgba(255,255,255,' + (0.3 + (i % 5) / 8) + ')'; ctx.fillRect(x, y, 1.5, 1.5); } }
-  function Prediction(root, avant, question, choix, bon, quand) {   /* « prédire avant d'observer » : boutons de choix, puis bilan après l'observation */
-    var d = document.createElement('div'), P = { choix: -1 }; d.className = 'nt-predi';
-    d.innerHTML = '<p><i class="fa-solid fa-lightbulb"></i>&nbsp; Avant d\u2019observer, faites une prédiction&nbsp;: ' + question + '</p><div class="nt-btns"></div>';
-    var bx = d.querySelector('.nt-btns');
-    choix.forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-btn'; b.textContent = c; b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () { if (P.choix >= 0) { return; } P.choix = i; $$(bx, 'button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); x.disabled = x !== b; }); d.classList.add('fait'); if (quand) { quand(i); } }); bx.appendChild(b); });   /* une seule prédiction, définitive */
-    avant.parentNode.insertBefore(d, avant);
-    P.el = d;
-    var res = document.createElement('div'); res.className = 'nt-predi-res'; res.hidden = true; var m = root.querySelector('.nt-msg'); m.parentNode.insertBefore(res, m.nextSibling);   /* verdict, séparé de l'explication et placé dessous */
-    P.montrer = function () { if (P.choix < 0 || P.vu) { return; } P.vu = true; var ok = P.choix === bon; res.className = 'nt-predi-res ' + (ok ? 'ok' : 'ko'); res.innerHTML = '<i class="fa-solid fa-' + (ok ? 'circle-check' : 'circle-xmark') + '"></i><div><b>' + (ok ? 'Prédiction confirmée&nbsp;!' : 'Prédiction infirmée') + '</b><span>Vous aviez prédit&nbsp;: «&nbsp;' + choix[P.choix] + '&nbsp;»' + (ok ? '' : '. La bonne réponse&nbsp;: «&nbsp;' + choix[bon] + '&nbsp;».') + '</span></div>'; res.hidden = false; };
-    P.cacher = function () {};   /* le verdict, une fois donné, reste affiché */
-    P.bilan = function () { if (P.choix < 0) { return ''; } return P.choix === bon ? '<b>Votre prédiction («&nbsp;' + choix[P.choix] + '&nbsp;») était juste&nbsp;!</b>' : '<b>Vous aviez prédit «&nbsp;' + choix[P.choix] + '&nbsp;»</b>&nbsp;: ce n\u2019est pas ce qu\u2019on observe.'; };
-    return P;
-  }
   /* =================== La Terre vue de l'espace (dessin réutilisable) ===================
      terreRealiste(ctx, cx, cy, R, opt) : océans, continents en projection orthographique, désert, banquise,
      nuages, ombre du côté nuit et halo d'atmosphère. opt.lon0, opt.lat0 : centre de la vue (degrés).
@@ -1126,7 +1106,7 @@ plt.show()
       dt = Math.min(dt, 0.04) * (chkR.checked ? 0.2 : 0.7); S.t += dt; S.X += V * dt;
       if (!S.lache) { S.bx = S.X + 0.55; S.by = HB; if (S.bx * cnv.H / 4.2 >= cnv.W / 2) {   /* lâcher automatique au milieu de la scène (vue du sol) */ S.lache = true; S.u = chkI.checked ? V : 0; S.vy = 0; texte(); } }
       if (S.lache) {
-        S.bx += S.u * dt; if (!S.sol) { S.vy -= G * dt; S.by += S.vy * dt; if (S.by <= 0.035) { if (!dit && chkI.checked) { dit = true; pred.montrer(); } S.by = 0.035; S.vy = -S.vy * 0.55; S.u *= 0.75; if (Math.abs(S.vy) < 0.6) { S.sol = true; S.vy = 0; } } } else { S.u *= Math.pow(0.3, dt); }
+        S.bx += S.u * dt; if (!S.sol) { S.vy -= G * dt; S.by += S.vy * dt; if (S.by <= 0.035) { S.by = 0.035; S.vy = -S.vy * 0.55; S.u *= 0.75; if (Math.abs(S.vy) < 0.6) { S.sol = true; S.vy = 0; } } } else { S.u *= Math.pow(0.3, dt); }
       }
       trace.push([S.bx, S.by, S.X, S.t, S.lache]); if (trace.length > 900) { trace.shift(); }
       draw(cnv); if (dehors(cnv)) { S.fini = true; return false; } return S.t < 30;
@@ -1173,11 +1153,10 @@ plt.show()
     }
     var loop = Loop(root, step);
     init(); cnv = Canvas($(root, 'canvas'), function (W) { return W < 520 ? 240 : 290; }, draw);
-    var pred = Prediction(root, $(root, 'canvas'), 'vue du sol, où la balle va-t-elle toucher le sol&nbsp;?', ['loin derrière le cycliste', 'à côté du cycliste', 'devant le cycliste'], 1, function () { dit = false; pred.cacher(); init(); texte(); draw(cnv); loop.kick(); }), dit = false;
-    $(root, '[data-act="reset"]').addEventListener('click', function () { if (pred.choix < 0) { pred.el.querySelector('p').style.color = '#DC2626'; return; } dit = false; pred.cacher(); init(); texte(); draw(cnv); loop.kick(); });
+    $(root, '[data-act="reset"]').addEventListener('click', function () { init(); texte(); draw(cnv); loop.kick(); });
     $$(root, 'input[name="vl-ref"]').forEach(function (r) { r.addEventListener('change', function () { ref = r.value; if (ref === 'sol') { camSol = S.X - 1.5; } texte(); draw(cnv); }); });
     [chkI, chkT].forEach(function (c) { c.addEventListener('change', function () { texte(); draw(cnv); }); });
-    texte(); draw(cnv);   /* l'animation démarre après la prédiction */
+    texte(); draw(cnv);
   })();
 
   /* =================== 4. Le reboost de la station =================== */
@@ -1189,7 +1168,7 @@ plt.show()
     function step(dt) {
       dt = Math.min(dt, 0.04); S.t += dt; var a = S.tb >= 0 && S.t - S.tb < TB ? A : 0; S.V += a * dt; S.X += S.V * dt;
       S.obj.forEach(function (o) { o.x += o.v * dt; var mur = S.X + (o.type === 'astro' ? 0.9 : 0.35); if (o.x < mur) { o.x = mur; o.v = S.V; } });   /* au contact de la paroi arrière, l'objet est entraîné */
-      if (S.tb >= 0 && S.t - S.tb > TB && !S.fin) { S.fin = true; pred.montrer(); msg.innerHTML = 'Moteurs coupés. Dans le référentiel de la station, les objets continuent de dériver vers l\u2019arrière, jusqu\u2019à toucher la paroi, qui les entraîne. Vue des étoiles, ils n\u2019ont pas bougé avant d\u2019être rattrapés par la paroi&nbsp;!'; }
+      if (S.tb >= 0 && S.t - S.tb > TB && !S.fin) { S.fin = true; msg.innerHTML = 'Moteurs coupés. Dans le référentiel de la station, les objets continuent de dériver vers l\u2019arrière, jusqu\u2019à toucher la paroi, qui les entraîne. Vue des étoiles, ils n\u2019ont pas bougé avant d\u2019être rattrapés par la paroi&nbsp;!'; }
       draw(cnv); return S.tb < 0 || S.t - S.tb < 8;
     }
     function draw(o) {
@@ -1213,10 +1192,8 @@ plt.show()
     }
     var loop = Loop(root, step);
     init(); cnv = Canvas($(root, 'canvas'), function (W) { return W < 520 ? 240 : 300; }, draw);
-    var pred = Prediction(root, $(root, 'canvas'), 'quand les moteurs s\u2019allument, que font les objets qui flottent, vus depuis la station&nbsp;?', ['ils restent immobiles', 'ils partent vers l\u2019avant', 'ils partent vers l\u2019arrière'], 2, function () { bB.disabled = S.tb >= 0; });
-    bB.disabled = true;
     bB.addEventListener('click', function () { if (S.tb >= 0) { return; } S.tb = S.t; bB.disabled = true; msg.innerHTML = ref === 'station' ? 'Les moteurs poussent la station… et dans son référentiel, les objets se mettent à dériver vers l\u2019arrière, sans que rien ne les touche&nbsp;!' : 'Vue des étoiles, la station accélère, et les objets restent immobiles&nbsp;: rien n\u2019agit sur eux.'; loop.kick(); });
-    $(root, '[data-act="reset"]').addEventListener('click', function () { init(); pred.cacher(); bB.disabled = pred.choix < 0; msg.textContent = 'L\u2019astronaute et les objets flottent, immobiles dans la station. Allumez les moteurs.'; draw(cnv); });
+    $(root, '[data-act="reset"]').addEventListener('click', function () { init(); bB.disabled = false; msg.textContent = 'L\u2019astronaute et les objets flottent, immobiles dans la station. Allumez les moteurs.'; draw(cnv); });
     $$(root, 'input[name="bs-ref"]').forEach(function (r) { r.addEventListener('change', function () { ref = r.value; draw(cnv); }); });
     msg.textContent = 'L\u2019astronaute et les objets flottent, immobiles dans la station. Allumez les moteurs.'; draw(cnv);
   })();
@@ -1852,13 +1829,13 @@ plt.show()
       boule(ctx, xb, Yb(yb(t)), 1); plume(ctx, xp, Yp(yp(t)), vide ? 0.15 : 0.15 + 0.45 * Math.sin(t * 5), 1);
       pill(ctx, vide ? 'chambre à vide' : 'dans l\u2019air', 10, H - 14, { size: 11.5, col: vide ? '#E2E8F0' : NAVY, bg: vide ? 'rgba(15,23,42,0.6)' : '#FFFFFF', align: 'left' });
     }
-    function fin() { if (vide) { pred.montrer(); } msg.innerHTML = vide ? 'Dans le vide, la boule et la plume tombent <b>exactement ensemble</b>&nbsp;: les positions sont identiques à chaque instant, de plus en plus espacées. La chute libre ne dépend pas de la masse.' : 'Dans l\u2019air, la plume est très freinée et descend lentement, presque à vitesse constante&nbsp;: elle n\u2019est pas en chute libre. La boule, elle, n\u2019est presque pas freinée.'; }
+    function fin() { msg.innerHTML = vide ? 'Dans le vide, la boule et la plume tombent <b>exactement ensemble</b>&nbsp;: les positions sont identiques à chaque instant, de plus en plus espacées. La chute libre ne dépend pas de la masse.' : 'Dans l\u2019air, la plume est très freinée et descend lentement, presque à vitesse constante&nbsp;: elle n\u2019est pas en chute libre. La boule, elle, n\u2019est presque pas freinée.'; }
     var loop = Loop(root, function (dt) { if (!run) { return false; } t += dt; if (yb(t) >= HC && yp(t) >= HC) { run = false; fin(); } draw(cnv); return run; });
     cnv = Canvas($(root, 'canvas'), function (W) { return W < 520 ? 300 : 340; }, draw);
-    var bL = $(root, '[data-act="lacher"]'), pred = Prediction(root, $(root, 'canvas'), 'dans le vide, lequel des deux objets touchera le sol en premier&nbsp;?', ['la boule de bowling', 'la plume', 'les deux en même temps'], 2, function () { bL.disabled = false; }); pred.el.hidden = true;
-    function go() { t = 0; pred.cacher(); msg.textContent = 'Lâcher…'; if (RM) { t = vide ? 0.79 : 5.5; draw(cnv); fin(); return; } run = true; loop.kick(); }
-    $(root, '[data-act="lacher"]').addEventListener('click', go);
-    $$(root, 'input[name="ch-air"]').forEach(function (r) { r.addEventListener('change', function () { vide = r.value === 'vide'; t = 0; run = false; pred.el.hidden = !vide && pred.choix < 0; bL.disabled = vide && pred.choix < 0; draw(cnv); msg.textContent = vide ? 'On a fait le vide dans une immense chambre\u00A0: lâchez les deux objets.' : 'Les deux objets sont lâchés ensemble, dans l\u2019air.'; }); });
+    var bL = $(root, '[data-act="lacher"]');
+    function go() { t = 0; msg.textContent = 'Lâcher…'; if (RM) { t = vide ? 0.79 : 5.5; draw(cnv); fin(); return; } run = true; loop.kick(); }
+    bL.addEventListener('click', go);
+    $$(root, 'input[name="ch-air"]').forEach(function (r) { r.addEventListener('change', function () { vide = r.value === 'vide'; t = 0; run = false; draw(cnv); msg.textContent = vide ? 'On a fait le vide dans une immense chambre\u00A0: lâchez les deux objets.' : 'Les deux objets sont lâchés ensemble, dans l\u2019air.'; }); });
     chk.addEventListener('change', function () { draw(cnv); });
     msg.textContent = 'Les deux objets sont lâchés ensemble, dans l\u2019air.'; draw(cnv);
   })();
