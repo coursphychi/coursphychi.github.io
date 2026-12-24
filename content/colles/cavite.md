@@ -4,7 +4,7 @@ date = 2021-03-06T14:23:56+01:00
 weight = 1
 draft = false
 hidden = true
-page_css = "css/cavite.css"
+page_css = "css/simulation.css"
 page_js = "js/cavite.js"
 +++
 
@@ -18,8 +18,8 @@ page_js = "js/cavite.js"
 </div>
 
 <div class="cv-scene">
-<canvas id="cv-3d" role="img" aria-label="Champ électrique entre les plans, en perspective"></canvas>
-<p class="cv-etat"><span id="cv-badge"></span><span id="cv-phrase" aria-live="polite"></span></p>
+<canvas class="cv-grand" id="cv-3d" role="img" aria-label="Champ électrique entre les plans, en perspective"></canvas>
+<p class="cv-etat"><span class="cv-badge" id="cv-badge"></span><span id="cv-phrase" aria-live="polite"></span></p>
 </div>
 
 <div class="cv-reglages">
@@ -32,8 +32,8 @@ page_js = "js/cavite.js"
 </div>
 
 <div class="cv-graphes">
-<figure><figcaption>Champ le long de <i>z</i>, sur un ventre du profil en <i>x</i></figcaption><canvas id="cv-axe" role="img" aria-label="Champ électrique en fonction de z"></canvas></figure>
-<figure><figcaption>Relation de dispersion : glisser le point</figcaption><canvas id="cv-disp" role="img" aria-label="Fréquence en fonction de k pour n = 1, 2 et 3"></canvas></figure>
+<figure><figcaption>Champ le long de <i>z</i>, sur un ventre du profil en <i>x</i></figcaption><canvas class="cv-petit" id="cv-axe" role="img" aria-label="Champ électrique en fonction de z"></canvas></figure>
+<figure><figcaption>Relation de dispersion : glisser le point</figcaption><canvas class="cv-petit cv-tire" id="cv-disp" role="img" aria-label="Fréquence en fonction de k pour n = 1, 2 et 3"></canvas></figure>
 </div>
 <p class="cv-note"><i>L</i> = 30 cm. Le temps est ralenti dix milliards de fois. La vue se tourne à la souris ou au doigt.</p>
 </div>
