@@ -15,7 +15,7 @@ draft: false
 </div>
 
 <div class="ch">
-<a class="ch-carte" href="/cm-egiemeca.pdf"><img src="/cm-egiemeca.png" alt="Carte mentale du chapitre"></a>
+<a class="ch-carte" href="/cm-egiemeca.pdf"><img src="/cm-egiemeca.png" alt="Carte mentale du chapitre" style="border-radius:10px;"></a>
 </div>
 
 {{< documents >}}
