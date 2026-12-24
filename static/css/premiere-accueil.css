@@ -139,3 +139,5 @@
   :root:has(.ter-accueil.prem) .demo-hero h1, :root:has(.ter-accueil.prem) .demo-hero .ter-sub { max-width: none; }
   :root:has(.ter-accueil.prem) .demo-graphe { padding: 8px 4px 6px; }
 }
+/* sources des graphiques : liens sans filet */
+:root:has(.ter-accueil.prem) #body .demo-src a { border-bottom: 0; }
