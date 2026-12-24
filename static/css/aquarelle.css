@@ -25,6 +25,7 @@
 .aq.t-thermo, .aq .t-thermo { --p: #C44A38; --p2: #F0935F; }   /* thermodynamique */
 .aq.t-chim,   .aq .t-chim   { --p: #3A8450; --p2: #9BBF4E; }   /* chimie */
 .aq.t-opt,    .aq .t-opt    { --p: #7350B5; --p2: #C56DB0; }   /* ondes et optique */
+.aq.t-quant,  .aq .t-quant  { --p: #A3356F; --p2: #E08AAE; }   /* physique quantique */
 .aq.t-trans,  .aq .t-trans  { --p: #5E6B7C; --p2: #93A4B8; }   /* méthode, transversal */
 .aq [class*="t-"], .aq[class*="t-"] { --peint: radial-gradient(120% 160% at 88% 10%, var(--p2), transparent 62%), var(--p); }
 

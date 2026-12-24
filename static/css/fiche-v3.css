@@ -258,3 +258,85 @@
 /* code Python dans les énoncés (verbatim) */
 .v3 pre.v3-code { margin: .5em 0 !important; padding: .6em .8em; background: #F6F8FA; border: 1px solid #E2E8F0; border-radius: 8px; overflow-x: auto; font-size: .82em; line-height: 1.45; }
 .v3 pre.v3-code code { background: none; padding: 0; color: #1E293B; white-space: pre; }
+/* auto:maxwell */
+.v3 .v3-sfig img[src$="/max-s1.svg"] { width: 292px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/max-s2.svg"] { width: 301px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/max-s3.svg"] { width: 484px !important; max-height: none; }
+/* fin */
+/* auto:ondes */
+.v3 .v3-sfig img[src$="/ond-s1.svg"] { width: 364px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ond-s2.svg"] { width: 401px !important; max-height: none; }
+/* fin */
+/* auto:dispersion */
+.v3 .v3-sfig img[src$="/dsp-s1.svg"] { width: 392px !important; max-height: none; }
+/* fin */
+/* auto:cavites */
+.v3 .v3-sfig img[src$="/cav-s1.svg"] { width: 309px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cav-s2.svg"] { width: 323px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cav-s3.svg"] { width: 281px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cav-s4.svg"] { width: 188px !important; max-height: none; }
+/* fin */
+/* auto:optiquegeo */
+.v3 .v3-sfig img[src$="/og-s1.svg"] { width: 337px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/og-s2.svg"] { width: 291px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/og-s3.svg"] { width: 291px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/og-s4.svg"] { width: 445px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/og-s5.svg"] { width: 378px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/og-s6.svg"] { width: 541px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/og-s7.svg"] { width: 401px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/og-s8.svg"] { width: 337px !important; max-height: none; }
+/* fin */
+/* auto:scalaire */
+.v3 .v3-sfig img[src$="/sc-s1.svg"] { width: 363px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sc-s2.svg"] { width: 332px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sc-s3.svg"] { width: 339px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sc-s4.svg"] { width: 301px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sc-s5.svg"] { width: 246px !important; max-height: none; }
+/* fin */
+/* auto:interferences */
+.v3 .v3-sfig img[src$="/if-s1.svg"] { width: 326px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/if-s2.svg"] { width: 430px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/if-s3.svg"] { width: 241px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/if-s4.svg"] { width: 328px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/if-s5.svg"] { width: 308px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/if-s6.svg"] { width: 371px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/if-s7.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/if-s8.svg"] { width: 400px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/if-s9.svg"] { width: 423px !important; max-height: none; }
+/* fin */
+/* auto:michelson */
+.v3 .v3-sfig img[src$="/mi-s1.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/mi-s2.svg"] { width: 192px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/mi-s3.svg"] { width: 310px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/mi-s4.svg"] { width: 372px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/mi-s5.svg"] { width: 192px !important; max-height: none; }
+/* fin */
+/* auto:reseaux */
+.v3 .v3-sfig img[src$="/rz-s1.svg"] { width: 260px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s2.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s3.svg"] { width: 265px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s4.svg"] { width: 424px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s5.svg"] { width: 541px !important; max-height: none; }
+/* fin */
+/* auto:quantique */
+.v3 .v3-sfig img[src$="/qu-s1.svg"] { width: 353px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/qu-s2.svg"] { width: 341px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/qu-s3.svg"] { width: 307px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/qu-s4.svg"] { width: 274px !important; max-height: none; }
+/* fin */
+/* auto:electrochimie */
+.v3 .v3-sfig img[src$="/ec-s1.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ec-s2.svg"] { width: 325px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ec-s3.svg"] { width: 343px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ec-s4.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ec-s5.svg"] { width: 389px !important; max-height: none; }
+/* fin */
+/* auto:chimiesup */
+.v3 .v3-sfig img[src$="/cs-s1.svg"] { width: 411px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cs-s2.svg"] { width: 486px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cs-s3.svg"] { width: 475px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cs-s4.svg"] { width: 500px !important; max-height: none; }
+/* fin */
+
+/* formule hors ligne dans un énoncé : défile au lieu d élargir la page */
+.v3 .v3-eq { display: block; margin: .35em 0; text-align: center; overflow-x: auto; overflow-y: hidden; }
