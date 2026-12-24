@@ -4,7 +4,7 @@ date = 2021-03-06T14:20:50+01:00
 weight = 6
 chapter = false
 page_css = "css/bayes-accueil.css"
-page_js = ["js/bayes-hero.js", "js/menu-page.js"]
+page_js = ["js/bayes-hero.js"]
 +++
 
 <!-- Le cours est dans la présentation (presentationssite.github.io/tes/bayes). Style : static/css/bayes-accueil.css · jetons animés : static/js/bayes-hero.js -->
