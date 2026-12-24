@@ -90,3 +90,20 @@ Entourer les lignes d'un commentaire HTML ; elles restent dans le source mais ne
 ```
 
 Le commentaire peut aussi n'entourer qu'un seul `{{< doc … >}}`.
+
+## Terminale STI2D
+
+Toute la section `content/TSTI2D/` a son propre style (`static/css/sti2d.css`, `static/js/sti2d.js`), chargé automatiquement.
+
+- **`data/sti2d.yaml`** : la liste des chapitres (ordre, titre, sous-titre, couleur, dessin, présentations). Elle construit la page d'accueil, l'en-tête et le pied de chaque page de chapitre. Pour changer l'ordre de l'année, déplacer une ligne.
+- **`{{< sti2d-tete >}}`** en haut de la page, **`{{< sti2d-suite >}}`** en bas (chapitres précédent et suivant).
+- **À retenir** : une liste à cocher, mémorisée dans le navigateur de l'élève. La formule, facultative, s'affiche à droite.
+
+  ```
+  {{%notice type="coeur"%}}
+  - [ ] Calculer un **rendement**. <span class="f">$\eta = \dfrac{P_u}{P_a}$</span>
+  {{%/notice%}}
+  ```
+
+- **Encarts** : `type="piege"`, `"note"` ou `"info"`, toujours avec un titre : `{{%notice type="piege" title="Condensation"%}}`. Pour en placer deux côte à côte, les entourer de `<div class="sti-duo">` … `</div>`, avec une ligne vide avant et après.
+- Dans une formule en markdown, écrire `\*` et non `*` (`$\pu{m2\*K\*W-1}$`).

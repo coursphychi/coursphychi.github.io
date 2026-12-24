@@ -5,96 +5,65 @@ weight : 1
 draft: false
 ---
 
+{{< sti2d-tete >}}
 
-# Rappels sur les solutions
+## Savoir et savoir-faire
 
-
-
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tsti/solutions"> Cours </a></p>
-
-<br>
-
-## Pictogrammes
-
-![](/pictogrammes.png?width=900px)
-
-
-## Savoir et savoir faire
-
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> Calculer la **masse molaire** d'une molécule à partir de celles des atomes qui la constituent.<br>
-<br>
-<input type="checkbox"> Calculer une quantité de matière $n$ d'une espèce chimique à partir de la masse $m$ de l'espèce et de sa masse molaire $M$&nbsp;: $\displaystyle n=\frac{m}{M}$ <br>
-<br>
-<input type="checkbox"> Déterminer une **concentration massique** $\displaystyle C_m=\frac{m}{V}$ et une **concentration molaire** $\displaystyle C=\frac{n}{V}$ <br>
-<br>
-<input type="checkbox"> Déterminer une masse $m$ à partir d'un volume $V$ et d'une masse volumique $\rho$&nbsp;: $m=\rho\times V$ <br>
-<br>
-<input type="checkbox"> Déterminer une masse $m$ à partir d'un volume $V$ et d'une concentration massique $C_m$&nbsp;: $m=C_m\times V$ <br>
-<br>
-<input type="checkbox"> Déterminer une quantité de matière $n$ à partir d'un volume $V$ et d'une concentration molaire $C$&nbsp;: $n=C\times V$ <br>
-<br>
-<input type="checkbox"> Donner le protocole d'une **dissolution**.<br>
-<br>
-<input type="checkbox"> Donner le protocole d'une **dilution** et savoir déterminer les volumes de la pipette jaugée et de la fiole jaugée.
+{{%notice type="coeur"%}}
+- [ ] Déterminer une quantité de matière à partir d'une masse et d'une masse molaire. <span class="f">$n = \dfrac{m}{M}$</span>
+- [ ] Calculer une **masse molaire moléculaire** à partir des masses molaires atomiques.
+- [ ] Déterminer une masse à partir d'un volume et d'une **masse volumique**. <span class="f">$m = \rho \times V$</span>
+- [ ] Déterminer une masse à partir d'un volume et d'une **concentration massique**. <span class="f">$m = C_m \times V$</span>
+- [ ] Déterminer une quantité de matière à partir d'un volume et d'une **concentration molaire**. <span class="f">$n = C \times V$</span>
+- [ ] Donner le protocole d'une **dissolution**.
+- [ ] Donner le protocole d'une **dilution**, et choisir la pipette jaugée et la fiole jaugée. <span class="f">$\dfrac{C_{\text{mère}}}{C_{\text{fille}}} = \dfrac{V_{\text{fiole}}}{V_{\text{pipette}}}$</span>
 {{%/notice%}}
 
+{{%notice type="piege" title="Concentration massique ou masse volumique ?"%}}
+Même dimension, une masse divisée par un volume, mais deux grandeurs très différentes.
 
-{{%notice type="piege" round="true"%}}
-Ne pas confondre la **concentration massique** et la **masse volumique**.<br>
-Les deux grandeurs ont la **même dimension** (masse sur volume), mais elles sont très différentes.<br>
-<br>
-La **concentration massique** est le quotient de la masse de **soluté** (espèce minoritaire dissoute) par le volume du **solvant**. Il y a donc *deux espèces* en jeu, le soluté et le solvant.<br>
-<br>
-La **masse volumique** est le quotient de la masse d'un corps par le volume de ce même corps. Cette grandeur est une **propriété intrinsèque** de ce corps.<br>
-De plus, la concentration massique est une grandeur chimique alors que la masse volumique est une grandeur physique, or on n'utilise pas les mêmes unités dans ces deux disciplines.<br>
-<br>
-En **chimie**, l'unité de base du **volume** est le litre **L** et l'unité de base des **masses** est le gramme **g**, alors qu'en **physique**, on utilise les unités du système internationnal (USI) où les **volumes** sont en **m<sup>3</sup>** et les **masses** en **kg**.
+| | concentration massique $C_m$ | masse volumique $\rho$ |
+|---|---|---|
+| masse | du **soluté** seul | du corps entier |
+| volume | de la **solution** | de ce même corps |
+| décrit | un mélange : plus ou moins salé | une propriété du corps lui-même |
+| unité habituelle | $\pu{g\*L-1}$ | $\pu{kg\*m-3}$ |
+
+Une eau salée à $\pu{35 g\*L-1}$ de sel a une masse volumique d'environ $\pu{1025 g\*L-1}$ : un litre contient 35&nbsp;g de sel, mais pèse plus d'un kilogramme.
 {{%/notice%}}
 
-{{%notice type="note" round="true"%}}
-La **densité** est une version adimensionnée de la masse volumique.<br>
-On obtient la densité d'un objet en divisant sa masse volumique par la masse volumique de l'eau&nbsp;: $\displaystyle d = \frac{\rho}{\rho_{eau}}$ (avec $\rho_{eau}=\pu{1.00E3 kg * m-3}$ ) 
+{{%notice type="note" title="La densité"%}}
+C'est la masse volumique comparée à celle de l'eau : $d = \dfrac{\rho}{\rho_{\text{eau}}}$, avec $\rho_{\text{eau}} = \pu{1,00E3 kg\*m-3}$. Elle n'a pas d'unité.
 {{%/notice%}}
-<br>
-
-
 
 ## Rappels de cours
 
-![](/moles1.png)
+<div class="sti-vues"><a href="/moles1.png"><img src="/moles1.png" alt="Fiche : calculer une quantité de matière"></a><a href="/moles2.png"><img src="/moles2.png" alt="Fiche : concentrations massique et molaire"></a><a href="/moles3.png"><img src="/moles3.png" alt="Fiche : dilution"></a></div>
 
-![](/moles2.png)
+## Pictogrammes
 
-![](/moles3.png)
+<div class="sti-vues"><a href="/pictogrammes.pdf"><img src="/pictogrammes.png" alt="Les neuf pictogrammes de danger et leur signification" style="max-width:min(640px,100%);margin:0 auto"></a></div>
 
+## Simulation
 
+Avec la [**solution simulée**](https://phet.colorado.edu/sims/html/concentration/latest/concentration_all.html?locale=fr) :
 
-## Simulations
+1. Comment augmenter la concentration ? Il y a deux réponses.
+2. Comment la diminuer ?
 
-[Expérience simulée](https://phet.colorado.edu/sims/html/concentration/latest/concentration_all.html?locale=fr)
-
-1. Comment faire pour augmenter la concentration (deux réponses)&nbsp;?
-2. Comment faire pour diminuer la concentration&nbsp;?
-
-<br>
-
-
-## Exercice
-
-[**Purification de l'eau** (extrait sujet 2023 métropole)](/exobacchimierevision.pdf)
-
-
-<br>
+{{< documents >}}
+{{< categorie "Exercice" >}}
+{{< doc lien="/exobacchimierevision.pdf" titre="Purification de l'eau" note="extrait du sujet 2023, métropole" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#0b7a50"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -175,3 +144,5 @@ Combien de mol d’éthanol (dont la molécule est représentée ci-contre) sont
 - [ ] Autre réponse
 
 {{< /quizdown >}}
+
+{{< sti2d-suite >}}

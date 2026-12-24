@@ -5,150 +5,65 @@ weight : 2
 draft: false
 ---
 
-<style>
-details summary { cursor:pointer; }
+{{< sti2d-tete >}}
 
-details summary::-webkit-details-marker { display:none; } /* WebKit */
-details summary { list-style:none; }                      /* Firefox */
+<div class="ch"><a class="ch-carte" href="/cm-acid.pdf"><img src="/cm-acid.png" alt="Carte mentale : réactions acido-basiques"></a></div>
 
-/* triangle personnalisé AVANT le texte */
-details summary::before {
-  content:"▸";
-  display:inline-block;
-  margin-right:0.4em;
-  font-size:0.8em;
-  transition:transform .2s ease;
-}
+## Savoir et savoir-faire
 
-details[open] > summary::before {
-  transform:rotate(90deg);
-}
-</style>
+{{%notice type="coeur"%}}
+- [ ] **Identifier un acide** par sa capacité à céder un ion $\ce{H+}$ et **en déduire la base conjuguée**. <span class="f">$\ce{AH <=> A- + H+}$</span>
+- [ ] **Écrire l'équation de la réaction** entre un acide et une base à partir des couples acide-base. <span class="f">$\ce{AH + B- -> A- + BH}$</span>
+- [ ] **Calculer un pH** à partir de $\ce{[H3O+]}$. <span class="f">$\text{pH} = -\log\ce{[H3O+]}$</span>
+- [ ] Inversement, **calculer** $\ce{[H3O+]}$ à partir d'un **pH**. <span class="f">$\ce{[H3O+]} = 10^{-\text{pH}}$</span>
+- [ ] Savoir comment **évolue le pH** lors d'une **dilution** : il se rapproche de 7.
+{{%/notice%}}
 
-# Réactions chimiques acido-basiques
+{{%notice type="info" title="Combien de chiffres garder ?"%}}
+Un pH-mètre est précis à 0,1 près : un pH s'écrit avec **un seul chiffre après la virgule**.
 
-<br>
+La concentration $\ce{[H3O+]}$ qu'on en déduit s'écrit toujours avec **2 chiffres significatifs**, même quand le pH en comporte 3.
+{{%/notice%}}
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tsti/acide"> Cours </a></p>
+{{%notice type="piege" title="Une solution acide peut contenir surtout une base"%}}
+Dans une solution qui contient le couple $\ce{CH3COOH/CH3COO-}$, l'espèce majoritaire est la base $\ce{CH3COO-}$ dès que le pH dépasse 4,8. À pH = 5,5, la **solution** est pourtant bien **acide**, puisque pH&nbsp;<&nbsp;7.
 
-<br>
+Mais ajouter un acide fait toujours baisser le pH, et ajouter une base le fait toujours monter.
+{{%/notice%}}
 
-## Expérience
+<div class="sti-duo">
 
+{{%notice type="piege" title="L'écriture"%}}
+On écrit **pH**, petit **p**, grand **H**, pour **p**otentiel **H**ydrogène.
+{{%/notice%}}
 
-<details>
-<summary><a>Vidéo :</a></summary>
-<blockquote>
-<div style="position:relative; width:800px; max-width: 100%; margin-left: auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-{{<youtube NO7V6TMQuBs>}}
+{{%notice type="piege" title="Deux noms pour un ion"%}}
+$\ce{H3O+}$ et $\ce{H+(aq)}$ désignent la même chose. On emploie plutôt le premier en acido-basicité, le second en oxydoréduction : $\text{pH} = -\log\ce{[H+(aq)]}$.
+{{%/notice%}}
+
 </div>
-</blockquote>
-</details>
 
-
-<br>
-
-<details>
-<summary><a>Questions :</a></summary>
-<blockquote>
-<ol>
-<li>De quoi témoigne l'élévation de la température du ballon&nbsp;?</li>
-<li>D'après le tableau suivant, que pouvez-vous dire de l'évolution du pH de la solution aqueuse une fois que l'ammoniac se dissout et réagit avec l'eau&nbsp;?
-<img src="https://www.pierron.fr/media/catalog/product/m/t/mt09698.jpg"></li>
-<li> Par conséquent, l'ammoniac est-il une base ou un acide ?</li>
-<li>Comment expliquer le jaillisement de l'eau dans la 1<sup>re</sup> expérience et la contraction du ballon dans la 2<sup>e</sup>&nbsp;?</li>
-<li>Quelle est l'équation de la réaction de l'ammoniac avec l'eau&nbsp;?</li>
-</ol>
-</blockquote>
-</details>
-
-
-<br>
-
-## Simulation
-
-Testez la [**simulation**](https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_all.html?locale=fr) et répondez aux questions suivantes&nbsp;:
-
-<br>
-
-<details>
-<summary><a>Questions :</a></summary>
-<blockquote>
-<ol>
-<li>Comment évolue le pH lorsqu'on dilue la solution&nbsp;? Vers quelle valeur tend-il&nbsp;?</li><br>
-<li>Comment évolue le rapport $\displaystyle\frac{\ce{[H3O+]}}{\ce{[HO-]}}$ lorsqu'on dilue la solution&nbsp;? Vers quelle valeur tend-il&nbsp;?</li><br>
-<li>Que vaut le ratio $\displaystyle \frac{\ce{[H3O+]}}{\ce{[HO-]}}$ lorsque le pH vaut 4&nbsp;? Et lorsque le pH vaut 10&nbsp;?</li><br>
-<li>Que vaut le produit $\ce{[H3O+]}\times \ce{[HO-]}$ lorsque le pH vaut 3&nbsp;? Lorsqu'il vaut 7&nbsp;? Et lorsqu'il vaut 12&nbsp;?<br>Que pouvez-vous déduire sur la grandeur $K_e = \ce{[H3O+]}\times \ce{[HO-]}$ appelée produit d'autoprotolyse de l'eau&nbsp;?</li><br>
-<li>Déterminer $\ce{[H3O+]}$ lorsque le pH vaut 3,5 grâce à la simulation et vérifier par le calcul. En déduire $\ce{[HO-]}$ grâce à la question précédente.</li><br>
-<li>Déterminer le pH lorsque $\ce{[H3O+]}=\pu{2E-9 mol*L-1}$ grâce à la simulation. Vérifier par le calcul.</li>
-</ol>
-</blockquote>
-</details>
-
-<br>
-
-## Savoir et savoir faire
-
-![](/cm-acid.png)
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> **Identifier un acide** par sa capacité à céder un ion $\ce{H+}$, **en déduire la base conjuguée**.
-<br><br>
-<input type="checkbox"> **Écrire l'équation de la réaction** entre un acide et une base à partir des couples acide-base.
-<br><br>
-<input type="checkbox"> **Calculer un pH** à partir de $\ce{[H3O+]}$ et inversement, **calculer $\ce{[H3O+]}$** à partir d'un **pH**.
-<br><br>
-<input type="checkbox"> Savoir comment **évolue le pH** lors d'une **dilution**.
-{{%/notice%}}
-
-{{%notice type="info" round="true"%}}
-La précision d'une mesure au pH-mètre est d'un chiffre après la virgule (0,1 unité de pH). Conséquence : on ne note jamais un pH avec plus d'un chiffre après la virgule.<br>
-⚠️ La concentration en ions oxonium $\ce{[H3O+]}$ déduite d'une mesure de pH est toujours donnée avec **2 chiffres significatifs**, même lorsque la mesure de pH en comporte 3.
-{{%/notice%}}
-
-{{%notice type="piege" round="true"%}}
-Attention à bien écrire **pH**, petit **p**, grand **H**, pour "**p**otentiel **H**ydrogène".
-{{%/notice%}}
-
-{{%notice type="piege" round="true"%}}
-Une **solution** aqueuse peut-être **acide** (**pH&nbsp;<&nbsp;7**) alors qu'une base est le soluté majoritaire dans la solution et inversement.<br>
-Par exemple, l'espèce majoritaire dans une solution contenant le couple $\ce{(CH3COOH/CH3COO^-)}$ est la base $\ce{CH3COO-}$ si le pH vaut 5,5&nbsp;!<br>
-Mais **ajouter un acide dans la solution fera toujours ➘ le pH** alors qu'ajouter une base le fera ➚.
-{{%/notice%}}
-
-{{%notice type="piege" round="true"%}}
-$\ce{H3O^+}$ et $\ce{H^+(aq)}$ désignent la même chose&nbsp;!<br>
-Pour une réaction acidobasique dans l'eau on utilise $\ce{H3O+}$, mais pour une réation d'oxydoréduction dans l'eau, on utilise plus souvent $\ce{H^+(aq)}$. Dans ce cas, on a $\text{pH}=-\log(\ce{H^+(aq)})$.
-{{%/notice%}}
-
-
-
-<br>
-
-
-
-## Documents
-
-- TP :<br>
-[**TP chou rouge**](/TPchourouge.pdf)
-
-- Exos :<br>
-[**Retenue d'eau** (extrait sujet 0)](/acide-exo.pdf)<br>
-[**Lessive** (extrait sujet 2022 métropole)](/acide-bac.pdf)<br>
-[**Analyse d'un échantillon de glace** (bac blanc - sujet 2023 Mayotte-Liban)](/exoacidebacblanc.pdf)
-
-
-
-<br>
-
+{{< documents >}}
+{{< categorie "TP" >}}
+{{< doc lien="/TPchourouge.pdf" titre="Chou rouge" >}}
+{{< /categorie >}}
+{{< categorie "Simulation" >}}
+{{< doc lien="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_all.html?locale=fr" titre="Échelle de pH" note="les questions sont dans la présentation" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/acide-exo.pdf" titre="Retenue d'eau" note="extrait du sujet zéro" >}}
+{{< doc lien="/acide-bac.pdf" titre="Lessive" note="extrait du sujet 2022, métropole" >}}
+{{< doc lien="/exoacidebacblanc.pdf" titre="Analyse d'un échantillon de glace" note="bac blanc, sujet 2023 Mayotte-Liban" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#0b7a50"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -221,7 +136,7 @@ L'acide du couple $\ce{(SO2,H2O/HSO3^-)}$ réagit avec la base du couple $\ce{(H
 
 ## 
 
-L'acide du couple $\ce{(HCO3^-/CO3^2-)}$ réagit avec l'eau qui appartient aux deux couples suivant : $\ce{(H2O/HO^-)}$ et $\ce{(H3O+/H2O)}$. L'équation de réaction s'écrit&nbsp;:<br>
+L'acide du couple $\ce{(HCO3^-/CO3^2-)}$ réagit avec l'eau qui appartient aux deux couples suivants : $\ce{(H2O/HO^-)}$ et $\ce{(H3O+/H2O)}$. L'équation de réaction s'écrit&nbsp;:<br>
 
 
 - [x] $\ce{HCO3^- + H2O \longrightarrow  CO3^2- + H3O+}$
@@ -315,8 +230,10 @@ Pour diluer une solution de pH très faible ou très élevé, il faut&nbsp;:
 - [ ] verser la solution dans l'eau ou l'inverse, ça n'a pas d'importance
 
 > Lors du mélange, il se produit une réaction chimique très exothermique (forte libération de chaleur).<br> 
-> Les premières gouttes mélangées (acide dans eau ou eau dans acide) risque de faire localement monter la température au-delà de la température de vaporisation entraînant des projections.<br>
+> Les premières gouttes mélangées (acide dans eau ou eau dans acide) risquent de faire localement monter la température au-delà de la température de vaporisation entraînant des projections.<br>
 > Dans le cas d'ajout goutte à goutte de l'eau dans l'acide, on risque de principalement projeter de l'acide.<br>
-> À l'inverse, dans le cas de l'ajout d'acide dans l'eau, c'est surtout de l'eau qui rique d'être projetée.
+> À l'inverse, dans le cas de l'ajout d'acide dans l'eau, c'est surtout de l'eau qui risque d'être projetée.
 
 {{< /quizdown >}}
+
+{{< sti2d-suite >}}

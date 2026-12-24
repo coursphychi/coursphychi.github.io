@@ -1,0 +1,3 @@
+{{- /* Insère le dessin static/sti2d/<nom>.svg, aux couleurs de la page : {{< sti2d-dessin "accueil" >}} */ -}}
+{{ readFile (printf "static/sti2d/%s.svg" (.Get 0)) | safeHTML }}
+{{- /**/ -}}

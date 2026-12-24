@@ -5,119 +5,43 @@ weight : 9
 draft: false
 ---
 
-<style>
-details summary { cursor:pointer; }
+{{< sti2d-tete >}}
 
-details summary::-webkit-details-marker { display:none; } /* WebKit */
-details summary { list-style:none; }                      /* Firefox */
+## Savoir et savoir-faire
 
-/* triangle personnalisé AVANT le texte */
-details summary::before {
-  content:"▸";
-  display:inline-block;
-  margin-right:0.4em;
-  font-size:0.8em;
-  transition:transform .2s ease;
-}
-
-details[open] > summary::before {
-  transform:rotate(90deg);
-}
-</style>
-
-# Signaux
-
-
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tsti/signaux"> Cours </a></p>
-
-<br>
-
-## Rappels
-
-Un **signal** est une quantité qui dépend du temps.<br>
-Mathématiquement, un signal est modélisé par une fonction $t\mapsto f(t)$ qui à chaque instant $t\in \mathbb{R}$ associe une valeur $f(t)$.
-<details>
-<summary>
-Qu'est-ce qu'un <a><b>signal périodique</b></a>&nbsp;?</summary>
-<blockquote>
-Un signal périodique est un signal qui se répète à l'identique dans le temps.<br>
-La durée d'une répétition est appelée période et est notée $T$ (unité de base : la seconde).<br>
-Mathématiquement, on dit qu’une fonction $f:\mathbb{R}\rightarrow\mathbb{R}$ est périodique de période $T>0$ lorsque la relation $f(t+T)=f(t)$ est satisfaite pour tout $t\in\mathbb{R}$.
-<div style="position:relative;width:700px;max-width:100%;margin:auto;">
-<img src="https://images.math.cnrs.fr/freeze/img/png/periodic.png" >
-</div>
-</blockquote>
-</details>
-
-<br>
-<details>
-<summary>
-Qu'est-ce que la <b><a>fréquence</a></b> d'un signal périodique&nbsp;?</summary>
-<blockquote>
-La fréquence, notée $f$, est le nombre de fois que le signal se répète par unité de temps.<br>
-Unité de base : le hertz $\pu{Hz}$<br>
-$\pu{1 Hz}= \pu{1 s-1}$.<br>
-<span style="font-weight:bold">La fréquence est l'inverse de la période</span>.
-<div style="display: flex;justify-content: left;">
-<div style = "border:solid red 2px;width:min-content;padding: 0px 8px 0px 10px;">
-$$f=\frac{1}{T}$$
-</div></div>
-</blockquote>
-</details>
-
-<br>
-
-## Manipulation d'un spectre
-
-
-<p style="text-align:left;">
-<a href="https://www.geogebra.org/m/s4jhpvt2" style="font-weight:bold;">Appliquette geogebra</a>
-</p>
-
-<br>
-
-
-
-## Savoir et savoir faire
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> Savoir qu'un **signal périodique** quelconque peut être **décomposé** en une **somme** d’un **signal continu** (composante continue) et de **signaux sinusoïdaux** (**les harmoniques**).
-<br><br>
-<input type="checkbox"> Savoir identifier la **fréquence du fondamental** (harmonique de rang 1) d’un signal périodique.
-<br><br>
-<input type="checkbox"> Déterminer la **valeur absolue de la composante continue** à partir du **spectre d’amplitude** d’un signal.
-<br><br>
-<input type="checkbox"> Déterminer l’**amplitude** et la **fréquence** du **fondamental** et des **harmoniques** présents à partir du **spectre d’amplitude** d’un signal.
-<br><br>
-<input type="checkbox"> Déterminer le **rang d’un harmonique** à partir de sa fréquence et de la fréquence du signal.
-<br><br>
-<input type="checkbox"> Déterminer l’**intervalle de fréquence nécessaire** pour **transmettre** un signal comportant un ensemble d’harmoniques choisis.
+{{%notice type="coeur"%}}
+- [ ] Calculer la **fréquence** d'un signal périodique à partir de sa période. <span class="f">$f = \dfrac{1}{T}$</span>
+- [ ] Savoir qu'un **signal périodique** quelconque est la **somme** d'un signal continu (la **composante continue**) et de signaux sinusoïdaux (les **harmoniques**).
+- [ ] Identifier la **fréquence du fondamental**, l'harmonique de rang 1 : c'est celle du signal.
+- [ ] Lire la **valeur absolue de la composante continue** sur un **spectre d'amplitude** : la raie à 0 Hz.
+- [ ] Lire l'**amplitude** et la **fréquence** du fondamental et des harmoniques sur un spectre d'amplitude.
+- [ ] Déterminer le **rang d'un harmonique** à partir de sa fréquence. <span class="f">$n = \dfrac{f_n}{f_1}$</span>
+- [ ] Déterminer l'**intervalle de fréquences nécessaire** pour transmettre un signal avec les harmoniques choisis.
 {{%/notice%}}
 
-
-{{%notice type="note" round="true"%}}
-Un [super cours un peu poussé](https://images.math.cnrs.fr/freeze/Analyse-frequentielle-du-signal.html) pour ceux que le sujet intéresse et qui voudraient creuser.
+{{%notice type="note" title="Pour creuser"%}}
+Un [très beau cours, un peu poussé](https://images.math.cnrs.fr/freeze/Analyse-frequentielle-du-signal.html), sur l'analyse fréquentielle des signaux, pour qui veut aller plus loin.
 {{%/notice%}}
 
-<br>
-
-## Exercices
-
-- [**Spectre d'amplitude** (extrait sujet zéro)](/suj0harm.pdf)
-- [**Transmission du signal** (un peu plus loin dans l'exo précédent)](/suj0transm.pdf)
-- [**Antenne et bande passante** (extrait sujet 2022 métropole remplacement)](/exobacsontalkiewalkie.pdf)
-- [**Radiotelescope + Canal 16**](/exo-signaux.pdf)
-
-
-<br>
+{{< documents >}}
+{{< categorie "Simulation" >}}
+{{< doc lien="https://www.geogebra.org/m/s4jhpvt2" titre="Manipuler un spectre" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/suj0harm.pdf" titre="Spectre d'amplitude" note="extrait du sujet zéro" >}}
+{{< doc lien="/suj0transm.pdf" titre="Transmission du signal" note="suite du même exercice" >}}
+{{< doc lien="/exobacsontalkiewalkie.pdf" titre="Antenne et bande passante" note="extrait du sujet 2022, métropole, remplacement" >}}
+{{< doc lien="/exo-signaux.pdf" titre="Radiotélescope et canal 16" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#3a53c5"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -127,7 +51,7 @@ shuffle_questions: false
 
 ![](/quiz3signaux.png)<br>
 
-Parmi les trois signaux, y en a t-il un qui n'est pas périodique&nbsp;?
+Parmi les trois signaux, y en a-t-il un qui n'est pas périodique&nbsp;?
 
 - [x] aucun des trois
 - [ ] le signal (a)
@@ -138,7 +62,7 @@ Parmi les trois signaux, y en a t-il un qui n'est pas périodique&nbsp;?
 
 ![](/quiz3signaux.png)<br>
 
-Parmi les trois signaux, y en a t-il un qui n'a pas de composante continue&nbsp;?
+Parmi les trois signaux, y en a-t-il un qui n'a pas de composante continue&nbsp;?
 
 - [ ] le signal (a)
 - [ ] le signal (b)
@@ -357,3 +281,5 @@ Comment peut-on transmettre différents signaux dans un même milieu&nbsp;?
 
 
 {{< /quizdown >}}
+
+{{< sti2d-suite >}}

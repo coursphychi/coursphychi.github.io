@@ -2,40 +2,32 @@
 title = "TSTI2D"
 date = 2021-03-06T14:20:50+01:00
 weight = 3
-chapter = true
+chapter = false
+disableToc = true
 +++
 
+<!--
+  Page d'accueil de Terminale STI2D. La liste des chapitres vient de data/sti2d.yaml ; style : static/css/sti2d.css.
+  Pas de ligne vide à l'intérieur des blocs HTML.
+-->
 
-# Physique-chimie de terminale STI2D
+<div class="ch sti sti-energie"><header class="sti-tete accueil plan">
+<div class="sti-tete-txt"><p class="sti-cart"><b>Tle STI2D</b><span>Spécialité</span></p>
+<h1>Physique-chimie</h1>
+<p class="sti-sous">Seize chapitres, de la goutte d'acide à la ligne à haute tension.</p>
+<ul class="sti-acces"><li><a href="https://eduscol.education.fr/document/24922/download"><i class="fas fa-file-pdf" aria-hidden="true"></i>Programme officiel</a></li></ul>
+<p class="sti-bilan"></p></div>
+<div class="sti-tete-fig">{{< sti2d-dessin "accueil" >}}</div>
+</header></div>
 
-[Programme officiel](https://eduscol.education.fr/document/24922/download)
+## Les chapitres
 
-<br>
+{{< sti2d-accueil >}}
 
+## En ouverture
 
+<div class="sti-media">
 
 {{< youtube pwglOlD7e0M >}}
 
-<br>
-
----
-
-
-
-
-#### <input type="checkbox"> [Rappels solutions](./rappelschimie)
-#### <input type="checkbox"> [Acide/Base](./acide)
-#### <input type="checkbox"> [Changements d'état](./chgmtetat)
-#### <input type="checkbox"> [Piles](./piles)
-#### <input type="checkbox"> [Combustions](./combustion)
-#### <input type="checkbox"> [Énergie/Puissance](./egiepuiss)
-#### <input type="checkbox"> [Conduction thermique](./conduction)
-#### <input type="checkbox"> [Puissance électrique](./puisselec)
-#### <input type="checkbox"> [Lumière](./lumiere)
-#### <input type="checkbox"> [Signaux](./signaux)
-#### <input type="checkbox"> [Incertitudes](./incertitudes)
-#### <input type="checkbox"> [Mécanique](./mecanique)
-#### <input type="checkbox"> [Ondes sonores](./son)
-#### <input type="checkbox"> [Radioactivité](./radioact)
-#### <input type="checkbox"> [Pression](./pression)
-#### <input type="checkbox"> [Transport de l'électricité](./transport)
+</div>
