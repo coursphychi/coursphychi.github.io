@@ -88,18 +88,12 @@ page_css = "css/colles.css"
 </section>
 
 <section class="cl-level" id="mp-sujets">
-<h2>MP&nbsp;: autres sujets de colle</h2>
+<h2>MP&nbsp;: autre sujet de colle</h2>
 <div class="cl-themes">
 <div class="cl-th t-trans" style="--n:1">
 <h3>Transversal</h3>
 <div class="cl-fiches">
 <a class="cl-fiche" href="./filetdeau"><span class="cl-tache"><img class="inline" src="/colles/croquis/filetdeau.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Filet d’eau</span><span class="cl-d">φ stat + E + conducteur</span></span></a>
-</div>
-</div>
-<div class="cl-th t-opt" style="--n:1">
-<h3>Optique géométrique</h3>
-<div class="cl-fiches">
-<a class="cl-fiche" href="./photocopieur"><span class="cl-tache"><img class="inline" src="/colles/croquis/photocopieur.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Photocopieur</span><span class="cl-d">Association de lentilles, grandissement, animation de la lentille mobile</span></span></a>
 </div>
 </div>
 </div>

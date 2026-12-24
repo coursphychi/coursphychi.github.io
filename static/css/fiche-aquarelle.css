@@ -154,3 +154,29 @@
   .aq.v3 :is(.v3-quick, details.v3-sol) { margin-left: 0 !important; margin-right: 0 !important; }
   .aq.v3 h2.v3-h2 { font-size: 1.35rem !important; }
 }
+
+/* animation du photocopieur (fiche-optiquegeo, S6 ; raccourci photocopieur) */
+.aq .pc-fiche { margin-bottom: .6em; }
+.aq .pc-body { padding: .8em .2em 0; }
+.aq .pc-body > p { margin: 0 0 .4em !important; }
+.aq .pc-key { display: inline-block; width: 1.1em; height: 3px; border-radius: 2px; vertical-align: middle; }
+.aq .pc-vue svg { display: block; width: 100%; height: auto; font-family: var(--aq-serif); }
+.aq .pc-ctrl { display: flex; flex-wrap: wrap; gap: .6em 1.4em; align-items: center; justify-content: center; margin-top: .7em; }
+.aq .pc-seg { display: inline-flex; flex-wrap: wrap; gap: .4em; }
+#body .aq .pc-btn { position: relative; isolation: isolate; padding: .35em .95em; border: 0; background: none; color: var(--encre); font: 700 1em/1.35 var(--aq-serif); white-space: normal; cursor: pointer; }
+.aq .pc-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--peint); opacity: .16; transition: opacity .3s; -webkit-mask: url("/colles/aquarelle/bande-2.webp") center / 100% 100% no-repeat; mask: url("/colles/aquarelle/bande-2.webp") center / 100% 100% no-repeat; }
+.aq .pc-btn:hover::before { opacity: .35; }
+.aq .pc-btn[aria-pressed="true"]::before { opacity: .55; }
+.aq .pc-btn:focus-visible, .aq .pc-ctrl input:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
+.aq .pc-slider { display: flex; align-items: center; gap: .7em; flex: 1 1 260px; max-width: 420px; margin: 0; }
+.aq .pc-slider input { flex: 1; min-width: 0; margin: 0; }
+.aq .pc-ctrl input { accent-color: var(--p); cursor: pointer; }
+.aq .pc-slider b { min-width: 4em; font-variant-numeric: tabular-nums; }
+.aq .pc-check { display: inline-flex; align-items: center; gap: .4em; margin: 0; cursor: pointer; }
+.aq .pc-out { display: flex; flex-wrap: wrap; gap: .4em 1.6em; align-items: center; justify-content: center; margin-top: .7em; min-height: 82px; line-height: 1.45; }
+.aq .pc-out svg { width: 150px; flex: 0 0 150px; font-family: var(--aq-serif); }
+.aq .pc-flou { color: #B0301F !important; font-weight: 700; }
+.aq .pc-net { color: #2F7D4A !important; font-weight: 700; }
+@media (max-width: 620px) {   /* le schéma tient en entier : légendes agrandies */
+  .aq .pc-vue text { font-size: 23px; } .aq .pc-vue tspan { font-size: 17px; } .aq .pc-vue #pc-state { font-size: 18.5px; }
+}
