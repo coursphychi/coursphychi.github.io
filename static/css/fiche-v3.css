@@ -337,3 +337,6 @@
 .v3 .v3-sfig img[src$="/cs-s3.svg"] { width: 475px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/cs-s4.svg"] { width: 500px !important; max-height: none; }
 /* fin */
+
+/* formule hors ligne dans un énoncé : défile au lieu d élargir la page */
+.v3 .v3-eq { display: block; margin: .35em 0; text-align: center; overflow-x: auto; overflow-y: hidden; }

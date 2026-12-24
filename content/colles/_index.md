@@ -38,6 +38,15 @@ page_css = "css/colles.css"
 <a class="cl-fiche" href="./fiche-induction/"><span class="cl-tache"><img class="inline" src="/colles/croquis/induction.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Induction</span><span class="cl-d">Faraday–Lenz, L et M, énergie magnétique, conversion électromécanique</span></span></a>
 </div>
 </div>
+<div class="cl-th t-em" style="--n:4">
+<h3>Équations de Maxwell et ondes</h3>
+<div class="cl-fiches">
+<a class="cl-fiche" href="./fiche-maxwell/"><span class="cl-tache"><img class="inline" src="/colles/croquis/maxwell.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Équations de Maxwell et énergie</span><span class="cl-d">Formes locales et intégrales, vecteur de Poynting, régimes lentement variables</span></span></a>
+<a class="cl-fiche" href="./fiche-ondes/"><span class="cl-tache"><img class="inline" src="/colles/croquis/ondes.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Ondes électromagnétiques dans le vide</span><span class="cl-d">Structure de l’onde plane, polarisation, équation d’onde, photons</span></span></a>
+<a class="cl-fiche" href="./fiche-dispersion/"><span class="cl-tache"><img class="inline" src="/colles/croquis/dispersion.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Ondes dans les plasmas et les métaux</span><span class="cl-d">Relation de dispersion, coupure, effet de peau, vitesses de phase et de groupe</span></span></a>
+<a class="cl-fiche" href="./fiche-cavites/"><span class="cl-tache"><img class="inline" src="/colles/croquis/cavites.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Réflexion, cavités et rayonnement</span><span class="cl-d">Conducteur parfait, ondes stationnaires, guides, rayonnement dipolaire</span></span></a>
+</div>
+</div>
 <div class="cl-th t-thermo" style="--n:3">
 <h3>Thermodynamique</h3>
 <div class="cl-fiches">
@@ -46,10 +55,33 @@ page_css = "css/colles.css"
 <a class="cl-fiche" href="./fiche-diffusion/"><span class="cl-tache"><img class="inline" src="/colles/croquis/diffusion.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Diffusion thermique</span><span class="cl-d">Loi de Fourier, équation de la chaleur, résistances thermiques, loi de Newton</span></span></a>
 </div>
 </div>
-<div class="cl-th t-chim" style="--n:1">
+<div class="cl-th t-opt" style="--n:1">
+<h3>Optique géométrique</h3>
+<div class="cl-fiches">
+<a class="cl-fiche" href="./fiche-optiquegeo/"><span class="cl-tache"><img class="inline" src="/colles/croquis/optiquegeo.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Optique géométrique</span><span class="cl-d">Réflexion et réfraction, lentilles minces, œil, instruments, fibre optique</span></span></a>
+</div>
+</div>
+<div class="cl-th t-opt" style="--n:4">
+<h3>Optique ondulatoire</h3>
+<div class="cl-fiches">
+<a class="cl-fiche" href="./fiche-scalaire/"><span class="cl-tache"><img class="inline" src="/colles/croquis/scalaire.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Modèle scalaire de la lumière</span><span class="cl-d">Chemin optique, surfaces d’onde, cohérence temporelle, détecteurs</span></span></a>
+<a class="cl-fiche" href="./fiche-interferences/"><span class="cl-tache"><img class="inline" src="/colles/croquis/interferences.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Interférences à deux ondes</span><span class="cl-d">Trous et fentes d’Young, contraste, élargissement de la source, lames minces</span></span></a>
+<a class="cl-fiche" href="./fiche-michelson/"><span class="cl-tache"><img class="inline" src="/colles/croquis/michelson.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Interféromètre de Michelson</span><span class="cl-d">Lame d’air et coin d’air, anneaux et franges, interférogrammes, mesures</span></span></a>
+<a class="cl-fiche" href="./fiche-reseaux/"><span class="cl-tache"><img class="inline" src="/colles/croquis/reseaux.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Réseaux et interférences à N ondes</span><span class="cl-d">Formule des réseaux, finesse des pics, spectroscopie, filtre interférentiel</span></span></a>
+</div>
+</div>
+<div class="cl-th t-chim" style="--n:3">
 <h3>Chimie</h3>
 <div class="cl-fiches">
+<a class="cl-fiche" href="./fiche-chimiesup/"><span class="cl-tache"><img class="inline" src="/colles/croquis/chimiesup.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Chimie de MPSI</span><span class="cl-d">Équilibres, cinétique, cristaux, solutions aqueuses, diagrammes potentiel-pH</span></span></a>
 <a class="cl-fiche" href="./fiche-thermochimie/"><span class="cl-tache"><img class="inline" src="/colles/croquis/thermochimie.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Thermochimie</span><span class="cl-d">Enthalpie libre, constante d’équilibre, Van’t Hoff, déplacements d’équilibre</span></span></a>
+<a class="cl-fiche" href="./fiche-electrochimie/"><span class="cl-tache"><img class="inline" src="/colles/croquis/electrochimie.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Électrochimie</span><span class="cl-d">Courbes courant-potentiel, piles, électrolyses, corrosion et protection</span></span></a>
+</div>
+</div>
+<div class="cl-th t-quant" style="--n:1">
+<h3>Physique quantique</h3>
+<div class="cl-fiches">
+<a class="cl-fiche" href="./fiche-quantique/"><span class="cl-tache"><img class="inline" src="/colles/croquis/quantique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Mécanique quantique</span><span class="cl-d">Fonction d’onde, puits et marches de potentiel, effet tunnel, superposition</span></span></a>
 </div>
 </div>
 </div>
