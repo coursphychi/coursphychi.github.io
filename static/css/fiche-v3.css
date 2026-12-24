@@ -258,3 +258,12 @@
 /* code Python dans les énoncés (verbatim) */
 .v3 pre.v3-code { margin: .5em 0 !important; padding: .6em .8em; background: #F6F8FA; border: 1px solid #E2E8F0; border-radius: 8px; overflow-x: auto; font-size: .82em; line-height: 1.45; }
 .v3 pre.v3-code code { background: none; padding: 0; color: #1E293B; white-space: pre; }
+/* auto:maxwell */
+.v3 .v3-sfig img[src$="/max-s1.svg"] { width: 292px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/max-s2.svg"] { width: 301px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/max-s3.svg"] { width: 484px !important; max-height: none; }
+/* fin */
+/* auto:ondes */
+.v3 .v3-sfig img[src$="/ond-s1.svg"] { width: 364px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ond-s2.svg"] { width: 401px !important; max-height: none; }
+/* fin */
