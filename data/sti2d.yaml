@@ -1,0 +1,24 @@
+# Chapitres de Terminale STI2D, dans l'ordre de l'année.
+# Cette liste construit la page d'accueil (sti2d-accueil), l'en-tête de chaque chapitre (sti2d-tete)
+# et les liens « précédent / suivant » (sti2d-suite). Pour changer l'ordre, il suffit de déplacer un bloc.
+#
+#   page    : nom du fichier dans content/TSTI2D/ (sans .md)
+#   theme   : couleur, parmi matiere | energie | ondes | mouvement | mesure
+#   dessin  : fichier de static/sti2d/ (sans .svg)
+#   diapos  : boutons de l'en-tête, « adresse | texte » ; adresse = nom de la présentation dans presentationssite/tsti/
+- {page: rappelschimie, titre: "Solutions", sous: "Compter, dissoudre, diluer", theme: matiere, dessin: solutions, diapos: ["solutions | Présentation"]}
+- {page: acide, titre: "Acide-base", sous: "Un proton qui change de mains", theme: matiere, dessin: acide, diapos: ["acide | Présentation"]}
+- {page: chgmtetat, titre: "Changements d'état", sous: "Où passe l'énergie quand la température ne monte plus ?", theme: matiere, dessin: chgt, diapos: ["chgt | Présentation"]}
+- {page: piles, titre: "Piles et accumulateurs", sous: "Des électrons à emporter", theme: matiere, dessin: piles, diapos: ["piles | Présentation"]}
+- {page: combustion, titre: "Combustions", sous: "De la matière, du gaz et de la chaleur", theme: matiere, dessin: combustion, diapos: ["combustion | Présentation"]}
+- {page: egiepuiss, titre: "Énergie et puissance", sous: "Combien, et à quel rythme", theme: energie, dessin: egie, diapos: ["egie | Présentation"]}
+- {page: conduction, titre: "Conduction thermique", sous: "Ce qui passe à travers les murs", theme: energie, dessin: conduction, diapos: ["conduction | Présentation"]}
+- {page: puisselec, titre: "Puissance électrique", sous: "Quand le courant et la tension ne sont pas d'accord", theme: energie, dessin: puisselec, diapos: ["puisselec | Présentation"]}
+- {page: lumiere, titre: "Lumière", sous: "Des grains de lumière aux panneaux solaires", theme: ondes, dessin: lumiere, diapos: ["lumiere | Présentation"]}
+- {page: signaux, titre: "Signaux", sous: "Les décomposer, les transmettre", theme: ondes, dessin: signaux, diapos: ["signaux | Présentation"]}
+- {page: incertitudes, titre: "Incertitudes", sous: "Que vaut une mesure ?", theme: mesure, dessin: incertitudes, diapos: ["incertitudes | Présentation", "calculette | À la calculatrice"]}
+- {page: mecanique, titre: "Mécanique", sous: "Des forces au mouvement", theme: mouvement, dessin: mecanique, diapos: ["mecanique | Forces et mouvement", "mecarot | Rotations"]}
+- {page: son, titre: "Ondes sonores", sous: "Hauteur, timbre et décibels", theme: ondes, dessin: son, diapos: ["son | Présentation"]}
+- {page: radioact, titre: "Radioactivité", sous: "Des noyaux qui se transforment", theme: matiere, dessin: radioact, diapos: ["radioact | Présentation", "expradioact | L'expérience de la classe"]}
+- {page: pression, titre: "Pression", sous: "Dans l'air, dans l'eau, dans les tuyaux", theme: mouvement, dessin: pression, diapos: ["pression | Présentation"]}
+- {page: transport, titre: "Transport de l'électricité", sous: "Pourquoi 400 000 volts au-dessus de nos têtes ?", theme: energie, dessin: transport, diapos: ["transport | Présentation"]}

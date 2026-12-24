@@ -5,55 +5,48 @@ weight : 4
 draft: false
 ---
 
-# Combustions
+{{< sti2d-tete >}}
 
+## Savoir et savoir-faire
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tsti/combustion"> Cours </a></p>
-
-<br>
-
-## Rappels
-
-- Un **composé organique** contient du **carbone**.
-- Un **hydrocarbure** contient exclusivement du **carbone** et de l'**hydrogène**.
-- Un **alcane** est un hydrocarbure saturé  = les carbones ne sont liés entre eux que par des **liaisons simples**. Sa formule brute (s'il n'est pas cyclique) est $\ce{C_nH_{2n+2}}$.
-- Un **alcène** est un hydrocarbure insaturé = la chaîne carbonée contient au moins une **double liaison** covalente. La formule brute d'un alcène non cyclique mono insaturé (une seule double liaison) est $\ce{C_nH_{2n}}$.
-- Un **alcool** est un composé organique dont l'un des atomes de carbone est lié à un **groupe hydroxyle** ($\ce{-OH}$)
-
-<br>
-
-## Savoir et savoir faire
-
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> Écrire et équilibrer l'équation d'une combustion complète.<br><br>
-<input type="checkbox"> ⚠️ Établir un bilan de matière&nbsp;: savoir déterminer la masse de $\ce{CO2}$ ou d'$\ce{H2O}$ dans le cas de la combustion complète d'une masse $m$ de combustible.<br><br>
-<input type="checkbox"> Déterminer l'énergie dégagée par une combustion.
+{{%notice type="coeur"%}}
+- [ ] Écrire et équilibrer l'équation d'une **combustion complète**. <span class="f">$\ce{CH4 + 2 O2 -> CO2 + 2 H2O}$</span>
+- [ ] Établir un **bilan de matière** : déterminer la masse de $\ce{CO2}$ ou d'$\ce{H2O}$ produite par la combustion complète d'une masse $m$ de combustible.
+- [ ] Déterminer l'**énergie dégagée** par une combustion. <span class="f">$Q = m \times \text{PC}$</span>
 {{%/notice%}}
 
+{{%notice type="piege" title="PCI ou PCS ?"%}}
+Le pouvoir calorifique **supérieur** (PCS) compte en plus l'énergie récupérée si la vapeur d'eau des fumées se condense. Quand un énoncé parle de « pouvoir calorifique » tout court, il s'agit presque toujours du pouvoir calorifique **inférieur** (PCI).
 
-{{%notice type="piege" round="true"%}}
-Si on ne fait pas la différence entre le pouvoir calorifique inférieur $\text{PCI}$ ou supérieur $\text{PCS}$ en parlant seulement de pouvoir calorifique $\text{PC}$, il s'agit en fait la plupart du temps, sans le dire, du $\text{PCI}$.<br>
-On a alors : $Q=m_{\text{combustible}}\times \text{PC}$, où $Q$ est la chaleur dégagée, en J.
+$Q = m_{\text{combustible}} \times \text{PCI}$, avec $Q$ la chaleur dégagée, en joules.
 {{%/notice%}}
 
-<br>
+{{%notice type="note" title="Reconnaître un combustible organique"%}}
+| famille | ce qui la définit | formule brute |
+|---|---|---|
+| composé organique | contient du carbone | |
+| hydrocarbure | uniquement C et H | |
+| alcane | liaisons simples seulement | $\ce{C_nH_{2n+2}}$ |
+| alcène | une double liaison $\ce{C=C}$ | $\ce{C_nH_{2n}}$ |
+| alcool | un groupe hydroxyle $\ce{-OH}$ | |
 
-## Exercices
+Les deux formules brutes valent pour des chaînes non cycliques.
+{{%/notice%}}
 
-- [**Poêle à bois** (extrait sujet 2022 métropole)](/exocombubac.pdf)
-- [**Énergie fossile et environnement** (extrait sujet 2021 session septembre)](/excombbacblanc.pdf)
-
-
-<br>
+{{< documents >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/exocombubac.pdf" titre="Poêle à bois" note="extrait du sujet 2022, métropole" >}}
+{{< doc lien="/excombbacblanc.pdf" titre="Énergie fossile et environnement" note="extrait du sujet 2021, session de septembre" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#0b7a50"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -99,7 +92,7 @@ Pour la combustion complète du méthane&nbsp;:
 
 ## 
 
-Parmi les pictogrammes suivant, lesquels peuvent figurer sur une bouteille de butane&nbsp;:
+Parmi les pictogrammes suivants, lesquels peuvent figurer sur une bouteille de butane&nbsp;:
 
 - [x] ![](/pictinfl.png)
 - [ ] ![](/pictcorr.png)
@@ -166,3 +159,5 @@ L'augmentation des concentrations de gaz à effet de serre dans l'atmosphère te
 - [x] est principalement d'origine humaine
 
 {{< /quizdown >}}
+
+{{< sti2d-suite >}}

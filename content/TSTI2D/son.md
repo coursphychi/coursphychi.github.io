@@ -5,67 +5,44 @@ weight : 12
 draft: false
 ---
 
-# Ondes sonores
+{{< sti2d-tete >}}
 
+<div class="ch"><a class="ch-carte" href="/cmson.pdf"><img src="/cmson.png" alt="Carte mentale : ondes sonores"></a></div>
 
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tsti/son"> Cours </a></p>
+## Savoir et savoir-faire
 
-<br>
-
-## Carte mentale
-
-<div style="display: flex;justify-content: center;">
-<div style="width:85%">
-<a href="/cmson.pdf"><img src="/cmson.png"></a>
-</div></div>
-
-<br>
-
-
-
-
-## Savoir et savoir faire
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> Déterminer la **fréquence** du **fondamental** et des **harmoniques** à partir du **spectre d’amplitude** d’un signal sonore..
-<br><br>
-<input type="checkbox"> Définir et distinguer la notion de **timbre** et de **hauteur**.
-<br><br>
-<input type="checkbox"> Exploiter la relation entre l'**intensité acoustique** et le **niveau sonore** et savoir se débrouiller avec les **décibels (dB)**.
-<br><br>
-<input type="checkbox"> Exploiter des informations relatives aux courbes de sensibilité de l’oreille humaine (fréquences audible, seuil d'audibilité, seuil de douleur, etc.)
-<br><br>
-<input type="checkbox"> Mesurer un niveau sonore avec un sonomètre.
-<br><br>
-<input type="checkbox"> Savoir que la transmission et l'absorption d'un son dépend des matériaux des parois.
-<br><br>
+{{%notice type="coeur"%}}
+- [ ] Déterminer la **fréquence** du **fondamental** et des **harmoniques** sur le **spectre d'amplitude** d'un son.
+- [ ] Définir et distinguer la **hauteur** (fréquence du fondamental) et le **timbre** (allure du spectre).
+- [ ] Relier l'**intensité acoustique** et le **niveau sonore**, en **décibels** (dB), avec $I_0 = \pu{1,0E-12 W\*m-2}$. <span class="f">$L = 10\log\left(\dfrac{I}{I_0}\right)$</span>
+- [ ] Exploiter les courbes de sensibilité de l'oreille : fréquences audibles, seuil d'audibilité, seuil de douleur.
+- [ ] Mesurer un niveau sonore avec un **sonomètre**.
+- [ ] Savoir que la transmission et l'absorption d'un son dépendent des matériaux des parois.
 {{%/notice%}}
 
-<br>
+{{%notice type="piege" title="Les décibels ne s'ajoutent pas"%}}
+Deux enceintes identiques à 60 dB ne font pas 120 dB, mais 63 dB. Ce sont les **intensités** qui s'ajoutent. Doubler l'intensité ajoute 3 dB ; la multiplier par 10 ajoute 10 dB.
+{{%/notice%}}
 
-## Simulation expérience sonomètre
-
-[**Appliquette geogebra**](https://www.geogebra.org/m/v22fbv4v)
-
-<br>
-
-## Exercices
-
-- [**Talkie-walkie** (extrait sujet 2022 métropole remplacement)](/exobacsontalkiewalkie.pdf)
-- [**Effaroucheur d'oiseaux** (extrait sujet 2022 Mayotte-Liban)](/exobacson1.pdf)
-- [**Guitare electrique** (extrait sujet 2022 métropole)](/exobacson3.pdf)
-- [**Casque anti bruit** (extrait sujet 2022 candidat libre)](/exobacson2.pdf)
-
-
-<br>
+{{< documents >}}
+{{< categorie "Simulation" >}}
+{{< doc lien="https://www.geogebra.org/m/v22fbv4v" titre="Expérience du sonomètre" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/exobacsontalkiewalkie.pdf" titre="Talkie-walkie" note="extrait du sujet 2022, métropole, remplacement" >}}
+{{< doc lien="/exobacson1.pdf" titre="Effaroucheur d'oiseaux" note="extrait du sujet 2022, Mayotte-Liban" >}}
+{{< doc lien="/exobacson3.pdf" titre="Guitare électrique" note="extrait du sujet 2022, métropole" >}}
+{{< doc lien="/exobacson2.pdf" titre="Casque anti-bruit" note="extrait du sujet 2022, candidat libre" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#3a53c5"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -115,7 +92,7 @@ Le signal est celui&nbsp;?
 
 ![](/4notesquiz.png)<br>
 
-La note la plus riche en harmonique est la note&nbsp;:
+La note la plus riche en harmoniques est la note&nbsp;:
 
 - [ ] 1
 - [ ] 2
@@ -156,7 +133,7 @@ Un musicien joue une note pendant quelques secondes avec son instrument. Le nive
 
 - [ ] Le niveau sonore d'une conversation se situe entre 80 et 100&nbsp;dB.
 - [ ] Pour une personne atteinte d'hyperacousie (sensibilité accrue), un son de 200&nbsp;Hz à 100&nbsp;dB peut s'avérer douloureux.
-- [x] Pour une personne atteint de presbyacousie (perte auditive), un son de 4000&nbsp;Hz à 30&nbsp;dB peut s'avérer inaudible.
+- [x] Pour une personne atteinte de presbyacousie (perte auditive), un son de 4000&nbsp;Hz à 30&nbsp;dB peut s'avérer inaudible.
 
 
 
@@ -171,3 +148,4 @@ L'isolation phonique d'une cloison varie en fonction&nbsp;:
 
 {{< /quizdown >}}
 
+{{< sti2d-suite >}}

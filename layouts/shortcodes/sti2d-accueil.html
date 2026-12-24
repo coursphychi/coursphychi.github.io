@@ -1,0 +1,10 @@
+{{- /* Liste des chapitres de la page d'accueil de Terminale STI2D : {{< sti2d-accueil >}}, d'après data/sti2d.yaml. */ -}}
+<div class="ch sti-liste">
+<ul class="sti-legende"><li class="sti-matiere">Matière</li><li class="sti-energie">Énergie</li><li class="sti-ondes">Ondes et signaux</li><li class="sti-mouvement">Mouvement</li><li class="sti-mesure">Mesure</li></ul>
+<ol class="sti-chaps">
+{{- range $i, $c := hugo.Data.sti2d }}
+<li class="sti-chap sti-{{ $c.theme }}" data-sti="{{ $c.page }}"><a href="./{{ $c.page }}/"><span class="fig">{{ readFile (printf "static/sti2d/%s.svg" $c.dessin) | safeHTML }}</span><span class="n">{{ add $i 1 }}</span><span class="t">{{ $c.titre | safeHTML }}</span><span class="s">{{ $c.sous | safeHTML }}</span></a><label class="vu"><input type="checkbox" disabled>Vu<span class="sr"> : {{ $c.titre | safeHTML }}</span></label><span class="av" hidden></span></li>
+{{- end }}
+</ol>
+</div>
+{{- /**/ -}}

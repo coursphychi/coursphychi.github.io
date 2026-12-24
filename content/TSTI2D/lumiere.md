@@ -5,110 +5,41 @@ weight : 9
 draft: false
 ---
 
-<style>
-details summary { cursor:pointer; }
+{{< sti2d-tete >}}
 
-details summary::-webkit-details-marker { display:none; } /* WebKit */
-details summary { list-style:none; }                      /* Firefox */
+## Savoir et savoir-faire
 
-/* triangle personnalisé AVANT le texte */
-details summary::before {
-  content:"▸";
-  display:inline-block;
-  margin-right:0.4em;
-  font-size:0.8em;
-  transition:transform .2s ease;
-}
-
-details[open] > summary::before {
-  transform:rotate(90deg);
-}
-</style>
-
-
-# Énergie transportée par la lumière
-
-
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tsti/lumiere"> Cours </a></p>
-
-<br>
-
-## Rappels
-
-<details>
-<summary>
-<a>Lien entre la fréquence $f$ et la longueur d'onde $\lambda$&nbsp;?</a></summary>
-<blockquote>
-<div style="display: flex;justify-content: left;">
-<div style = "border:solid red 2px;width:min-content;padding: 0px 10px 0px 10px;">
-$$\lambda=\frac{c}{f}$$
-</div></div>
-<br>
-Où $c$ est la célérité (vitesse) de la lumière<br>
-$c = \pu{3,0*10^8 m*s-1}$
-</blockquote>
-</details>
-
-<br>
-
-<details>
-<summary>
-Étendue en longueurs d'ondes de la <a>partie <span style="font-weight:bold">visible</span></a> du spectre électromagnétique&nbsp;?</summary>
-<blockquote>
-<div style="position:relative;width:800px;max-width:100%;margin:auto;">
-<img src="/spectrelmag.png" style="width:content"/>
-</div>
-</blockquote>
-</details>
-
-<br>
-
-## Simulations
-
-- Photons et niveaux d'énergie (spectres)&nbsp;: [**applet Geogebra**](https://www.geogebra.org/m/kMx37ken)
-
-- Tracé d'une caractéristique&nbsp;: [**applet Geogebra**](https://www.geogebra.org/m/u27ch5v7) + [**activité**](/TP-PV.pdf)
-
-<br>
-
-## Savoir et savoir faire
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> Interpréter les échanges d’énergie entre la matière et la lumière à l’aide de la notion de **photon**.
-<br><br>
-<input type="checkbox"> Citer et exploiter la relation $ΔE = h\cdot f$ reliant une variation d’énergie à la fréquence des photons émis ou reçus.
-<br><br>
-<input type="checkbox"> Identifier les formes d’énergie mises en jeu dans une **conversion photovoltaïque** et une **conversion photothermique**.
-<br><br>
-<input type="checkbox"> Exploiter les **caractéristiques tension-courant** d’un panneau photovoltaïque pour identifier son point de fonctionnement.
-<br><br>
-<input type="checkbox"> Réaliser le **bilan de puissance** pour déterminer le **rendement** d’une conversion photovoltaïque et d’une conversion photothermique.
+{{%notice type="coeur"%}}
+- [ ] Interpréter les échanges d'énergie entre la matière et la lumière à l'aide de la notion de **photon**.
+- [ ] Relier la variation d'énergie de la matière à la fréquence du photon émis ou reçu. <span class="f">$\Delta E = h \times f$</span>
+- [ ] Relier la fréquence et la **longueur d'onde** dans le vide, avec $c = \pu{3,0E8 m\*s-1}$. <span class="f">$\lambda = \dfrac{c}{f}$</span>
+- [ ] Identifier les formes d'énergie mises en jeu dans une **conversion photovoltaïque** et une **conversion photothermique**.
+- [ ] Exploiter la **caractéristique tension-courant** d'un panneau photovoltaïque pour trouver son point de fonctionnement.
+- [ ] Faire le **bilan de puissance** et déterminer le **rendement** d'une conversion photovoltaïque ou photothermique. <span class="f">$\eta = \dfrac{P_{\text{utile}}}{P_{\text{reçue}}}$</span>
 {{%/notice%}}
 
-
-
-{{%notice type="piege" round="true"%}}
-L'**irradiance**, qui est la puissance radiative reçue par mètre carré (unité : $\pu{W*m-2}$), peut aussi être appelé **éclairement énergétique**.<br> Et la lettre pour désigner cette grandeur peut varier ! Fiez-vous à l'unité.
+{{%notice type="piege" title="L'irradiance change de nom"%}}
+L'**irradiance**, puissance de la lumière reçue par mètre carré, s'appelle aussi **éclairement énergétique**. La lettre qui la désigne varie d'un énoncé à l'autre. Fiez-vous à l'unité : $\pu{W\*m-2}$.
 {{%/notice%}}
 
-
-<br>
-
-## Exercices
-
-- [**caractéristiques et point de fonctionnement**](/exo-pv-pt-fctnmt.pdf) - <a href="/exo-pv-pt-fctnmt-corr.pdf" style="font-weight:bold;color:green">Correction</a>
-- [**refuge de montagne** (extrait sujet 2022 métropole)](/exo-bac-pvthermique.pdf) - <a href="https://presentationssite.github.io/tsti/correc-lumiere" style="font-weight:bold;color:green">Correction</a>
-
-
-<br>
+{{< documents >}}
+{{< categorie "Simulations" >}}
+{{< doc lien="https://www.geogebra.org/m/kMx37ken" titre="Photons et niveaux d'énergie" note="d'où viennent les raies d'un spectre" >}}
+{{< doc lien="https://www.geogebra.org/m/u27ch5v7" titre="Tracer une caractéristique" autre="/TP-PV.pdf | l'activité | fa-file-pdf" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/exo-pv-pt-fctnmt.pdf" titre="Caractéristiques et point de fonctionnement" corrige="/exo-pv-pt-fctnmt-corr.pdf" >}}
+{{< doc lien="/exo-bac-pvthermique.pdf" titre="Refuge de montagne" note="extrait du sujet 2022, métropole" corrige="https://presentationssite.github.io/tsti/correc-lumiere/" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#3a53c5"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -183,7 +114,7 @@ Une masse de $\pu{1,0 kg}$ d'eau subissant une élévation de température de $\
 
 On a représenté ci-dessous la caractéristique $I(U)$ d'une cellule photovoltaïque.<br><br>
 ![](/caractnue.png)<br><br>
-Que vallent la tension en circuit ouvert $U_{co}$ et l'intensité de court-circuit $I_{cc}$&nbsp;?
+Que valent la tension en circuit ouvert $U_{co}$ et l'intensité de court-circuit $I_{cc}$&nbsp;?
 
 - [x] $\pu{8,08 V}$ et $\pu{1,05 A}$
 - [ ] $\pu{7,0 V}$ et $\pu{1,0 A}$
@@ -255,3 +186,5 @@ Que vaut la résistance qui permettrait à la cellule de délivrer une puissance
 
 
 {{< /quizdown >}}
+
+{{< sti2d-suite >}}

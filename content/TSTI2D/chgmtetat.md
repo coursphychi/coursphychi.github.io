@@ -5,73 +5,55 @@ weight : 2
 draft: false
 ---
 
+{{< sti2d-tete >}}
 
+## Savoir et savoir-faire
 
-# Changements d'état
-
-
-<p style="text-align:center;font-size: 25px;border-top:solid  lightgray 5px;padding-top:20px;border-bottom:solid  lightgray 5px;padding-bottom:20px;font-weight:bold"><a href="https://presentationssite.github.io/tsti/chgt"> Cours </a></p>
-
-## Rappels
-
->La **température** rend compte de l'**agitation moléculaire**.<br>
-La **température absolue** se mesure en **kelvins** $K$ $(\pu{0^\circ C = 273,15 K})$.
->
->L'**énergie interne** $U$ d'un système se compose des énergies microscopiques cinétiques (**agitation**) et potentielles (**interaction**) des molécules qui le constituent.
->
->La **variation d'énergie interne** $\Delta U = U_f - U_i$ d'un solide ou d'un liquide est donnée par la formule suivante&nbsp;:
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 3px;width:min-content;padding: 0px 10px 0px 10px;font-size: 18px;">
-$$\Delta U = m c \Delta\theta$$
-</div></div>
-
->où $m$ est la masse (en $\pu kg$)<br>$c$ est la capacité thermique massique (en $\pu{ J * K-1 * kg-1}$)<br>et $\Delta \theta = \theta_f - \theta_i$ est la variation de température (en $\pu K$ ou en $\pu{^\circ C}$)
-
-
-## Savoir et savoir faire
-
-{{%notice type="coeur" round="true"%}}
-<input type="checkbox"> Décrire les **liaisons hydrogènes** responsables des liaisons intermoléculaires dans l'eau.<br><br>
-<input type="checkbox"> Lire et utiliser un **diagramme d'état** $(P,T)$&nbsp;; savoir déterminer l'état physique pour une pression et une température donnée et après une modification des paramètres.<br><br>
-<input type="checkbox"> Savoir si un changement d'état est **exothermique** ou **endothermique**.<br><br>
-<input type="checkbox"> Calculer une **énergie de changement d'état** à partir de l'énergie massique de changement d'état.
+{{%notice type="coeur"%}}
+- [ ] Décrire les **liaisons hydrogène** qui relient les molécules d'eau.
+- [ ] Lire un **diagramme d'état** $(P,T)$ : trouver l'état physique à une pression et une température données, puis après une modification.
+- [ ] Savoir si un changement d'état est **exothermique** (il libère de l'énergie) ou **endothermique** (il en absorbe).
+- [ ] Calculer l'énergie d'un **échauffement** sans changement d'état. <span class="f">$\Delta U = m c \Delta\theta$</span>
+- [ ] Calculer l'énergie d'un **changement d'état** à partir de l'énergie massique. <span class="f">$\Delta U = m \times l$</span>
 {{%/notice%}}
 
-
-{{%notice type="piege" round="true"%}}
-L'évaporation est une vaporisation progressive qui a lieu à la surface d'un liquide (et non dans son volume). L'évaporation peut avoir lieu à des pressions et températures différentes de celles de la vaporisation.
+{{%notice type="piege" title="Évaporation ou ébullition ?"%}}
+L'**évaporation** est une vaporisation lente, à la surface du liquide. Elle a lieu à toute température : le linge sèche à 20 °C. L'**ébullition** se produit dans tout le volume, à une température fixée par la pression.
 {{%/notice%}}
 
-{{%notice type="piege" round="true"%}}
-L'énergie massique de changement d'état est aussi appelée **enthalpie massique** de changement d'état et peut être notée $l$, ou $L$, ou $\Delta h$, ou $h$, ou encore $H$.
+<div class="sti-duo">
+
+{{%notice type="piege" title="Une grandeur, plusieurs noms"%}}
+L'énergie massique de changement d'état s'appelle aussi **enthalpie massique**. Elle se note $l$, $L$, $\Delta h$, $h$ ou $H$. L'unité, elle, ne change pas : $\pu{J\*kg-1}$.
 {{%/notice%}}
 
-{{%notice type="piege" round="true"%}}
-Dans le langage courant, le terme **condensation** se substitue le plus souvent à liquéfaction et désigne alors le phénomène opposé à l'évaporation.
+{{%notice type="piege" title="Condensation"%}}
+Dans la vie courante, ce mot remplace **liquéfaction**, le passage de l'état gazeux à l'état liquide : la buée sur une vitre froide.
 {{%/notice%}}
 
-<video width="300" controls muted style="display:block;max-width:100%;position:relative;margin-left:auto;margin-right: auto;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-  <source src="/chgtetat.mp4" type="video/mp4">
-</video>
+</div>
 
+## En vidéo
 
-## Documents
+<div class="sti-media etroit"><video controls muted preload="metadata" src="/chgtetat.mp4"></video></div>
 
-- [**Activité + diagrammes**](/chgtetat-activite.pdf)
-- [**Exercice type bac : matériaux à changement de phase**](/exo-chgtbac.pdf) + <a href="https://presentationssite.github.io/tsti/correc-chgt2" style="color:green;font-weight:bold">Correction</a>
-- [**Exercice type bac : combustion + changement d'état**](/chgtetat-exobac.pdf) + <a href="https://presentationssite.github.io/tsti/correc-chgt" style="color:green;font-weight:bold">Correction</a>
-
-
-<br>
-
+{{< documents >}}
+{{< categorie "Activité" >}}
+{{< doc lien="/chgtetat-activite.pdf" titre="Activité et diagrammes" >}}
+{{< /categorie >}}
+{{< categorie "Exercices" >}}
+{{< doc lien="/exo-chgtbac.pdf" titre="Matériaux à changement de phase" note="type bac" corrige="https://presentationssite.github.io/tsti/correc-chgt2/" >}}
+{{< doc lien="/chgtetat-exobac.pdf" titre="Combustion et changement d'état" note="extrait du sujet 2021" corrige="https://presentationssite.github.io/tsti/correc-chgt/" >}}
+{{< /categorie >}}
+{{< /documents >}}
 
 ## Quiz
 
 {{< quizdown >}}
 
 ---
-primary_color: steelblue
-secondary_color: "#f2f2f2"
+primary_color: "#0b7a50"
+secondary_color: "#e2ebf1"
 text_color: black
 shuffle_questions: false
 
@@ -106,7 +88,7 @@ La vaporisation de l'eau est associée&nbsp;:
 
 ## 
 
-Le nombre de laisions hydrogène entre molécules augmente pour&nbsp;:
+Le nombre de liaisons hydrogène entre molécules augmente pour&nbsp;:
 
 - [x] la transition gaz $\rightarrow$ solide
 - [ ] la transition liquide $\rightarrow$ gaz
@@ -172,3 +154,5 @@ $L_v = \pu{199 kJ*kg-1}$ pour la vaporisation du diazote&nbsp;:
 
 
 {{< /quizdown >}}
+
+{{< sti2d-suite >}}
