@@ -18,38 +18,38 @@ page_css = "css/colles.css"
 <div class="cl-th t-meca" style="--n:2">
 <h3>Mécanique</h3>
 <div class="cl-fiches">
-<a class="cl-fiche" href="./fiche-mecasup/"><span class="cl-tache"><img src="/colles/croquis/mecasup.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Mécanique de MPSI</span><span class="cl-d">Cinématique, lois de Newton, énergie, forces centrales, solide en rotation</span></span></a>
-<a class="cl-fiche" href="./fiche-mecanique/"><span class="cl-tache"><img src="/colles/croquis/mecanique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Mécanique non galiléenne et frottements</span><span class="cl-d">Forces d’inertie, équilibre relatif, lois de Coulomb, glissement et basculement</span></span></a>
+<a class="cl-fiche" href="./fiche-mecasup/"><span class="cl-tache"><img class="inline" src="/colles/croquis/mecasup.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Mécanique de MPSI</span><span class="cl-d">Cinématique, lois de Newton, énergie, forces centrales, solide en rotation</span></span></a>
+<a class="cl-fiche" href="./fiche-mecanique/"><span class="cl-tache"><img class="inline" src="/colles/croquis/mecanique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Mécanique non galiléenne et frottements</span><span class="cl-d">Forces d’inertie, équilibre relatif, lois de Coulomb, glissement et basculement</span></span></a>
 </div>
 </div>
 <div class="cl-th t-elec" style="--n:2">
 <h3>Électronique</h3>
 <div class="cl-fiches">
-<a class="cl-fiche" href="./fiche-electrocinetique/"><span class="cl-tache"><img src="/colles/croquis/electrocinetique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Électrocinétique</span><span class="cl-d">Lois de Kirchhoff, circuits du premier ordre, oscillateurs RLC, régime sinusoïdal forcé</span></span></a>
-<a class="cl-fiche" href="./fiche-signal/"><span class="cl-tache"><img src="/colles/croquis/signal.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Traitement du signal</span><span class="cl-d">Filtres et Bode, Fourier, échantillonnage, modulation</span></span></a>
+<a class="cl-fiche" href="./fiche-electrocinetique/"><span class="cl-tache"><img class="inline" src="/colles/croquis/electrocinetique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Électrocinétique</span><span class="cl-d">Lois de Kirchhoff, circuits du premier ordre, oscillateurs RLC, régime sinusoïdal forcé</span></span></a>
+<a class="cl-fiche" href="./fiche-signal/"><span class="cl-tache"><img class="inline" src="/colles/croquis/signal.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Traitement du signal</span><span class="cl-d">Filtres et Bode, Fourier, échantillonnage, modulation</span></span></a>
 </div>
 </div>
 <div class="cl-th t-em" style="--n:4">
 <h3>Électromagnétisme</h3>
 <div class="cl-fiches">
-<a class="cl-fiche" href="./fiche-electrostatique/"><span class="cl-tache"><img src="/colles/croquis/electrostatique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Électrostatique</span><span class="cl-d">Gauss, potentiel, condensateur, dipôle, analogie gravitationnelle</span></span></a>
-<a class="cl-fiche" href="./fiche-conduction/"><span class="cl-tache"><img src="/colles/croquis/conduction.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Conduction électrique</span><span class="cl-d">Densité de courant, Ohm local, Joule, conservation de la charge</span></span></a>
-<a class="cl-fiche" href="./fiche-magnetostatique/"><span class="cl-tache"><img src="/colles/croquis/magnetostatique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Magnétostatique</span><span class="cl-d">Symétries de B, Ampère, dipôle, force de Laplace</span></span></a>
-<a class="cl-fiche" href="./fiche-induction/"><span class="cl-tache"><img src="/colles/croquis/induction.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Induction</span><span class="cl-d">Faraday–Lenz, L et M, énergie magnétique, conversion électromécanique</span></span></a>
+<a class="cl-fiche" href="./fiche-electrostatique/"><span class="cl-tache"><img class="inline" src="/colles/croquis/electrostatique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Électrostatique</span><span class="cl-d">Gauss, potentiel, condensateur, dipôle, analogie gravitationnelle</span></span></a>
+<a class="cl-fiche" href="./fiche-conduction/"><span class="cl-tache"><img class="inline" src="/colles/croquis/conduction.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Conduction électrique</span><span class="cl-d">Densité de courant, Ohm local, Joule, conservation de la charge</span></span></a>
+<a class="cl-fiche" href="./fiche-magnetostatique/"><span class="cl-tache"><img class="inline" src="/colles/croquis/magnetostatique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Magnétostatique</span><span class="cl-d">Symétries de B, Ampère, dipôle, force de Laplace</span></span></a>
+<a class="cl-fiche" href="./fiche-induction/"><span class="cl-tache"><img class="inline" src="/colles/croquis/induction.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Induction</span><span class="cl-d">Faraday–Lenz, L et M, énergie magnétique, conversion électromécanique</span></span></a>
 </div>
 </div>
 <div class="cl-th t-thermo" style="--n:3">
 <h3>Thermodynamique</h3>
 <div class="cl-fiches">
-<a class="cl-fiche" href="./fiche-thermodynamique/"><span class="cl-tache"><img src="/colles/croquis/thermodynamique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Thermodynamique&nbsp;: principes et machines</span><span class="cl-d">Premier et second principes, écriture infinitésimale, changements d’état, machines dithermes</span></span></a>
-<a class="cl-fiche" href="./fiche-ecoulements/"><span class="cl-tache"><img src="/colles/croquis/ecoulements.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Thermodynamique des systèmes ouverts</span><span class="cl-d">Débit, premier et second principes en écoulement, organes, diagramme (P,h)</span></span></a>
-<a class="cl-fiche" href="./fiche-diffusion/"><span class="cl-tache"><img src="/colles/croquis/diffusion.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Diffusion thermique</span><span class="cl-d">Loi de Fourier, équation de la chaleur, résistances thermiques, loi de Newton</span></span></a>
+<a class="cl-fiche" href="./fiche-thermodynamique/"><span class="cl-tache"><img class="inline" src="/colles/croquis/thermodynamique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Thermodynamique&nbsp;: principes et machines</span><span class="cl-d">Premier et second principes, écriture infinitésimale, changements d’état, machines dithermes</span></span></a>
+<a class="cl-fiche" href="./fiche-ecoulements/"><span class="cl-tache"><img class="inline" src="/colles/croquis/ecoulements.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Thermodynamique des systèmes ouverts</span><span class="cl-d">Débit, premier et second principes en écoulement, organes, diagramme (P,h)</span></span></a>
+<a class="cl-fiche" href="./fiche-diffusion/"><span class="cl-tache"><img class="inline" src="/colles/croquis/diffusion.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Diffusion thermique</span><span class="cl-d">Loi de Fourier, équation de la chaleur, résistances thermiques, loi de Newton</span></span></a>
 </div>
 </div>
 <div class="cl-th t-chim" style="--n:1">
 <h3>Chimie</h3>
 <div class="cl-fiches">
-<a class="cl-fiche" href="./fiche-thermochimie/"><span class="cl-tache"><img src="/colles/croquis/thermochimie.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Thermochimie</span><span class="cl-d">Enthalpie libre, constante d’équilibre, Van’t Hoff, déplacements d’équilibre</span></span></a>
+<a class="cl-fiche" href="./fiche-thermochimie/"><span class="cl-tache"><img class="inline" src="/colles/croquis/thermochimie.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Thermochimie</span><span class="cl-d">Enthalpie libre, constante d’équilibre, Van’t Hoff, déplacements d’équilibre</span></span></a>
 </div>
 </div>
 </div>
@@ -61,19 +61,19 @@ page_css = "css/colles.css"
 <div class="cl-th t-em" style="--n:1">
 <h3>Onde dans une cavité</h3>
 <div class="cl-fiches">
-<a class="cl-fiche" href="./cavite"><span class="cl-tache"><img src="/colles/croquis/cavite.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Deux plans puis un troisième</span><span class="cl-d">Champ entre des plans métalliques, relation de dispersion, onde stationnaire</span></span></a>
+<a class="cl-fiche" href="./cavite"><span class="cl-tache"><img class="inline" src="/colles/croquis/cavite.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Deux plans puis un troisième</span><span class="cl-d">Champ entre des plans métalliques, relation de dispersion, onde stationnaire</span></span></a>
 </div>
 </div>
 <div class="cl-th t-trans" style="--n:1">
 <h3>Transversal</h3>
 <div class="cl-fiches">
-<a class="cl-fiche" href="./filetdeau"><span class="cl-tache"><img src="/colles/croquis/filetdeau.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Filet d’eau</span><span class="cl-d">φ stat + E + conducteur</span></span></a>
+<a class="cl-fiche" href="./filetdeau"><span class="cl-tache"><img class="inline" src="/colles/croquis/filetdeau.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Filet d’eau</span><span class="cl-d">φ stat + E + conducteur</span></span></a>
 </div>
 </div>
 <div class="cl-th t-opt" style="--n:1">
 <h3>Optique géométrique</h3>
 <div class="cl-fiches">
-<a class="cl-fiche" href="./photocopieur"><span class="cl-tache"><img src="/colles/croquis/photocopieur.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Photocopieur</span><span class="cl-d">Association de lentilles, grandissement, animation de la lentille mobile</span></span></a>
+<a class="cl-fiche" href="./photocopieur"><span class="cl-tache"><img class="inline" src="/colles/croquis/photocopieur.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Photocopieur</span><span class="cl-d">Association de lentilles, grandissement, animation de la lentille mobile</span></span></a>
 </div>
 </div>
 </div>

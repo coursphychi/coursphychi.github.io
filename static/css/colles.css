@@ -3,6 +3,10 @@
    Chargée uniquement par content/colles/_index.md  (page_css = "css/colles.css").
    Papier, pigments (classes t-…), polices : voir aquarelle.css.
 
+   Croquis : class="inline", sinon le thème les enveloppe dans un lien qui ouvre l'image au lieu de la fiche.
+   Survol : la tache est dessinée à sa taille finale et réduite au repos (--repos) ; seuls transform et opacity
+   varient, sur un calque à part (will-change), pour une animation fluide.
+
    Composants
    - .cl-hero                     titre sur un grand lavis, accès direct aux sections
    - .cl-themes > .cl-th.t-…      un thème : titre h3 posé sur un coup de pinceau, puis ses fiches ; --n = nombre de fiches
@@ -40,15 +44,15 @@
 .cl-fiches { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem 1.2rem; }
 #body .cl-page a.cl-fiche { display: grid !important; grid-template-columns: 5.9rem minmax(0, 1fr); gap: .65rem; align-items: center; min-height: 6.1rem; color: var(--encre) !important; }
 #body .cl-page .cl-tache { position: relative !important; isolation: isolate; display: grid !important; place-items: center; place-content: center; width: 5.9rem; height: 5.9rem; }
-.cl-tache::before { content: ""; position: absolute; inset: -.35rem; z-index: -1; background: var(--peint); opacity: .78; transition: transform .5s cubic-bezier(.2, .8, .3, 1), opacity .3s;
+.cl-tache::before { content: ""; position: absolute; --repos: .87; inset: -.85rem; z-index: -1; background: var(--peint); opacity: .78; transform: scale(var(--repos)); transition: transform .7s cubic-bezier(.3, .1, .2, 1), opacity .7s ease-out; will-change: transform, opacity;
   -webkit-mask: url("/colles/aquarelle/tache-1.webp") center / 100% 100% no-repeat; mask: url("/colles/aquarelle/tache-1.webp") center / 100% 100% no-repeat; }
 .cl-fiche:nth-child(4n+2) .cl-tache::before { -webkit-mask-image: url("/colles/aquarelle/tache-3.webp"); mask-image: url("/colles/aquarelle/tache-3.webp"); }
 .cl-fiche:nth-child(4n+3) .cl-tache::before { -webkit-mask-image: url("/colles/aquarelle/tache-2.webp"); mask-image: url("/colles/aquarelle/tache-2.webp"); }
 .cl-fiche:nth-child(4n+4) .cl-tache::before { -webkit-mask-image: url("/colles/aquarelle/tache-4.webp"); mask-image: url("/colles/aquarelle/tache-4.webp"); }
 .cl-th:nth-child(even) .cl-tache::before { rotate: 90deg; }
 .cl-th:nth-child(3n) .cl-tache::before { rotate: 180deg; }
-.cl-page .cl-tache img { display: block; width: 4rem !important; max-width: none !important; height: auto !important; margin: 0 !important; box-shadow: none !important; background: none !important; }
-#body .cl-page a.cl-fiche:hover .cl-tache::before { transform: scale(1.13); opacity: 1; }
+.cl-page .cl-tache img { display: block !important; width: 4rem !important; max-width: none !important; height: auto !important; margin: 0 !important; box-shadow: none !important; background: none !important; }
+#body .cl-page a.cl-fiche:hover .cl-tache::before { transform: scale(1); opacity: 1; }
 #body .cl-page a.cl-fiche .cl-t { display: block !important; font-size: 1.03rem; font-weight: 700; line-height: 1.18; color: var(--encre); }
 #body .cl-page a.cl-fiche .cl-d { display: block !important; margin-top: .18rem; font-size: .84rem; line-height: 1.3; color: var(--encre-2); }
 
@@ -65,10 +69,10 @@
 .cl-page .cl-tsi li { margin: 0 !important; padding: 0 !important; }
 #body .cl-page a.cl-s { display: grid !important; grid-template-columns: 2.3rem minmax(0, 1fr); gap: .45rem; align-items: center; min-height: 2.35rem; font-size: 1.02rem; line-height: 1.2; color: var(--encre) !important; }
 #body .cl-page a.cl-s b { position: relative !important; isolation: isolate; display: grid !important; place-items: center; width: 2.3rem; height: 2.3rem; font-size: .92rem; font-weight: 700; color: var(--encre); }
-.cl-s b::before { content: ""; position: absolute; inset: -.15rem; z-index: -1; background: var(--peint); opacity: .72; transition: transform .4s cubic-bezier(.2, .8, .3, 1), opacity .3s; -webkit-mask: url("/colles/aquarelle/tache-3.webp") center / 100% 100% no-repeat; mask: url("/colles/aquarelle/tache-3.webp") center / 100% 100% no-repeat; }
+.cl-s b::before { content: ""; position: absolute; --repos: .8; inset: -.47rem; z-index: -1; background: var(--peint); opacity: .72; transform: scale(var(--repos)); transition: transform .6s cubic-bezier(.3, .1, .2, 1), opacity .6s ease-out; will-change: transform, opacity; -webkit-mask: url("/colles/aquarelle/tache-3.webp") center / 100% 100% no-repeat; mask: url("/colles/aquarelle/tache-3.webp") center / 100% 100% no-repeat; }
 .cl-page .cl-tsi li:nth-child(even) .cl-s b::before { -webkit-mask-image: url("/colles/aquarelle/tache-1.webp"); mask-image: url("/colles/aquarelle/tache-1.webp"); rotate: 120deg; }
 .cl-page .cl-tsi li:nth-child(3n) .cl-s b::before { rotate: 220deg; }
-#body .cl-page a.cl-s:hover b::before { transform: scale(1.3); opacity: 1; }
+#body .cl-page a.cl-s:hover b::before { transform: scale(1); opacity: 1; }
 @container (min-width: 560px) { .cl-tsi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl-tsi > .cl-deux { grid-column: 1 / -1; } .cl-page .cl-tsi .cl-deux ul { display: grid; grid-template: repeat(5, auto) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; column-gap: 1.2rem; } }
 @container (min-width: 960px) { .cl-tsi { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cl-tsi > .cl-deux { grid-column: 2 / 4; grid-row: 1; } .cl-tsi > :first-child { grid-row: 1; } }
 .cl-pile { display: grid; gap: 1rem; }
