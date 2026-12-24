@@ -311,3 +311,10 @@
 .v3 .v3-sfig img[src$="/mi-s4.svg"] { width: 372px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/mi-s5.svg"] { width: 192px !important; max-height: none; }
 /* fin */
+/* auto:reseaux */
+.v3 .v3-sfig img[src$="/rz-s1.svg"] { width: 260px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s2.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s3.svg"] { width: 265px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s4.svg"] { width: 424px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s5.svg"] { width: 541px !important; max-height: none; }
+/* fin */
