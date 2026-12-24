@@ -4,7 +4,9 @@ draft = false
 +++
 
 <link rel="stylesheet" href="/css/cours.css">
+<link rel="stylesheet" href="/css/cours-1spe.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/cours-1spe.js" defer></script>
 
 <style>
 .nt-lab [hidden] { display: none !important; }
@@ -15,19 +17,9 @@ draft = false
 .nt-tr-ans { display: flex; align-items: center; justify-content: center; gap: 0.5em; flex-wrap: wrap; margin: 0.6em 0; }
 .nt-ql-q { font-size: 1.05em; text-align: center; margin: 0.5em 0 0.7em !important; min-height: 1.6em; }
 .nt-etapes-calc p { margin: 0.35em 0 !important; }
-/* « prédire avant d'observer » */
-.nt-predi { margin: 0.6em auto; max-width: 640px; padding: 0.6em 0.9em; border-radius: 12px; background: #FFF7ED; border: 1.5px dashed #FDBA74; text-align: center; }
-.nt-predi p { margin: 0 0 0.4em !important; font-weight: 600; color: #9A3412; }
-.nt-predi .nt-btn[aria-pressed="true"] { background: #EA580C; border-color: #EA580C; color: #fff; }
-.nt-predi.fait { background: #F8FAFC; border-color: var(--line); } .nt-predi.fait p { color: var(--ink); }
-.nt-predi .nt-btn:disabled { opacity: 0.45; cursor: default; }
-.nt-predi-res { display: flex; gap: 0.8em; align-items: center; max-width: 640px; margin: 0.8em auto 0.2em; padding: 0.75em 1em; border-radius: 14px; font-size: 1.02em; }
-.nt-predi-res > i { font-size: 2em; flex: none; } .nt-predi-res div { display: flex; flex-direction: column; gap: 0.15em; } .nt-predi-res b { font-size: 1.12em; }
-.nt-predi-res.ok { background: #DCFCE7; border: 2px solid #22C55E; color: #14532D; } .nt-predi-res.ok > i { color: #16A34A; }
-.nt-predi-res.ko { background: #FFE4E6; border: 2px solid #F43F5E; color: #881337; } .nt-predi-res.ko > i { color: #E11D48; }
 /* animations du chapitre : doublets liants en ambre, non liants en bleu */
 .le-l { color: #9A5F05 !important; } .le-n { color: #17609F !important; }
-.le-w { text-align: center; } .le-w .nt-predi-res { text-align: left; }
+.le-w { text-align: center; }
 .le-w .nb, .nt-msg .nb, .nt-ql-btns .nb { white-space: nowrap; } .le-w :is(sub, sup) { font-size: 0.68em; line-height: 0; }
 .le-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; font-family: system-ui, sans-serif; }
 .le-3d { max-width: 400px; cursor: grab; touch-action: pan-y; } .le-3d:active { cursor: grabbing; }
@@ -61,7 +53,6 @@ draft = false
 .ph-t td, .ph-t th { text-align: center; }
 .le-w .le-m { min-height: 3.2em; }
 .in-src { margin: 0 0 0.5em; font-style: italic; color: #475569; } .in-src a { font-style: normal; font-size: 0.9em; white-space: nowrap; }
-.in-attend > :not(.nt-predi) { display: none; }
 .in-voir a { display: inline-block; margin: 0.2em 0.5em 0.2em 0; padding: 0.3em 0.9em; border: 1px solid #CBD5E1; border-radius: 999px; font-size: 0.92em; }
 </style>
 
@@ -74,42 +65,35 @@ draft = false
 
 ## Des mesures jamais tout à fait identiques {.nt-h2}
 
-### Recommencer {.nt-h3}
-
-<p>Un pendule oscille. Combien de temps dure une oscillation&nbsp;? Chronométrez, puis recommencez dans les mêmes conditions.</p>
-
-<div class="nt-lab" id="lab-chrono">
-<p class="nt-tag"><i class="fa-solid fa-stopwatch"></i>Animation</p>
-<p class="nt-lab-title">Chronométrer un pendule</p>
-<div class="le-w"></div>
-</div>
-
-<p>Le pendule n'a pas changé. Le chronomètre non plus. Pourtant les durées diffèrent&nbsp;: votre doigt part tantôt un peu trop tôt, tantôt un peu trop tard.</p>
-
-<p>Il en va de même pour toute mesure. Huit élèves cherchent, chacun à leur tour, la position où l'image donnée par une même lentille est la plus nette. Ils notent la distance entre la lentille et l'écran&nbsp;:</p>
-
-<svg class="nt-svg nt-svg-l" viewBox="0 0 640 112" role="img" aria-label="Huit distances mesurées, de 12,3 à 16,4 centimètres" font-family="system-ui, sans-serif"><path d="M40.0 78.0L600.0 78.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M40.0 78.0L40.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="40.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">12</text><path d="M152.0 78.0L152.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="152.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">13</text><path d="M264.0 78.0L264.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="264.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">14</text><path d="M376.0 78.0L376.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="376.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">15</text><path d="M488.0 78.0L488.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="488.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">16</text><path d="M600.0 78.0L600.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="600.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">17 cm</text><circle cx="73.6" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="73.6" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">12,3</text><circle cx="163.2" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="163.2" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">13,1</text><circle cx="241.6" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="241.6" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">13,8</text><circle cx="286.4" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="286.4" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">14,2</text><circle cx="342.4" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="342.4" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">14,7</text><circle cx="364.8" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="364.8" y="28.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">14,9</text><path d="M364.8 34.0L364.8 59.0" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" fill="none"/><circle cx="443.2" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="443.2" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">15,6</text><circle cx="532.8" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="532.8" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">16,4</text></svg>
-
-<p>Aucune de ces valeurs n'est «&nbsp;la bonne&nbsp;». Elles disent toutes la même chose&nbsp;: la distance cherchée est autour de $\pu{14 cm}$, et l'on ne peut pas être beaucoup plus précis.</p>
-
-### Deux sortes d'erreurs {.nt-h3}
-
-<svg class="nt-svg nt-svg-l" viewBox="0 0 620 120" role="img" aria-label="L’erreur est l’écart entre la valeur mesurée et la valeur vraie, inconnue" font-family="system-ui, sans-serif"><path d="M30.0 76.0L590.0 76.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M400.0 24.0L400.0 76.0" stroke="#CF3F3F" stroke-width="1.2" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/><text x="400.0" y="102.0" font-size="13.5" fill="#CF3F3F" text-anchor="middle" font-weight="400">valeur vraie, inconnue</text><circle cx="210.0" cy="76.0" r="5" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="210.0" y="102.0" font-size="13.5" fill="#2F7FC9" text-anchor="middle" font-weight="400">valeur mesurée</text><path d="M214.0 46.0L393.0 46.0" stroke="#64748B" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M388.5 49.4L395.0 46.0L388.5 42.6" fill="none" stroke="#64748B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="305.0" y="36.0" font-size="13.5" fill="#1E293B" text-anchor="middle" font-weight="400">erreur</text></svg>
+### Erreur de mesure {.nt-h3}
 
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
 <p>L'<b>erreur de mesure</b> est <span class="imp nt-hole">l'écart entre la valeur mesurée et la valeur vraie</span>.</p>
 </div>
 
-<p>La valeur vraie est justement ce que l'on cherche. On ne connaît donc jamais l'erreur commise. Mais on peut distinguer deux façons de se tromper.</p>
+<svg class="nt-svg nt-svg-l" viewBox="0 0 620 120" role="img" aria-label="L’erreur est l’écart entre la valeur mesurée et la valeur vraie, inconnue" font-family="system-ui, sans-serif"><path d="M30.0 76.0L590.0 76.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M400.0 24.0L400.0 76.0" stroke="#CF3F3F" stroke-width="1.2" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/><text x="400.0" y="102.0" font-size="13.5" fill="#CF3F3F" text-anchor="middle" font-weight="400">valeur vraie, inconnue</text><circle cx="210.0" cy="76.0" r="5" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="210.0" y="102.0" font-size="13.5" fill="#2F7FC9" text-anchor="middle" font-weight="400">valeur mesurée</text><path d="M214.0 46.0L393.0 46.0" stroke="#64748B" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M388.5 49.4L395.0 46.0L388.5 42.6" fill="none" stroke="#64748B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="305.0" y="36.0" font-size="13.5" fill="#1E293B" text-anchor="middle" font-weight="400">erreur</text></svg>
 
-<p>Mesurer, c'est un peu tirer à l'arc. Le centre de la cible est la valeur vraie, et chaque flèche est une mesure. Un tir peut manquer le centre parce que la main tremble, ou parce que le viseur est déréglé.</p>
-
-<div class="nt-lab" id="lab-cible">
-<p class="nt-tag"><i class="fa-solid fa-bullseye"></i>Animation</p>
-<p class="nt-lab-title">Viser juste, viser serré</p>
-<div class="le-w"></div>
+<div class="nt-b nt-warn">
+<p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
+<p>La valeur vraie est justement ce que l'on cherche&nbsp;: on ne connaît donc jamais l'<span class="imp nt-hole">erreur</span> commise.</p>
 </div>
+
+<div class="nt-lab" id="lab-chrono">
+<p class="nt-tag"><i class="fa-solid fa-stopwatch"></i>Animation</p>
+<p class="nt-lab-title">Chronométrer un pendule</p>
+<div class="le-w"></div>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Trois mesures, trois durées un peu différentes.</b> Le pendule n'a pas changé, le chronomètre non plus&nbsp;: c'est le doigt qui part tantôt trop tôt, tantôt trop tard.</div></div>
+</div>
+
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Huit mesures d'une même distance</p>
+<p>Huit élèves cherchent, chacun à leur tour, la position où l'image donnée par une même lentille est la plus nette. Ils notent la distance entre la lentille et l'écran&nbsp;:</p>
+<svg class="nt-svg nt-svg-l" viewBox="0 0 640 112" role="img" aria-label="Huit distances mesurées, de 12,3 à 16,4 centimètres" font-family="system-ui, sans-serif"><path d="M40.0 78.0L600.0 78.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M40.0 78.0L40.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="40.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">12</text><path d="M152.0 78.0L152.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="152.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">13</text><path d="M264.0 78.0L264.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="264.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">14</text><path d="M376.0 78.0L376.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="376.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">15</text><path d="M488.0 78.0L488.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="488.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">16</text><path d="M600.0 78.0L600.0 83.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="600.0" y="99.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">17 cm</text><circle cx="73.6" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="73.6" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">12,3</text><circle cx="163.2" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="163.2" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">13,1</text><circle cx="241.6" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="241.6" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">13,8</text><circle cx="286.4" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="286.4" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">14,2</text><circle cx="342.4" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="342.4" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">14,7</text><circle cx="364.8" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="364.8" y="28.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">14,9</text><path d="M364.8 34.0L364.8 59.0" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" fill="none"/><circle cx="443.2" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="443.2" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">15,6</text><circle cx="532.8" cy="68.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="532.8" y="50.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">16,4</text></svg>
+<p>Aucune de ces valeurs n'est «&nbsp;la bonne&nbsp;». Elles disent toutes la même chose&nbsp;: la distance cherchée est autour de $\pu{14 cm}$, et l'on ne peut pas être beaucoup plus précis.</p>
+</div>
+
+### Deux sortes d'erreurs {.nt-h3}
 
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
@@ -128,14 +112,19 @@ draft = false
 <tr><td>Erreurs systématiques</td><td>résultats centrés sur la valeur vraie</td><td><span class="imp nt-hole">juste</span></td><td>balance mal tarée, règle dont on part de 1 au lieu de 0, chronomètre qui avance</td></tr>
 </tbody></table></div>
 
+<div class="nt-lab" id="lab-cible">
+<p class="nt-tag"><i class="fa-solid fa-bullseye"></i>Animation</p>
+<p class="nt-lab-title">Viser juste, viser serré</p>
+<div class="le-w"></div>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Des flèches bien groupées peuvent être à côté du centre.</b> Un tir régulier n'est pas forcément un tir juste.</div></div>
+</div>
+
 <div class="nt-b nt-warn">
 <p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
 <p>Au laboratoire, la cible est invisible&nbsp;: on ne voit que les flèches. Répéter les mesures fait apparaître les erreurs aléatoires, jamais les erreurs systématiques. Une balance mal tarée se trompe toujours de la même façon&nbsp;: ses résultats sont bien groupés, et tous faux. Pour débusquer ce décalage, il faut changer de méthode ou d'appareil, ou mesurer un objet déjà connu.</p>
 </div>
 
 ### L'incertitude-type {.nt-h3}
-
-<p>On ne peut pas connaître l'erreur. On peut en revanche estimer sa taille habituelle.</p>
 
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
@@ -144,40 +133,45 @@ draft = false
 
 <svg class="nt-svg nt-svg-l" viewBox="0 0 620 132" role="img" aria-label="Intervalle centré sur la valeur mesurée, de largeur deux fois l’incertitude-type" font-family="system-ui, sans-serif"><rect x="180.0" y="46.0" width="260.0" height="40.0" rx="0" fill="#FBE6D8" stroke="none" stroke-width="1"/><path d="M180.0 46.0L180.0 86.0" stroke="#E3B08F" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M440.0 46.0L440.0 86.0" stroke="#E3B08F" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M30.0 86.0L590.0 86.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><circle cx="310.0" cy="86.0" r="5" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="310.0" y="114.0" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">x</text><text x="180.0" y="114.0" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">x − u(x)</text><text x="440.0" y="114.0" font-size="16" fill="#1E293B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">x + u(x)</text><path d="M245.0 34.0L184.0 34.0" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M188.5 30.6L182.0 34.0L188.5 37.4" fill="none" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M245.0 34.0L306.0 34.0" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M301.5 37.4L308.0 34.0L301.5 30.6" fill="none" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M375.0 34.0L314.0 34.0" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M318.5 30.6L312.0 34.0L318.5 37.4" fill="none" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M375.0 34.0L436.0 34.0" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M431.5 37.4L438.0 34.0L431.5 30.6" fill="none" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="245.0" y="24.0" font-size="15" fill="#B9581B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">u(x)</text><text x="375.0" y="24.0" font-size="15" fill="#B9581B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">u(x)</text></svg>
 
-<p>L'intervalle $[x - u(x)\,;\,x + u(x)]$ rassemble des valeurs plausibles. Ses bords ne sont pas des murs&nbsp;: la valeur vraie peut très bien se trouver un peu au-delà. Elle est en revanche très rarement à plus de deux ou trois incertitudes-types.</p>
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
+<ul class="nt-facts">
+<li>L'intervalle $[x - u(x)\,;\,x + u(x)]$ rassemble des valeurs <span class="imp nt-hole">plausibles</span>. Ses bords ne sont pas des murs.</li>
+<li>La valeur vraie se trouve très rarement à plus de <span class="imp nt-hole">deux ou trois</span> incertitudes-types.</li>
+</ul>
+</div>
 
 <p class="nt-note">Le $u$ vient de l'anglais <i>uncertainty</i>. Et «&nbsp;type&nbsp;» a le même sens que dans «&nbsp;écart-type&nbsp;»&nbsp;: une valeur typique.</p>
 
 ## Évaluer une incertitude-type {.nt-h2}
 
-<p>Il y a deux façons de faire. Si l'on dispose de plusieurs mesures, on regarde leur dispersion&nbsp;: c'est une évaluation de <b>type A</b>. Si l'on n'a qu'une mesure, on raisonne sur l'appareil&nbsp;: c'est une évaluation de <b>type B</b>.</p>
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>Deux façons de faire</p>
+<div class="nt-scroll"><table class="nt-t"><thead><tr><th>Évaluation</th><th>Quand&nbsp;?</th><th>Sur quoi s'appuie-t-on&nbsp;?</th></tr></thead><tbody><tr><td><b>type A</b></td><td>on dispose de <span class="imp nt-hole">plusieurs mesures</span></td><td>leur dispersion</td></tr><tr><td><b>type B</b></td><td>on n'a qu'<span class="imp nt-hole">une seule mesure</span></td><td>l'appareil et sa notice</td></tr></tbody></table></div>
+</div>
 
-### Type A : répéter la mesure {.nt-h3}
+### Type A&nbsp;: répéter la mesure {.nt-h3}
 
-<p>Quelle valeur annoncer à partir de huit résultats&nbsp;? Leur moyenne $\overline{x}$&nbsp;: les écarts vers le haut et vers le bas s'y compensent en grande partie.</p>
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Incertitude-type sur une moyenne</p>
+<p class="nt-f-math">$$u(\overline{x}) = \frac{s}{\sqrt{n}}$$</p>
+<div class="nt-f-units"><span>$n$&nbsp;: <b>nombre de mesures</b></span><span>$s$&nbsp;: écart-type expérimental, dans la <b>même unité</b> que $x$</span></div>
+</div>
 
-<p>Et avec quelle incertitude&nbsp;? Regardez ce qui change, et ce qui ne change pas, quand le nombre de mesures augmente.</p>
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>Ne pas confondre</p>
+<ul class="nt-facts">
+<li>L'<b>écart-type expérimental</b> $s$ décrit la dispersion <span class="imp nt-hole">des mesures</span>. Il dépend de l'adresse des expérimentateurs, pas du nombre de mesures.</li>
+<li>L'<b>incertitude-type sur la moyenne</b> <span class="imp nt-hole">diminue</span> quand le nombre de mesures augmente. Quatre fois plus de mesures ne la divise que par <span class="imp nt-hole">deux</span>.</li>
+</ul>
+</div>
 
 <div class="nt-lab" id="lab-releve">
 <p class="nt-tag"><i class="fa-solid fa-ruler-horizontal"></i>Animation</p>
 <p class="nt-lab-title">Accumuler les mesures</p>
 <div class="le-w"></div>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>L'écart-type des mesures ne diminue pas quand on les répète.</b> C'est l'incertitude sur la moyenne qui diminue.</div></div>
 </div>
-
-<p>Deux nombres racontent deux choses différentes.</p>
-
-<ul class="nt-facts">
-<li>L'<b>écart-type expérimental</b> $s$ décrit la dispersion des mesures. Il dépend de l'adresse des expérimentateurs, pas du nombre de mesures.</li>
-<li>L'<b>incertitude-type sur la moyenne</b> diminue quand le nombre de mesures augmente.</li>
-</ul>
-
-<div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Évaluation de type A</p>
-<p class="nt-center nt-hole-bloc">$u(\overline{x}) = \dfrac{s}{\sqrt{n}}$</p>
-<p>$n$&nbsp;: <span class="imp nt-hole">nombre de mesures</span>&nbsp;; $s$&nbsp;: <span class="imp nt-hole">écart-type expérimental</span> des mesures, dans la même unité que $x$.</p>
-</div>
-
-<p>Quatre fois plus de mesures ne divise l'incertitude que par deux. C'est la racine carrée qui le dit&nbsp;: chaque progrès coûte plus cher que le précédent.</p>
 
 <div class="nt-b nt-ex">
 <p class="nt-tag"><i class="fa-solid fa-list-check"></i>Méthode&nbsp;: évaluer une incertitude-type à partir d'une série</p>
@@ -190,7 +184,14 @@ draft = false
 </div>
 
 <details class="nt-d">
-<summary><span class="nt-tag"><i class="fa-solid fa-plus"></i>Pour aller plus loin</span><span class="nt-sum">Pourquoi $n-1$ dans l'écart-type expérimental ?</span></summary>
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi annoncer la moyenne&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>Les écarts vers le haut et vers le bas s'y compensent en grande partie.</p>
+</div>
+</details>
+
+<details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Pourquoi $n-1$ dans l'écart-type expérimental ?</span></summary>
 <div class="nt-d-body">
 <div class="nt-scroll"><p class="nt-center sy-eq">$s = \sqrt{\dfrac{(x_1 - \overline{x})^2 + (x_2 - \overline{x})^2 + \dots + (x_n - \overline{x})^2}{n - 1}}$</p></div>
 <p>Il faudrait compter les écarts à partir de la valeur vraie. On ne la connaît pas, alors on les compte à partir de $\overline{x}$, qui se place toujours au milieu des mesures. Les écarts obtenus sont un peu trop petits. Diviser par $n - 1$ au lieu de $n$ compense exactement ce défaut sur les carrés.</p>
@@ -198,47 +199,23 @@ draft = false
 </div>
 </details>
 
-<details class="nt-d">
-<summary><span class="nt-tag"><i class="fa-solid fa-plus"></i>Pour aller plus loin</span><span class="nt-sum">Pourquoi $\sqrt{n}$ ?</span></summary>
+<details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Pourquoi $\sqrt{n}$ ?</span></summary>
 <div class="nt-d-body">
 <p>Deux erreurs indépendantes ne s'ajoutent pas bout à bout&nbsp;: l'une peut être vers le haut, l'autre vers le bas. Elles se composent comme les deux côtés d'un angle droit. La somme de $n$ erreurs de taille $s$ ne vaut donc pas $n\,s$, mais $\sqrt{n}\,s$. Pour la moyenne, on divise par $n$&nbsp;: il reste $\dfrac{\sqrt{n}\,s}{n} = \dfrac{s}{\sqrt{n}}$.</p>
 <p class="in-voir"><a href="https://presentationssite.github.io/1spe/incertitudes-moyenne/"><i class="fas fa-person-chalkboard"></i>&nbsp;Pourquoi répéter les mesures ?</a> <a href="https://www.youtube.com/watch?v=g5kIh7sjPwQ"><i class="fa-brands fa-youtube"></i>&nbsp;la vidéo</a></p>
 </div>
 </details>
 
-### Type B : une seule mesure {.nt-h3}
+### Type B&nbsp;: une seule mesure {.nt-h3}
 
-<p>Une tige est posée contre une règle graduée en millimètres. On lit $\pu{52 mm}$. Que sait-on, au juste&nbsp;? Que son bout est plus proche de 52 que de 51 ou de 53.</p>
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Incertitude-type d'une mesure unique</p>
+<p class="nt-f-math">$$u(x) = \frac{a}{\sqrt{3}}$$</p>
+<div class="nt-f-units"><span>$a$&nbsp;: <b>demi-étendue</b> de l'intervalle où la valeur se trouve, toutes les positions étant supposées aussi probables</span></div>
+</div>
 
 <svg class="nt-svg nt-svg-l" viewBox="0 0 620 154" role="img" aria-label="Le bout d’une tige tombe quelque part dans une demi-graduation de part et d’autre de 52 mm" font-family="system-ui, sans-serif"><rect x="10.0" y="16.0" width="345.0" height="30.0" rx="2" fill="#FDF0E6" stroke="#DDB193" stroke-width="1"/><rect x="10.0" y="54.0" width="600.0" height="46.0" rx="3" fill="#FDF8E8" stroke="#CDB46C" stroke-width="1"/><rect x="235.0" y="54.5" width="150.0" height="45.0" rx="0" fill="#DDF3E7" stroke="none" stroke-width="1"/><path d="M355.0 12.0L355.0 54.0" stroke="#DDB193" stroke-width="1" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/><path d="M160.0 54.0L160.0 69.0" stroke="#64748B" stroke-width="1" stroke-linecap="round" fill="none"/><text x="160.0" y="88.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">51</text><path d="M310.0 54.0L310.0 69.0" stroke="#64748B" stroke-width="1" stroke-linecap="round" fill="none"/><text x="310.0" y="88.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">52 mm</text><path d="M460.0 54.0L460.0 69.0" stroke="#64748B" stroke-width="1" stroke-linecap="round" fill="none"/><text x="460.0" y="88.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">53</text><path d="M272.5 114.0L238.0 114.0" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M242.5 110.6L236.0 114.0L242.5 117.4" fill="none" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M272.5 114.0L307.0 114.0" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M302.5 117.4L309.0 114.0L302.5 110.6" fill="none" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M347.5 114.0L313.0 114.0" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M317.5 110.6L311.0 114.0L317.5 117.4" fill="none" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M347.5 114.0L382.0 114.0" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M377.5 117.4L384.0 114.0L377.5 110.6" fill="none" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="272.5" y="138.0" font-size="16" fill="#B9581B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">a</text><text x="347.5" y="138.0" font-size="16" fill="#B9581B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">a</text></svg>
-
-<p>La valeur est quelque part entre $52 - a$ et $52 + a$, où ${a = \pu{0,5 mm}}$ est une demi-graduation. Rien ne permet de préférer un endroit à un autre. Quelle est l'erreur typique&nbsp;?</p>
-
-<div class="nt-lab" id="lab-arrondi">
-<p class="nt-tag"><i class="fa-solid fa-ruler"></i>Animation</p>
-<p class="nt-lab-title">L'erreur de lecture</p>
-<div class="le-w"></div>
-</div>
-
-<div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Évaluation de type B</p>
-<p class="nt-center nt-hole-bloc">$u(x) = \dfrac{a}{\sqrt{3}}$</p>
-<p>$a$&nbsp;: <span class="imp nt-hole">demi-étendue</span> de l'intervalle où la valeur se trouve, toutes les positions étant supposées <span class="imp nt-hole">aussi probables</span>.</p>
-</div>
-
-<p>Ici, $u = \dfrac{\pu{0,5}}{\sqrt{3}} = \pu{0,29 mm}$. L'erreur typique est un peu plus grande que la moitié de l'erreur maximale.</p>
-
-<details class="nt-d">
-<summary><span class="nt-tag"><i class="fa-solid fa-plus"></i>Pour aller plus loin</span><span class="nt-sum">D'où vient $\sqrt{3}$ ?</span></summary>
-<div class="nt-d-body">
-<p>On modélise l'erreur par une variable aléatoire $X$ répartie uniformément sur $[-a\,;\,a]$. La hauteur du rectangle qui représente sa densité $f$ se déduit de son aire, égale à 1&nbsp;: sa largeur est $2a$, donc $f(x) = \dfrac{1}{2a}$.</p>
-<p>Son espérance est nulle, par symétrie. Sa variance est la moyenne des carrés des écarts&nbsp;:</p>
-<div class="nt-scroll"><p class="nt-center sy-eq">$V(X) = \displaystyle\int_{-a}^{a} x^2 \times \dfrac{1}{2a}\,\mathrm{d}x = \dfrac{1}{2a}\left[\dfrac{x^3}{3}\right]_{-a}^{a} = \dfrac{1}{2a} \times \dfrac{2a^3}{3} = \dfrac{a^2}{3}$</p></div>
-<p>L'incertitude-type est l'écart-type&nbsp;: $u = \sqrt{V(X)} = \dfrac{a}{\sqrt{3}}$.</p>
-</div>
-</details>
-
-<p>Reste à trouver $a$ selon l'appareil.</p>
 
 <div class="nt-scroll"><table class="av-t sy-tt ph-t">
 <tbody>
@@ -248,6 +225,18 @@ draft = false
 <tr><td>appareil numérique</td><td><span class="imp nt-hole">à calculer avec la notice</span></td><td>multimètre</td><td>voir ci-dessous</td></tr>
 </tbody></table></div>
 
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Une tige contre une règle</p>
+<p>On lit $\pu{52 mm}$ sur une règle graduée en millimètres. Le bout de la tige est plus proche de 52 que de 51 ou de 53&nbsp;: la valeur est entre $52 - a$ et $52 + a$, avec ${a = \pu{0,5 mm}}$. Donc $u = \dfrac{\pu{0,5}}{\sqrt{3}} = \pu{0,29 mm}$.</p>
+</div>
+
+<div class="nt-lab" id="lab-arrondi">
+<p class="nt-tag"><i class="fa-solid fa-ruler"></i>Animation</p>
+<p class="nt-lab-title">L'erreur de lecture</p>
+<div class="le-w"></div>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Aucune erreur de lecture n'est plus probable qu'une autre.</b> Le bout de la tige peut être n'importe où dans l'intervalle.</div></div>
+</div>
+
 <svg class="nt-svg nt-svg-m" viewBox="0 0 420 232" role="img" aria-label="Pipette jaugée de 25 mL et la tolérance autour du trait de jauge" font-family="system-ui, sans-serif"><path d="M104.5 226L104.5 214Q104.5 204 98 196Q87 178 87 150Q87 122 98 108Q104.5 100 104.5 92V54H111.5V92Q111.5 100 118 108Q129 122 129 150Q129 178 118 196Q111.5 204 111.5 214V226Z" fill="#DCEDFA" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M104.5 226V214Q104.5 204 98 196Q87 178 87 150Q87 122 98 108Q104.5 100 104.5 92V8M111.5 8V92Q111.5 100 118 108Q129 122 129 150Q129 178 118 196Q111.5 204 111.5 214V226" fill="none" stroke="#7C8CA1" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M98.0 54.0L118.0 54.0" stroke="#CF3F3F" stroke-width="1.2" stroke-linecap="round" fill="none"/><text x="108.0" y="150.0" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="400">25</text><text x="108.0" y="166.0" font-size="12" fill="#64748B" text-anchor="middle" font-weight="400">mL</text><circle cx="108.0" cy="54.0" r="13" fill="none" stroke="#94A3B8" stroke-width="0.9"/><path d="M119.0 46.5L222.0 38.0" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M119.0 61.5L222.0 146.0" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" fill="none"/><clipPath id="lp"><circle cx="284" cy="92" r="79.5"/></clipPath><circle cx="284.0" cy="92.0" r="80" fill="#FBFCFE" stroke="none" stroke-width="1"/><g clip-path="url(#lp)"><rect x="254.0" y="92.0" width="60.0" height="90.0" rx="0" fill="#DCEDFA" stroke="none" stroke-width="1"/><rect x="254.0" y="58.0" width="60.0" height="68.0" rx="0" fill="#F6DCCB" stroke="none" stroke-width="1" opacity=".75"/><path d="M254.0 0.0L254.0 190.0" stroke="#7C8CA1" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M314.0 0.0L314.0 190.0" stroke="#7C8CA1" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M232.0 92.0L336.0 92.0" stroke="#CF3F3F" stroke-width="1.3" stroke-linecap="round" fill="none"/></g><circle cx="284.0" cy="92.0" r="80" fill="none" stroke="#94A3B8" stroke-width="1"/><path d="M328.0 92.0L328.0 61.0" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M331.4 65.5L328.0 59.0L324.6 65.5" fill="none" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M328.0 92.0L328.0 123.0" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M324.6 118.5L328.0 125.0L331.4 118.5" fill="none" stroke="#B9581B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><text x="284.0" y="198.0" font-size="14.5" fill="#B9581B" text-anchor="middle" font-weight="400">± 0,030 mL</text><text x="284.0" y="217.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">tolérance</text></svg>
 
 <div class="nt-b nt-warn">
@@ -255,20 +244,37 @@ draft = false
 <p>Mesurer une longueur demande souvent deux lectures&nbsp;: une au zéro, une à l'autre bout. Si les deux sont incertaines, chacune compte.</p>
 </div>
 
-<p>Un appareil numérique affiche beaucoup de chiffres. Sa notice est plus modeste.</p>
+<details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">D'où vient $\sqrt{3}$ ?</span></summary>
+<div class="nt-d-body">
+<p>On modélise l'erreur par une variable aléatoire $X$ répartie uniformément sur $[-a\,;\,a]$. La hauteur du rectangle qui représente sa densité $f$ se déduit de son aire, égale à 1&nbsp;: sa largeur est $2a$, donc $f(x) = \dfrac{1}{2a}$.</p>
+<p>Son espérance est nulle, par symétrie. Sa variance est la moyenne des carrés des écarts&nbsp;:</p>
+<div class="nt-scroll"><p class="nt-center sy-eq">$V(X) = \displaystyle\int_{-a}^{a} x^2 \times \dfrac{1}{2a}\,\mathrm{d}x = \dfrac{1}{2a}\left[\dfrac{x^3}{3}\right]_{-a}^{a} = \dfrac{1}{2a} \times \dfrac{2a^3}{3} = \dfrac{a^2}{3}$</p></div>
+<p>L'incertitude-type est l'écart-type&nbsp;: $u = \sqrt{V(X)} = \dfrac{a}{\sqrt{3}}$.</p>
+</div>
+</details>
+
+### Avec un appareil numérique {.nt-h3}
+
+<div class="nt-b nt-def">
+<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Digit</p>
+<p>Le <b>digit</b> est <span class="imp nt-hole">la plus petite variation affichable</span>. La notice donne en général une phrase comme «&nbsp;$0{,}3\,\%$ de la lecture + 30 digits&nbsp;».</p>
+</div>
 
 <svg class="nt-svg nt-svg-l" viewBox="0 0 600 132" role="img" aria-label="Afficheur indiquant 124,46 volts ; le dernier chiffre vaut un digit" font-family="system-ui, sans-serif"><rect x="100.0" y="8.0" width="400.0" height="78.0" rx="14" fill="#FDF6E0" stroke="#CDB46C" stroke-width="1"/><rect x="176.0" y="20.0" width="248.0" height="54.0" rx="6" fill="#F3F8EF" stroke="#B7C7AC" stroke-width="1"/><text x="256.5" y="59.0" font-size="35" fill="#1E293B" text-anchor="middle" font-weight="300">1</text><text x="277.5" y="59.0" font-size="35" fill="#1E293B" text-anchor="middle" font-weight="300">2</text><text x="298.5" y="59.0" font-size="35" fill="#1E293B" text-anchor="middle" font-weight="300">4</text><text x="313.5" y="59.0" font-size="35" fill="#1E293B" text-anchor="middle" font-weight="300">,</text><text x="328.5" y="59.0" font-size="35" fill="#1E293B" text-anchor="middle" font-weight="300">4</text><text x="349.5" y="59.0" font-size="35" fill="#1E293B" text-anchor="middle" font-weight="300">6</text><text x="396.0" y="58.0" font-size="25" fill="#64748B" text-anchor="middle" font-weight="300">V</text><path d="M341.0 66.0L358.0 66.0" stroke="#CF3F3F" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M349.5 66.0L349.5 100.0" stroke="#CF3F3F" stroke-width="1" stroke-linecap="round" fill="none"/><text x="349.5" y="119.0" font-size="13.5" fill="#CF3F3F" text-anchor="middle" font-weight="400">1 digit = 0,01 V</text><text x="138.0" y="52.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">lecture</text></svg>
 
-<p>Elle donne en général une phrase comme «&nbsp;$0{,}3\,\%$ de la lecture + 30 digits&nbsp;». Le <b>digit</b> est <span class="imp nt-hole">la plus petite variation affichable</span>. Pour une lecture de $\pu{124,46 V}$, le digit vaut $\pu{0,01 V}$&nbsp;:</p>
-
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Une lecture de $\pu{124,46 V}$</p>
+<p>Le digit vaut $\pu{0,01 V}$&nbsp;:</p>
 <div class="nt-scroll"><p class="nt-center sy-eq">$a = \dfrac{\pu{0,3}}{100} \times \pu{124,46} + 30 \times \pu{0,01} = \pu{0,67 V} \qquad u(U) = \dfrac{\pu{0,67}}{\sqrt{3}} = \pu{0,39 V}$</p></div>
-
 <p>Les centièmes de volt affichés n'avaient donc pas beaucoup de sens.</p>
+</div>
 
 <div class="nt-lab" id="lab-multimetre">
 <p class="nt-tag"><i class="fa-solid fa-gauge-high"></i>Animation</p>
 <p class="nt-lab-title">Choisir le bon calibre</p>
 <div class="le-w"></div>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Le meilleur calibre est le plus petit qui dépasse la valeur mesurée.</b> Pour 1,5 V&nbsp;: le calibre 2 V.</div></div>
 </div>
 
 <div class="nt-lab nt-quizlab" id="tr-eval">
@@ -289,50 +295,52 @@ draft = false
 
 <p class="nt-note">Au programme de terminale. Les formules sont fournies.</p>
 
-<p>Une bille parcourt ${d = \pu{1,982 m}}$ en ${\Delta t = \pu{0,51 s}}$. Les incertitudes-types sont ${u(d) = \pu{0,021 m}}$ et ${u(\Delta t) = \pu{0,10 s}}$. Que vaut l'incertitude sur sa vitesse&nbsp;?</p>
-
-<p>Des mètres et des secondes ne se comparent pas. Des pourcentages, si.</p>
-
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
 <p>L'<b>incertitude relative</b> est le quotient <span class="imp nt-hole">$\dfrac{u(x)}{|x|}$</span>. Elle n'a pas d'unité et s'exprime souvent en pourcentage.</p>
 </div>
 
-<p>Ici, $1{,}1\,\%$ sur la distance et $20\,\%$ sur la durée. Ces deux erreurs n'ont aucune raison d'aller dans le même sens&nbsp;: elles se composent à angle droit.</p>
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Produit ou quotient</p>
+<p class="nt-f-math">$$\frac{u(X)}{|X|} = \sqrt{\left(\frac{u(Y)}{Y}\right)^2 + \left(\frac{u(Z)}{Z}\right)^2}$$</p>
+<div class="nt-f-units"><span>$X = Y \times Z$ ou $X = \dfrac{Y}{Z}$</span><span>les incertitudes <b>relatives</b> se composent</span></div>
+</div>
+
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Somme ou différence</p>
+<p class="nt-f-math">$$u(X) = \sqrt{u(Y)^2 + u(Z)^2}$$</p>
+<div class="nt-f-units"><span>$X = Y + Z$ ou $X = Y - Z$</span><span>les <b>incertitudes-types</b> se composent</span></div>
+</div>
 
 <div class="nt-lab" id="lab-compo">
 <p class="nt-tag"><i class="fa-solid fa-draw-polygon"></i>Animation</p>
 <p class="nt-lab-title">Composer deux incertitudes</p>
 <div class="le-w"></div>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Rendre parfaite la meilleure des deux mesures ne change presque rien.</b> Avec 9&nbsp;% et 1&nbsp;%, la plus grande incertitude impose sa valeur au résultat.</div></div>
 </div>
 
-<div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Incertitudes-types composées</p>
-<ul class="nt-facts">
-<li>Produit ou quotient, ${X = Y \times Z}$ ou $X = \dfrac{Y}{Z}$&nbsp;: <span class="imp nt-hole">les incertitudes relatives</span> se composent.</li>
-</ul>
-<div class="nt-scroll"><p class="nt-center sy-eq">$\dfrac{u(X)}{|X|} = \sqrt{\left(\dfrac{u(Y)}{Y}\right)^2 + \left(\dfrac{u(Z)}{Z}\right)^2}$</p></div>
-<ul class="nt-facts">
-<li>Somme ou différence, ${X = Y + Z}$ ou ${X = Y - Z}$&nbsp;: <span class="imp nt-hole">les incertitudes-types</span> se composent.</li>
-</ul>
-<div class="nt-scroll"><p class="nt-center sy-eq">$u(X) = \sqrt{u(Y)^2 + u(Z)^2}$</p></div>
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi une racine carrée&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>Des mètres et des secondes ne se comparent pas. Des pourcentages, si. Et deux erreurs indépendantes n'ont aucune raison d'aller dans le même sens&nbsp;: elles se composent comme les deux côtés d'un angle droit.</p>
 </div>
+</details>
 
-<p>Pour la bille, $v = \dfrac{\pu{1,982}}{\pu{0,51}} = \pu{3,89 m*s-1}$ et&nbsp;:</p>
-
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>La vitesse d'une bille</p>
+<p>Une bille parcourt ${d = \pu{1,982 m}}$ en ${\Delta t = \pu{0,51 s}}$, avec ${u(d) = \pu{0,021 m}}$ et ${u(\Delta t) = \pu{0,10 s}}$. Sa vitesse vaut $v = \dfrac{\pu{1,982}}{\pu{0,51}} = \pu{3,89 m*s-1}$, et&nbsp;:</p>
 <div class="nt-scroll"><p class="nt-center sy-eq">$u(v) = \pu{3,89} \times \sqrt{\left(\dfrac{\pu{0,021}}{\pu{1,982}}\right)^2 + \left(\dfrac{\pu{0,10}}{\pu{0,51}}\right)^2} = \pu{0,76 m*s-1}$</p></div>
-
 <svg class="nt-svg nt-svg-l" viewBox="0 0 600 112" role="img" aria-label="Incertitudes relatives : 1,1 % pour la distance, 20 % pour la durée" font-family="system-ui, sans-serif"><path d="M150.0 10.0L150.0 102.0" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" fill="none"/><text x="138.0" y="28.0" font-size="13.5" fill="#1E293B" text-anchor="end" font-weight="400">distance</text><rect x="150.0" y="16.0" width="19.8" height="15.0" rx="2" fill="#7FB2E2" stroke="none" stroke-width="1"/><text x="179.8" y="28.0" font-size="13" fill="#64748B" text-anchor="start" font-weight="400">1,1&nbsp;%</text><text x="138.0" y="60.0" font-size="13.5" fill="#1E293B" text-anchor="end" font-weight="400">durée</text><rect x="150.0" y="48.0" width="360.0" height="15.0" rx="2" fill="#E6A57C" stroke="none" stroke-width="1"/><text x="520.0" y="60.0" font-size="13" fill="#64748B" text-anchor="start" font-weight="400">20&nbsp;%</text><text x="138.0" y="92.0" font-size="13.5" fill="#1E293B" text-anchor="end" font-weight="400">vitesse</text><rect x="150.0" y="80.0" width="360.0" height="15.0" rx="2" fill="#4C86CC" stroke="none" stroke-width="1"/><text x="520.0" y="92.0" font-size="13" fill="#64748B" text-anchor="start" font-weight="400">20&nbsp;%</text></svg>
-
 <p>La distance pourrait être parfaite&nbsp;: l'incertitude sur la vitesse n'en serait pas changée. Pour améliorer l'expérience, il faut mieux mesurer la durée.</p>
+</div>
 
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
 <p>Une seule source d'erreur domine souvent toutes les autres. Il faut <span class="imp nt-hole">la repérer et l'améliorer en premier</span>.</p>
 </div>
 
-<details class="nt-d">
-<summary><span class="nt-tag"><i class="fa-solid fa-plus"></i>Pour aller plus loin</span><span class="nt-sum">Avec des coefficients et des puissances</span></summary>
+<details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Avec des coefficients et des puissances</span></summary>
 <div class="nt-d-body">
 <p>Les deux relations précédentes sont des cas particuliers.</p>
 <ul class="nt-facts">
@@ -345,11 +353,7 @@ draft = false
 
 ## Écrire un résultat {.nt-h2}
 
-### Combien de chiffres ? {.nt-h3}
-
-<p>La calculatrice donne ${\overline{f'} = \pu{14,375 cm}}$ et ${u(f') = \pu{0,468 cm}}$. L'incertitude est elle-même une estimation, faite avec huit mesures seulement. Son troisième chiffre ne veut rien dire. Et si l'on hésite déjà sur les dixièmes, les millièmes de la valeur n'intéressent personne.</p>
-
-<svg class="nt-svg nt-svg-l" viewBox="0 0 620 158" role="img" aria-label="L’incertitude 0,468 devient 0,47 et la valeur 14,375 devient 14,38 : même dernière décimale" font-family="system-ui, sans-serif"><rect x="214.0" y="12.0" width="21.0" height="112.0" rx="5" fill="#DDF3E7" stroke="none" stroke-width="1"/><rect x="434.0" y="12.0" width="21.0" height="112.0" rx="5" fill="#DDF3E7" stroke="none" stroke-width="1"/><text x="158.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">1</text><text x="177.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">4</text><text x="191.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">,</text><text x="205.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">3</text><text x="224.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">7</text><text x="243.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">5</text><text x="177.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">0</text><text x="191.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">,</text><text x="205.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">4</text><text x="224.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">6</text><text x="243.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">8</text><text x="378.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">1</text><text x="397.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">4</text><text x="411.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">,</text><text x="425.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">3</text><text x="444.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">8</text><text x="397.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">0</text><text x="411.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">,</text><text x="425.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">4</text><text x="444.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">7</text><text x="110.0" y="51.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">valeur</text><text x="110.0" y="104.0" font-size="17" fill="#B9581B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">u</text><path d="M298.0 72.0L334.0 72.0" stroke="#94A3B8" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M329.5 75.4L336.0 72.0L329.5 68.6" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="466.0" y="52.0" font-size="14" fill="#64748B" text-anchor="start" font-weight="400">cm</text><text x="466.0" y="104.0" font-size="14" fill="#64748B" text-anchor="start" font-weight="400">cm</text><text x="334.0" y="147.0" font-size="13" fill="#0E8F63" text-anchor="middle" font-weight="400">même dernière décimale</text></svg>
+### Combien de chiffres&nbsp;? {.nt-h3}
 
 <div class="nt-b nt-ex">
 <p class="nt-tag"><i class="fa-solid fa-list-check"></i>Méthode&nbsp;: écrire un résultat de mesure</p>
@@ -361,20 +365,26 @@ draft = false
 <p class="nt-center nt-hole-bloc">$f' = \pu{14,38 cm} \qquad u(f') = \pu{0,47 cm}$</p>
 </div>
 
-<p>On rencontre aussi l'écriture condensée ${f' = (\pu{14,38} \pm \pu{0,47})\,\pu{cm}}$. Il faut alors préciser que le nombre placé après le signe $\pm$ est l'incertitude-type.</p>
+<svg class="nt-svg nt-svg-l" viewBox="0 0 620 158" role="img" aria-label="L’incertitude 0,468 devient 0,47 et la valeur 14,375 devient 14,38 : même dernière décimale" font-family="system-ui, sans-serif"><rect x="214.0" y="12.0" width="21.0" height="112.0" rx="5" fill="#DDF3E7" stroke="none" stroke-width="1"/><rect x="434.0" y="12.0" width="21.0" height="112.0" rx="5" fill="#DDF3E7" stroke="none" stroke-width="1"/><text x="158.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">1</text><text x="177.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">4</text><text x="191.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">,</text><text x="205.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">3</text><text x="224.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">7</text><text x="243.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">5</text><text x="177.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">0</text><text x="191.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">,</text><text x="205.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">4</text><text x="224.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">6</text><text x="243.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">8</text><text x="378.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">1</text><text x="397.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">4</text><text x="411.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">,</text><text x="425.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">3</text><text x="444.5" y="54.0" font-size="31" fill="#1E293B" text-anchor="middle" font-weight="300">8</text><text x="397.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">0</text><text x="411.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">,</text><text x="425.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">4</text><text x="444.5" y="106.0" font-size="31" fill="#B9581B" text-anchor="middle" font-weight="300">7</text><text x="110.0" y="51.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">valeur</text><text x="110.0" y="104.0" font-size="17" fill="#B9581B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">u</text><path d="M298.0 72.0L334.0 72.0" stroke="#94A3B8" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M329.5 75.4L336.0 72.0L329.5 68.6" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="466.0" y="52.0" font-size="14" fill="#64748B" text-anchor="start" font-weight="400">cm</text><text x="466.0" y="104.0" font-size="14" fill="#64748B" text-anchor="start" font-weight="400">cm</text><text x="334.0" y="147.0" font-size="13" fill="#0E8F63" text-anchor="middle" font-weight="400">même dernière décimale</text></svg>
+
+<div class="nt-b nt-demo-box">
+<p class="nt-tag"><i class="fa-solid fa-eye"></i>L'écriture condensée</p>
+<p>On rencontre aussi ${f' = (\pu{14,38} \pm \pu{0,47})\,\pu{cm}}$. Il faut alors préciser que le nombre placé après le signe $\pm$ est l'incertitude-type.</p>
+</div>
 
 <div class="nt-b nt-warn">
 <p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
 <p>En notation scientifique, la puissance de dix doit être commune&nbsp;: ${f' = \pu{1,438E-1 m}}$ et ${u(f') = \pu{0,047E-1 m}}$.</p>
 </div>
 
-### Sans incertitude : les chiffres significatifs {.nt-h3}
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi jeter des chiffres&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>La calculatrice donne ${\overline{f'} = \pu{14,375 cm}}$ et ${u(f') = \pu{0,468 cm}}$. L'incertitude est elle-même une estimation, faite avec huit mesures seulement. Son troisième chiffre ne veut rien dire. Et si l'on hésite déjà sur les dixièmes, les millièmes de la valeur n'intéressent personne.</p>
+</div>
+</details>
 
-<p>Quand aucune incertitude n'est donnée, le nombre de chiffres écrits sert d'indication. Écrire $\pu{12,1 g}$, c'est dire que l'on ne sait rien des centièmes.</p>
-
-<svg class="nt-svg nt-svg-l" viewBox="0 0 620 112" role="img" aria-label="Une balance affiche 12,1 : la masse est quelque part entre 12,05 et 12,15 grammes" font-family="system-ui, sans-serif"><rect x="200.0" y="36.0" width="220.0" height="40.0" rx="0" fill="#FBE6D8" stroke="none" stroke-width="1"/><path d="M200.0 30.0L200.0 76.0" stroke="#B9581B" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M420.0 30.0L420.0 76.0" stroke="#B9581B" stroke-width="1" stroke-linecap="round" fill="none"/><text x="200.0" y="22.0" font-size="13" fill="#B9581B" text-anchor="middle" font-weight="400">12,05</text><text x="420.0" y="22.0" font-size="13" fill="#B9581B" text-anchor="middle" font-weight="400">12,15</text><text x="310.0" y="61.0" font-size="13.5" fill="#1E293B" text-anchor="middle" font-weight="400">affiche 12,1</text><path d="M40.0 76.0L580.0 76.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M90.0 76.0L90.0 81.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="90.0" y="98.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">12,0</text><path d="M310.0 76.0L310.0 81.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="310.0" y="98.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">12,1</text><path d="M530.0 76.0L530.0 81.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="530.0" y="98.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">12,2 g</text></svg>
-
-<svg class="nt-svg nt-svg-m" viewBox="0 0 420 138" role="img" aria-label="17 mm, 0,017 m et 0,000 017 km : les deux mêmes chiffres comptent" font-family="system-ui, sans-serif"><rect x="228.0" y="8.0" width="46.0" height="120.0" rx="8" fill="#FCF3D3" stroke="none" stroke-width="1"/><text x="241.5" y="38.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">1</text><text x="260.5" y="38.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">7</text><text x="288.0" y="38.0" font-size="20" fill="#64748B" text-anchor="start" font-weight="300">mm</text><text x="241.5" y="78.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">1</text><text x="260.5" y="78.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">7</text><text x="194.5" y="78.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="208.5" y="78.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">,</text><text x="222.5" y="78.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="288.0" y="78.0" font-size="20" fill="#64748B" text-anchor="start" font-weight="300">m</text><text x="241.5" y="118.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">1</text><text x="260.5" y="118.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">7</text><text x="129.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="143.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">,</text><text x="157.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="176.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="195.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="209.0" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300"> </text><text x="222.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="288.0" y="118.0" font-size="20" fill="#64748B" text-anchor="start" font-weight="300">km</text></svg>
+### Sans incertitude&nbsp;: les chiffres significatifs {.nt-h3}
 
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
@@ -383,6 +393,10 @@ draft = false
 <li><b>Sommes et différences</b>&nbsp;: le résultat n'a pas plus de <span class="imp nt-hole">décimales</span> que la donnée qui en a le moins.</li>
 </ul>
 </div>
+
+<svg class="nt-svg nt-svg-l" viewBox="0 0 620 112" role="img" aria-label="Une balance affiche 12,1 : la masse est quelque part entre 12,05 et 12,15 grammes" font-family="system-ui, sans-serif"><rect x="200.0" y="36.0" width="220.0" height="40.0" rx="0" fill="#FBE6D8" stroke="none" stroke-width="1"/><path d="M200.0 30.0L200.0 76.0" stroke="#B9581B" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M420.0 30.0L420.0 76.0" stroke="#B9581B" stroke-width="1" stroke-linecap="round" fill="none"/><text x="200.0" y="22.0" font-size="13" fill="#B9581B" text-anchor="middle" font-weight="400">12,05</text><text x="420.0" y="22.0" font-size="13" fill="#B9581B" text-anchor="middle" font-weight="400">12,15</text><text x="310.0" y="61.0" font-size="13.5" fill="#1E293B" text-anchor="middle" font-weight="400">affiche 12,1</text><path d="M40.0 76.0L580.0 76.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M90.0 76.0L90.0 81.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="90.0" y="98.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">12,0</text><path d="M310.0 76.0L310.0 81.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="310.0" y="98.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">12,1</text><path d="M530.0 76.0L530.0 81.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="530.0" y="98.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">12,2 g</text></svg>
+
+<svg class="nt-svg nt-svg-m" viewBox="0 0 420 138" role="img" aria-label="17 mm, 0,017 m et 0,000 017 km : les deux mêmes chiffres comptent" font-family="system-ui, sans-serif"><rect x="228.0" y="8.0" width="46.0" height="120.0" rx="8" fill="#FCF3D3" stroke="none" stroke-width="1"/><text x="241.5" y="38.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">1</text><text x="260.5" y="38.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">7</text><text x="288.0" y="38.0" font-size="20" fill="#64748B" text-anchor="start" font-weight="300">mm</text><text x="241.5" y="78.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">1</text><text x="260.5" y="78.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">7</text><text x="194.5" y="78.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="208.5" y="78.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">,</text><text x="222.5" y="78.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="288.0" y="78.0" font-size="20" fill="#64748B" text-anchor="start" font-weight="300">m</text><text x="241.5" y="118.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">1</text><text x="260.5" y="118.0" font-size="28" fill="#1E293B" text-anchor="middle" font-weight="400">7</text><text x="129.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="143.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">,</text><text x="157.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="176.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="195.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="209.0" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300"> </text><text x="222.5" y="118.0" font-size="28" fill="#A9B4C3" text-anchor="middle" font-weight="300">0</text><text x="288.0" y="118.0" font-size="20" fill="#64748B" text-anchor="start" font-weight="300">km</text></svg>
 
 <div class="nt-scroll"><table class="av-t sy-tt ph-t">
 <tbody>
@@ -410,25 +424,11 @@ draft = false
 
 ## Comparer à une valeur de référence {.nt-h2}
 
-<p>Le fabricant annonce une distance focale de $\pu{15,0 cm}$. Les élèves trouvent $\pu{14,38 cm}$. Se sont-ils trompés&nbsp;?</p>
-
-<p>Un écart de $\pu{0,62 cm}$ n'est ni grand ni petit en soi. Tout dépend de l'incertitude&nbsp;: c'est elle qui sert de règle.</p>
-
-<div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Écart en incertitudes-types</p>
-<p class="nt-center nt-hole-bloc">$z = \dfrac{|x - x_{\text{réf}}|}{u(x)}$</p>
-<p>$z$ compte <span class="imp nt-hole">le nombre d'incertitudes-types</span> qui séparent la mesure $x$ de la valeur de référence $x_{\text{réf}}$. C'est un nombre sans unité.</p>
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Écart en incertitudes-types</p>
+<p class="nt-f-math">$$z = \frac{|x - x_{\text{réf}}|}{u(x)}$$</p>
+<div class="nt-f-units"><span>$z$ <b>sans unité</b></span><span>$x$&nbsp;: mesure, $x_{\text{réf}}$&nbsp;: référence, $u(x)$ dans la <b>même unité</b></span></div>
 </div>
-
-<p>Pour la lentille, $z = \dfrac{|\pu{14,38} - \pu{15,0}|}{\pu{0,47}} = \pu{1,3}$. L'écart est à peine plus grand que l'incertitude-type. Rien d'anormal.</p>
-
-<div class="nt-lab" id="lab-zscore">
-<p class="nt-tag"><i class="fa-solid fa-scale-balanced"></i>Animation</p>
-<p class="nt-lab-title">Compatible ou non ?</p>
-<div class="le-w"></div>
-</div>
-
-<svg class="nt-svg nt-svg-l" viewBox="0 0 640 206" role="img" aria-label="Trois résultats à 0,6, 1,8 et 4 incertitudes-types de la référence" font-family="system-ui, sans-serif"><path d="M330.0 10.0L330.0 178.0" stroke="#CF3F3F" stroke-width="1.2" stroke-linecap="round" fill="none"/><text x="330.0" y="198.0" font-size="13" fill="#CF3F3F" text-anchor="middle" font-weight="400">référence</text><rect x="205.2" y="25.0" width="192.0" height="18.0" rx="9" fill="#EAF3FB" stroke="none" stroke-width="1"/><path d="M253.2 34.0L349.2 34.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M253.2 29.0L253.2 39.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M349.2 29.0L349.2 39.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><circle cx="301.2" cy="34.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="470.0" y="35.0" font-size="14.5" fill="#0E8F63" text-anchor="start" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic" font-size="16">z</tspan> = 0,6</text><text x="470.0" y="52.0" font-size="12.5" fill="#64748B" text-anchor="start" font-weight="400">compatible</text><rect x="147.6" y="81.0" width="192.0" height="18.0" rx="9" fill="#EAF3FB" stroke="none" stroke-width="1"/><path d="M195.6 90.0L291.6 90.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M195.6 85.0L195.6 95.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M291.6 85.0L291.6 95.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><circle cx="243.6" cy="90.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="470.0" y="91.0" font-size="14.5" fill="#0E8F63" text-anchor="start" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic" font-size="16">z</tspan> = 1,8</text><text x="470.0" y="108.0" font-size="12.5" fill="#64748B" text-anchor="start" font-weight="400">compatible, de justesse</text><rect x="42.0" y="137.0" width="192.0" height="18.0" rx="9" fill="#EAF3FB" stroke="none" stroke-width="1"/><path d="M90.0 146.0L186.0 146.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M90.0 141.0L90.0 151.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M186.0 141.0L186.0 151.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><circle cx="138.0" cy="146.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="470.0" y="147.0" font-size="14.5" fill="#CF3F3F" text-anchor="start" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic" font-size="16">z</tspan> = 4,0</text><text x="470.0" y="164.0" font-size="12.5" fill="#64748B" text-anchor="start" font-weight="400">incompatible</text></svg>
 
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
@@ -438,21 +438,46 @@ draft = false
 </ul>
 </div>
 
-<p>Pourquoi 2&nbsp;? Avec une incertitude bien évaluée et sans erreur systématique, le hasard écarte la mesure de plus de deux incertitudes-types environ une fois sur vingt.</p>
+<svg class="nt-svg nt-svg-l" viewBox="0 0 640 206" role="img" aria-label="Trois résultats à 0,6, 1,8 et 4 incertitudes-types de la référence" font-family="system-ui, sans-serif"><path d="M330.0 10.0L330.0 178.0" stroke="#CF3F3F" stroke-width="1.2" stroke-linecap="round" fill="none"/><text x="330.0" y="198.0" font-size="13" fill="#CF3F3F" text-anchor="middle" font-weight="400">référence</text><rect x="205.2" y="25.0" width="192.0" height="18.0" rx="9" fill="#EAF3FB" stroke="none" stroke-width="1"/><path d="M253.2 34.0L349.2 34.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M253.2 29.0L253.2 39.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M349.2 29.0L349.2 39.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><circle cx="301.2" cy="34.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="470.0" y="35.0" font-size="14.5" fill="#0E8F63" text-anchor="start" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic" font-size="16">z</tspan> = 0,6</text><text x="470.0" y="52.0" font-size="12.5" fill="#64748B" text-anchor="start" font-weight="400">compatible</text><rect x="147.6" y="81.0" width="192.0" height="18.0" rx="9" fill="#EAF3FB" stroke="none" stroke-width="1"/><path d="M195.6 90.0L291.6 90.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M195.6 85.0L195.6 95.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M291.6 85.0L291.6 95.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><circle cx="243.6" cy="90.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="470.0" y="91.0" font-size="14.5" fill="#0E8F63" text-anchor="start" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic" font-size="16">z</tspan> = 1,8</text><text x="470.0" y="108.0" font-size="12.5" fill="#64748B" text-anchor="start" font-weight="400">compatible, de justesse</text><rect x="42.0" y="137.0" width="192.0" height="18.0" rx="9" fill="#EAF3FB" stroke="none" stroke-width="1"/><path d="M90.0 146.0L186.0 146.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M90.0 141.0L90.0 151.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M186.0 141.0L186.0 151.0" stroke="#2F7FC9" stroke-width="1.3" stroke-linecap="round" fill="none"/><circle cx="138.0" cy="146.0" r="4.6" fill="#2F7FC9" stroke="#fff" stroke-width="1.4"/><text x="470.0" y="147.0" font-size="14.5" fill="#CF3F3F" text-anchor="start" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic" font-size="16">z</tspan> = 4,0</text><text x="470.0" y="164.0" font-size="12.5" fill="#64748B" text-anchor="start" font-weight="400">incompatible</text></svg>
 
-<svg class="nt-svg nt-svg-l" viewBox="0 0 640 212" role="img" aria-label="Courbe en cloche : 68 % à moins d’une incertitude-type, 95 % à moins de deux" font-family="system-ui, sans-serif"><path d="M180.0 158L180.0 139.9L187.0 136.0L194.0 131.5L201.0 126.4L208.0 120.7L215.0 114.5L222.0 107.7L229.0 100.4L236.0 92.8L243.0 84.8L250.0 76.7L257.0 68.6L264.0 60.7L271.0 53.1L278.0 46.1L285.0 39.7L292.0 34.3L299.0 29.9L306.0 26.7L313.0 24.7L320.0 24.0L327.0 24.7L334.0 26.7L341.0 29.9L348.0 34.3L355.0 39.7L362.0 46.1L369.0 53.1L376.0 60.7L383.0 68.6L390.0 76.7L397.0 84.8L404.0 92.8L411.0 100.4L418.0 107.7L425.0 114.5L432.0 120.7L439.0 126.4L446.0 131.5L453.0 136.0L460.0 139.9L460.0 158Z" fill="#EAF3FB"/><path d="M250.0 158L250.0 76.7L253.5 72.7L257.0 68.6L260.5 64.6L264.0 60.7L267.5 56.9L271.0 53.1L274.5 49.5L278.0 46.1L281.5 42.8L285.0 39.7L288.5 36.9L292.0 34.3L295.5 32.0L299.0 29.9L302.5 28.1L306.0 26.7L309.5 25.5L313.0 24.7L316.5 24.2L320.0 24.0L323.5 24.2L327.0 24.7L330.5 25.5L334.0 26.7L337.5 28.1L341.0 29.9L344.5 32.0L348.0 34.3L351.5 36.9L355.0 39.7L358.5 42.8L362.0 46.1L365.5 49.5L369.0 53.1L372.5 56.9L376.0 60.7L379.5 64.6L383.0 68.6L386.5 72.7L390.0 76.7L390.0 158Z" fill="#CFE2F5"/><path d="M40.0 158.0L47.0 157.9L54.0 157.9L61.0 157.9L68.0 157.8L75.0 157.7L82.0 157.6L89.0 157.4L96.0 157.2L103.0 156.9L110.0 156.5L117.0 156.0L124.0 155.3L131.0 154.5L138.0 153.4L145.0 152.1L152.0 150.5L159.0 148.5L166.0 146.1L173.0 143.2L180.0 139.9L187.0 136.0L194.0 131.5L201.0 126.4L208.0 120.7L215.0 114.5L222.0 107.7L229.0 100.4L236.0 92.8L243.0 84.8L250.0 76.7L257.0 68.6L264.0 60.7L271.0 53.1L278.0 46.1L285.0 39.7L292.0 34.3L299.0 29.9L306.0 26.7L313.0 24.7L320.0 24.0L327.0 24.7L334.0 26.7L341.0 29.9L348.0 34.3L355.0 39.7L362.0 46.1L369.0 53.1L376.0 60.7L383.0 68.6L390.0 76.7L397.0 84.8L404.0 92.8L411.0 100.4L418.0 107.7L425.0 114.5L432.0 120.7L439.0 126.4L446.0 131.5L453.0 136.0L460.0 139.9L467.0 143.2L474.0 146.1L481.0 148.5L488.0 150.5L495.0 152.1L502.0 153.4L509.0 154.5L516.0 155.3L523.0 156.0L530.0 156.5L537.0 156.9L544.0 157.2L551.0 157.4L558.0 157.6L565.0 157.7L572.0 157.8L579.0 157.9L586.0 157.9L593.0 157.9L600.0 158.0" fill="none" stroke="#2F7FC9" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30.0 158.0L610.0 158.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M110.0 158.0L110.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="110.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">−3u</text><path d="M180.0 158.0L180.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="180.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">−2u</text><path d="M250.0 158.0L250.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="250.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">−u</text><path d="M320.0 158.0L320.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="320.0" y="181.0" font-size="14.5" fill="#1E293B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">x</text><path d="M390.0 158.0L390.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="390.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">+u</text><path d="M460.0 158.0L460.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="460.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">+2u</text><path d="M530.0 158.0L530.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="530.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">+3u</text><text x="320.0" y="112.0" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="400">68&nbsp;%</text><text x="506.0" y="88.0" font-size="15" fill="#2F7FC9" text-anchor="middle" font-weight="400">95&nbsp;%</text><path d="M488.0 94.0L440.0 144.0" stroke="#9CC3E8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="320.0" y="205.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">nombre d’incertitudes-types</text></svg>
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>La lentille des élèves</p>
+<p>Le fabricant annonce une distance focale de $\pu{15,0 cm}$, les élèves trouvent $\pu{14,38 cm}$. $z = \dfrac{|\pu{14,38} - \pu{15,0}|}{\pu{0,47}} = \pu{1,3}$&nbsp;: l'écart est à peine plus grand que l'incertitude-type. Rien d'anormal.</p>
+</div>
+
+<div class="nt-lab" id="lab-zscore">
+<p class="nt-tag"><i class="fa-solid fa-scale-balanced"></i>Animation</p>
+<p class="nt-lab-title">Compatible ou non ?</p>
+<div class="le-w"></div>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Une mesure plus précise peut devenir incompatible avec la référence.</b> La valeur n'a pas bougé, mais l'intervalle s'est resserré.</div></div>
+</div>
 
 <div class="nt-b nt-warn">
 <p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
 <p>Compatible ne veut pas dire exact. Une mesure très imprécise est compatible avec presque tout.</p>
 </div>
 
-<p>Quand $z$ dépasse 2, trois questions se posent&nbsp;: a-t-on oublié une erreur systématique&nbsp;? A-t-on sous-estimé l'incertitude&nbsp;? La référence s'applique-t-elle vraiment à cette expérience&nbsp;?</p>
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>Au-delà de 2&nbsp;: trois questions</p>
+<ul class="nt-facts">
+<li>A-t-on oublié une erreur <span class="imp nt-hole">systématique</span>&nbsp;?</li>
+<li>A-t-on <span class="imp nt-hole">sous-estimé</span> l'incertitude&nbsp;?</li>
+<li>La <span class="imp nt-hole">référence</span> s'applique-t-elle vraiment à cette expérience&nbsp;?</li>
+</ul>
+</div>
+
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi 2&nbsp;?</span></summary>
+<div class="nt-d-body">
+<svg class="nt-svg nt-svg-l" viewBox="0 0 640 212" role="img" aria-label="Courbe en cloche : 68 % à moins d’une incertitude-type, 95 % à moins de deux" font-family="system-ui, sans-serif"><path d="M180.0 158L180.0 139.9L187.0 136.0L194.0 131.5L201.0 126.4L208.0 120.7L215.0 114.5L222.0 107.7L229.0 100.4L236.0 92.8L243.0 84.8L250.0 76.7L257.0 68.6L264.0 60.7L271.0 53.1L278.0 46.1L285.0 39.7L292.0 34.3L299.0 29.9L306.0 26.7L313.0 24.7L320.0 24.0L327.0 24.7L334.0 26.7L341.0 29.9L348.0 34.3L355.0 39.7L362.0 46.1L369.0 53.1L376.0 60.7L383.0 68.6L390.0 76.7L397.0 84.8L404.0 92.8L411.0 100.4L418.0 107.7L425.0 114.5L432.0 120.7L439.0 126.4L446.0 131.5L453.0 136.0L460.0 139.9L460.0 158Z" fill="#EAF3FB"/><path d="M250.0 158L250.0 76.7L253.5 72.7L257.0 68.6L260.5 64.6L264.0 60.7L267.5 56.9L271.0 53.1L274.5 49.5L278.0 46.1L281.5 42.8L285.0 39.7L288.5 36.9L292.0 34.3L295.5 32.0L299.0 29.9L302.5 28.1L306.0 26.7L309.5 25.5L313.0 24.7L316.5 24.2L320.0 24.0L323.5 24.2L327.0 24.7L330.5 25.5L334.0 26.7L337.5 28.1L341.0 29.9L344.5 32.0L348.0 34.3L351.5 36.9L355.0 39.7L358.5 42.8L362.0 46.1L365.5 49.5L369.0 53.1L372.5 56.9L376.0 60.7L379.5 64.6L383.0 68.6L386.5 72.7L390.0 76.7L390.0 158Z" fill="#CFE2F5"/><path d="M40.0 158.0L47.0 157.9L54.0 157.9L61.0 157.9L68.0 157.8L75.0 157.7L82.0 157.6L89.0 157.4L96.0 157.2L103.0 156.9L110.0 156.5L117.0 156.0L124.0 155.3L131.0 154.5L138.0 153.4L145.0 152.1L152.0 150.5L159.0 148.5L166.0 146.1L173.0 143.2L180.0 139.9L187.0 136.0L194.0 131.5L201.0 126.4L208.0 120.7L215.0 114.5L222.0 107.7L229.0 100.4L236.0 92.8L243.0 84.8L250.0 76.7L257.0 68.6L264.0 60.7L271.0 53.1L278.0 46.1L285.0 39.7L292.0 34.3L299.0 29.9L306.0 26.7L313.0 24.7L320.0 24.0L327.0 24.7L334.0 26.7L341.0 29.9L348.0 34.3L355.0 39.7L362.0 46.1L369.0 53.1L376.0 60.7L383.0 68.6L390.0 76.7L397.0 84.8L404.0 92.8L411.0 100.4L418.0 107.7L425.0 114.5L432.0 120.7L439.0 126.4L446.0 131.5L453.0 136.0L460.0 139.9L467.0 143.2L474.0 146.1L481.0 148.5L488.0 150.5L495.0 152.1L502.0 153.4L509.0 154.5L516.0 155.3L523.0 156.0L530.0 156.5L537.0 156.9L544.0 157.2L551.0 157.4L558.0 157.6L565.0 157.7L572.0 157.8L579.0 157.9L586.0 157.9L593.0 157.9L600.0 158.0" fill="none" stroke="#2F7FC9" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30.0 158.0L610.0 158.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M110.0 158.0L110.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="110.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">−3u</text><path d="M180.0 158.0L180.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="180.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">−2u</text><path d="M250.0 158.0L250.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="250.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">−u</text><path d="M320.0 158.0L320.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="320.0" y="181.0" font-size="14.5" fill="#1E293B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">x</text><path d="M390.0 158.0L390.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="390.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">+u</text><path d="M460.0 158.0L460.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="460.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">+2u</text><path d="M530.0 158.0L530.0 163.0" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="530.0" y="181.0" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400" font-family="Georgia, serif" font-style="italic">+3u</text><text x="320.0" y="112.0" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="400">68&nbsp;%</text><text x="506.0" y="88.0" font-size="15" fill="#2F7FC9" text-anchor="middle" font-weight="400">95&nbsp;%</text><path d="M488.0 94.0L440.0 144.0" stroke="#9CC3E8" stroke-width="1" stroke-linecap="round" fill="none"/><text x="320.0" y="205.0" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">nombre d’incertitudes-types</text></svg>
+<p>Avec une incertitude bien évaluée et sans erreur systématique, le hasard écarte la mesure de plus de deux incertitudes-types environ une fois sur vingt.</p>
+</div>
+</details>
 
 <p class="in-voir"><a href="https://presentationssite.github.io/1spe/incertitudes-intervalle/"><i class="fas fa-person-chalkboard"></i>&nbsp;Que représente l'intervalle ± u ?</a> <a href="https://www.youtube.com/watch?v=k1y9h7c3yDo"><i class="fa-brands fa-youtube"></i>&nbsp;la vidéo</a></p>
 
-<details class="nt-d">
-<summary><span class="nt-tag"><i class="fa-solid fa-plus"></i>Pour aller plus loin</span><span class="nt-sum">Plus vite que la lumière ?</span></summary>
+<details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Plus vite que la lumière ?</span></summary>
 <div class="nt-d-body">
 <svg class="nt-svg nt-svg-l" viewBox="0 0 640 186" role="img" aria-label="Des neutrinos traversent la croûte terrestre de Genève au Gran Sasso, sur 730 km" font-family="system-ui, sans-serif"><path d="M0 92Q320 24 640 92V186H0Z" fill="#FAF5EC" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 92Q320 24 640 92" fill="none" stroke="#C9B48F" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M90.0 75.0L550.0 75.0" stroke="#2F7FC9" stroke-width="1.1" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/><path d="M530.0 75.0L541.0 75.0" stroke="#2F7FC9" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M536.5 78.4L543.0 75.0L536.5 71.6" fill="none" stroke="#2F7FC9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90.0" cy="75.0" r="5" fill="#CF3F3F" stroke="#fff" stroke-width="1.4"/><circle cx="550.0" cy="75.0" r="5" fill="#CF3F3F" stroke="#fff" stroke-width="1.4"/><text x="90.0" y="50.0" font-size="13.5" fill="#1E293B" text-anchor="middle" font-weight="400">Genève</text><text x="550.0" y="50.0" font-size="13.5" fill="#1E293B" text-anchor="middle" font-weight="400">Gran Sasso</text><text x="320.0" y="96.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">neutrinos, 730 km sous terre</text><text x="320.0" y="132.0" font-size="16" fill="#B9581B" text-anchor="middle" font-weight="400">arrivée&nbsp;: 61 ns trop tôt</text><text x="320.0" y="157.0" font-size="13.5" fill="#1E293B" text-anchor="middle" font-weight="400">incertitude-type&nbsp;: 10 ns</text></svg>
 <p>En septembre 2011, des physiciens annoncent que des neutrinos envoyés du CERN au laboratoire du Gran Sasso sont arrivés $\pu{61 ns}$ plus tôt que ne l'aurait fait la lumière. L'incertitude-type est de $\pu{10 ns}$&nbsp;: ${z = 6}$. Le hasard ne pouvait presque plus expliquer un tel écart.</p>
@@ -460,9 +485,7 @@ draft = false
 </div>
 </details>
 
-## Au bac : les bons réflexes {.nt-h2}
-
-<p>Les questions sur les incertitudes se ressemblent d'un sujet à l'autre. Elles valent souvent des points rapides, à condition de reconnaître ce qui est demandé.</p>
+## Au bac&nbsp;: les bons réflexes {.nt-h2}
 
 ### Formules données, formules à connaître {.nt-h3}
 
@@ -581,7 +604,10 @@ print("moyenne :", np.mean(e), "nm")
 print("incertitude-type :", np.std(e, ddof=1), "nm")
 {{< /runpython >}}
 
-<p>Quelle mesure faut-il améliorer ici&nbsp;? Réduisez l'un des intervalles, puis l'autre, et relancez.</p>
+<div class="nt-b nt-ask">
+<p class="nt-tag"><i class="fa-solid fa-circle-question"></i>Quelle mesure faut-il améliorer ici&nbsp;?</p>
+<p>Réduisez l'un des intervalles, puis l'autre, et relancez.</p>
+</div>
 
 <div class="nt-b nt-warn">
 <p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
@@ -884,20 +910,6 @@ print("incertitude-type :", np.std(e, ddof=1), "nm")
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * L * 0.8, y2 - uy * L * 0.8); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * L - uy * W2, y2 - uy * L + ux * W2); ctx.lineTo(x2 - ux * L + uy * W2, y2 - uy * L - ux * W2); ctx.closePath(); ctx.fill(); ctx.restore();
   }
-  function Prediction(root, avant, question, choix, bon, quand) {   /* « prédire avant d'observer » : boutons de choix, puis bilan après l'observation */
-    var d = document.createElement('div'), P = { choix: -1 }; d.className = 'nt-predi';
-    d.innerHTML = '<p><i class="fa-solid fa-lightbulb"></i>&nbsp; Avant d\u2019observer, faites une prédiction&nbsp;: ' + question + '</p><div class="nt-btns"></div>';
-    var bx = d.querySelector('.nt-btns');
-    choix.forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-btn'; b.textContent = c; b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () { if (P.choix >= 0) { return; } P.choix = i; $$(bx, 'button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); x.disabled = x !== b; }); d.classList.add('fait'); if (quand) { quand(i); } }); bx.appendChild(b); });   /* une seule prédiction, définitive */
-    avant.parentNode.insertBefore(d, avant);
-    P.el = d;
-    var res = document.createElement('div'); res.className = 'nt-predi-res'; res.hidden = true; var m = root.querySelector('.nt-msg'); m.parentNode.insertBefore(res, m.nextSibling);   /* verdict, séparé de l'explication et placé dessous */
-    P.montrer = function () { if (P.choix < 0 || P.vu) { return; } P.vu = true; var ok = P.choix === bon; res.className = 'nt-predi-res ' + (ok ? 'ok' : 'ko'); res.innerHTML = '<i class="fa-solid fa-' + (ok ? 'circle-check' : 'circle-xmark') + '"></i><div><b>' + (ok ? 'Prédiction confirmée&nbsp;!' : 'Prédiction infirmée') + '</b><span>Vous aviez prédit&nbsp;: «&nbsp;' + choix[P.choix] + '&nbsp;»' + (ok ? '' : '. La bonne réponse&nbsp;: «&nbsp;' + choix[bon] + '&nbsp;».') + '</span></div>'; res.hidden = false; };
-    P.cacher = function () {};   /* le verdict, une fois donné, reste affiché */
-    P.bilan = function () { if (P.choix < 0) { return ''; } return P.choix === bon ? '<b>Votre prédiction («&nbsp;' + choix[P.choix] + '&nbsp;») était juste&nbsp;!</b>' : '<b>Vous aviez prédit «&nbsp;' + choix[P.choix] + '&nbsp;»</b>&nbsp;: ce n\u2019est pas ce qu\u2019on observe.'; };
-    return P;
-  }
   /* =================== quiz à choix =================== */
   function Quiz(root, BANQUE, nb, fabrique) {
     var qEl = $(root, '.nt-ql-q'), bx = $(root, '.nt-ql-btns'), Q = [];
@@ -936,7 +948,7 @@ print("incertitude-type :", np.std(e, ddof=1), "nm")
   function actif(el, a, v) { $$(el, '[data-' + a + ']').forEach(function (x) { var on = x.getAttribute('data-' + a) === String(v); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); }
   function choixDe(T, a, L) { return '<div class="' + T.seg + '">' + L.map(function (x, i) { return bouton('', 'data-' + a + '="' + i + '"', x); }).join('') + '</div>'; }
   /* boutons, montage et curseurs */
-  function clic(el, T, f) { el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.closest('.nt-predi')) { return; } if (T.blur) { b.blur(); } f(b); if (T.reveil) { T.reveil(); } }); }
+  function clic(el, T, f) { el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } if (T.blur) { b.blur(); } f(b); if (T.reveil) { T.reveil(); } }); }
   function montage(el, T, haut, alt, bas) { el.innerHTML = haut + '<svg class="le-svg ph-large" role="img" aria-label="' + alt + '"></svg><p class="' + T.msg + '" aria-live="polite"></p><div class="' + T.rang + '">' + bas + '</div>'; }
   function curseur(nom, cle, a, b, v, p, dit) { return '<label class="le-cur"><span>' + nom + '</span><input type="range" min="' + a + '" max="' + b + '" value="' + v + '" step="' + p + '" data-c="' + cle + '" data-prevent-swipe aria-label="' + dit + '"></label>'; }
   function regle(el, T, f) { $$(el, 'input').forEach(function (x) { x.addEventListener('input', function (e) { f(e.target.getAttribute('data-c'), +e.target.value); if (T.reveil) { T.reveil(); } }); }); }
@@ -1292,16 +1304,15 @@ print("incertitude-type :", np.std(e, ddof=1), "nm")
   function hasard(a) { return a[Math.floor(Math.random() * a.length)]; }
 
   /* =================== animations : [identifiant, fonction, question avant, choix, rang du bon, dessin caché jusqu'à la réponse] =================== */
-  [['lab-chrono', 'chrono', 'on chronomètre trois fois la même oscillation. Les trois durées seront&nbsp;:', ['identiques', 'un peu différentes', 'de plus en plus justes'], 1],
+  [['lab-chrono', 'chrono'],
     ['lab-cible', 'cible', 'un archer ne tremble presque pas, mais son viseur est déréglé. Où arrivent ses flèches&nbsp;?', ['groupées au centre', 'groupées, mais à côté du centre', 'éparpillées sur toute la cible'], 1, true],
-    ['lab-releve', 'releve', 'on passe de 10 à 100 mesures. L\u2019écart-type des mesures&nbsp;:', ['devient dix fois plus petit', 'reste à peu près le même', 'tend vers zéro'], 1],
-    ['lab-arrondi', 'arrondi', 'on lit 52 mm sur une règle au millimètre. L\u2019erreur la plus probable est&nbsp;:', ['0 mm', '0,5 mm', 'aucune ne l\u2019est plus qu\u2019une autre'], 2],
-    ['lab-multimetre', 'multimetre', 'pour mesurer 1,5 V, le meilleur calibre est&nbsp;:', ['2 V', '20 V', '200 V'], 0],
-    ['lab-compo', 'compo', 'l\u2019incertitude est de 9 % sur la durée et de 1 % sur la distance. Rendre la distance parfaite&nbsp;:', ['supprime l\u2019incertitude sur la vitesse', 'la réduit à 8 %', 'n\u2019y change presque rien'], 2],
-    ['lab-zscore', 'zscore', 'on améliore l\u2019expérience&nbsp;: même valeur mesurée, incertitude quatre fois plus petite. Le résultat peut devenir&nbsp;:', ['incompatible avec la référence', 'plus proche de la référence', 'juste'], 0]].forEach(function (d) {
-    var root = document.getElementById(d[0]), a, pred, boucle; if (!root) { return; }
-    a = In[d[1]]($(root, '.le-w'), theme({ suite: function () { if (pred) { pred.montrer(); } }, reveil: function () { if (boucle) { boucle.kick(); } } }));
-    if (d[2]) { pred = Prediction(root, $(root, '.le-w').firstElementChild, d[2], d[3], d[4], d[5] ? function () { $(root, '.le-w').classList.remove('in-attend'); a.pas(0); } : null); if (d[5]) { $(root, '.le-w').classList.add('in-attend'); } }
+    ['lab-releve', 'releve'],
+    ['lab-arrondi', 'arrondi'],
+    ['lab-multimetre', 'multimetre'],
+    ['lab-compo', 'compo'],
+    ['lab-zscore', 'zscore']].forEach(function (d) {
+    var root = document.getElementById(d[0]), a, boucle; if (!root) { return; }
+    a = In[d[1]]($(root, '.le-w'), theme({ reveil: function () { if (boucle) { boucle.kick(); } } }));
     boucle = Loop(root, function (dt) { return a.pas(dt); }); boucle.kick();
     window.addEventListener('resize', function () { a.pas(0); });
   });
