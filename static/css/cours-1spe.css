@@ -1,0 +1,141 @@
+/* ==================================================================
+   cours-1spe.css — habillage des cours de 1re spécialité, chargé après cours.css
+   - animations : en-tête sur une ligne, scène, réglages, message, point clé (.nt-cle)
+   - schémas    : fond de carte, volume des objets
+   Aucune page de seconde ou de terminale n'est concernée (sauf Incertitudes, commune aux deux niveaux).
+   ================================================================== */
+
+/* --- Animation : cadre et en-tête --- */
+.nt-lab.v2 { padding: 1em 1.3em 1.2em; border-color: #DCE6F2; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(30, 41, 59, 0.05), 0 10px 30px rgba(30, 64, 120, 0.09); }
+.nt-lab.v2::before { height: 3px; }
+.nt-lab.v2 > .nt-tag { float: right; margin: 0.15em 0 0 0.8em !important; padding: 0.35em 0.9em; border-radius: 999px; background: var(--blue-bg); color: var(--blue); font-size: 0.68em !important; }
+.nt-lab.v2 > .nt-lab-title { margin: 0 0 0.9em !important; font-size: 1.16em; line-height: 1.35; }
+
+/* --- Scène : le dessin sur un fond clair arrondi (ombre portée sans flou, pour ne pas changer les dimensions du dessin) --- */
+.nt-lab.v2 :is(.le-svg, .ox-svg, .ti-svg) { width: calc(100% - 24px); margin: 14px auto !important; border-radius: 8px; background: #F8FBFE; box-shadow: 0 0 0 12px #F8FBFE, 0 0 0 13px #E1EAF5; }
+.nt-lab.v2 canvas { border-color: #E1EAF5; border-radius: 16px; background: #F8FBFE; }
+.nt-lab.v2 .le-deuxch { gap: 0.5em 2em; }
+
+/* --- Réglages --- */
+.nt-lab.v2 .le-w { display: flex; flex-direction: column; }
+.nt-lab.v2 .le-w > .le-m { order: 5; } .nt-lab.v2 .le-w > .le-rang { order: 4; }
+.nt-lab.v2 .le-w .le-m, .nt-lab.v2 .nt-msg { color: #334155; font-size: 0.98em; font-weight: 400; text-wrap: balance; }
+.nt-lab.v2 .le-w .le-m { min-height: 3.1em; margin: 0.5em 0 0 !important; }
+.nt-lab.v2 .le-rang { margin: 0.7em 0 0.1em; gap: 0.6em 1em; }
+.nt-lab.v2 .le-cur { margin: 0; font-size: 0.92em; color: #334155; }
+.nt-lab.v2 :is(.le-seg, .ox-seg) { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0.2em auto 0.7em; padding: 4px; gap: 2px; border-radius: 16px; background: #EDF2F9; }
+.nt-lab.v2 :is(.le-seg, .ox-seg) button { border: 0; border-radius: 12px; padding: 0.36em 0.95em; background: transparent; color: #475569; font-size: 0.9em; font-weight: 500; transition: background .18s, color .18s, box-shadow .18s; }
+.nt-lab.v2 :is(.le-seg, .ox-seg) button:hover:not(.on):not(:disabled) { background: rgba(255, 255, 255, 0.6); color: var(--blue); }
+.nt-lab.v2 :is(.le-seg, .ox-seg) button.on { background: #fff; color: var(--blue); font-weight: 600; box-shadow: 0 1px 2px rgba(30, 41, 59, 0.12), 0 3px 8px rgba(30, 64, 120, 0.12); }
+.nt-lab.v2 .nt-btn { border-width: 1px; border-color: #BFD4EE; padding: 0.42em 1.15em; font-weight: 600; transition: background .15s, box-shadow .15s, transform .1s; }
+.nt-lab.v2 .nt-btn:hover:not(:disabled) { box-shadow: 0 3px 10px rgba(42, 107, 196, 0.2); }
+.nt-lab.v2 .nt-btn-main { border-color: transparent; background: linear-gradient(180deg, #3B80DC, #2A6BC4); box-shadow: 0 2px 8px rgba(42, 107, 196, 0.28); }
+.nt-lab.v2 .nt-btn-main:hover:not(:disabled) { background: linear-gradient(180deg, #3576CF, #1F5AAE); }
+.nt-lab.v2 input[type="range"] { -webkit-appearance: none; appearance: none; height: 22px; margin: 0; background: transparent; cursor: pointer; --p: 50%; }
+.nt-lab.v2 input[type="range"]::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(to right, var(--blue-lt) var(--p), #DCE6F2 var(--p)); }
+.nt-lab.v2 input[type="range"]::-moz-range-track { height: 5px; border-radius: 3px; background: #DCE6F2; }
+.nt-lab.v2 input[type="range"]::-moz-range-progress { height: 5px; border-radius: 3px; background: var(--blue-lt); }
+.nt-lab.v2 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6.5px; border-radius: 50%; background: #fff; border: 5px solid var(--blue); box-shadow: 0 1px 4px rgba(30, 64, 120, 0.35); transition: box-shadow .15s; box-sizing: border-box; }
+.nt-lab.v2 input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 5px solid var(--blue); box-shadow: 0 1px 4px rgba(30, 64, 120, 0.35); box-sizing: border-box; }
+.nt-lab.v2 input[type="range"]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 7px rgba(69, 142, 236, 0.16), 0 1px 4px rgba(30, 64, 120, 0.35); }
+.nt-lab.v2 input[type="range"]:focus-visible { outline: none; } .nt-lab.v2 input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.45); }
+.nt-lab.v2 input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.45); }
+.nt-lab.v2 input[type="range"]:disabled { opacity: 0.45; cursor: default; }
+
+/* --- Point clé : le résultat surprenant ou nouveau, sous l'animation --- */
+.nt-cle { display: flex; align-items: center; gap: 0.9em; margin: 1em 0 0; padding: 0.7em 1.1em; border-radius: 14px; background: linear-gradient(100deg, #FFF4DA, #FFFBF1 70%); border: 1px solid #F8DFA6; line-height: 1.5; color: #4A3412; }
+.nt-cle > i { flex: none; display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #F59E0B, #EA580C); box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3); }
+.nt-cle b { color: #9A3412; }
+
+/* --- Schémas --- */
+svg.nt-svg.v2 { width: calc(100% - 28px); margin: 1.9em auto; border-radius: 6px; }
+svg.nt-svg.v2:not(:has(rect[fill="#F8FAFC"][stroke="#E2E8F0"])) { background: #FBFDFF; box-shadow: 0 0 0 13px #FBFDFF, 0 0 0 14px #E1EAF5; }
+.nt-b svg.nt-svg.v2 { margin: 1.5em auto; }
+svg.nt-svg.v2 + .nt-cap { margin-top: -0.4em !important; }
+.v2 rect[fill="#F8FAFC"][stroke="#E2E8F0"] { fill: url(#vl-carte) #F8FAFC; stroke: #DCE6F2; }
+.v2 rect[stroke="#475569"] { stroke: #64748B; stroke-width: 1.1; }
+.v2 path { stroke-linejoin: round; }
+
+@media (max-width: 620px) {
+  .nt-lab.v2 { padding: 0.9em 0.9em 1em; } .nt-lab.v2 > .nt-tag { padding: 0.35em 0.6em; }
+  .nt-lab.v2 :is(.le-svg, .ox-svg, .ti-svg) { width: calc(100% - 12px); margin: 8px auto !important; box-shadow: 0 0 0 6px #F8FBFE, 0 0 0 7px #E1EAF5; }
+  .nt-cle { align-items: flex-start; padding: 0.7em 0.8em; }
+}
+
+/* fiches formules côte à côte : même largeur */
+.nt-grid > .nt-f { width: 100%; box-sizing: border-box; }
+.or-t th, .or-t td { padding-left: 0.4em !important; padding-right: 0.4em !important; font-size: 0.94em; }
+.co-t th, .co-t td { padding-left: 0.45em !important; padding-right: 0.45em !important; }
+/* fractions dans le texte : assez d'air entre deux lignes */
+.nt-b p:has(mjx-mfrac):not(.nt-center), .nt-b li:has(> mjx-container mjx-mfrac), .nt-d-body p:has(mjx-mfrac):not(.nt-center), .nt-d-body li:has(> mjx-container mjx-mfrac) { line-height: 2.15; }
+
+/* --- Volume des dessins : à chaque couleur unie correspond un dégradé (défini dans cours-1spe.js) --- */
+.v2 :is(rect[fill="#DCEBF9" i], path[fill="#DCEBF9" i], ellipse[fill="#DCEBF9" i]) { fill: url(#vl-DCEBF9) #DCEBF9; }
+.v2 :is(rect[fill="#BFE0F7" i], path[fill="#BFE0F7" i], ellipse[fill="#BFE0F7" i]) { fill: url(#vl-BFE0F7) #BFE0F7; }
+.v2 :is(rect[fill="#C4E1F6" i], path[fill="#C4E1F6" i], ellipse[fill="#C4E1F6" i]) { fill: url(#vl-C4E1F6) #C4E1F6; }
+.v2 :is(rect[fill="#DDEFFB" i], path[fill="#DDEFFB" i], ellipse[fill="#DDEFFB" i]) { fill: url(#vl-DDEFFB) #DDEFFB; }
+.v2 :is(rect[fill="#BBDCF5" i], path[fill="#BBDCF5" i], ellipse[fill="#BBDCF5" i]) { fill: url(#vl-BBDCF5) #BBDCF5; }
+.v2 :is(rect[fill="#CFE3F5" i], path[fill="#CFE3F5" i], ellipse[fill="#CFE3F5" i]) { fill: url(#vl-CFE3F5) #CFE3F5; }
+.v2 :is(rect[fill="#BFDBFE" i], path[fill="#BFDBFE" i], ellipse[fill="#BFDBFE" i]) { fill: url(#vl-BFDBFE) #BFDBFE; }
+.v2 :is(rect[fill="#FBBF24" i], path[fill="#FBBF24" i], ellipse[fill="#FBBF24" i]) { fill: url(#vl-FBBF24) #FBBF24; }
+.v2 :is(rect[fill="#A3AFBD" i], path[fill="#A3AFBD" i], ellipse[fill="#A3AFBD" i]) { fill: url(#vl-A3AFBD) #A3AFBD; }
+.v2 :is(rect[fill="#CBD5E1" i], path[fill="#CBD5E1" i], ellipse[fill="#CBD5E1" i]) { fill: url(#vl-CBD5E1) #CBD5E1; }
+.v2 :is(rect[fill="#F9D3B4" i], path[fill="#F9D3B4" i], ellipse[fill="#F9D3B4" i]) { fill: url(#vl-F9D3B4) #F9D3B4; }
+.v2 :is(rect[fill="#FAD0CE" i], path[fill="#FAD0CE" i], ellipse[fill="#FAD0CE" i]) { fill: url(#vl-FAD0CE) #FAD0CE; }
+.v2 :is(rect[fill="#D8F0D2" i], path[fill="#D8F0D2" i], ellipse[fill="#D8F0D2" i]) { fill: url(#vl-D8F0D2) #D8F0D2; }
+.v2 :is(rect[fill="#F7E6B5" i], path[fill="#F7E6B5" i], ellipse[fill="#F7E6B5" i]) { fill: url(#vl-F7E6B5) #F7E6B5; }
+.v2 :is(rect[fill="#FBE9B7" i], path[fill="#FBE9B7" i], ellipse[fill="#FBE9B7" i]) { fill: url(#vl-FBE9B7) #FBE9B7; }
+.v2 :is(rect[fill="#EBD9C6" i], path[fill="#EBD9C6" i], ellipse[fill="#EBD9C6" i]) { fill: url(#vl-EBD9C6) #EBD9C6; }
+.v2 :is(rect[fill="#E8E0F8" i], path[fill="#E8E0F8" i], ellipse[fill="#E8E0F8" i]) { fill: url(#vl-E8E0F8) #E8E0F8; }
+.v2 :is(rect[fill="#FBE3E0" i], path[fill="#FBE3E0" i], ellipse[fill="#FBE3E0" i]) { fill: url(#vl-FBE3E0) #FBE3E0; }
+.v2 :is(rect[fill="#F0A56B" i], path[fill="#F0A56B" i], ellipse[fill="#F0A56B" i]) { fill: url(#vl-F0A56B) #F0A56B; }
+.v2 :is(rect[fill="#F3B98C" i], path[fill="#F3B98C" i], ellipse[fill="#F3B98C" i]) { fill: url(#vl-F3B98C) #F3B98C; }
+.v2 :is(rect[fill="#E98B8B" i], path[fill="#E98B8B" i], ellipse[fill="#E98B8B" i]) { fill: url(#vl-E98B8B) #E98B8B; }
+.v2 :is(rect[fill="#93C5F1" i], path[fill="#93C5F1" i], ellipse[fill="#93C5F1" i]) { fill: url(#vl-93C5F1) #93C5F1; }
+.v2 :is(rect[fill="#7DB6E8" i], path[fill="#7DB6E8" i], ellipse[fill="#7DB6E8" i]) { fill: url(#vl-7DB6E8) #7DB6E8; }
+.v2 :is(rect[fill="#F0C7B8" i], path[fill="#F0C7B8" i], ellipse[fill="#F0C7B8" i]) { fill: url(#vl-F0C7B8) #F0C7B8; }
+.v2 :is(rect[fill="#D63B3B" i]) { fill: url(#vl-D63B3B) #D63B3B; }
+.v2 :is(rect[fill="#1F78C8" i]) { fill: url(#vl-1F78C8) #1F78C8; }
+.v2 :is(rect[fill="#E4565C" i]) { fill: url(#vl-E4565C) #E4565C; }
+.v2 :is(rect[fill="#3B8BD9" i]) { fill: url(#vl-3B8BD9) #3B8BD9; }
+.v2 :is(rect[fill="#C9A98A" i], path[fill="#C9A98A" i], ellipse[fill="#C9A98A" i]) { fill: url(#vl-C9A98A) #C9A98A; }
+.v2 :is(rect[fill="#F8E3A0" i], path[fill="#F8E3A0" i], ellipse[fill="#F8E3A0" i]) { fill: url(#vl-F8E3A0) #F8E3A0; }
+.v2 :is(rect[fill="#EFB457" i], path[fill="#EFB457" i], ellipse[fill="#EFB457" i]) { fill: url(#vl-EFB457) #EFB457; }
+.v2 :is(rect[fill="#C3CBD6" i], path[fill="#C3CBD6" i], ellipse[fill="#C3CBD6" i]) { fill: url(#vl-C3CBD6) #C3CBD6; }
+.v2 :is(rect[fill="#E9D5F2" i], path[fill="#E9D5F2" i], ellipse[fill="#E9D5F2" i]) { fill: url(#vl-E9D5F2) #E9D5F2; }
+.v2 :is(rect[fill="#8CC4EE" i], path[fill="#8CC4EE" i], ellipse[fill="#8CC4EE" i]) { fill: url(#vl-8CC4EE) #8CC4EE; }
+.v2 :is(rect[fill="#F2D38A" i], path[fill="#F2D38A" i], ellipse[fill="#F2D38A" i]) { fill: url(#vl-F2D38A) #F2D38A; }
+.v2 :is(rect[fill="#10B981" i]) { fill: url(#vl-10B981) #10B981; }
+.v2 :is(rect[fill="#8CC47B" i], path[fill="#8CC47B" i], ellipse[fill="#8CC47B" i]) { fill: url(#vl-8CC47B) #8CC47B; }
+.v2 :is(rect[fill="#5FA052" i], path[fill="#5FA052" i], ellipse[fill="#5FA052" i]) { fill: url(#vl-5FA052) #5FA052; }
+.v2 :is(rect[fill="#475569" i]) { fill: url(#vl-475569) #475569; }
+.v2 circle[fill="#1F78C8" i] { fill: url(#vs-1F78C8) #1F78C8; }
+.v2 circle[fill="#F6B26B" i] { fill: url(#vs-F6B26B) #F6B26B; }
+.v2 circle[fill="#FDE2E1" i] { fill: url(#vs-FDE2E1) #FDE2E1; }
+.v2 circle[fill="#FBE3E0" i] { fill: url(#vs-FBE3E0) #FBE3E0; }
+.v2 circle[fill="#D97706" i] { fill: url(#vs-D97706) #D97706; }
+.v2 circle[fill="#DCEBF9" i] { fill: url(#vs-DCEBF9) #DCEBF9; }
+.v2 circle[fill="#64748B" i] { fill: url(#vs-64748B) #64748B; }
+.v2 circle[fill="#F7E6B5" i] { fill: url(#vs-F7E6B5) #F7E6B5; }
+.v2 circle[fill="#D63B3B" i] { fill: url(#vs-D63B3B) #D63B3B; }
+.v2 circle[fill="#C2590A" i] { fill: url(#vs-C2590A) #C2590A; }
+.v2 circle[fill="#E4565C" i] { fill: url(#vs-E4565C) #E4565C; }
+.v2 circle[fill="#8CC79B" i] { fill: url(#vs-8CC79B) #8CC79B; }
+.v2 circle[fill="#EBD9C6" i] { fill: url(#vs-EBD9C6) #EBD9C6; }
+.v2 circle[fill="#475569" i] { fill: url(#vs-475569) #475569; }
+.v2 circle[fill="#F2C9A2" i] { fill: url(#vs-F2C9A2) #F2C9A2; }
+.v2 circle[fill="#FBBF24" i] { fill: url(#vs-FBBF24) #FBBF24; }
+.v2 circle[fill="#E2E8F0" i] { fill: url(#vs-E2E8F0) #E2E8F0; }
+.v2 circle[fill="#CBD5E1" i] { fill: url(#vs-CBD5E1) #CBD5E1; }
+.v2 circle[fill="#2A6BC4" i] { fill: url(#vs-2A6BC4) #2A6BC4; }
+.v2 circle[fill="#3B8BD9" i] { fill: url(#vs-3B8BD9) #3B8BD9; }
+.v2 circle[fill="#334155" i] { fill: url(#vs-334155) #334155; }
+.v2 circle[fill="#EFC257" i] { fill: url(#vs-EFC257) #EFC257; }
+.v2 circle[fill="#7C5AC2" i] { fill: url(#vs-7C5AC2) #7C5AC2; }
+.v2 circle[fill="#BBDCF5" i] { fill: url(#vs-BBDCF5) #BBDCF5; }
+.v2 circle[fill="#4C8A1F" i] { fill: url(#vs-4C8A1F) #4C8A1F; }
+.v2 circle[fill="#0E8F86" i] { fill: url(#vs-0E8F86) #0E8F86; }
+.v2 circle[fill="#A3AFBD" i] { fill: url(#vs-A3AFBD) #A3AFBD; }
+.v2 circle[fill="#BFE0B0" i] { fill: url(#vs-BFE0B0) #BFE0B0; }
+.v2 circle[fill="#E8C27A" i] { fill: url(#vs-E8C27A) #E8C27A; }
+.v2 circle[fill="#1E293B" i] { fill: url(#vs-1E293B) #1E293B; }

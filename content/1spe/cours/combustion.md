@@ -4,7 +4,9 @@ draft = false
 +++
 
 <link rel="stylesheet" href="/css/cours.css">
+<link rel="stylesheet" href="/css/cours-1spe.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/cours-1spe.js" defer></script>
 
 <style>
 .nt-lab [hidden] { display: none !important; }
@@ -15,19 +17,9 @@ draft = false
 .nt-tr-ans { display: flex; align-items: center; justify-content: center; gap: 0.5em; flex-wrap: wrap; margin: 0.6em 0; }
 .nt-ql-q { font-size: 1.05em; text-align: center; margin: 0.5em 0 0.7em !important; min-height: 1.6em; }
 .nt-etapes-calc p { margin: 0.35em 0 !important; }
-/* « prédire avant d'observer » */
-.nt-predi { margin: 0.6em auto; max-width: 640px; padding: 0.6em 0.9em; border-radius: 12px; background: #FFF7ED; border: 1.5px dashed #FDBA74; text-align: center; }
-.nt-predi p { margin: 0 0 0.4em !important; font-weight: 600; color: #9A3412; }
-.nt-predi .nt-btn[aria-pressed="true"] { background: #EA580C; border-color: #EA580C; color: #fff; }
-.nt-predi.fait { background: #F8FAFC; border-color: var(--line); } .nt-predi.fait p { color: var(--ink); }
-.nt-predi .nt-btn:disabled { opacity: 0.45; cursor: default; }
-.nt-predi-res { display: flex; gap: 0.8em; align-items: center; max-width: 640px; margin: 0.8em auto 0.2em; padding: 0.75em 1em; border-radius: 14px; font-size: 1.02em; }
-.nt-predi-res > i { font-size: 2em; flex: none; } .nt-predi-res div { display: flex; flex-direction: column; gap: 0.15em; } .nt-predi-res b { font-size: 1.12em; }
-.nt-predi-res.ok { background: #DCFCE7; border: 2px solid #22C55E; color: #14532D; } .nt-predi-res.ok > i { color: #16A34A; }
-.nt-predi-res.ko { background: #FFE4E6; border: 2px solid #F43F5E; color: #881337; } .nt-predi-res.ko > i { color: #E11D48; }
 /* animations du chapitre : doublets liants en ambre, non liants en bleu */
 .le-l { color: #9A5F05 !important; } .le-n { color: #17609F !important; }
-.le-w { text-align: center; } .le-w .nt-predi-res { text-align: left; }
+.le-w { text-align: center; }
 .le-w .nb, .nt-msg .nb, .nt-ql-btns .nb { white-space: nowrap; } .le-w :is(sub, sup) { font-size: 0.68em; line-height: 0; }
 .le-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; font-family: system-ui, sans-serif; }
 .le-3d { max-width: 400px; cursor: grab; touch-action: pan-y; } .le-3d:active { cursor: grabbing; }
@@ -69,13 +61,27 @@ draft = false
 
 ## Qu'est-ce qui brûle&nbsp;? {.nt-h2}
 
-### Où passe la cire&nbsp;? {.nt-h3}
+### Un transfert d'électrons {.nt-h3}
 
-<p>Une bougie allumée raccourcit, et rien ne tombe dessous. La cire a-t-elle disparu&nbsp;? Soufflez la flamme&nbsp;: un filet blanc s'élève de la mèche. Approchez-en une allumette, sans toucher la mèche&nbsp;: la bougie se rallume. Ce filet est de la cire évaporée, recondensée en gouttelettes, et c'est <b>elle</b> qui brûle.</p>
+<div class="nt-b nt-def">
+<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
+<p>Une <b>combustion</b> est une réaction d'<span class="imp nt-hole">oxydoréduction</span> qui libère de l'énergie, entre&nbsp;:</p>
+<ul class="nt-facts">
+<li>un <span class="imp nt-hole">combustible</span>, qui est le réducteur&nbsp;;</li>
+<li>un <span class="imp nt-hole">comburant</span>, qui est l'oxydant, le plus souvent le dioxygène de l'air.</li>
+</ul>
+</div>
 
+<svg class="nt-svg nt-svg-l" viewBox="0 0 680 210" role="img" aria-label="Le combustible cède des électrons au dioxygène" font-family="system-ui, sans-serif"><rect x="4" y="4" width="250" height="202" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="426" y="4" width="250" height="202" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><path d="M129.0 72.0L95.3 72.0" stroke="#1E293B" stroke-width="3.0" stroke-linecap="round" fill="none"/><path d="M129.0 72.0L162.8 72.0" stroke="#1E293B" stroke-width="3.0" stroke-linecap="round" fill="none"/><path d="M129.0 72.0L129.0 38.3" stroke="#1E293B" stroke-width="3.0" stroke-linecap="round" fill="none"/><path d="M129.0 72.0L129.0 105.8" stroke="#1E293B" stroke-width="3.0" stroke-linecap="round" fill="none"/><g><circle cx="129.0" cy="72.0" r="16.9" fill="#475569" stroke="#334155" stroke-width="1.1"/><text x="129.0" y="79.1" font-size="19.4" font-weight="700" text-anchor="middle" fill="#fff">C</text></g><g><circle cx="95.3" cy="72.0" r="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/><text x="95.3" y="76.8" font-size="13.2" font-weight="700" text-anchor="middle" fill="#334155">H</text></g><g><circle cx="162.8" cy="72.0" r="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/><text x="162.8" y="76.8" font-size="13.2" font-weight="700" text-anchor="middle" fill="#334155">H</text></g><g><circle cx="129.0" cy="38.3" r="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/><text x="129.0" y="43.1" font-size="13.2" font-weight="700" text-anchor="middle" fill="#334155">H</text></g><g><circle cx="129.0" cy="105.8" r="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/><text x="129.0" y="110.6" font-size="13.2" font-weight="700" text-anchor="middle" fill="#334155">H</text></g><path d="M532.8 42.4L569.2 42.4" stroke="#1E293B" stroke-width="2.9" stroke-linecap="round" fill="none"/><path d="M532.8 49.6L569.2 49.6" stroke="#1E293B" stroke-width="2.9" stroke-linecap="round" fill="none"/><g><circle cx="532.8" cy="46.0" r="15.6" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="532.8" y="52.6" font-size="17.9" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><g><circle cx="569.2" cy="46.0" r="15.6" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="569.2" y="52.6" font-size="17.9" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><path d="M532.8 92.4L569.2 92.4" stroke="#1E293B" stroke-width="2.9" stroke-linecap="round" fill="none"/><path d="M532.8 99.6L569.2 99.6" stroke="#1E293B" stroke-width="2.9" stroke-linecap="round" fill="none"/><g><circle cx="532.8" cy="96.0" r="15.6" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="532.8" y="102.6" font-size="17.9" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><g><circle cx="569.2" cy="96.0" r="15.6" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="569.2" y="102.6" font-size="17.9" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><text x="129.0" y="156.0" font-size="16" fill="#C2590A" text-anchor="middle" font-weight="600">combustible</text><text x="129.0" y="180.0" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="400">réducteur : il est oxydé</text><text x="551.0" y="156.0" font-size="16" fill="#1F78C8" text-anchor="middle" font-weight="600">comburant</text><text x="551.0" y="180.0" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="400">oxydant : il est réduit</text><circle cx="282.0" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="298.5" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="315.0" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="331.5" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="348.0" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="364.5" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="381.0" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="397.5" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><path d="M266.0 110.0L407.4 110.0" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M416.0 110.0L405.3 115.4L405.3 104.6Z" fill="#1E293B"/><text x="340.0" y="64.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">8 électrons</text></svg>
+
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Où passe la cire d'une bougie&nbsp;?</span></summary>
+<div class="nt-d-body">
 <svg class="nt-svg nt-svg-l" viewBox="0 0 760 330" role="img" aria-label="Une bougie : la cire fond, monte dans la mèche, s’évapore et brûle avec le dioxygène de l’air" font-family="system-ui, sans-serif"><path d="M380.0 196.0C319.3 196.0 331.4 133.0 380.0 46.0C428.6 133.0 440.8 196.0 380.0 196.0Z" fill="#F97316"/><path d="M380.0 196.0C335.6 196.0 344.5 153.2 380.0 94.0C415.5 153.2 424.4 196.0 380.0 196.0Z" fill="#FBBF24"/><path d="M380.0 196.0C353.3 196.0 358.6 173.3 380.0 142.0C401.4 173.3 406.7 196.0 380.0 196.0Z" fill="#FBBF24"/><path d="M363 192Q358 168 368 150Q374 178 380 180Q386 178 392 150Q402 168 397 192Q380 202 363 192Z" fill="#3B82F6" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/><rect x="332.0" y="216.0" width="96.0" height="104.0" rx="5" fill="#fff" stroke="#64748B" stroke-width="1.5"/><path d="M334 219Q380 240 426 219Z" fill="#FBE9B7" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M380.0 228.0L380.0 184.0" stroke="#334155" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M260.0 206.0L321.5 199.0" stroke="#1F78C8" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M330.0 198.0L320.0 204.5L318.7 193.9Z" fill="#1F78C8"/><path d="M500.0 206.0L438.5 199.0" stroke="#1F78C8" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M430.0 198.0L441.3 193.9L440.0 204.5Z" fill="#1F78C8"/><text x="252.0" y="211.0" font-size="15" fill="#1F78C8" text-anchor="end" font-weight="600">air</text><text x="508.0" y="211.0" font-size="15" fill="#1F78C8" text-anchor="start" font-weight="600">air</text><path d="M392.0 92.0L465.0 70.0" stroke="#64748B" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="392.0" cy="92.0" r="2.6" fill="#64748B" stroke="none" stroke-width="1"/><text x="470.0" y="75.0" font-size="15" fill="#1E293B" text-anchor="start" font-weight="400">suie incandescente : la lumière</text><path d="M366.0 180.0L295.0 150.0" stroke="#64748B" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="366.0" cy="180.0" r="2.6" fill="#64748B" stroke="none" stroke-width="1"/><text x="290.0" y="155.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">zone bleue : assez d’air</text><path d="M384.0 170.0L465.0 140.0" stroke="#64748B" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="384.0" cy="170.0" r="2.6" fill="#64748B" stroke="none" stroke-width="1"/><text x="470.0" y="145.0" font-size="15" fill="#1E293B" text-anchor="start" font-weight="400">vapeur de cire : c’est elle qui brûle</text><path d="M354.0 224.0L295.0 262.0" stroke="#64748B" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="354.0" cy="224.0" r="2.6" fill="#64748B" stroke="none" stroke-width="1"/><text x="290.0" y="267.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">cire liquide, dans la mèche</text><path d="M410.0 280.0L465.0 280.0" stroke="#64748B" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="410.0" cy="280.0" r="2.6" fill="#64748B" stroke="none" stroke-width="1"/><text x="470.0" y="285.0" font-size="15" fill="#1E293B" text-anchor="start" font-weight="400">cire solide</text></svg>
-
-<p>Tenez maintenant un verre froid juste au-dessus de la flamme&nbsp;: il se couvre de buée. Versez-y un peu d'eau de chaux et agitez&nbsp;: elle se trouble. La flamme rejette donc de l'<b>eau</b> et du <b>dioxyde de carbone</b>. Les atomes de la cire n'ont pas disparu, ils sont partis dans l'air.</p>
+<p>Soufflez la flamme&nbsp;: un filet blanc s'élève de la mèche. Approchez-en une allumette, sans toucher la mèche&nbsp;: la bougie se rallume. Ce filet est de la cire évaporée, recondensée en gouttelettes, et c'est <b>elle</b> qui brûle.</p>
+<p>Tenez un verre froid juste au-dessus de la flamme&nbsp;: il se couvre de buée. Versez-y un peu d'eau de chaux et agitez&nbsp;: elle se trouble. La flamme rejette donc de l'<b>eau</b> et du <b>dioxyde de carbone</b>. Les atomes de la cire n'ont pas disparu, ils sont partis dans l'air.</p>
+</div>
+</details>
 
 <div class="nt-b nt-ask">
 <p class="nt-tag"><i class="fa-solid fa-circle-question"></i>Plus lourd que la cire</p>
@@ -89,26 +95,14 @@ draft = false
 </div>
 </details>
 
-### Un transfert d'électrons {.nt-h3}
+### Allumer, éteindre {.nt-h3}
 
-<p>La cire et le dioxygène échangent des électrons, comme dans toute réaction d'<a href="../oxydo">oxydoréduction</a>. Le dioxygène les capte&nbsp;: c'est l'<b>oxydant</b>. La cire les cède&nbsp;: c'est le <b>réducteur</b>.</p>
-
-<svg class="nt-svg nt-svg-l" viewBox="0 0 680 210" role="img" aria-label="Le combustible cède des électrons au dioxygène" font-family="system-ui, sans-serif"><rect x="4" y="4" width="250" height="202" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="426" y="4" width="250" height="202" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><path d="M129.0 72.0L95.3 72.0" stroke="#1E293B" stroke-width="3.0" stroke-linecap="round" fill="none"/><path d="M129.0 72.0L162.8 72.0" stroke="#1E293B" stroke-width="3.0" stroke-linecap="round" fill="none"/><path d="M129.0 72.0L129.0 38.3" stroke="#1E293B" stroke-width="3.0" stroke-linecap="round" fill="none"/><path d="M129.0 72.0L129.0 105.8" stroke="#1E293B" stroke-width="3.0" stroke-linecap="round" fill="none"/><g><circle cx="129.0" cy="72.0" r="16.9" fill="#475569" stroke="#334155" stroke-width="1.1"/><text x="129.0" y="79.1" font-size="19.4" font-weight="700" text-anchor="middle" fill="#fff">C</text></g><g><circle cx="95.3" cy="72.0" r="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/><text x="95.3" y="76.8" font-size="13.2" font-weight="700" text-anchor="middle" fill="#334155">H</text></g><g><circle cx="162.8" cy="72.0" r="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/><text x="162.8" y="76.8" font-size="13.2" font-weight="700" text-anchor="middle" fill="#334155">H</text></g><g><circle cx="129.0" cy="38.3" r="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/><text x="129.0" y="43.1" font-size="13.2" font-weight="700" text-anchor="middle" fill="#334155">H</text></g><g><circle cx="129.0" cy="105.8" r="11.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/><text x="129.0" y="110.6" font-size="13.2" font-weight="700" text-anchor="middle" fill="#334155">H</text></g><path d="M532.8 42.4L569.2 42.4" stroke="#1E293B" stroke-width="2.9" stroke-linecap="round" fill="none"/><path d="M532.8 49.6L569.2 49.6" stroke="#1E293B" stroke-width="2.9" stroke-linecap="round" fill="none"/><g><circle cx="532.8" cy="46.0" r="15.6" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="532.8" y="52.6" font-size="17.9" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><g><circle cx="569.2" cy="46.0" r="15.6" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="569.2" y="52.6" font-size="17.9" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><path d="M532.8 92.4L569.2 92.4" stroke="#1E293B" stroke-width="2.9" stroke-linecap="round" fill="none"/><path d="M532.8 99.6L569.2 99.6" stroke="#1E293B" stroke-width="2.9" stroke-linecap="round" fill="none"/><g><circle cx="532.8" cy="96.0" r="15.6" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="532.8" y="102.6" font-size="17.9" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><g><circle cx="569.2" cy="96.0" r="15.6" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="569.2" y="102.6" font-size="17.9" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><text x="129.0" y="156.0" font-size="16" fill="#C2590A" text-anchor="middle" font-weight="600">combustible</text><text x="129.0" y="180.0" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="400">réducteur : il est oxydé</text><text x="551.0" y="156.0" font-size="16" fill="#1F78C8" text-anchor="middle" font-weight="600">comburant</text><text x="551.0" y="180.0" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="400">oxydant : il est réduit</text><circle cx="282.0" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="298.5" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="315.0" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="331.5" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="348.0" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="364.5" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="381.0" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><circle cx="397.5" cy="86.0" r="5.4" fill="#FBBF24" stroke="#64748B" stroke-width="0.8"/><path d="M266.0 110.0L407.4 110.0" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M416.0 110.0L405.3 115.4L405.3 104.6Z" fill="#1E293B"/><text x="340.0" y="64.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">8 électrons</text></svg>
-
-<div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
-<p>Une <b>combustion</b> est une réaction d'<span class="imp nt-hole">oxydoréduction</span> qui libère de l'énergie, entre&nbsp;:</p>
-<ul class="nt-facts">
-<li>un <span class="imp nt-hole">combustible</span>, qui est le réducteur&nbsp;;</li>
-<li>un <span class="imp nt-hole">comburant</span>, qui est l'oxydant, le plus souvent le dioxygène de l'air.</li>
-</ul>
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>Le triangle du feu</p>
+<p>Un feu a besoin à la fois d'un <span class="imp nt-hole">combustible</span>, d'un <span class="imp nt-hole">comburant</span> et de <span class="imp nt-hole">chaleur</span>. Il suffit d'ôter un seul côté du triangle pour l'éteindre.</p>
 </div>
 
-<p>Le bois et l'air se côtoient pourtant sans s'enflammer. Il faut chauffer pour démarrer&nbsp;; ensuite, le feu fournit lui-même la chaleur dont il a besoin.</p>
-
 <svg class="nt-svg nt-svg-m" viewBox="0 0 560 290" role="img" aria-label="Triangle du feu : combustible, comburant, chaleur ; il suffit d’ôter un côté pour éteindre" font-family="system-ui, sans-serif"><path d="M280.0 22.0L140.0 246.0" stroke="#C2590A" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M280.0 22.0L420.0 246.0" stroke="#1F78C8" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M140.0 246.0L420.0 246.0" stroke="#D63B3B" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M280.0 216.0C231.4 216.0 241.1 165.6 280.0 96.0C318.9 165.6 328.6 216.0 280.0 216.0Z" fill="#F97316"/><path d="M280.0 216.0C244.5 216.0 251.6 181.7 280.0 134.4C308.4 181.7 315.5 216.0 280.0 216.0Z" fill="#FBBF24"/><path d="M280.0 216.0C258.6 216.0 262.9 197.9 280.0 172.8C297.1 197.9 301.4 216.0 280.0 216.0Z" fill="#FBBF24"/><text x="196.0" y="118.0" font-size="16" fill="#C2590A" text-anchor="end" font-weight="600">combustible</text><text x="196.0" y="138.0" font-size="14" fill="#64748B" text-anchor="end" font-weight="400">le réducteur</text><text x="364.0" y="118.0" font-size="16" fill="#1F78C8" text-anchor="start" font-weight="600">comburant</text><text x="364.0" y="138.0" font-size="14" fill="#64748B" text-anchor="start" font-weight="400">l’oxydant</text><text x="280.0" y="278.0" font-size="16" fill="#D63B3B" text-anchor="middle" font-weight="600">chaleur, pour démarrer</text></svg>
-
-<p>Il suffit d'ôter un seul côté du triangle pour éteindre un feu.</p>
 
 <div class="nt-scroll"><table class="av-t sy-tt">
 <tbody>
@@ -123,17 +117,28 @@ draft = false
 <p>Jamais d'eau sur de l'huile en feu&nbsp;: l'eau, plus dense, coule au fond de la poêle, s'y vaporise d'un coup et projette l'huile enflammée dans toute la pièce.</p>
 </div>
 
-### Les combustibles usuels {.nt-h3}
+<details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Pourquoi le bois ne s'enflamme-t-il pas tout seul&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>Brûler rapporte beaucoup, mais il faut d'abord payer&nbsp;: rompre les premières liaisons. À température ambiante, les chocs entre molécules sont trop faibles pour cela. L'allumette avance la somme nécessaire. Les premières molécules brûlées en rendent bien plus, ce qui permet à leurs voisines de réagir à leur tour. Le feu se propage comme une rangée de dominos.</p>
+</div>
+</details>
 
-<p>La plupart sont des mélanges d'<b>alcanes</b>, tirés du gaz naturel et du pétrole. Plus la chaîne carbonée est longue, plus les molécules <a href="../cohesion">s'attirent</a>&nbsp;: les petites forment un gaz, les moyennes un liquide, les grandes un solide.</p>
+### Les combustibles usuels {.nt-h3}
 
 <svg class="nt-svg nt-svg-l" viewBox="0 0 740 236" role="img" aria-label="Combustibles usuels rangés selon le nombre d’atomes de carbone de leurs molécules" font-family="system-ui, sans-serif"><rect x="58.0" y="96.0" width="20.0" height="34.0" rx="6" fill="#BBDCF5" stroke="none" stroke-width="1"/><text x="68.0" y="62.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">méthane</text><text x="68.0" y="82.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">gaz de ville</text><rect x="102.0" y="96.0" width="42.0" height="34.0" rx="8" fill="#BBDCF5" stroke="none" stroke-width="1"/><text x="123.0" y="156.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">propane, butane</text><text x="123.0" y="175.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">bouteilles</text><rect x="146.0" y="96.0" width="127.0" height="34.0" rx="8" fill="#F9D3B4" stroke="none" stroke-width="1"/><text x="211.0" y="62.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">essence</text><text x="211.0" y="82.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">voitures</text><rect x="256.0" y="96.0" width="108.0" height="34.0" rx="8" fill="#F9D3B4" stroke="none" stroke-width="1"/><text x="310.0" y="156.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">kérosène</text><text x="310.0" y="175.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">avions</text><rect x="344.0" y="96.0" width="152.0" height="34.0" rx="8" fill="#F9D3B4" stroke="none" stroke-width="1"/><text x="420.0" y="62.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">gazole</text><text x="420.0" y="82.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">camions, fioul</text><rect x="520.0" y="96.0" width="196.0" height="34.0" rx="8" fill="#E8E0F8" stroke="none" stroke-width="1"/><text x="618.0" y="156.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">paraffine</text><text x="618.0" y="175.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">bougies</text><text x="68.0" y="118.0" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="400">1</text><text x="156.0" y="118.0" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="400">5</text><text x="266.0" y="118.0" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="400">10</text><text x="376.0" y="118.0" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="400">15</text><text x="486.0" y="118.0" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="400">20</text><text x="596.0" y="118.0" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="400">25</text><text x="706.0" y="118.0" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="400">30</text><rect x="184.0" y="212.0" width="16.0" height="16.0" rx="4" fill="#BBDCF5" stroke="none" stroke-width="1"/><text x="206.0" y="225.0" font-size="14" fill="#1E293B" text-anchor="start" font-weight="400">gaz</text><rect x="304.0" y="212.0" width="16.0" height="16.0" rx="4" fill="#F9D3B4" stroke="none" stroke-width="1"/><text x="326.0" y="225.0" font-size="14" fill="#1E293B" text-anchor="start" font-weight="400">liquide</text><rect x="444.0" y="212.0" width="16.0" height="16.0" rx="4" fill="#E8E0F8" stroke="none" stroke-width="1"/><text x="466.0" y="225.0" font-size="14" fill="#1E293B" text-anchor="start" font-weight="400">solide</text><text x="30.0" y="22.0" font-size="14" fill="#64748B" text-anchor="start" font-weight="400">nombre d’atomes de carbone par molécule</text></svg>
 
-<ul class="nt-facts">
-<li>Les <b>alcools</b>, surtout l'éthanol $\ce{C2H6O}$, tiré de la betterave, du blé ou de la canne à sucre et mélangé à l'essence.</li>
-<li>Le <b>bois</b>, fait surtout de cellulose, et le <b>charbon</b>, presque uniquement du carbone.</li>
-<li>Le <b>dihydrogène</b> $\ce{H2}$, qui n'est pas une espèce organique&nbsp;: sans carbone, il brûle sans former de $\ce{CO2}$.</li>
-</ul>
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>Quatre familles de combustibles</p>
+<div class="nt-scroll"><table class="nt-t"><thead><tr><th>Famille</th><th>Exemples</th><th>Origine</th></tr></thead><tbody><tr><td><span class="imp nt-hole">alcanes</span></td><td>gaz naturel, propane, essence, gazole, bougie</td><td>gaz naturel et pétrole</td></tr><tr><td><span class="imp nt-hole">alcools</span></td><td>surtout l'éthanol $\ce{C2H6O}$, mélangé à l'essence</td><td>betterave, blé, canne à sucre</td></tr><tr><td>bois et charbon</td><td>cellulose pour l'un, presque uniquement du carbone pour l'autre</td><td>forêts, mines</td></tr><tr><td><span class="imp nt-hole">dihydrogène</span> $\ce{H2}$</td><td>aucun atome de carbone, donc pas de $\ce{CO2}$</td><td>à fabriquer</td></tr></tbody></table></div>
+</div>
+
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi le méthane est-il un gaz et la bougie un solide&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>Plus la chaîne carbonée d'un alcane est longue, plus les molécules <a href="../cohesion">s'attirent</a>&nbsp;: les petites forment un gaz, les moyennes un liquide, les grandes un solide.</p>
+</div>
+</details>
 
 ## Écrire l'équation {.nt-h2}
 
@@ -144,15 +149,17 @@ draft = false
 <p>Quand le dioxygène ne manque pas, la combustion d'un alcane ou d'un alcool est <span class="imp nt-hole">complète</span>. Elle ne forme que deux produits&nbsp;: le <span class="imp nt-hole">dioxyde de carbone</span> $\ce{CO2}$ et l'<span class="imp nt-hole">eau</span> $\ce{H2O}$.</p>
 </div>
 
-<p>Les réactifs et les produits sont donc connus d'avance. Il ne reste qu'à retrouver, à droite, chacun des atomes de gauche.</p>
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Forme générale</p>
+<p class="nt-f-math">$$\text{combustible} \;+\; \ce{O2} \;\longrightarrow\; \ce{CO2} \;+\; \ce{H2O}$$</p>
+<div class="nt-f-units"><span>à ajuster&nbsp;: <b>C</b>, puis <b>H</b>, puis <b>O</b></span></div>
+</div>
 
 <div class="nt-lab" id="lab-ajuster">
 <p class="nt-tag"><i class="fa-solid fa-list-check"></i>Animation</p>
 <p class="nt-lab-title">Compter les atomes</p>
 <div class="le-w"></div>
 </div>
-
-<p>L'ordre compte. Le carbone ne se trouve que dans une espèce de chaque côté, l'hydrogène aussi&nbsp;: on commence par eux. L'oxygène est partout, on le garde pour la fin&nbsp;: changer le nombre de $\ce{O2}$ ne dérange aucun autre atome.</p>
 
 <div class="nt-b nt-ex">
 <p class="nt-tag"><i class="fa-solid fa-list-check"></i>Méthode&nbsp;: la combustion du propane $\ce{C3H8}$</p>
@@ -164,6 +171,13 @@ draft = false
 </ol>
 <p class="nt-center sy-eq">$\ce{C3H8 + 5 O2 -> 3 CO2 + 4 H2O}$</p>
 </div>
+
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi garder l'oxygène pour la fin&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>Le carbone ne se trouve que dans une espèce de chaque côté, l'hydrogène aussi&nbsp;: on commence par eux. L'oxygène est partout. Changer le nombre de $\ce{O2}$ ne dérange aucun autre atome&nbsp;: on termine par lui.</p>
+</div>
+</details>
 
 <div class="nt-b nt-ask">
 <p class="nt-tag"><i class="fa-solid fa-circle-question"></i>Et pour un alcool&nbsp;?</p>
@@ -197,8 +211,8 @@ draft = false
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next">Question suivante</button></div>
 </div>
 
-<details class="nt-d">
-<summary><span class="nt-tag"><i class="fa-solid fa-plus"></i>Pour aller plus loin</span><span class="nt-sum">Une seule équation pour tous les alcanes</span></summary>
+<details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Une seule équation pour tous les alcanes</span></summary>
 <div class="nt-d-body">
 <p>Dans une chaîne, chaque carbone porte deux hydrogènes, et il en faut un de plus à chaque bout&nbsp;: un alcane s'écrit $\ce{C_{$n$}H_{$2n+2$}}$. En suivant la même méthode avec des lettres&nbsp;: $n$ molécules de $\ce{CO2}$, $n + 1$ molécules de $\ce{H2O}$, donc $2n + n + 1 = 3n + 1$ atomes d'oxygène.</p>
 <p class="nt-center sy-eq">$\ce{C_{$n$}H_{$2n+2$}} + \dfrac{3n+1}{2}\,\ce{O2} \to n\,\ce{CO2} + (n+1)\,\ce{H2O}$</p>
@@ -207,8 +221,6 @@ draft = false
 </details>
 
 ### Retrouver l'équation avec les électrons {.nt-h3}
-
-<p>Les deux couples de la combustion du méthane sont $\ce{CO2}/\ce{CH4}$ et $\ce{O2}/\ce{H2O}$. Chacun a sa demi-équation.</p>
 
 <div class="nt-b nt-ex">
 <p class="nt-tag"><i class="fa-solid fa-list-check"></i>Méthode&nbsp;: la combustion du méthane</p>
@@ -226,17 +238,16 @@ draft = false
 
 ### Quand l'air manque {.nt-h3}
 
-<p>Une flamme de gazinière est bleue. Une flamme de briquet est jaune et noircit ce qu'elle touche. Le combustible est presque le même&nbsp;: c'est l'arrivée d'air qui change.</p>
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
+<p>Si le dioxygène est en défaut, la combustion est <span class="imp nt-hole">incomplète</span>. Il se forme aussi du <span class="imp nt-hole">monoxyde de carbone</span> $\ce{CO}$ et du carbone, la <span class="imp nt-hole">suie</span>.</p>
+</div>
 
 <div class="nt-lab" id="lab-air">
 <p class="nt-tag"><i class="fa-solid fa-fire"></i>Animation</p>
 <p class="nt-lab-title">Dix molécules de méthane, et de moins en moins d'air</p>
 <div class="le-w"></div>
-</div>
-
-<div class="nt-b nt-prop">
-<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
-<p>Si le dioxygène est en défaut, la combustion est <span class="imp nt-hole">incomplète</span>. Il se forme aussi du <span class="imp nt-hole">monoxyde de carbone</span> $\ce{CO}$ et du carbone, la <span class="imp nt-hole">suie</span>.</p>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Moins d'air, d'autres produits.</b> La combustion ne fait pas que ralentir&nbsp;: du monoxyde de carbone, puis de la suie apparaissent.</div></div>
 </div>
 
 <div class="nt-b nt-warn">
@@ -244,22 +255,32 @@ draft = false
 <p>Le monoxyde de carbone est invisible, inodore et mortel&nbsp;: il prend la place du dioxygène dans le sang. En France, il intoxique environ 3&nbsp;000 personnes par an, et en tue une centaine. Un chauffage ou un chauffe-eau mal entretenu, un barbecue à l'intérieur, une aération bouchée suffisent.</p>
 </div>
 
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Deux flammes, un même combustible</p>
+<p>La flamme bleue d'une gazinière reçoit assez d'air. La flamme jaune d'un briquet en manque&nbsp;: elle dépose de la suie sur ce qu'elle touche.</p>
+</div>
+
 ## Combien d'énergie&nbsp;? {.nt-h2}
 
 ### Le pouvoir calorifique {.nt-h3}
 
-<p>Pour faire bouillir l'eau des pâtes, faut-il emporter $\pu{20 g}$ de butane ou $\pu{200 g}$&nbsp;? La réponse dépend de l'énergie que chaque gramme peut libérer.</p>
-
 <div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
-<p>Le <b>pouvoir calorifique massique</b> $PC$ d'un combustible est l'<span class="imp nt-hole">énergie</span> libérée par la combustion complète d'un <span class="imp nt-hole">kilogramme</span> de ce combustible. Il s'exprime en $\pu{J/kg}$, ou plus souvent en $\pu{MJ/kg}$.</p>
-<p>La combustion d'une masse $m$ libère donc&nbsp;:</p>
-<p class="nt-center nt-hole-bloc">$E = m \times PC$</p>
+<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Pouvoir calorifique massique</p>
+<p>Le <b>pouvoir calorifique massique</b> $PC$ d'un combustible est l'<span class="imp nt-hole">énergie</span> libérée par la combustion complète d'un <span class="imp nt-hole">kilogramme</span> de ce combustible.</p>
+</div>
+
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Énergie libérée par une combustion</p>
+<p class="nt-f-math">$$E = m \times PC$$</p>
+<div class="nt-f-units"><span>$E$ en <b>J</b></span><span>$m$, masse de combustible, en <b>kg</b></span><span>$PC$ en <b>J/kg</b> (souvent en MJ/kg)</span></div>
 </div>
 
 <svg class="nt-svg nt-svg-l" viewBox="0 0 720 300" role="img" aria-label="Pouvoirs calorifiques massiques, en mégajoules par kilogramme" font-family="system-ui, sans-serif"><text x="150.0" y="28.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">dihydrogène</text><rect x="162.0" y="8.0" width="468.0" height="28.0" rx="5" fill="#BBDCF5" stroke="none" stroke-width="1"/><text x="638.0" y="28.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">120</text><text x="150.0" y="66.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">méthane</text><rect x="162.0" y="46.0" width="195.0" height="28.0" rx="5" fill="#F9D3B4" stroke="none" stroke-width="1"/><text x="365.0" y="66.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">50</text><text x="150.0" y="104.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">butane</text><rect x="162.0" y="84.0" width="179.4" height="28.0" rx="5" fill="#F9D3B4" stroke="none" stroke-width="1"/><text x="349.4" y="104.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">46</text><text x="150.0" y="142.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">essence</text><rect x="162.0" y="122.0" width="171.6" height="28.0" rx="5" fill="#F9D3B4" stroke="none" stroke-width="1"/><text x="341.6" y="142.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">44</text><text x="150.0" y="180.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">charbon</text><rect x="162.0" y="160.0" width="117.0" height="28.0" rx="5" fill="#F9D3B4" stroke="none" stroke-width="1"/><text x="287.0" y="180.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">30</text><text x="150.0" y="218.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">éthanol</text><rect x="162.0" y="198.0" width="105.3" height="28.0" rx="5" fill="#D8F0D2" stroke="none" stroke-width="1"/><text x="275.3" y="218.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">27</text><text x="150.0" y="256.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">bois sec</text><rect x="162.0" y="236.0" width="70.2" height="28.0" rx="5" fill="#D8F0D2" stroke="none" stroke-width="1"/><text x="240.2" y="256.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">18</text><path d="M162.0 2.0L162.0 270.0" stroke="#94A3B8" stroke-width="1.1" stroke-linecap="round" fill="none"/><text x="162.0" y="293.0" font-size="13.5" fill="#64748B" text-anchor="start" font-weight="400">énergie libérée par kilogramme (MJ/kg)</text></svg>
 
-<p>Un repère&nbsp;: un corps humain dépense environ $\pu{10 MJ}$ par jour. C'est l'énergie d'un grand verre d'essence.</p>
+<div class="nt-b nt-demo-box">
+<p class="nt-tag"><i class="fa-solid fa-eye"></i>Un repère</p>
+<p>Un corps humain dépense environ $\pu{10 MJ}$ par jour. C'est l'énergie d'un grand verre d'essence.</p>
+</div>
 
 <div class="nt-b nt-ask">
 <p class="nt-tag"><i class="fa-solid fa-circle-question"></i>L'eau des pâtes</p>
@@ -273,8 +294,8 @@ draft = false
 </div>
 </details>
 
-<details class="nt-d">
-<summary><span class="nt-tag"><i class="fa-solid fa-plus"></i>Pour aller plus loin</span><span class="nt-sum">Deux valeurs pour le même combustible</span></summary>
+<details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Deux valeurs pour le même combustible</span></summary>
 <div class="nt-d-body">
 <p>Selon les tables, le pouvoir calorifique du méthane vaut $\pu{50 MJ/kg}$ ou $\pu{55 MJ/kg}$. Les deux sont justes. Dans le premier cas, l'eau formée s'échappe à l'état de vapeur&nbsp;: c'est le pouvoir calorifique <b>inférieur</b>, celui du graphique. Dans le second, on la refroidit jusqu'à ce qu'elle devienne liquide, et elle libère alors un supplément d'énergie&nbsp;: c'est le pouvoir calorifique <b>supérieur</b>.</p>
 <p>Les chaudières dites «&nbsp;à condensation&nbsp;» récupèrent ce supplément. On les reconnaît au petit tuyau qui évacue leur eau.</p>
@@ -283,22 +304,26 @@ draft = false
 
 ### Le mesurer {.nt-h3}
 
-<p>On ne sait pas mesurer directement l'énergie qui sort d'une flamme. Mais on sait très bien mesurer celle qui entre dans de l'eau&nbsp;: il faut $\pu{4,18 J}$ pour réchauffer $\pu{1 g}$ d'eau de $\pu{1 °C}$. Il suffit donc de placer de l'eau au-dessus du feu.</p>
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Énergie reçue par l'eau</p>
+<p class="nt-f-math">$$Q = m_\text{eau} \times c_\text{eau} \times \Delta T$$</p>
+<div class="nt-f-units"><span>$Q$ en <b>J</b></span><span>$m_\text{eau}$ en <b>g</b></span><span>$\Delta T$ en <b>°C</b></span><span>$c_\text{eau} = \pu{4,18 J.g^-1.°C^-1}$</span></div>
+</div>
 
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
-<p>L'énergie reçue par une masse $m_\text{eau}$ d'eau dont la température augmente de $\Delta T$ est&nbsp;:</p>
-<p class="nt-center nt-hole-bloc">$Q = m_\text{eau}\,c_\text{eau}\,\Delta T$ avec $c_\text{eau} = \pu{4,18 J.g^-1.°C^-1}$</p>
-<p>Si l'eau reçoit <b>toute</b> l'énergie libérée par la masse $m$ de combustible brûlée&nbsp;: $PC = \dfrac{Q}{m}$.</p>
+<ul class="nt-facts">
+<li>Il faut <span class="imp nt-hole">$\pu{4,18 J}$</span> pour réchauffer $\pu{1 g}$ d'eau de $\pu{1 °C}$.</li>
+<li>Si l'eau reçoit <b>toute</b> l'énergie libérée par la masse $m$ de combustible brûlée&nbsp;: $PC = \dfrac{Q}{m}$.</li>
+</ul>
 </div>
 
 <div class="nt-lab" id="lab-canette">
 <p class="nt-tag"><i class="fa-solid fa-fire"></i>Animation</p>
 <p class="nt-lab-title">Une canette, une flamme, une balance</p>
 <div class="le-w"></div>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>La mesure donne un pouvoir calorifique trop petit.</b> L'essentiel de l'énergie chauffe l'air et la canette, pas l'eau.</div></div>
 </div>
-
-<p>Avec une simple canette, l'eau ne reçoit qu'une petite part de l'énergie.</p>
 
 <svg class="nt-svg nt-svg-l" viewBox="0 0 680 240" role="img" aria-label="Sur 27 kilojoules libérés par gramme d’éthanol, 9 entrent dans l’eau et 18 chauffent l’air et la canette" font-family="system-ui, sans-serif"><path d="M190 60H330C400 60 400 40 470 40H500V84H470C420 84 400 104 330 104H190Z" fill="#BBDCF5" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M190 104H330C400 104 400 134 470 134H500V222H470C400 222 400 192 330 192H190Z" fill="#FAD0CE" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><path d="M90.0 196.0C34.9 196.0 45.9 138.9 90.0 60.0C134.1 138.9 145.1 196.0 90.0 196.0Z" fill="#F97316"/><path d="M90.0 196.0C49.8 196.0 57.8 157.2 90.0 103.5C122.2 157.2 130.2 196.0 90.0 196.0Z" fill="#FBBF24"/><path d="M90.0 196.0C65.8 196.0 70.6 175.4 90.0 147.0C109.4 175.4 114.2 196.0 90.0 196.0Z" fill="#FBBF24"/><text x="90.0" y="222.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="400">1 g d’éthanol</text><text x="262.0" y="130.0" font-size="20" fill="#1E293B" text-anchor="middle" font-weight="600">27 kJ</text><text x="516.0" y="58.0" font-size="18" fill="#1F78C8" text-anchor="start" font-weight="600">9 kJ</text><text x="516.0" y="80.0" font-size="15" fill="#1E293B" text-anchor="start" font-weight="400">dans l’eau</text><text x="516.0" y="168.0" font-size="18" fill="#D63B3B" text-anchor="start" font-weight="600">18 kJ</text><text x="516.0" y="190.0" font-size="15" fill="#1E293B" text-anchor="start" font-weight="400">dans l’air,</text><text x="516.0" y="210.0" font-size="15" fill="#1E293B" text-anchor="start" font-weight="400">dans la canette</text></svg>
 
@@ -350,38 +375,56 @@ draft = false
 
 ### Rompre coûte, former rapporte {.nt-h3}
 
-<p>Pendant une combustion, les atomes ne changent pas&nbsp;: ils changent de voisins. Des liaisons se rompent, d'autres se forment. L'énergie vient forcément de là. Mais de quelle étape&nbsp;?</p>
-
-<svg class="nt-svg nt-svg-l" viewBox="0 0 700 236" role="img" aria-label="Séparer deux aimants demande un effort ; quand ils se rejoignent, ils claquent et libèrent de l’énergie" font-family="system-ui, sans-serif"><rect x="4" y="4" width="340" height="228" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="356" y="4" width="340" height="228" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="60.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#FAD0CE" stroke="#D63B3B" stroke-width="1.1"/><rect x="98.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#BBDCF5" stroke="#1F78C8" stroke-width="1.1"/><text x="79.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">N</text><text x="117.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">S</text><rect x="212.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#FAD0CE" stroke="#D63B3B" stroke-width="1.1"/><rect x="250.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#BBDCF5" stroke="#1F78C8" stroke-width="1.1"/><text x="231.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">N</text><text x="269.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">S</text><path d="M56.0 122.0L35.0 122.0" stroke="#1F78C8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M26.0 122.0L37.2 116.4L37.2 127.6Z" fill="#1F78C8"/><path d="M292.0 122.0L313.0 122.0" stroke="#1F78C8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M322.0 122.0L310.8 127.6L310.8 116.4Z" fill="#1F78C8"/><text x="174.0" y="127.0" font-size="15" fill="#1F78C8" text-anchor="middle" font-weight="600">il faut tirer</text><rect x="450.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#FAD0CE" stroke="#D63B3B" stroke-width="1.1"/><rect x="488.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#BBDCF5" stroke="#1F78C8" stroke-width="1.1"/><text x="469.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">N</text><text x="507.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">S</text><rect x="526.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#FAD0CE" stroke="#D63B3B" stroke-width="1.1"/><rect x="564.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#BBDCF5" stroke="#1F78C8" stroke-width="1.1"/><text x="545.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">N</text><text x="583.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">S</text><path d="M412.0 80.0L433.0 80.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M442.0 80.0L430.8 85.6L430.8 74.4Z" fill="#D63B3B"/><path d="M640.0 80.0L619.0 80.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M610.0 80.0L621.2 74.4L621.2 85.6Z" fill="#D63B3B"/><text x="526.0" y="127.0" font-size="16" fill="#D63B3B" text-anchor="middle" font-weight="600">clac !</text><path d="M508.0 50.0L492.0 36.0" stroke="#D63B3B" stroke-width="1.54" stroke-linecap="round" fill="none"/><path d="M517.0 50.0L509.0 32.0" stroke="#D63B3B" stroke-width="1.54" stroke-linecap="round" fill="none"/><path d="M526.0 50.0L526.0 28.0" stroke="#D63B3B" stroke-width="1.54" stroke-linecap="round" fill="none"/><path d="M535.0 50.0L543.0 32.0" stroke="#D63B3B" stroke-width="1.54" stroke-linecap="round" fill="none"/><path d="M544.0 50.0L560.0 36.0" stroke="#D63B3B" stroke-width="1.54" stroke-linecap="round" fill="none"/><text x="174.0" y="172.0" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="600">séparer</text><text x="174.0" y="198.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="400">coûte de l’énergie</text><text x="526.0" y="172.0" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="600">rejoindre</text><text x="526.0" y="198.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="400">libère de l’énergie</text></svg>
-
-<p>Deux atomes liés ressemblent à deux aimants collés. Pour les séparer, il faut tirer&nbsp;: on <b>fournit</b> de l'énergie. Quand ils se rejoignent, ils claquent, vibrent et s'échauffent&nbsp;: ils <b>libèrent</b> la même énergie.</p>
-
-<div class="nt-b nt-warn">
-<p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
-<p>On lit souvent que «&nbsp;l'énergie est stockée dans les liaisons, et libérée quand on les casse&nbsp;». C'est l'inverse&nbsp;: casser une liaison demande <b>toujours</b> de l'énergie. C'est la formation de nouvelles liaisons qui en libère.</p>
-</div>
-
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
 <p>L'<b>énergie de liaison</b> d'une liaison A–B est l'énergie qu'il faut fournir pour <span class="imp nt-hole">rompre</span> une <span class="imp nt-hole">mole</span> de liaisons A–B à l'état gazeux, chaque atome reprenant son électron. Elle s'exprime en $\pu{J/mol}$, ou en $\pu{kJ/mol}$.</p>
 <p>Former une mole de ces liaisons <span class="imp nt-hole">libère</span> la même énergie.</p>
 </div>
 
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
+<ul class="nt-facts">
+<li><b>Rompre</b> une liaison <span class="imp nt-hole">demande</span> de l'énergie.</li>
+<li><b>Former</b> une liaison en <span class="imp nt-hole">libère</span> autant.</li>
+</ul>
+</div>
+
+<svg class="nt-svg nt-svg-l" viewBox="0 0 700 236" role="img" aria-label="Séparer deux aimants demande un effort ; quand ils se rejoignent, ils claquent et libèrent de l’énergie" font-family="system-ui, sans-serif"><rect x="4" y="4" width="340" height="228" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="356" y="4" width="340" height="228" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="60.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#FAD0CE" stroke="#D63B3B" stroke-width="1.1"/><rect x="98.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#BBDCF5" stroke="#1F78C8" stroke-width="1.1"/><text x="79.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">N</text><text x="117.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">S</text><rect x="212.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#FAD0CE" stroke="#D63B3B" stroke-width="1.1"/><rect x="250.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#BBDCF5" stroke="#1F78C8" stroke-width="1.1"/><text x="231.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">N</text><text x="269.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">S</text><path d="M56.0 122.0L35.0 122.0" stroke="#1F78C8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M26.0 122.0L37.2 116.4L37.2 127.6Z" fill="#1F78C8"/><path d="M292.0 122.0L313.0 122.0" stroke="#1F78C8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M322.0 122.0L310.8 127.6L310.8 116.4Z" fill="#1F78C8"/><text x="174.0" y="127.0" font-size="15" fill="#1F78C8" text-anchor="middle" font-weight="600">il faut tirer</text><rect x="450.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#FAD0CE" stroke="#D63B3B" stroke-width="1.1"/><rect x="488.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#BBDCF5" stroke="#1F78C8" stroke-width="1.1"/><text x="469.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">N</text><text x="507.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">S</text><rect x="526.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#FAD0CE" stroke="#D63B3B" stroke-width="1.1"/><rect x="564.0" y="58.0" width="38.0" height="44.0" rx="4" fill="#BBDCF5" stroke="#1F78C8" stroke-width="1.1"/><text x="545.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">N</text><text x="583.0" y="86.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">S</text><path d="M412.0 80.0L433.0 80.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M442.0 80.0L430.8 85.6L430.8 74.4Z" fill="#D63B3B"/><path d="M640.0 80.0L619.0 80.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M610.0 80.0L621.2 74.4L621.2 85.6Z" fill="#D63B3B"/><text x="526.0" y="127.0" font-size="16" fill="#D63B3B" text-anchor="middle" font-weight="600">clac !</text><path d="M508.0 50.0L492.0 36.0" stroke="#D63B3B" stroke-width="1.54" stroke-linecap="round" fill="none"/><path d="M517.0 50.0L509.0 32.0" stroke="#D63B3B" stroke-width="1.54" stroke-linecap="round" fill="none"/><path d="M526.0 50.0L526.0 28.0" stroke="#D63B3B" stroke-width="1.54" stroke-linecap="round" fill="none"/><path d="M535.0 50.0L543.0 32.0" stroke="#D63B3B" stroke-width="1.54" stroke-linecap="round" fill="none"/><path d="M544.0 50.0L560.0 36.0" stroke="#D63B3B" stroke-width="1.54" stroke-linecap="round" fill="none"/><text x="174.0" y="172.0" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="600">séparer</text><text x="174.0" y="198.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="400">coûte de l’énergie</text><text x="526.0" y="172.0" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="600">rejoindre</text><text x="526.0" y="198.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="400">libère de l’énergie</text></svg>
+
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Deux atomes comme deux aimants</span></summary>
+<div class="nt-d-body">
+<p>Pour séparer deux aimants collés, il faut tirer&nbsp;: on <b>fournit</b> de l'énergie. Quand ils se rejoignent, ils claquent, vibrent et s'échauffent&nbsp;: ils <b>libèrent</b> la même énergie. Pendant une combustion, les atomes ne changent pas, ils changent de voisins&nbsp;: l'énergie ne peut venir que de là.</p>
+</div>
+</details>
+
+<div class="nt-b nt-warn">
+<p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
+<p>On lit souvent que «&nbsp;l'énergie est stockée dans les liaisons, et libérée quand on les casse&nbsp;». C'est l'inverse&nbsp;: casser une liaison demande <b>toujours</b> de l'énergie. C'est la formation de nouvelles liaisons qui en libère.</p>
+</div>
+
 <svg class="nt-svg nt-svg-l" viewBox="0 0 700 270" role="img" aria-label="Énergies de liaison, en kilojoules par mole" font-family="system-ui, sans-serif"><path d="M40.0 24.0L78.0 24.0" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" fill="none"/><g><circle cx="36.0" cy="24.0" r="12.5" fill="#475569" stroke="#334155" stroke-width="1.1"/><text x="36.0" y="29.3" font-size="14.4" font-weight="700" text-anchor="middle" fill="#fff">C</text></g><g><circle cx="80.0" cy="24.0" r="12.5" fill="#475569" stroke="#334155" stroke-width="1.1"/><text x="80.0" y="29.3" font-size="14.4" font-weight="700" text-anchor="middle" fill="#fff">C</text></g><text x="122.0" y="29.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">C–C</text><rect x="158.0" y="11.0" width="193.8" height="26.0" rx="5" fill="#BBDCF5" stroke="none" stroke-width="1"/><text x="359.8" y="30.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">346</text><path d="M40.0 64.0L78.0 64.0" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" fill="none"/><g><circle cx="36.0" cy="64.0" r="12.5" fill="#475569" stroke="#334155" stroke-width="1.1"/><text x="36.0" y="69.3" font-size="14.4" font-weight="700" text-anchor="middle" fill="#fff">C</text></g><g><circle cx="80.0" cy="64.0" r="12.0" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="80.0" y="69.0" font-size="13.8" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><text x="122.0" y="69.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">C–O</text><rect x="158.0" y="51.0" width="196.6" height="26.0" rx="5" fill="#BBDCF5" stroke="none" stroke-width="1"/><text x="362.6" y="70.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">351</text><path d="M40.0 104.0L78.0 104.0" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" fill="none"/><g><circle cx="36.0" cy="104.0" r="12.5" fill="#475569" stroke="#334155" stroke-width="1.1"/><text x="36.0" y="109.3" font-size="14.4" font-weight="700" text-anchor="middle" fill="#fff">C</text></g><g><circle cx="80.0" cy="104.0" r="8.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/><text x="80.0" y="107.6" font-size="9.8" font-weight="700" text-anchor="middle" fill="#334155">H</text></g><text x="122.0" y="109.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">C–H</text><rect x="158.0" y="91.0" width="230.7" height="26.0" rx="5" fill="#BBDCF5" stroke="none" stroke-width="1"/><text x="396.7" y="110.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">412</text><path d="M40.0 144.0L78.0 144.0" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" fill="none"/><g><circle cx="36.0" cy="144.0" r="12.0" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="36.0" y="149.0" font-size="13.8" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><g><circle cx="80.0" cy="144.0" r="8.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.1"/><text x="80.0" y="147.6" font-size="9.8" font-weight="700" text-anchor="middle" fill="#334155">H</text></g><text x="122.0" y="149.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">O–H</text><rect x="158.0" y="131.0" width="259.8" height="26.0" rx="5" fill="#FAD0CE" stroke="none" stroke-width="1"/><text x="425.8" y="150.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">464</text><path d="M40.0 181.3L78.0 181.3" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M40.0 186.8L78.0 186.8" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" fill="none"/><g><circle cx="36.0" cy="184.0" r="12.0" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="36.0" y="189.0" font-size="13.8" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><g><circle cx="80.0" cy="184.0" r="12.0" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="80.0" y="189.0" font-size="13.8" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><text x="122.0" y="189.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">O=O</text><rect x="158.0" y="171.0" width="281.1" height="26.0" rx="5" fill="#BBDCF5" stroke="none" stroke-width="1"/><text x="447.1" y="190.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">502</text><path d="M40.0 221.3L78.0 221.3" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M40.0 226.8L78.0 226.8" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" fill="none"/><g><circle cx="36.0" cy="224.0" r="12.5" fill="#475569" stroke="#334155" stroke-width="1.1"/><text x="36.0" y="229.3" font-size="14.4" font-weight="700" text-anchor="middle" fill="#fff">C</text></g><g><circle cx="80.0" cy="224.0" r="12.0" fill="#E4565C" stroke="#334155" stroke-width="1.1"/><text x="80.0" y="229.0" font-size="13.8" font-weight="700" text-anchor="middle" fill="#fff">O</text></g><text x="122.0" y="229.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">C=O</text><rect x="158.0" y="211.0" width="445.2" height="26.0" rx="5" fill="#FAD0CE" stroke="none" stroke-width="1"/><text x="611.2" y="230.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">795</text><rect x="440.0" y="20.0" width="16.0" height="16.0" rx="4" fill="#BBDCF5" stroke="none" stroke-width="1"/><text x="464.0" y="33.0" font-size="14" fill="#1E293B" text-anchor="start" font-weight="400">dans les combustibles et O₂</text><rect x="440.0" y="48.0" width="16.0" height="16.0" rx="4" fill="#FAD0CE" stroke="none" stroke-width="1"/><text x="464.0" y="61.0" font-size="14" fill="#1E293B" text-anchor="start" font-weight="400">dans CO₂ et H₂O</text><path d="M158.0 6.0L158.0 244.0" stroke="#94A3B8" stroke-width="1.1" stroke-linecap="round" fill="none"/><text x="158.0" y="264.0" font-size="13.5" fill="#64748B" text-anchor="start" font-weight="400">énergie de liaison (kJ/mol)</text></svg>
 
-<p>L'énergie de la liaison $\ce{H-H}$ vaut $\pu{436 kJ/mol}$. Séparer les atomes d'une mole de dihydrogène demande $\pu{436 kJ}$&nbsp;; former deux moles de $\ce{H2}$ à partir de quatre moles d'atomes H libère $2 \times 436 = \pu{872 kJ}$.</p>
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Avec le dihydrogène</p>
+<ul class="nt-facts">
+<li>Séparer les atomes d'une mole de $\ce{H2}$ demande $\pu{436 kJ}$.</li>
+<li>Former deux moles de $\ce{H2}$ à partir de quatre moles d'atomes H libère $2 \times 436 = \pu{872 kJ}$.</li>
+</ul>
+</div>
 
 ### Faire le bilan {.nt-h3}
 
-<div class="nt-lab" id="lab-energie">
-<p class="nt-tag"><i class="fa-solid fa-play"></i>Animation</p>
-<p class="nt-lab-title">Rompre d'abord, former ensuite</p>
-<div class="le-w"></div>
+<div class="nt-b nt-def">
+<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Énergie molaire de réaction</p>
+<p>L'<b>énergie molaire de réaction</b> $E_\text{r}$ est l'énergie échangée entre le système et le milieu extérieur pour une <span class="imp nt-hole">mole</span> d'avancement. En phase gazeuse, on l'estime avec les énergies de liaison.</p>
 </div>
 
-<p>On dépense pour rompre, on récupère en formant. Dans une combustion, les liaisons $\ce{C=O}$ et $\ce{O-H}$ formées sont plus solides que celles qu'on a rompues&nbsp;: on récupère plus qu'on n'a dépensé.</p>
-
-<svg class="nt-svg nt-svg-l" viewBox="0 0 680 210" role="img" aria-label="Exothermique : le système cède de l’énergie. Endothermique : il en reçoit" font-family="system-ui, sans-serif"><rect x="4" y="4" width="332" height="202" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="124.0" y="46.0" width="92.0" height="56.0" rx="12" fill="#FAD0CE" stroke="none" stroke-width="1"/><text x="170.0" y="79.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">système</text><path d="M116.0 74.0L71.0 74.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M62.0 74.0L73.2 68.4L73.2 79.6Z" fill="#D63B3B"/><path d="M224.0 74.0L269.0 74.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M278.0 74.0L266.8 79.6L266.8 68.4Z" fill="#D63B3B"/><path d="M170.0 40.0L170.0 21.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M170.0 12.0L175.6 23.2L164.4 23.2Z" fill="#D63B3B"/><text x="170.0" y="136.0" font-size="17" fill="#D63B3B" text-anchor="middle" font-weight="600">exothermique</text><text x="170.0" y="160.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="400">le système cède de l’énergie</text><text x="170.0" y="186.0" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">feu, chaufferette</text><rect x="344" y="4" width="332" height="202" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="464.0" y="46.0" width="92.0" height="56.0" rx="12" fill="#BBDCF5" stroke="none" stroke-width="1"/><text x="510.0" y="79.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">système</text><path d="M402.0 74.0L447.0 74.0" stroke="#1F78C8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M456.0 74.0L444.8 79.6L444.8 68.4Z" fill="#1F78C8"/><path d="M618.0 74.0L573.0 74.0" stroke="#1F78C8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M564.0 74.0L575.2 68.4L575.2 79.6Z" fill="#1F78C8"/><path d="M510.0 12.0L510.0 31.0" stroke="#1F78C8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M510.0 40.0L504.4 28.8L515.6 28.8Z" fill="#1F78C8"/><text x="510.0" y="136.0" font-size="17" fill="#1F78C8" text-anchor="middle" font-weight="600">endothermique</text><text x="510.0" y="160.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="400">le système reçoit de l’énergie</text><text x="510.0" y="186.0" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">poche de froid</text></svg>
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Énergie molaire de réaction</p>
+<p class="nt-f-math">$$E_\text{r} = \sum E_\text{liaisons rompues} - \sum E_\text{liaisons formées}$$</p>
+<div class="nt-f-units"><span>toutes les énergies en <b>kJ/mol</b></span></div>
+</div>
 
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Le sens de l'échange</p>
@@ -391,11 +434,13 @@ draft = false
 </ul>
 </div>
 
-<div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
-<p>L'<b>énergie molaire de réaction</b> $E_\text{r}$ est l'énergie échangée entre le système et le milieu extérieur pour une <span class="imp nt-hole">mole</span> d'avancement. En phase gazeuse, on l'estime avec les énergies de liaison&nbsp;:</p>
-<p class="nt-center nt-hole-bloc">$E_\text{r} = \sum E_\text{liaisons rompues} - \sum E_\text{liaisons formées}$</p>
-<p>Pour une combustion, $E_\text{r}$ est <span class="imp nt-hole">négative</span>.</p>
+<svg class="nt-svg nt-svg-l" viewBox="0 0 680 210" role="img" aria-label="Exothermique : le système cède de l’énergie. Endothermique : il en reçoit" font-family="system-ui, sans-serif"><rect x="4" y="4" width="332" height="202" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="124.0" y="46.0" width="92.0" height="56.0" rx="12" fill="#FAD0CE" stroke="none" stroke-width="1"/><text x="170.0" y="79.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">système</text><path d="M116.0 74.0L71.0 74.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M62.0 74.0L73.2 68.4L73.2 79.6Z" fill="#D63B3B"/><path d="M224.0 74.0L269.0 74.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M278.0 74.0L266.8 79.6L266.8 68.4Z" fill="#D63B3B"/><path d="M170.0 40.0L170.0 21.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M170.0 12.0L175.6 23.2L164.4 23.2Z" fill="#D63B3B"/><text x="170.0" y="136.0" font-size="17" fill="#D63B3B" text-anchor="middle" font-weight="600">exothermique</text><text x="170.0" y="160.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="400">le système cède de l’énergie</text><text x="170.0" y="186.0" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">feu, chaufferette</text><rect x="344" y="4" width="332" height="202" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="464.0" y="46.0" width="92.0" height="56.0" rx="12" fill="#BBDCF5" stroke="none" stroke-width="1"/><text x="510.0" y="79.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="600">système</text><path d="M402.0 74.0L447.0 74.0" stroke="#1F78C8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M456.0 74.0L444.8 79.6L444.8 68.4Z" fill="#1F78C8"/><path d="M618.0 74.0L573.0 74.0" stroke="#1F78C8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M564.0 74.0L575.2 68.4L575.2 79.6Z" fill="#1F78C8"/><path d="M510.0 12.0L510.0 31.0" stroke="#1F78C8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M510.0 40.0L504.4 28.8L515.6 28.8Z" fill="#1F78C8"/><text x="510.0" y="136.0" font-size="17" fill="#1F78C8" text-anchor="middle" font-weight="600">endothermique</text><text x="510.0" y="160.0" font-size="15" fill="#1E293B" text-anchor="middle" font-weight="400">le système reçoit de l’énergie</text><text x="510.0" y="186.0" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">poche de froid</text></svg>
+
+<div class="nt-lab" id="lab-energie">
+<p class="nt-tag"><i class="fa-solid fa-play"></i>Animation</p>
+<p class="nt-lab-title">Rompre d'abord, former ensuite</p>
+<div class="le-w"></div>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>L'énergie est libérée quand de nouvelles liaisons se forment.</b> Rompre celles du combustible en coûte.</div></div>
 </div>
 
 <div class="nt-b nt-ex">
@@ -432,11 +477,22 @@ draft = false
 
 ### Des liaisons au pouvoir calorifique {.nt-h3}
 
-<p>Brûler une mole de méthane libère $\pu{794 kJ}$. Une mole de méthane pèse $\pu{16 g}$. Un kilogramme contient donc bien plus d'une mole&nbsp;:</p>
-<p class="nt-center sy-eq">$PC = \dfrac{|E_\text{r}|}{M} = \dfrac{\pu{794 kJ/mol}}{\pu{16 g/mol}} = \pu{50 kJ/g} = \pu{50 MJ/kg}$</p>
-<p>C'est la valeur du graphique. Compter des liaisons sur un dessin a suffi pour prévoir ce que mesure un calorimètre.</p>
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Du bilan des liaisons au pouvoir calorifique</p>
+<p class="nt-f-math">$$PC = \frac{|E_\text{r}|}{M}$$</p>
+<div class="nt-f-units"><span>$PC$ en <b>kJ/g</b> ou <b>MJ/kg</b></span><span>$E_\text{r}$ en <b>kJ/mol</b></span><span>$M$ en <b>g/mol</b></span></div>
+</div>
 
-<p class="nt-note">L'accord n'est pas toujours aussi bon&nbsp;: l'énergie d'une liaison dépend un peu de la molécule où elle se trouve, et les tables donnent des moyennes. La formule $PC = |E_\text{r}|/M$ suppose un coefficient 1 devant le combustible.</p>
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Le méthane</p>
+<div class="nt-scroll"><p class="nt-center sy-eq">$PC = \dfrac{\pu{794 kJ/mol}}{\pu{16 g/mol}} = \pu{50 kJ/g} = \pu{50 MJ/kg}$</p></div>
+<p>Compter des liaisons sur un dessin suffit pour prévoir ce que mesure un calorimètre.</p>
+</div>
+
+<div class="nt-b nt-demo-box">
+<p class="nt-tag"><i class="fa-solid fa-eye"></i>Un accord parfois moins bon</p>
+<p>L'énergie d'une liaison dépend un peu de la molécule où elle se trouve, et les tables donnent des moyennes. La formule suppose un coefficient 1 devant le combustible.</p>
+</div>
 
 <div class="nt-b nt-ask">
 <p class="nt-tag"><i class="fa-solid fa-circle-question"></i>Le champion</p>
@@ -451,8 +507,8 @@ draft = false
 </div>
 </details>
 
-<details class="nt-d">
-<summary><span class="nt-tag"><i class="fa-solid fa-plus"></i>Pour aller plus loin</span><span class="nt-sum">Et si l'énergie venait surtout du dioxygène&nbsp;?</span></summary>
+<details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">Et si l'énergie venait surtout du dioxygène&nbsp;?</span></summary>
 <div class="nt-d-body">
 <p>Calculons l'énergie libérée, non par mole de combustible, mais par mole de $\ce{O2}$ consommé.</p>
 <div class="nt-scroll"><table class="av-t sy-tt">
@@ -467,18 +523,9 @@ draft = false
 </div>
 </details>
 
-<details class="nt-d">
-<summary><span class="nt-tag"><i class="fa-solid fa-plus"></i>Pour aller plus loin</span><span class="nt-sum">Pourquoi le bois ne s'enflamme-t-il pas tout seul&nbsp;?</span></summary>
-<div class="nt-d-body">
-<p>Brûler rapporte beaucoup, mais il faut d'abord payer&nbsp;: rompre les premières liaisons. À température ambiante, les chocs entre molécules sont trop faibles pour cela. L'allumette avance la somme nécessaire. Les premières molécules brûlées en rendent bien plus, ce qui permet à leurs voisines de réagir à leur tour. Le feu se propage comme une rangée de dominos.</p>
-</div>
-</details>
-
 ## Des combustions partout {.nt-h2}
 
-### À quoi servent-elles&nbsp;? {.nt-h3}
-
-<p>Les combustions fournissent environ les quatre cinquièmes de l'énergie utilisée dans le monde.</p>
+### Des applications et des risques {.nt-h3}
 
 <div class="nt-scroll"><table class="av-t sy-tt">
 <tbody>
@@ -489,16 +536,22 @@ draft = false
 <tr><th>industrie&nbsp;: acier, ciment, verre</th><td>charbon, gaz naturel, déchets</td></tr>
 </tbody></table></div>
 
-<p>Leur succès tient en un nombre. Un plein d'essence de $\pu{40 kg}$ contient $\pu{1800 MJ}$. Une batterie de voiture électrique, qui pèse dix fois plus, n'en stocke qu'environ $\pu{200 MJ}$. L'écart se réduit toutefois à l'usage&nbsp;: un moteur à essence perd les deux tiers de cette énergie en chaleur, un moteur électrique presque rien.</p>
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi un tel succès&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>Les combustions fournissent environ les quatre cinquièmes de l'énergie utilisée dans le monde. Un plein d'essence de $\pu{40 kg}$ contient $\pu{1800 MJ}$. Une batterie de voiture électrique, qui pèse dix fois plus, n'en stocke qu'environ $\pu{200 MJ}$. L'écart se réduit toutefois à l'usage&nbsp;: un moteur à essence perd les deux tiers de cette énergie en chaleur, un moteur électrique presque rien.</p>
+</div>
+</details>
 
-### Les risques {.nt-h3}
-
+<div class="nt-b nt-warn">
+<p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Quatre risques</p>
 <ul class="nt-facts">
-<li>L'<b>incendie</b> et l'<b>explosion</b>&nbsp;: un gaz mélangé à l'air brûle en une fraction de seconde. L'odeur du «&nbsp;gaz de ville&nbsp;» est ajoutée pour que l'on détecte les fuites.</li>
-<li>L'<b>intoxication</b> au monoxyde de carbone, quand l'air manque.</li>
-<li>La <b>pollution de l'air</b>&nbsp;: particules fines, et oxydes d'azote formés dans les flammes très chaudes à partir du diazote de l'air.</li>
-<li>Le <b>réchauffement climatique</b>&nbsp;: même parfaite, la combustion d'une espèce organique produit du $\ce{CO2}$, un gaz à effet de serre.</li>
+<li>L'<span class="imp nt-hole">incendie</span> et l'<b>explosion</b>&nbsp;: un gaz mélangé à l'air brûle en une fraction de seconde. L'odeur du «&nbsp;gaz de ville&nbsp;» est ajoutée pour que l'on détecte les fuites.</li>
+<li>L'<span class="imp nt-hole">intoxication</span> au monoxyde de carbone, quand l'air manque.</li>
+<li>La <span class="imp nt-hole">pollution de l'air</span>&nbsp;: particules fines, et oxydes d'azote formés dans les flammes très chaudes à partir du diazote de l'air.</li>
+<li>Le <span class="imp nt-hole">réchauffement climatique</span>&nbsp;: même parfaite, la combustion d'une espèce organique produit du $\ce{CO2}$, un gaz à effet de serre.</li>
 </ul>
+</div>
 
 <div class="nt-b nt-ask">
 <p class="nt-tag"><i class="fa-solid fa-circle-question"></i>Un litre d'essence</p>
@@ -512,13 +565,7 @@ draft = false
 </div>
 </details>
 
-<svg class="nt-svg nt-svg-l" viewBox="0 0 720 270" role="img" aria-label="Dioxyde de carbone rejeté par mégajoule obtenu" font-family="system-ui, sans-serif"><text x="140.0" y="28.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">bois</text><rect x="152.0" y="8.0" width="400.0" height="28.0" rx="5" fill="#D8F0D2" stroke="none" stroke-width="1"/><text x="560.0" y="28.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">100</text><text x="140.0" y="66.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">charbon</text><rect x="152.0" y="46.0" width="380.0" height="28.0" rx="5" fill="#CBD5E1" stroke="none" stroke-width="1"/><text x="540.0" y="66.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">95</text><text x="140.0" y="104.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">essence</text><rect x="152.0" y="84.0" width="284.0" height="28.0" rx="5" fill="#CBD5E1" stroke="none" stroke-width="1"/><text x="444.0" y="104.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">71</text><text x="140.0" y="142.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">éthanol</text><rect x="152.0" y="122.0" width="284.0" height="28.0" rx="5" fill="#D8F0D2" stroke="none" stroke-width="1"/><text x="444.0" y="142.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">71</text><text x="140.0" y="180.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">méthane</text><rect x="152.0" y="160.0" width="220.0" height="28.0" rx="5" fill="#CBD5E1" stroke="none" stroke-width="1"/><text x="380.0" y="180.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">55</text><text x="140.0" y="218.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">dihydrogène</text><rect x="152.0" y="198.0" width="0.0" height="28.0" rx="5" fill="#CBD5E1" stroke="none" stroke-width="1"/><text x="160.0" y="218.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">0</text><rect x="536.0" y="130.0" width="16.0" height="16.0" rx="4" fill="#CBD5E1" stroke="none" stroke-width="1"/><text x="560.0" y="143.0" font-size="14" fill="#1E293B" text-anchor="start" font-weight="400">carbone fossile</text><rect x="536.0" y="158.0" width="16.0" height="16.0" rx="4" fill="#D8F0D2" stroke="none" stroke-width="1"/><text x="560.0" y="171.0" font-size="14" fill="#1E293B" text-anchor="start" font-weight="400">carbone végétal</text><path d="M152.0 2.0L152.0 232.0" stroke="#94A3B8" stroke-width="1.1" stroke-linecap="round" fill="none"/><text x="152.0" y="258.0" font-size="13.5" fill="#64748B" text-anchor="start" font-weight="400">grammes de CO₂ par mégajoule obtenu (environ)</text></svg>
-
-<p>À énergie égale, le méthane rejette moins de $\ce{CO2}$ que l'essence, et l'essence moins que le charbon&nbsp;: plus un combustible contient d'hydrogène, plus une grande part de son énergie vient de la formation d'eau. Mais pourquoi développer le bois ou l'éthanol, qui ne font pas mieux&nbsp;?</p>
-
 ### D'où vient le carbone&nbsp;? {.nt-h3}
-
-<svg class="nt-svg nt-svg-l" viewBox="0 0 720 280" role="img" aria-label="Carbone fossile : du sous-sol vers l’air, sans retour. Carbone végétal : il a été prélevé dans l’air" font-family="system-ui, sans-serif"><rect x="4" y="4" width="350" height="272" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="366" y="4" width="350" height="272" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="4.0" y="172.0" width="350.0" height="1.4" rx="0" fill="#94A3B8" stroke="none" stroke-width="1"/><rect x="366.0" y="172.0" width="350.0" height="1.4" rx="0" fill="#94A3B8" stroke="none" stroke-width="1"/><rect x="70.0" y="196.0" width="216.0" height="34.0" rx="14" fill="#475569" stroke="none" stroke-width="1"/><text x="178.0" y="218.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="400">pétrole, gaz, charbon</text><text x="178.0" y="262.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">en réserve depuis 100 millions d’années</text><path d="M178.0 168.0C154.5 168.0 159.2 143.6 178.0 110.0C196.8 143.6 201.5 168.0 178.0 168.0Z" fill="#F97316"/><path d="M178.0 168.0C160.8 168.0 164.3 151.4 178.0 128.6C191.7 151.4 195.2 168.0 178.0 168.0Z" fill="#FBBF24"/><path d="M178.0 168.0C167.7 168.0 169.7 159.2 178.0 147.1C186.3 159.2 188.3 168.0 178.0 168.0Z" fill="#FBBF24"/><path d="M178.0 102.0L178.0 77.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M178.0 68.0L183.6 79.2L172.4 79.2Z" fill="#D63B3B"/><text x="178.0" y="50.0" font-size="15" fill="#D63B3B" text-anchor="middle" font-weight="600">le CO₂ s’ajoute à l’air</text><g transform="translate(462 172) scale(0.86)"><rect x="-7.0" y="-46.0" width="14.0" height="46.0" rx="2" fill="#B4764A" stroke="none" stroke-width="1"/><circle cx="-24.0" cy="-62.0" r="25.1" fill="#4C8A1F" stroke="none" stroke-width="1"/><circle cx="24.0" cy="-62.0" r="25.1" fill="#4C8A1F" stroke="none" stroke-width="1"/><circle cx="0.0" cy="-88.0" r="29.1" fill="#4C8A1F" stroke="none" stroke-width="1"/><circle cx="0.0" cy="-66.0" r="23.1" fill="#4C8A1F" stroke="none" stroke-width="1"/><circle cx="-24.0" cy="-62.0" r="24" fill="#D8F0D2" stroke="none" stroke-width="1"/><circle cx="24.0" cy="-62.0" r="24" fill="#D8F0D2" stroke="none" stroke-width="1"/><circle cx="0.0" cy="-88.0" r="28" fill="#D8F0D2" stroke="none" stroke-width="1"/><circle cx="0.0" cy="-66.0" r="22" fill="#D8F0D2" stroke="none" stroke-width="1"/></g><path d="M618.0 168.0C594.5 168.0 599.2 143.6 618.0 110.0C636.8 143.6 641.5 168.0 618.0 168.0Z" fill="#F97316"/><path d="M618.0 168.0C600.8 168.0 604.3 151.4 618.0 128.6C631.7 151.4 635.2 168.0 618.0 168.0Z" fill="#FBBF24"/><path d="M618.0 168.0C607.7 168.0 609.7 159.2 618.0 147.1C626.3 159.2 628.3 168.0 618.0 168.0Z" fill="#FBBF24"/><path d="M600 90Q540 34 494 70" fill="none" stroke="#4C8A1F" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M488 76l3 -15l10 9Z" fill="#4C8A1F" stroke="#4C8A1F" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M500 158Q540 146 580 156" fill="none" stroke="#C2590A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M588 159l-14 -8l-2 10Z" fill="#C2590A" stroke="#C2590A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="541.0" y="36.0" font-size="15" fill="#4C8A1F" text-anchor="middle" font-weight="600">CO₂</text><text x="540.0" y="140.0" font-size="14" fill="#C2590A" text-anchor="middle" font-weight="400">bois</text><text x="541.0" y="206.0" font-size="15" fill="#4C8A1F" text-anchor="middle" font-weight="600">le CO₂ rejeté venait de l’air</text><text x="541.0" y="232.0" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">il y retourne en quelques années,</text><text x="541.0" y="252.0" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">si l’on replante</text></svg>
 
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
@@ -528,16 +575,20 @@ draft = false
 </ul>
 </div>
 
+<svg class="nt-svg nt-svg-l" viewBox="0 0 720 280" role="img" aria-label="Carbone fossile : du sous-sol vers l’air, sans retour. Carbone végétal : il a été prélevé dans l’air" font-family="system-ui, sans-serif"><rect x="4" y="4" width="350" height="272" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="366" y="4" width="350" height="272" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="4.0" y="172.0" width="350.0" height="1.4" rx="0" fill="#94A3B8" stroke="none" stroke-width="1"/><rect x="366.0" y="172.0" width="350.0" height="1.4" rx="0" fill="#94A3B8" stroke="none" stroke-width="1"/><rect x="70.0" y="196.0" width="216.0" height="34.0" rx="14" fill="#475569" stroke="none" stroke-width="1"/><text x="178.0" y="218.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="400">pétrole, gaz, charbon</text><text x="178.0" y="262.0" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">en réserve depuis 100 millions d’années</text><path d="M178.0 168.0C154.5 168.0 159.2 143.6 178.0 110.0C196.8 143.6 201.5 168.0 178.0 168.0Z" fill="#F97316"/><path d="M178.0 168.0C160.8 168.0 164.3 151.4 178.0 128.6C191.7 151.4 195.2 168.0 178.0 168.0Z" fill="#FBBF24"/><path d="M178.0 168.0C167.7 168.0 169.7 159.2 178.0 147.1C186.3 159.2 188.3 168.0 178.0 168.0Z" fill="#FBBF24"/><path d="M178.0 102.0L178.0 77.0" stroke="#D63B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M178.0 68.0L183.6 79.2L172.4 79.2Z" fill="#D63B3B"/><text x="178.0" y="50.0" font-size="15" fill="#D63B3B" text-anchor="middle" font-weight="600">le CO₂ s’ajoute à l’air</text><g transform="translate(462 172) scale(0.86)"><rect x="-7.0" y="-46.0" width="14.0" height="46.0" rx="2" fill="#B4764A" stroke="none" stroke-width="1"/><circle cx="-24.0" cy="-62.0" r="25.1" fill="#4C8A1F" stroke="none" stroke-width="1"/><circle cx="24.0" cy="-62.0" r="25.1" fill="#4C8A1F" stroke="none" stroke-width="1"/><circle cx="0.0" cy="-88.0" r="29.1" fill="#4C8A1F" stroke="none" stroke-width="1"/><circle cx="0.0" cy="-66.0" r="23.1" fill="#4C8A1F" stroke="none" stroke-width="1"/><circle cx="-24.0" cy="-62.0" r="24" fill="#D8F0D2" stroke="none" stroke-width="1"/><circle cx="24.0" cy="-62.0" r="24" fill="#D8F0D2" stroke="none" stroke-width="1"/><circle cx="0.0" cy="-88.0" r="28" fill="#D8F0D2" stroke="none" stroke-width="1"/><circle cx="0.0" cy="-66.0" r="22" fill="#D8F0D2" stroke="none" stroke-width="1"/></g><path d="M618.0 168.0C594.5 168.0 599.2 143.6 618.0 110.0C636.8 143.6 641.5 168.0 618.0 168.0Z" fill="#F97316"/><path d="M618.0 168.0C600.8 168.0 604.3 151.4 618.0 128.6C631.7 151.4 635.2 168.0 618.0 168.0Z" fill="#FBBF24"/><path d="M618.0 168.0C607.7 168.0 609.7 159.2 618.0 147.1C626.3 159.2 628.3 168.0 618.0 168.0Z" fill="#FBBF24"/><path d="M600 90Q540 34 494 70" fill="none" stroke="#4C8A1F" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M488 76l3 -15l10 9Z" fill="#4C8A1F" stroke="#4C8A1F" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M500 158Q540 146 580 156" fill="none" stroke="#C2590A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M588 159l-14 -8l-2 10Z" fill="#C2590A" stroke="#C2590A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text x="541.0" y="36.0" font-size="15" fill="#4C8A1F" text-anchor="middle" font-weight="600">CO₂</text><text x="540.0" y="140.0" font-size="14" fill="#C2590A" text-anchor="middle" font-weight="400">bois</text><text x="541.0" y="206.0" font-size="15" fill="#4C8A1F" text-anchor="middle" font-weight="600">le CO₂ rejeté venait de l’air</text><text x="541.0" y="232.0" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">il y retourne en quelques années,</text><text x="541.0" y="252.0" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">si l’on replante</text></svg>
+
+<svg class="nt-svg nt-svg-l" viewBox="0 0 720 270" role="img" aria-label="Dioxyde de carbone rejeté par mégajoule obtenu" font-family="system-ui, sans-serif"><text x="140.0" y="28.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">bois</text><rect x="152.0" y="8.0" width="400.0" height="28.0" rx="5" fill="#D8F0D2" stroke="none" stroke-width="1"/><text x="560.0" y="28.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">100</text><text x="140.0" y="66.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">charbon</text><rect x="152.0" y="46.0" width="380.0" height="28.0" rx="5" fill="#CBD5E1" stroke="none" stroke-width="1"/><text x="540.0" y="66.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">95</text><text x="140.0" y="104.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">essence</text><rect x="152.0" y="84.0" width="284.0" height="28.0" rx="5" fill="#CBD5E1" stroke="none" stroke-width="1"/><text x="444.0" y="104.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">71</text><text x="140.0" y="142.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">éthanol</text><rect x="152.0" y="122.0" width="284.0" height="28.0" rx="5" fill="#D8F0D2" stroke="none" stroke-width="1"/><text x="444.0" y="142.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">71</text><text x="140.0" y="180.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">méthane</text><rect x="152.0" y="160.0" width="220.0" height="28.0" rx="5" fill="#CBD5E1" stroke="none" stroke-width="1"/><text x="380.0" y="180.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">55</text><text x="140.0" y="218.0" font-size="15" fill="#1E293B" text-anchor="end" font-weight="400">dihydrogène</text><rect x="152.0" y="198.0" width="0.0" height="28.0" rx="5" fill="#CBD5E1" stroke="none" stroke-width="1"/><text x="160.0" y="218.0" font-size="16" fill="#1E293B" text-anchor="start" font-weight="600">0</text><rect x="536.0" y="130.0" width="16.0" height="16.0" rx="4" fill="#CBD5E1" stroke="none" stroke-width="1"/><text x="560.0" y="143.0" font-size="14" fill="#1E293B" text-anchor="start" font-weight="400">carbone fossile</text><rect x="536.0" y="158.0" width="16.0" height="16.0" rx="4" fill="#D8F0D2" stroke="none" stroke-width="1"/><text x="560.0" y="171.0" font-size="14" fill="#1E293B" text-anchor="start" font-weight="400">carbone végétal</text><path d="M152.0 2.0L152.0 232.0" stroke="#94A3B8" stroke-width="1.1" stroke-linecap="round" fill="none"/><text x="152.0" y="258.0" font-size="13.5" fill="#64748B" text-anchor="start" font-weight="400">grammes de CO₂ par mégajoule obtenu (environ)</text></svg>
+
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi le méthane rejette-t-il moins que le charbon&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>À énergie égale, plus un combustible contient d'hydrogène, plus une grande part de son énergie vient de la formation d'eau, et moins il rejette de $\ce{CO2}$. Le bois et l'éthanol ne font pas mieux que l'essence&nbsp;: leur intérêt vient de l'<b>origine</b> de leur carbone.</p>
+</div>
+</details>
+
 ### Les pistes d'aujourd'hui {.nt-h3}
 
-<ul class="nt-facts">
-<li>Les <b>agrocarburants</b>&nbsp;: éthanol, huiles végétales transformées. Les cultures dédiées concurrencent l'alimentation et les forêts&nbsp;; on cherche donc à employer la paille, les déchets de bois, les huiles usagées, les algues.</li>
-<li>La <b>méthanisation</b>&nbsp;: des bactéries transforment lisiers et déchets alimentaires en méthane, injecté ensuite dans le réseau de gaz.</li>
-<li>Le <b>dihydrogène</b>, obtenu par électrolyse de l'eau avec de l'électricité renouvelable, pour l'acier et les transports lourds. Aujourd'hui, il est encore presque toujours produit à partir de gaz naturel ou de charbon, en rejetant du $\ce{CO2}$.</li>
-<li>Les <b>carburants de synthèse</b>, fabriqués à partir de dihydrogène et de $\ce{CO2}$ capté, notamment pour les avions.</li>
-<li>Le <b>captage</b> du $\ce{CO2}$ à la sortie des usines, pour le stocker dans le sous-sol.</li>
-<li>Et surtout, brûler <b>moins</b>&nbsp;: isoler les bâtiments, remplacer les moteurs et les chaudières par des appareils électriques lorsque c'est possible.</li>
-</ul>
+<div class="nt-scroll"><table class="nt-t"><thead><tr><th>Piste</th><th>Principe</th><th>Limite ou enjeu</th></tr></thead><tbody><tr><td><b>sobriété</b></td><td>isoler les bâtiments, passer à l'électricité</td><td>la plus efficace&nbsp;: brûler moins</td></tr><tr><td><b>agrocarburants</b></td><td>éthanol, huiles végétales transformées</td><td>les cultures concurrencent l'alimentation et les forêts&nbsp;; on cherche à employer paille, déchets, huiles usagées, algues</td></tr><tr><td><b>méthanisation</b></td><td>des bactéries changent lisiers et déchets alimentaires en méthane</td><td>méthane injecté dans le réseau de gaz</td></tr><tr><td><b>dihydrogène</b></td><td>électrolyse de l'eau, pour l'acier et les transports lourds</td><td>encore presque toujours produit à partir de gaz ou de charbon</td></tr><tr><td><b>carburants de synthèse</b></td><td>dihydrogène et $\ce{CO2}$ capté</td><td>surtout pour les avions</td></tr><tr><td><b>captage du</b> $\ce{CO2}$</td><td>à la sortie des usines, puis stockage dans le sous-sol</td><td>ne supprime pas la combustion</td></tr></tbody></table></div>
 
 <div class="nt-b nt-ask">
 <p class="nt-tag"><i class="fa-solid fa-circle-question"></i>Méthane ou dioxyde de carbone&nbsp;?</p>
@@ -766,20 +817,6 @@ draft = false
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * L * 0.8, y2 - uy * L * 0.8); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * L - uy * W2, y2 - uy * L + ux * W2); ctx.lineTo(x2 - ux * L + uy * W2, y2 - uy * L - ux * W2); ctx.closePath(); ctx.fill(); ctx.restore();
   }
-  function Prediction(root, avant, question, choix, bon, quand) {   /* « prédire avant d'observer » : boutons de choix, puis bilan après l'observation */
-    var d = document.createElement('div'), P = { choix: -1 }; d.className = 'nt-predi';
-    d.innerHTML = '<p><i class="fa-solid fa-lightbulb"></i>&nbsp; Avant d\u2019observer, faites une prédiction&nbsp;: ' + question + '</p><div class="nt-btns"></div>';
-    var bx = d.querySelector('.nt-btns');
-    choix.forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-btn'; b.textContent = c; b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () { if (P.choix >= 0) { return; } P.choix = i; $$(bx, 'button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); x.disabled = x !== b; }); d.classList.add('fait'); if (quand) { quand(i); } }); bx.appendChild(b); });   /* une seule prédiction, définitive */
-    avant.parentNode.insertBefore(d, avant);
-    P.el = d;
-    var res = document.createElement('div'); res.className = 'nt-predi-res'; res.hidden = true; var m = root.querySelector('.nt-msg'); m.parentNode.insertBefore(res, m.nextSibling);   /* verdict, séparé de l'explication et placé dessous */
-    P.montrer = function () { if (P.choix < 0 || P.vu) { return; } P.vu = true; var ok = P.choix === bon; res.className = 'nt-predi-res ' + (ok ? 'ok' : 'ko'); res.innerHTML = '<i class="fa-solid fa-' + (ok ? 'circle-check' : 'circle-xmark') + '"></i><div><b>' + (ok ? 'Prédiction confirmée&nbsp;!' : 'Prédiction infirmée') + '</b><span>Vous aviez prédit&nbsp;: «&nbsp;' + choix[P.choix] + '&nbsp;»' + (ok ? '' : '. La bonne réponse&nbsp;: «&nbsp;' + choix[bon] + '&nbsp;».') + '</span></div>'; res.hidden = false; };
-    P.cacher = function () {};   /* le verdict, une fois donné, reste affiché */
-    P.bilan = function () { if (P.choix < 0) { return ''; } return P.choix === bon ? '<b>Votre prédiction («&nbsp;' + choix[P.choix] + '&nbsp;») était juste&nbsp;!</b>' : '<b>Vous aviez prédit «&nbsp;' + choix[P.choix] + '&nbsp;»</b>&nbsp;: ce n\u2019est pas ce qu\u2019on observe.'; };
-    return P;
-  }
   /* =================== quiz à choix =================== */
   function Quiz(root, BANQUE, nb, fabrique) {
     var qEl = $(root, '.nt-ql-q'), bx = $(root, '.nt-ql-btns'), Q = [];
@@ -984,14 +1021,13 @@ draft = false
   function hasard(a) { return a[Math.floor(Math.random() * a.length)]; }
   function virg(x, n) { return x.toFixed(n || 0).replace('.', '{,}'); }
 
-  /* =================== animations : [identifiant, fonction, question avant, choix, rang du bon] =================== */
+  /* =================== animations : [identifiant, fonction] =================== */
   [['lab-ajuster', 'ajuster'],
-    ['lab-air', 'air', 'on réduit peu à peu l\u2019arrivée d\u2019air. Que devient la combustion&nbsp;?', ['elle ralentit, sans rien changer d\u2019autre', 'elle forme d\u2019autres produits', 'la flamme devient bleue'], 1],
-    ['lab-canette', 'canette', 'on calcule le pouvoir calorifique à partir de l\u2019énergie reçue par l\u2019eau. Avec la canette nue, le résultat sera…', ['trop grand', 'à peu près juste', 'trop petit'], 2],
-    ['lab-energie', 'energie', 'à quel moment l\u2019énergie est-elle libérée&nbsp;?', ['quand les liaisons du combustible se rompent', 'quand de nouvelles liaisons se forment', 'à chaque fois'], 1]].forEach(function (d) {
-    var root = document.getElementById(d[0]), a, pred; if (!root) { return; }
-    a = Cb[d[1]]($(root, '.le-w'), theme({ suite: function () { if (pred) { pred.montrer(); } } }));
-    if (d[2]) { pred = Prediction(root, $(root, '.le-w').firstElementChild, d[2], d[3], d[4]); }
+    ['lab-air', 'air'],
+    ['lab-canette', 'canette'],
+    ['lab-energie', 'energie']].forEach(function (d) {
+    var root = document.getElementById(d[0]), a; if (!root) { return; }
+    a = Cb[d[1]]($(root, '.le-w'), theme({  }));
     Loop(root, function (dt) { return a.pas(dt); }).kick();
   });
 

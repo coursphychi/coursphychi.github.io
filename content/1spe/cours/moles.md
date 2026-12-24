@@ -4,7 +4,9 @@ draft = false
 +++
 
 <link rel="stylesheet" href="/css/cours.css">
+<link rel="stylesheet" href="/css/cours-1spe.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/cours-1spe.js" defer></script>
 
 <style>
 .nt-lab [hidden] { display: none !important; }
@@ -15,16 +17,6 @@ draft = false
 .nt-tr-ans { display: flex; align-items: center; justify-content: center; gap: 0.5em; flex-wrap: wrap; margin: 0.6em 0; }
 .nt-ql-q { font-size: 1.05em; text-align: center; margin: 0.5em 0 0.7em !important; min-height: 1.6em; }
 .nt-etapes-calc p { margin: 0.35em 0 !important; }
-/* « prédire avant d'observer » */
-.nt-predi { margin: 0.6em auto; max-width: 640px; padding: 0.6em 0.9em; border-radius: 12px; background: #FFF7ED; border: 1.5px dashed #FDBA74; text-align: center; }
-.nt-predi p { margin: 0 0 0.4em !important; font-weight: 600; color: #9A3412; }
-.nt-predi .nt-btn[aria-pressed="true"] { background: #EA580C; border-color: #EA580C; color: #fff; }
-.nt-predi.fait { background: #F8FAFC; border-color: var(--line); } .nt-predi.fait p { color: var(--ink); }
-.nt-predi .nt-btn:disabled { opacity: 0.45; cursor: default; }
-.nt-predi-res { display: flex; gap: 0.8em; align-items: center; max-width: 640px; margin: 0.8em auto 0.2em; padding: 0.75em 1em; border-radius: 14px; font-size: 1.02em; }
-.nt-predi-res > i { font-size: 2em; flex: none; } .nt-predi-res div { display: flex; flex-direction: column; gap: 0.15em; } .nt-predi-res b { font-size: 1.12em; }
-.nt-predi-res.ok { background: #DCFCE7; border: 2px solid #22C55E; color: #14532D; } .nt-predi-res.ok > i { color: #16A34A; }
-.nt-predi-res.ko { background: #FFE4E6; border: 2px solid #F43F5E; color: #881337; } .nt-predi-res.ko > i { color: #E11D48; }
 /* composer une masse molaire : extrait du tableau périodique */
 .pt-tab { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; max-width: 560px; margin: 0.8em auto; }
 .pt-el { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0.3em 0; border: 1.5px solid color-mix(in srgb, var(--e) 60%, #64748B); border-radius: 8px; background: color-mix(in srgb, var(--e) 28%, #fff); color: var(--ink); cursor: pointer; font: inherit; line-height: 1.2; transition: transform 0.1s, box-shadow 0.1s; }
@@ -54,11 +46,28 @@ draft = false
 <p>Le mode révision masque les mots-clés&nbsp;: essayez de les retrouver de mémoire, puis cliquez dessus pour vérifier.</p>
 </div>
 
-<p class="nt-lead">Une réaction chimique se joue entre des atomes, des molécules et des ions, qui réagissent par nombres entiers. Pour la prévoir, il faut savoir <b>combien</b> d'entités sont présentes au départ. Mais aucun appareil du laboratoire ne les compte&nbsp;: une balance affiche des grammes, une éprouvette des millilitres. Comment passer de ces mesures à la quantité de matière $n$, en moles&nbsp;?</p>
+<p class="nt-lead">Une réaction chimique se joue entre des atomes, des molécules et des ions, qui réagissent par nombres entiers. Mais aucun appareil du laboratoire ne les compte&nbsp;: une balance affiche des grammes, une éprouvette des millilitres.</p>
 
 ## La masse molaire {.nt-h2}
 
-### Peser un paquet plutôt qu'une feuille {.nt-h3}
+### La masse d'une mole {.nt-h3}
+
+<div class="nt-b nt-def">
+<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
+<p>La <span class="imp nt-hole">masse molaire</span> $M$ d'une espèce chimique est la <span class="imp nt-hole">masse d'une mole</span> d'entités de cette espèce. Elle s'exprime en <span class="imp nt-hole">gramme par mole</span> ($\pu{g*mol-1}$).</p>
+</div>
+
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Masse molaire</p>
+<p class="nt-f-math">$$M = N_\text{A} \times m_\text{entité}$$</p>
+<div class="nt-f-units"><span>$M$ en <b>g·mol<sup>−1</sup></b></span><span>$N_\text{A} = \pu{6,02E23}$ <b>mol<sup>−1</sup></b></span><span>$m_\text{entité}$, masse d'une entité, en <b>g</b></span></div>
+</div>
+
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Exemple</p>
+<p>Un atome de carbone a une masse de $\pu{1,99E-23 g}$. La masse molaire du carbone vaut donc&nbsp;:<br>
+$M(\ce{C}) = \pu{6,02E23 mol-1} \times \pu{1,99E-23 g} = \pu{12,0 g*mol-1}$.</p>
+</div>
 
 <div class="nt-b nt-ask">
 <p class="nt-tag"><i class="fa-solid fa-circle-question"></i>Question</p>
@@ -75,8 +84,6 @@ une rame pèse $500 \times \pu{5,0 g} = \pu{2500 g}$, donc $\dfrac{\pu{7500 g}}{
 </div>
 </details>
 
-<p>En seconde, on suivait le premier chemin&nbsp;: la masse d'une entité, puis le nombre $N$ d'entités, puis le nombre de moles. Le second chemin est plus court&nbsp;: il suffit de connaître la masse d'<b>une mole</b>.</p>
-
 <div class="nt-lab" id="lab-chemins">
 <p class="nt-tag"><i class="fa-solid fa-route"></i>Animation</p>
 <p class="nt-lab-title">Deux chemins vers le nombre de paquets</p>
@@ -85,25 +92,6 @@ une rame pèse $500 \times \pu{5,0 g} = \pu{2500 g}$, donc $\dfrac{\pu{7500 g}}{
 <div class="nt-ctrls"><label class="nt-ctrl">Masse de l'échantillon&nbsp;: <b class="out-m"></b><input type="range" min="1" max="20" step="1" value="15" data-in="m"></label></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="go"><i class="fa-solid fa-play"></i>&nbsp; Parcourir les deux chemins</button></div>
 <div class="nt-b nt-demo-box nt-etapes-calc" aria-live="polite"></div>
-</div>
-
-<div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
-<p>La <span class="imp nt-hole">masse molaire</span> $M$ d'une espèce chimique est la <span class="imp nt-hole">masse d'une mole</span> d'entités de cette espèce. Elle s'exprime en <span class="imp nt-hole">gramme par mole</span> ($\pu{g*mol-1}$).</p>
-</div>
-
-<p>Une mole contient $N_\text{A} = \pu{6,02E23 mol-1}$ entités. Sa masse est donc $N_\text{A}$ fois celle d'une entité, comme une rame est 500 fois plus lourde qu'une feuille&nbsp;:</p>
-
-<div class="nt-f">
-<p class="nt-tag"><i class="fa-solid fa-square-root-variable"></i>Formule</p>
-<p class="nt-f-math">$M = N_\text{A} \times m_\text{entité}$</p>
-<div class="nt-f-units"><span>$M$&nbsp;: masse molaire en <b>g·mol<sup>−1</sup></b></span><span>$N_\text{A}$&nbsp;: constante d'Avogadro en <b>mol<sup>−1</sup></b></span><span>$m_\text{entité}$&nbsp;: masse d'une entité en <b>g</b></span></div>
-</div>
-
-<div class="nt-b nt-ex">
-<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Exemple</p>
-<p>Un atome de carbone a une masse de $\pu{1,99E-23 g}$. La masse molaire du carbone vaut donc&nbsp;:<br>
-$M(\ce{C}) = \pu{6,02E23 mol-1} \times \pu{1,99E-23 g} = \pu{12,0 g*mol-1}$.</p>
 </div>
 
 ### La masse molaire atomique {.nt-h3}
@@ -134,15 +122,20 @@ $0{,}76 \times 35 + 0{,}24 \times 37 \approx 35{,}5$.</p>
 
 ### Les ions et les molécules {.nt-h3}
 
-<p>Un <b>ion monoatomique</b> est un atome qui a perdu ou gagné quelques électrons. Un électron étant près de 2000 fois plus léger qu'un nucléon, la masse ne change presque pas&nbsp;: $M(\ce{Cl-}) = M(\ce{Cl}) = \pu{35,5 g*mol-1}$.</p>
-
-<p>Une <b>molécule</b> pèse autant que l'ensemble de ses atomes. Une mole de molécules d'eau contient une mole d'atomes d'oxygène et <b>deux</b> moles d'atomes d'hydrogène&nbsp;:</p>
-
-<p class="nt-big">$M(\ce{H2O}) = 2 \times M(\ce{H}) + M(\ce{O}) = 2 \times 1{,}0 + 16{,}0 = \pu{18,0 g*mol-1}$</p>
-
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
 <p>La masse molaire d'une molécule ou d'un ion est la <span class="imp nt-hole">somme</span> des masses molaires atomiques de tous les atomes qui le composent.</p>
+</div>
+
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>L'eau</p>
+<p>Une mole de molécules d'eau contient une mole d'atomes d'oxygène et <b>deux</b> moles d'atomes d'hydrogène&nbsp;:</p>
+<div class="nt-scroll"><p class="nt-center sy-eq">$M(\ce{H2O}) = 2 \times M(\ce{H}) + M(\ce{O}) = 2 \times 1{,}0 + 16{,}0 = \pu{18,0 g*mol-1}$</p></div>
+</div>
+
+<div class="nt-b nt-demo-box">
+<p class="nt-tag"><i class="fa-solid fa-eye"></i>Et pour un ion&nbsp;?</p>
+<p>Un électron est près de 2000 fois plus léger qu'un nucléon&nbsp;: en perdre ou en gagner ne change presque rien à la masse. $M(\ce{Cl-}) = M(\ce{Cl}) = \pu{35,5 g*mol-1}$.</p>
 </div>
 
 <div class="nt-lab" id="lab-molaire">
@@ -187,12 +180,10 @@ $0{,}76 \times 35 + 0{,}24 \times 37 \approx 35{,}5$.</p>
 
 ### De la masse à la quantité de matière {.nt-h3}
 
-<p>Le nombre de paquets s'obtient en divisant la masse totale par la masse d'un paquet&nbsp;:</p>
-
 <div class="nt-f">
-<p class="nt-tag"><i class="fa-solid fa-square-root-variable"></i>Formule</p>
-<p class="nt-f-math">$n = \dfrac{m}{M}$</p>
-<div class="nt-f-units"><span>$n$&nbsp;: quantité de matière en <b>mol</b></span><span>$m$&nbsp;: masse de l'échantillon en <b>g</b></span><span>$M$&nbsp;: masse molaire en <b>g·mol<sup>−1</sup></b></span></div>
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>De la masse à la quantité de matière</p>
+<p class="nt-f-math">$$n = \frac{m}{M}$$</p>
+<div class="nt-f-units"><span>$n$ en <b>mol</b></span><span>$m$ en <b>g</b></span><span>$M$ en <b>g·mol<sup>−1</sup></b></span></div>
 </div>
 
 <div class="nt-b nt-warn">
@@ -221,12 +212,26 @@ $N = n \times N_\text{A} = \pu{3,31E-3 mol} \times \pu{6,02E23 mol-1} \approx \p
 
 ### Masse volumique et densité {.nt-h3}
 
-<p>Un liquide se mesure plus facilement à l'éprouvette qu'à la balance. Pour revenir à la masse, il faut savoir combien pèse chaque millilitre.</p>
-
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
-<p>La <span class="imp nt-hole">masse volumique</span> $\rho$ d'un échantillon est sa <span class="imp nt-hole">masse par unité de volume</span>&nbsp;: $\rho = \dfrac{m}{V}$.</p>
-<p>Son unité dans le Système international est le $\pu{kg*m-3}$, mais on utilise aussi le $\pu{g*mL-1}$ ou le $\pu{kg*L-1}$.</p>
+<ul class="nt-facts">
+<li>La <span class="imp nt-hole">masse volumique</span> $\rho$ d'un échantillon est sa <span class="imp nt-hole">masse par unité de volume</span>.</li>
+<li>La <span class="imp nt-hole">densité</span> $d$ d'un liquide ou d'un solide compare sa masse volumique à celle de l'<span class="imp nt-hole">eau</span>. Elle n'a <span class="imp nt-hole">pas d'unité</span>.</li>
+</ul>
+</div>
+
+<div class="nt-grid">
+<div class="nt-f" style="margin:0 auto;">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Masse volumique</p>
+<p class="nt-f-math">$$\rho = \frac{m}{V}$$</p>
+<div class="nt-f-units"><span>$\rho$ en <b>kg·m<sup>−3</sup></b> (SI), ou en <b>g·mL<sup>−1</sup></b></span><span>$m$ en <b>kg</b>, ou en <b>g</b></span><span>$V$ en <b>m<sup>3</sup></b>, ou en <b>mL</b></span></div>
+</div>
+<div class="nt-f" style="margin:0 auto;">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Densité</p>
+<p class="nt-f-math">$$d = \frac{\rho}{\rho_\text{eau}}$$</p>
+<div class="nt-f-units"><span>$d$ <b>sans unité</b></span><span>$\rho$ et $\rho_\text{eau}$ dans la <b>même unité</b></span></div>
+</div>
+
 </div>
 
 <div class="nt-b nt-prop">
@@ -235,25 +240,12 @@ $N = n \times N_\text{A} = \pu{3,31E-3 mol} \times \pu{6,02E23 mol-1} \approx \p
 <p class="nt-center">$\rho_\text{eau} = \pu{1,0 kg*L-1} = \pu{1,0 g*mL-1} = \pu{1,0 g*cm-3} = \pu{1,0E3 kg*m-3}$</p>
 </div>
 
-<div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
-<p>La <span class="imp nt-hole">densité</span> $d$ d'un liquide ou d'un solide compare sa masse volumique à celle de l'<span class="imp nt-hole">eau</span>&nbsp;: $d = \dfrac{\rho}{\rho_\text{eau}}$. Elle n'a <span class="imp nt-hole">pas d'unité</span>.</p>
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>L'éthanol</p>
+<p>Sa densité est de 0,79&nbsp;: à volume égal, sa masse vaut 0,79 fois celle de l'eau. Un millilitre d'éthanol pèse donc $\pu{0,79 g}$. En $\pu{g*mL-1}$, la masse volumique a <b>la même valeur</b> que la densité.</p>
 </div>
-
-<p>L'éthanol a une densité de 0,79&nbsp;: à volume égal, sa masse vaut 0,79&nbsp;fois celle de l'eau. Un millilitre d'eau pesant un gramme, un millilitre d'éthanol pèse donc $\pu{0,79 g}$. En $\pu{g*mL-1}$, la masse volumique a <b>la même valeur</b> que la densité.</p>
 
 ### Du volume à la quantité de matière {.nt-h3}
-
-<p>Il suffit de deux étapes&nbsp;: le volume donne la masse, puis la masse donne la quantité de matière.</p>
-
-<div class="nt-lab" id="lab-liquide">
-<p class="nt-tag"><i class="fa-solid fa-flask"></i>Animation</p>
-<p class="nt-lab-title">Combien de moles dans l'éprouvette&nbsp;?</p>
-<div class="nt-btns"><div class="nt-seg" role="radiogroup"><label><input type="radio" name="lq" value="eau" checked><span>eau</span></label><label><input type="radio" name="lq" value="eth"><span>éthanol</span></label><label><input type="radio" name="lq" value="ace"><span>acétone</span></label><label><input type="radio" name="lq" value="gly"><span>glycérol</span></label></div></div>
-<canvas role="img" aria-label="Une éprouvette graduée posée sur une balance tarée. Le liquide est découpé en tranches d'une mole. À côté, la suite des calculs du volume à la masse, puis à la quantité de matière."></canvas>
-<div class="nt-ctrls"><label class="nt-ctrl">Volume de liquide&nbsp;: <b class="out-V"></b><input type="range" min="5" max="100" step="5" value="60" data-in="V"></label></div>
-<p class="nt-msg" aria-live="polite"></p>
-</div>
 
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-list-check"></i>Méthode</p>
@@ -263,6 +255,15 @@ $N = n \times N_\text{A} = \pu{3,31E-3 mol} \times \pu{6,02E23 mol-1} \approx \p
 <li><p>En déduire la <b>quantité de matière</b>&nbsp;: $n = \dfrac{m}{M}$.</p></li>
 </ol>
 <p>En une seule ligne&nbsp;: $n = \dfrac{\rho \times V}{M}$. Inutile de l'apprendre&nbsp;: les deux étapes suffisent à la retrouver.</p>
+</div>
+
+<div class="nt-lab" id="lab-liquide">
+<p class="nt-tag"><i class="fa-solid fa-flask"></i>Animation</p>
+<p class="nt-lab-title">Combien de moles dans l'éprouvette&nbsp;?</p>
+<div class="nt-btns"><div class="nt-seg" role="radiogroup"><label><input type="radio" name="lq" value="eau" checked><span>eau</span></label><label><input type="radio" name="lq" value="eth"><span>éthanol</span></label><label><input type="radio" name="lq" value="ace"><span>acétone</span></label><label><input type="radio" name="lq" value="gly"><span>glycérol</span></label></div></div>
+<canvas role="img" aria-label="Une éprouvette graduée posée sur une balance tarée. Le liquide est découpé en tranches d'une mole. À côté, la suite des calculs du volume à la masse, puis à la quantité de matière."></canvas>
+<div class="nt-ctrls"><label class="nt-ctrl">Volume de liquide&nbsp;: <b class="out-V"></b><input type="range" min="5" max="100" step="5" value="60" data-in="V"></label></div>
+<p class="nt-msg" aria-live="polite"></p>
 </div>
 
 <div class="nt-b nt-ask">
@@ -282,8 +283,6 @@ $n = \dfrac{m}{M} = \dfrac{\pu{39,5 g}}{\pu{58,0 g*mol-1}} \approx \pu{0,68 mol}
 
 ## Dans un mélange {.nt-h2}
 
-<p>Un mélange n'a pas de masse molaire&nbsp;: ses entités n'ont pas toutes la même masse. On traite donc ses constituants <b>un par un</b>, à partir de sa composition.</p>
-
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-list-check"></i>Méthode</p>
 <p>Pour chaque espèce du mélange&nbsp;:</p>
@@ -291,6 +290,11 @@ $n = \dfrac{m}{M} = \dfrac{\pu{39,5 g}}{\pu{58,0 g*mol-1}} \approx \pu{0,68 mol}
 <li><p>Calculer sa <b>masse dans le mélange</b>&nbsp;: $m_\text{espèce} = \text{pourcentage massique} \times m_\text{mélange}$.</p></li>
 <li><p>Diviser par <b>sa</b> masse molaire&nbsp;: $n_\text{espèce} = \dfrac{m_\text{espèce}}{M_\text{espèce}}$.</p></li>
 </ol>
+</div>
+
+<div class="nt-b nt-warn">
+<p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
+<p>Un mélange n'a pas de masse molaire&nbsp;: ses entités n'ont pas toutes la même masse. On traite ses constituants <b>un par un</b>.</p>
 </div>
 
 <div class="nt-b nt-ask">
@@ -338,7 +342,19 @@ $m = 92{,}0\,\% \times \pu{1000 g} = \pu{920 g}$, donc $n = \dfrac{\pu{920 g}}{\
 
 ### Une mole de gaz prend toujours la même place {.nt-h3}
 
-<p>Une mole d'eau liquide occupe $\pu{18 mL}$, une mole d'éthanol liquide $\pu{58 mL}$, une mole de fer $\pu{7 mL}$&nbsp;: à chaque espèce son volume. En est-il de même pour les gaz&nbsp;?</p>
+<div class="nt-b nt-def">
+<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
+<p>Le <span class="imp nt-hole">volume molaire</span> $V_m$ d'un gaz est le <span class="imp nt-hole">volume occupé par une mole</span> de ce gaz. Il s'exprime en <span class="imp nt-hole">litre par mole</span> ($\pu{L*mol-1}$).</p>
+</div>
+
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
+<ul class="nt-facts">
+<li>Le volume molaire d'un gaz dépend de la <span class="imp nt-hole">température</span> et de la <span class="imp nt-hole">pression</span>.</li>
+<li>Il <span class="imp nt-hole">ne dépend pas</span> de l'espèce chimique&nbsp;: il est le même pour tous les gaz.</li>
+<li>À la pression atmosphérique ($\pu{1013 hPa}$)&nbsp;: $V_m = \pu{22,4 L*mol-1}$ à $\pu{0 °C}$ et $V_m \approx \pu{24 L*mol-1}$ à $\pu{20 °C}$.</li>
+</ul>
+</div>
 
 <div class="nt-lab" id="lab-gaz">
 <p class="nt-tag"><i class="fa-solid fa-gauge-high"></i>Animation</p>
@@ -351,6 +367,12 @@ $m = 92{,}0\,\% \times \pu{1000 g} = \pu{920 g}$, donc $n = \dfrac{\pu{920 g}}{\
 </div>
 <div class="nt-read" aria-live="polite"><span>volume d'une mole&nbsp;: <b class="out-Vm"></b></span><span>masse d'une mole&nbsp;: <b class="out-M"></b></span></div>
 <p class="nt-msg" aria-live="polite"></p>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Le piston ne bouge pas quand on change de gaz.</b> Une mole de dioxyde de carbone pèse onze fois plus qu'une mole d'hélium, et occupe le même volume.</div></div>
+</div>
+
+<div class="nt-b nt-demo-box">
+<p class="nt-tag"><i class="fa-solid fa-eye"></i>Rien de tel pour un liquide ou un solide</p>
+<p>Une mole d'eau liquide occupe $\pu{18 mL}$, une mole d'éthanol liquide $\pu{58 mL}$, une mole de fer $\pu{7 mL}$&nbsp;: à chaque espèce son volume.</p>
 </div>
 
 <div class="nt-b nt-ask">
@@ -367,28 +389,12 @@ $m = 92{,}0\,\% \times \pu{1000 g} = \pu{920 g}$, donc $n = \dfrac{\pu{920 g}}{\
 </div>
 </details>
 
-<div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
-<p>Le <span class="imp nt-hole">volume molaire</span> $V_m$ d'un gaz est le <span class="imp nt-hole">volume occupé par une mole</span> de ce gaz. Il s'exprime en <span class="imp nt-hole">litre par mole</span> ($\pu{L*mol-1}$).</p>
-</div>
-
-<div class="nt-b nt-prop">
-<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
-<ul class="nt-facts">
-<li>Le volume molaire d'un gaz dépend de la <span class="imp nt-hole">température</span> et de la <span class="imp nt-hole">pression</span>.</li>
-<li>Il <span class="imp nt-hole">ne dépend pas</span> de l'espèce chimique&nbsp;: il est le même pour tous les gaz.</li>
-<li>À la pression atmosphérique ($\pu{1013 hPa}$)&nbsp;: $V_m = \pu{22,4 L*mol-1}$ à $\pu{0 °C}$ et $V_m \approx \pu{24 L*mol-1}$ à $\pu{20 °C}$.</li>
-</ul>
-</div>
-
 ### Du volume de gaz à la quantité de matière {.nt-h3}
 
-<p>Cette fois, les paquets ont tous le même volume. Leur nombre s'obtient en divisant le volume total par le volume d'un paquet&nbsp;:</p>
-
 <div class="nt-f">
-<p class="nt-tag"><i class="fa-solid fa-square-root-variable"></i>Formule</p>
-<p class="nt-f-math">$n = \dfrac{V}{V_m}$</p>
-<div class="nt-f-units"><span>$n$&nbsp;: quantité de matière de gaz en <b>mol</b></span><span>$V$&nbsp;: volume du gaz en <b>L</b></span><span>$V_m$&nbsp;: volume molaire en <b>L·mol<sup>−1</sup></b></span></div>
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Quantité de matière d'un gaz</p>
+<p class="nt-f-math">$$n = \frac{V}{V_m}$$</p>
+<div class="nt-f-units"><span>$n$ en <b>mol</b></span><span>$V$, volume du gaz, en <b>L</b></span><span>$V_m$ en <b>L·mol<sup>−1</sup></b></span></div>
 </div>
 
 <div class="nt-b nt-warn">
@@ -433,7 +439,23 @@ $n_{\ce{O2}} = \dfrac{V_{\ce{O2}}}{V_m} = \dfrac{\pu{0,105 L}}{\pu{24 L*mol-1}} 
 
 ### La concentration en quantité de matière {.nt-h3}
 
-<p>La <b>concentration en masse</b>, vue en seconde, indique la masse de soluté dissous par litre de solution&nbsp;: $C_m = \dfrac{m_\text{soluté}}{V_\text{solution}}$, en $\pu{g*L-1}$. Mais deux solutions de même concentration en masse contiennent-elles autant de molécules&nbsp;?</p>
+<div class="nt-b nt-def">
+<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
+<p>La <span class="imp nt-hole">concentration en quantité de matière</span> $C$ d'un soluté est la <span class="imp nt-hole">quantité de matière de soluté dissous par litre de solution</span>. Elle s'exprime en <span class="imp nt-hole">mole par litre</span> ($\pu{mol*L-1}$).</p>
+</div>
+
+<div class="nt-f">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Concentration en quantité de matière</p>
+<p class="nt-f-math">$$C = \frac{n_\text{soluté}}{V_\text{solution}} \qquad n_\text{soluté} = C \times V_\text{solution}$$</p>
+<div class="nt-f-units"><span>$C$ en <b>mol·L<sup>−1</sup></b></span><span>$n_\text{soluté}$ en <b>mol</b></span><span>$V_\text{solution}$ en <b>L</b></span></div>
+</div>
+
+<svg class='nt-svg nt-svg-m' viewBox='0 0 560 256' role='img' aria-label="Trois étapes : le soluté au fond de la fiole jaugée, la dissolution dans une partie de l'eau, puis l'ajout d'eau jusqu'au trait de jauge : le volume V est celui de la solution."><clipPath id='fm90'><path d='M81,40 L81,120 Q40,140 38,185 Q38,205 56,205 L124,205 Q142,205 142,185 Q140,140 99,120 L99,40 Z'/></clipPath><rect x='30' y='206' width='120' height='0' fill='none' clip-path='url(#fm90)'/><circle cx='66' cy='200' r='3.2' fill='#0369A1'/><circle cx='74' cy='200' r='3.2' fill='#0369A1'/><circle cx='82' cy='200' r='3.2' fill='#0369A1'/><circle cx='90' cy='200' r='3.2' fill='#0369A1'/><circle cx='98' cy='200' r='3.2' fill='#0369A1'/><circle cx='106' cy='200' r='3.2' fill='#0369A1'/><circle cx='114' cy='200' r='3.2' fill='#0369A1'/><circle cx='72' cy='195' r='3.2' fill='#0369A1'/><circle cx='80' cy='195' r='3.2' fill='#0369A1'/><circle cx='88' cy='195' r='3.2' fill='#0369A1'/><circle cx='96' cy='195' r='3.2' fill='#0369A1'/><circle cx='104' cy='195' r='3.2' fill='#0369A1'/><circle cx='82' cy='190' r='3.2' fill='#0369A1'/><circle cx='90' cy='190' r='3.2' fill='#0369A1'/><circle cx='96' cy='190' r='3.2' fill='#0369A1'/><path d='M81,40 L81,120 Q40,140 38,185 Q38,205 56,205 L124,205 Q142,205 142,185 Q140,140 99,120 L99,40' fill='none' stroke='#64748B' stroke-width='1.3'/><ellipse cx='90' cy='40' rx='10' ry='3' fill='none' stroke='#64748B' stroke-width='1.1'/><path d='M77,72 L103,72' stroke='#E11D48' stroke-width='1.3'/><text x='90' y='228' font-size='16' text-anchor='middle' fill='#12305A' font-weight='700' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>le soluté</text><text x='90' y='246' font-size='15' text-anchor='middle' fill='#475569' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>n moles</text><clipPath id='fm280'><path d='M271,40 L271,120 Q230,140 228,185 Q228,205 246,205 L314,205 Q332,205 332,185 Q330,140 289,120 L289,40 Z'/></clipPath><rect x='220' y='160' width='120' height='46' fill='#7DD3FC' clip-path='url(#fm280)'/><path d='M271,40 L271,120 Q230,140 228,185 Q228,205 246,205 L314,205 Q332,205 332,185 Q330,140 289,120 L289,40' fill='none' stroke='#64748B' stroke-width='1.3'/><ellipse cx='280' cy='40' rx='10' ry='3' fill='none' stroke='#64748B' stroke-width='1.1'/><path d='M267,72 L293,72' stroke='#E11D48' stroke-width='1.3'/><text x='280' y='228' font-size='16' text-anchor='middle' fill='#12305A' font-weight='700' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>un peu d'eau</text><text x='280' y='246' font-size='15' text-anchor='middle' fill='#475569' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>on dissout</text><clipPath id='fm470'><path d='M461,40 L461,120 Q420,140 418,185 Q418,205 436,205 L504,205 Q522,205 522,185 Q520,140 479,120 L479,40 Z'/></clipPath><rect x='410' y='72' width='120' height='134' fill='#BAE6FD' clip-path='url(#fm470)'/><path d='M461,40 L461,120 Q420,140 418,185 Q418,205 436,205 L504,205 Q522,205 522,185 Q520,140 479,120 L479,40' fill='none' stroke='#64748B' stroke-width='1.3'/><ellipse cx='470' cy='40' rx='10' ry='3' fill='none' stroke='#64748B' stroke-width='1.1'/><path d='M457,72 L483,72' stroke='#E11D48' stroke-width='1.3'/><text x='470' y='228' font-size='16' text-anchor='middle' fill='#12305A' font-weight='700' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>jusqu'au trait</text><text x='470' y='246' font-size='15' text-anchor='middle' fill='#475569' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>volume V de solution</text><text x='490' y='76' font-size='14' fill='#BE123C' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>trait de</text><text x='490' y='90' font-size='14' fill='#BE123C' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>jauge</text><path d='M160,155 L203,155' stroke='#64748B' stroke-width='1.4' stroke-linecap='round'/><path d='M210,155 l-11,-4 l3,4 l-3,4 Z' fill='#64748B'/><path d='M350,155 L393,155' stroke='#64748B' stroke-width='1.4' stroke-linecap='round'/><path d='M400,155 l-11,-4 l3,4 l-3,4 Z' fill='#64748B'/></svg>
+
+<div class="nt-b nt-warn">
+<p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
+<p>$V$ est le volume de la <b>solution</b>, et non celui de l'eau versée. C'est pourquoi on complète la fiole <b>jusqu'au trait de jauge</b>, au lieu d'ajouter un volume d'eau mesuré à l'avance.</p>
+</div>
 
 <div class="nt-lab" id="lab-conc">
 <p class="nt-tag"><i class="fa-solid fa-vials"></i>Animation</p>
@@ -444,34 +466,17 @@ $n_{\ce{O2}} = \dfrac{V_{\ce{O2}}}{V_m} = \dfrac{\pu{0,105 L}}{\pu{24 L*mol-1}} 
 <p class="nt-msg" aria-live="polite"></p>
 </div>
 
-<p>Pour prévoir une réaction, c'est le nombre d'entités qui compte. On définit donc une concentration sur le même modèle, en remplaçant la masse par la quantité de matière.</p>
-
-<div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
-<p>La <span class="imp nt-hole">concentration en quantité de matière</span> $C$ d'un soluté est la <span class="imp nt-hole">quantité de matière de soluté dissous par litre de solution</span>. Elle s'exprime en <span class="imp nt-hole">mole par litre</span> ($\pu{mol*L-1}$).</p>
-</div>
-
-<div class="nt-f">
-<p class="nt-tag"><i class="fa-solid fa-square-root-variable"></i>Formule</p>
-<p class="nt-f-math">$C = \dfrac{n_\text{soluté}}{V_\text{solution}}$ &nbsp; donc &nbsp; $n_\text{soluté} = C \times V_\text{solution}$</p>
-<div class="nt-f-units"><span>$C$&nbsp;: concentration en <b>mol·L<sup>−1</sup></b></span><span>$n_\text{soluté}$&nbsp;: quantité de matière en <b>mol</b></span><span>$V_\text{solution}$&nbsp;: volume de solution en <b>L</b></span></div>
-</div>
-
-<svg class='nt-svg nt-svg-m' viewBox='0 0 560 256' role='img' aria-label="Trois étapes : le soluté au fond de la fiole jaugée, la dissolution dans une partie de l'eau, puis l'ajout d'eau jusqu'au trait de jauge : le volume V est celui de la solution."><clipPath id='fm90'><path d='M81,40 L81,120 Q40,140 38,185 Q38,205 56,205 L124,205 Q142,205 142,185 Q140,140 99,120 L99,40 Z'/></clipPath><rect x='30' y='206' width='120' height='0' fill='none' clip-path='url(#fm90)'/><circle cx='66' cy='200' r='3.2' fill='#0369A1'/><circle cx='74' cy='200' r='3.2' fill='#0369A1'/><circle cx='82' cy='200' r='3.2' fill='#0369A1'/><circle cx='90' cy='200' r='3.2' fill='#0369A1'/><circle cx='98' cy='200' r='3.2' fill='#0369A1'/><circle cx='106' cy='200' r='3.2' fill='#0369A1'/><circle cx='114' cy='200' r='3.2' fill='#0369A1'/><circle cx='72' cy='195' r='3.2' fill='#0369A1'/><circle cx='80' cy='195' r='3.2' fill='#0369A1'/><circle cx='88' cy='195' r='3.2' fill='#0369A1'/><circle cx='96' cy='195' r='3.2' fill='#0369A1'/><circle cx='104' cy='195' r='3.2' fill='#0369A1'/><circle cx='82' cy='190' r='3.2' fill='#0369A1'/><circle cx='90' cy='190' r='3.2' fill='#0369A1'/><circle cx='96' cy='190' r='3.2' fill='#0369A1'/><path d='M81,40 L81,120 Q40,140 38,185 Q38,205 56,205 L124,205 Q142,205 142,185 Q140,140 99,120 L99,40' fill='none' stroke='#64748B' stroke-width='1.3'/><ellipse cx='90' cy='40' rx='10' ry='3' fill='none' stroke='#64748B' stroke-width='1.1'/><path d='M77,72 L103,72' stroke='#E11D48' stroke-width='1.3'/><text x='90' y='228' font-size='16' text-anchor='middle' fill='#12305A' font-weight='700' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>le soluté</text><text x='90' y='246' font-size='15' text-anchor='middle' fill='#475569' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>n moles</text><clipPath id='fm280'><path d='M271,40 L271,120 Q230,140 228,185 Q228,205 246,205 L314,205 Q332,205 332,185 Q330,140 289,120 L289,40 Z'/></clipPath><rect x='220' y='160' width='120' height='46' fill='#7DD3FC' clip-path='url(#fm280)'/><path d='M271,40 L271,120 Q230,140 228,185 Q228,205 246,205 L314,205 Q332,205 332,185 Q330,140 289,120 L289,40' fill='none' stroke='#64748B' stroke-width='1.3'/><ellipse cx='280' cy='40' rx='10' ry='3' fill='none' stroke='#64748B' stroke-width='1.1'/><path d='M267,72 L293,72' stroke='#E11D48' stroke-width='1.3'/><text x='280' y='228' font-size='16' text-anchor='middle' fill='#12305A' font-weight='700' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>un peu d'eau</text><text x='280' y='246' font-size='15' text-anchor='middle' fill='#475569' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>on dissout</text><clipPath id='fm470'><path d='M461,40 L461,120 Q420,140 418,185 Q418,205 436,205 L504,205 Q522,205 522,185 Q520,140 479,120 L479,40 Z'/></clipPath><rect x='410' y='72' width='120' height='134' fill='#BAE6FD' clip-path='url(#fm470)'/><path d='M461,40 L461,120 Q420,140 418,185 Q418,205 436,205 L504,205 Q522,205 522,185 Q520,140 479,120 L479,40' fill='none' stroke='#64748B' stroke-width='1.3'/><ellipse cx='470' cy='40' rx='10' ry='3' fill='none' stroke='#64748B' stroke-width='1.1'/><path d='M457,72 L483,72' stroke='#E11D48' stroke-width='1.3'/><text x='470' y='228' font-size='16' text-anchor='middle' fill='#12305A' font-weight='700' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>jusqu'au trait</text><text x='470' y='246' font-size='15' text-anchor='middle' fill='#475569' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>volume V de solution</text><text x='490' y='76' font-size='14' fill='#BE123C' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>trait de</text><text x='490' y='90' font-size='14' fill='#BE123C' font-family='system-ui, -apple-system, Segoe UI, sans-serif'>jauge</text><path d='M160,155 L203,155' stroke='#64748B' stroke-width='1.4' stroke-linecap='round'/><path d='M210,155 l-11,-4 l3,4 l-3,4 Z' fill='#64748B'/><path d='M350,155 L393,155' stroke='#64748B' stroke-width='1.4' stroke-linecap='round'/><path d='M400,155 l-11,-4 l3,4 l-3,4 Z' fill='#64748B'/></svg>
-
-<div class="nt-b nt-warn">
-<p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
-<p>$V$ est le volume de la <b>solution</b>, et non celui de l'eau versée. C'est pourquoi on complète la fiole <b>jusqu'au trait de jauge</b>, au lieu d'ajouter un volume d'eau mesuré à l'avance.</p>
-</div>
-
 ### D'une concentration à l'autre {.nt-h3}
 
-<p>Un litre de solution contient une masse $C_m$ de soluté. Le nombre de moles correspondant s'obtient, comme toujours, en divisant par la masse d'une mole&nbsp;:</p>
+<div class="nt-b nt-def">
+<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Rappel&nbsp;: la concentration en masse</p>
+<p>La <b>concentration en masse</b> $C_m$ est la <span class="imp nt-hole">masse</span> de soluté dissous par litre de solution&nbsp;: $C_m = \dfrac{m_\text{soluté}}{V_\text{solution}}$, en $\pu{g*L-1}$.</p>
+</div>
 
 <div class="nt-f">
-<p class="nt-tag"><i class="fa-solid fa-square-root-variable"></i>Formule</p>
-<p class="nt-f-math">$C = \dfrac{C_m}{M}$</p>
-<div class="nt-f-units"><span>$C$&nbsp;: en <b>mol·L<sup>−1</sup></b></span><span>$C_m$&nbsp;: en <b>g·L<sup>−1</sup></b></span><span>$M$&nbsp;: en <b>g·mol<sup>−1</sup></b></span></div>
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>D'une concentration à l'autre</p>
+<p class="nt-f-math">$$C = \frac{C_m}{M}$$</p>
+<div class="nt-f-units"><span>$C$ en <b>mol·L<sup>−1</sup></b></span><span>$C_m$ en <b>g·L<sup>−1</sup></b></span><span>$M$ en <b>g·mol<sup>−1</sup></b></span></div>
 </div>
 
 <details class="nt-d">
@@ -498,7 +503,13 @@ $m = C_m \times V = \pu{9,0 g*L-1} \times \pu{5,0E-3 L} = \pu{0,045 g}$, puis $n
 
 ### Soluté apporté, espèces dissoutes {.nt-h3}
 
-<p>Un solide ionique se sépare en ions lorsqu'il se dissout. La solution de chlorure de cuivre ne contient donc aucune entité «&nbsp;$\ce{CuCl2}$&nbsp;», mais des ions $\ce{Cu^2+}$ et $\ce{Cl-}$.</p>
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
+<ul class="nt-facts">
+<li>$C$ désigne en général la concentration en soluté <span class="imp nt-hole">apporté</span>&nbsp;: ce que l'on a versé dans la fiole.</li>
+<li>$\ce{[X]}$ désigne la concentration de l'espèce $\ce{X}$ <span class="imp nt-hole">réellement présente</span> en solution.</li>
+</ul>
+</div>
 
 <div class="nt-lab" id="lab-ions">
 <p class="nt-tag"><i class="fa-solid fa-droplet"></i>Animation</p>
@@ -509,14 +520,6 @@ $m = C_m \times V = \pu{9,0 g*L-1} \times \pu{5,0E-3 L} = \pu{0,045 g}$, puis $n
 <p class="nt-msg" aria-live="polite"></p>
 </div>
 
-<div class="nt-b nt-prop">
-<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
-<ul class="nt-facts">
-<li>$C$ désigne en général la concentration en soluté <span class="imp nt-hole">apporté</span>&nbsp;: ce que l'on a versé dans la fiole.</li>
-<li>$\ce{[X]}$ désigne la concentration de l'espèce $\ce{X}$ <span class="imp nt-hole">réellement présente</span> en solution.</li>
-</ul>
-</div>
-
 <div class="nt-b nt-ex">
 <p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Exemple</p>
 <p>On dissout $n = \pu{1,2 mol}$ de chlorure de cuivre $\ce{CuCl2}$ pour obtenir $V = \pu{0,50 L}$ de solution. La concentration apportée vaut&nbsp;:<br>
@@ -525,13 +528,21 @@ $C = \dfrac{n}{V} = \dfrac{\pu{1,2 mol}}{\pu{0,50 L}} = \pu{2,4 mol*L-1}$.</p>
 $\ce{[Cu^2+]} = C = \pu{2,4 mol*L-1}$ &nbsp; et &nbsp; $\ce{[Cl-]} = 2 \times C = \pu{4,8 mol*L-1}$.</p>
 </div>
 
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Que devient un solide ionique dans l'eau&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>Il se sépare en ions lorsqu'il se dissout. La solution de chlorure de cuivre ne contient donc aucune entité «&nbsp;$\ce{CuCl2}$&nbsp;», mais des ions $\ce{Cu^2+}$ et $\ce{Cl-}$.</p>
+</div>
+</details>
+
 ### Dissoudre, puis diluer {.nt-h3}
 
-<p>Dans cette vidéo, chaque bille représente $\pu{1 mmol}$. On y dissout un solide moléculaire, puis un solide ionique, et on dilue enfin une solution&nbsp;: à chaque étape, on peut compter les billes et retrouver la concentration annoncée.</p>
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>En vidéo&nbsp;: compter les billes</p>
+<p>Chaque bille représente $\pu{1 mmol}$. On dissout un solide moléculaire, puis un solide ionique, et l'on dilue enfin une solution&nbsp;: à chaque étape, on peut retrouver la concentration annoncée.</p>
+</div>
 
 {{< youtube-plus id="8du_PjM7CE4" ratio="16x9" width="500" shadow=true rounded=true end="1:14" >}}
-
-### Faire varier une concentration {.nt-h3}
 
 <div class="nt-lab" id="lab-phet">
 <p class="nt-tag"><i class="fa-solid fa-sliders"></i>Simulation</p>
@@ -560,7 +571,37 @@ $\ce{[Cu^2+]} = C = \pu{2,4 mol*L-1}$ &nbsp; et &nbsp; $\ce{[Cl-]} = 2 \times C 
 
 ## Choisir la bonne relation {.nt-h2}
 
-<p>Deux questions suffisent&nbsp;: <b>qu'a-t-on mesuré</b>, une masse ou un volume&nbsp;? <b>Sous quelle forme</b> se trouve l'espèce&nbsp;: liquide ou solide pur, gaz, soluté dans une solution&nbsp;?</p>
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>Deux questions suffisent</p>
+<ul class="nt-facts">
+<li><b>Qu'a-t-on mesuré</b>&nbsp;: une <span class="imp nt-hole">masse</span> ou un <span class="imp nt-hole">volume</span>&nbsp;?</li>
+<li><b>Sous quelle forme</b> se trouve l'espèce&nbsp;: <span class="imp nt-hole">liquide ou solide pur</span>, <span class="imp nt-hole">gaz</span>, <span class="imp nt-hole">soluté</span> dans une solution&nbsp;?</li>
+</ul>
+</div>
+
+<div class="nt-grid">
+<div class="nt-f" style="margin:0 auto;">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Masse</p>
+<p class="nt-f-math">$$n = \frac{m}{M}$$</p>
+<div class="nt-f-units"><span><b>liquide, solide, gaz</b></span></div>
+</div>
+<div class="nt-f" style="margin:0 auto;">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Volume d'un corps pur</p>
+<p class="nt-f-math">$$n = \frac{\rho \times V}{M}$$</p>
+<div class="nt-f-units"><span><b>liquide, solide</b></span></div>
+</div>
+<div class="nt-f" style="margin:0 auto;">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Volume d'un gaz</p>
+<p class="nt-f-math">$$n = \frac{V}{V_m}$$</p>
+<div class="nt-f-units"><span><b>gaz</b></span></div>
+</div>
+<div class="nt-f" style="margin:0 auto;">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Volume d'une solution</p>
+<p class="nt-f-math">$$n = C \times V$$</p>
+<div class="nt-f-units"><span><b>soluté</b></span></div>
+</div>
+
+</div>
 
 <div class="nt-lab" id="lab-carte">
 <p class="nt-tag"><i class="fa-solid fa-map"></i>Animation</p>
@@ -726,20 +767,6 @@ $\ce{[Cu^2+]} = C = \pu{2,4 mol*L-1}$ &nbsp; et &nbsp; $\ce{[Cl-]} = 2 \times C 
     ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w || 2.2; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * L * 0.8, y2 - uy * L * 0.8); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * L - uy * W2, y2 - uy * L + ux * W2); ctx.lineTo(x2 - ux * L + uy * W2, y2 - uy * L - ux * W2); ctx.closePath(); ctx.fill(); ctx.restore();
-  }
-  function Prediction(root, avant, question, choix, bon, quand) {   /* « prédire avant d'observer » : boutons de choix, puis bilan après l'observation */
-    var d = document.createElement('div'), P = { choix: -1 }; d.className = 'nt-predi';
-    d.innerHTML = '<p><i class="fa-solid fa-lightbulb"></i>&nbsp; Avant d\u2019observer, faites une prédiction&nbsp;: ' + question + '</p><div class="nt-btns"></div>';
-    var bx = d.querySelector('.nt-btns');
-    choix.forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-btn'; b.textContent = c; b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () { if (P.choix >= 0) { return; } P.choix = i; $$(bx, 'button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); x.disabled = x !== b; }); d.classList.add('fait'); if (quand) { quand(i); } }); bx.appendChild(b); });   /* une seule prédiction, définitive */
-    avant.parentNode.insertBefore(d, avant);
-    P.el = d;
-    var res = document.createElement('div'); res.className = 'nt-predi-res'; res.hidden = true; var m = root.querySelector('.nt-msg'); m.parentNode.insertBefore(res, m.nextSibling);   /* verdict, séparé de l'explication et placé dessous */
-    P.montrer = function () { if (P.choix < 0 || P.vu) { return; } P.vu = true; var ok = P.choix === bon; res.className = 'nt-predi-res ' + (ok ? 'ok' : 'ko'); res.innerHTML = '<i class="fa-solid fa-' + (ok ? 'circle-check' : 'circle-xmark') + '"></i><div><b>' + (ok ? 'Prédiction confirmée&nbsp;!' : 'Prédiction infirmée') + '</b><span>Vous aviez prédit&nbsp;: «&nbsp;' + choix[P.choix] + '&nbsp;»' + (ok ? '' : '. La bonne réponse&nbsp;: «&nbsp;' + choix[bon] + '&nbsp;».') + '</span></div>'; res.hidden = false; };
-    P.cacher = function () {};   /* le verdict, une fois donné, reste affiché */
-    P.bilan = function () { if (P.choix < 0) { return ''; } return P.choix === bon ? '<b>Votre prédiction («&nbsp;' + choix[P.choix] + '&nbsp;») était juste&nbsp;!</b>' : '<b>Vous aviez prédit «&nbsp;' + choix[P.choix] + '&nbsp;»</b>&nbsp;: ce n\u2019est pas ce qu\u2019on observe.'; };
-    return P;
   }
   /* =================== quiz à choix =================== */
   function Quiz(root, BANQUE, nb, fabrique) {
@@ -963,7 +990,6 @@ $\ce{[Cu^2+]} = C = \pu{2,4 mol*L-1}$ &nbsp; et &nbsp; $\ce{[Cl-]} = 2 \times C 
       $(root, '.out-Vm').textContent = v + '\u00A0L'; $(root, '.out-M').textContent = fmt(G[cle][1], 1) + '\u00A0g';
       msg.innerHTML = quoi === 'gaz' ? 'La masse sur la balance a changé, pas le volume&nbsp;: le piston n’a pas bougé. Les molécules les plus lourdes vont moins vite, et poussent le piston tout autant.' : (quoi === 'T' ? 'En chauffant, les molécules vont plus vite et repoussent le piston&nbsp;: le volume d’une mole augmente. En refroidissant, il diminue.' : (quoi === 'P' ? 'Plus on appuie sur le piston, plus la mole de gaz est comprimée&nbsp;: son volume diminue.' : 'Changez de gaz, puis la température et la pression, et observez le piston. Les molécules sont dessinées beaucoup trop grosses, et il y en a en réalité $\\pu{6,02E23}$.')); typeset(msg);
     }
-    var pre = Prediction(root, $(root, 'canvas'), 'si l’on remplace une mole d’hélium (4&nbsp;g) par une mole de dioxyde de carbone (44&nbsp;g), sans changer la température ni la pression, le piston…', ['monte', 'descend', 'ne bouge pas'], 2);
     var loop = Loop(root, function (dt) {
       var c = Vm(); vAff += (c - vAff) * Math.min(1, dt * 5); var v = 0.75 * Math.sqrt((+inT.value + 273) / 293 * 4 / G[cle][1]) * 1.2, hr = vAff / 24;   /* vitesses dans les bons rapports : racine de T/M */
       PA.forEach(function (q) { q.u += q.c * q.f * v * dt * 0.8; q.v += q.s * q.f * v * dt * 0.95 / hr; q.a += dt * (cle === 'he' ? 0 : 1.2); if (q.u < 0) { q.u = 0; q.c = Math.abs(q.c); } if (q.u > 1) { q.u = 1; q.c = -Math.abs(q.c); } if (q.v < 0) { q.v = 0; q.s = Math.abs(q.s); } if (q.v > 1) { q.v = 1; q.s = -Math.abs(q.s); } });
@@ -971,7 +997,7 @@ $\ce{[Cu^2+]} = C = \pu{2,4 mol*L-1}$ &nbsp; et &nbsp; $\ce{[Cl-]} = 2 \times C 
     });
     vAff = Vm(); cnv = Canvas($(root, 'canvas'), function () { return 340; }, draw);
     function chg(q) { texte(q); if (RM) { vAff = Vm(); draw(cnv); } }
-    choix(root, 'gz', function (v) { cle = v; chg('gaz'); if (v === 'co2') { pre.montrer(); } });
+    choix(root, 'gz', function (v) { cle = v; chg('gaz'); });
     inT.addEventListener('input', function () { chg('T'); }); inP.addEventListener('input', function () { chg('P'); });
     texte(); if (!RM) { loop.kick(); }
   })();

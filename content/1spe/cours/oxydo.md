@@ -4,7 +4,9 @@ draft = false
 +++
 
 <link rel="stylesheet" href="/css/cours.css">
+<link rel="stylesheet" href="/css/cours-1spe.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/cours-1spe.js" defer></script>
 
 <style>
 .nt-lab [hidden] { display: none !important; }
@@ -15,19 +17,9 @@ draft = false
 .nt-tr-ans { display: flex; align-items: center; justify-content: center; gap: 0.5em; flex-wrap: wrap; margin: 0.6em 0; }
 .nt-ql-q { font-size: 1.05em; text-align: center; margin: 0.5em 0 0.7em !important; min-height: 1.6em; }
 .nt-etapes-calc p { margin: 0.35em 0 !important; }
-/* « prédire avant d'observer » */
-.nt-predi { margin: 0.6em auto; max-width: 640px; padding: 0.6em 0.9em; border-radius: 12px; background: #FFF7ED; border: 1.5px dashed #FDBA74; text-align: center; }
-.nt-predi p { margin: 0 0 0.4em !important; font-weight: 600; color: #9A3412; }
-.nt-predi .nt-btn[aria-pressed="true"] { background: #EA580C; border-color: #EA580C; color: #fff; }
-.nt-predi.fait { background: #F8FAFC; border-color: var(--line); } .nt-predi.fait p { color: var(--ink); }
-.nt-predi .nt-btn:disabled { opacity: 0.45; cursor: default; }
-.nt-predi-res { display: flex; gap: 0.8em; align-items: center; max-width: 640px; margin: 0.8em auto 0.2em; padding: 0.75em 1em; border-radius: 14px; font-size: 1.02em; }
-.nt-predi-res > i { font-size: 2em; flex: none; } .nt-predi-res div { display: flex; flex-direction: column; gap: 0.15em; } .nt-predi-res b { font-size: 1.12em; }
-.nt-predi-res.ok { background: #DCFCE7; border: 2px solid #22C55E; color: #14532D; } .nt-predi-res.ok > i { color: #16A34A; }
-.nt-predi-res.ko { background: #FFE4E6; border: 2px solid #F43F5E; color: #881337; } .nt-predi-res.ko > i { color: #E11D48; }
 /* animations d'oxydo-réduction */
 .ox-ox { color: var(--ox-ox) !important; } .ox-red { color: var(--ox-red) !important; } .ox-el { color: var(--ox-el) !important; }
-.ox-w { text-align: center; } .ox-w .nt-predi-res { text-align: left; }
+.ox-w { text-align: center; }
 .ox-w table { border: 0 !important; }
 .ox-w .nb, .nt-msg .nb { white-space: nowrap; }
 .ox-w :is(sub, sup), .nt-msg :is(sub, sup) { font-size: 0.68em; line-height: 0; }
@@ -94,38 +86,48 @@ draft = false
 
 ### L'arbre de Diane {.nt-h3}
 
-<p>La solution incolore contient du nitrate d'argent&nbsp;: des ions argent $\ce{Ag+}$ et des ions nitrate $\ce{NO3-}$.</p>
+<div class="nt-b nt-def">
+<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
+<p>Une <span class="imp nt-hole">réaction d'oxydo-réduction</span> modélise une transformation au cours de laquelle des <span class="imp nt-hole">électrons</span> passent d'un réactif à un autre.</p>
+</div>
 
 <svg class="nt-svg nt-svg-m" viewBox="0 0 570 226" role="img" aria-label="Au début, un fil de cuivre dans une solution incolore ; quelques heures plus tard, le fil est couvert de cristaux d’argent et la solution est bleue" font-family="system-ui, sans-serif"><path d="M70 74.8H200V185Q200 190 195 190H75Q70 190 70 185Z" fill="#F3F8FB"/><path d="M135 20V66C169 68.0 169 78.4 135 78.4S109 86.0 135 86.0C169 88.0 169 98.4 135 98.4S109 106.0 135 106.0C169 108.0 169 118.4 135 118.4S109 126.0 135 126.0C169 128.0 169 138.4 135 138.4S109 146.0 135 146.0C169 148.0 169 158.4 135 158.4S109 166.0 135 166.0" fill="none" stroke="#C8713A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M61 26Q70 28 70 38V185Q70 190 75 190H195Q200 190 200 185V30" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M228 112L335.6 112.0" stroke="#64748B" stroke-width="1.2" fill="none"/><path d="M342.0 112.0L334.7 108.7L334.7 115.3Z" fill="#64748B"/><text x="285" y="100" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">quelques heures</text><path d="M370 74.8H500V185Q500 190 495 190H375Q370 190 370 185Z" fill="#BBDDF8"/><path d="M435 20V66C469 68.0 469 78.4 435 78.4S409 86.0 435 86.0C469 88.0 469 98.4 435 98.4S409 106.0 435 106.0C469 108.0 469 118.4 435 118.4S409 126.0 435 126.0C469 128.0 469 138.4 435 138.4S409 146.0 435 146.0C469 148.0 469 158.4 435 158.4S409 166.0 435 166.0" fill="none" stroke="#C8713A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#7C8A97" stroke-width="1.3" stroke-linecap="round"><path d="M416.3 68.0L404.5 69.5M410.4 68.8l-5.0 -6M410.4 68.8l-5.0 6"/><path d="M439.2 70.2L450.0 72.1M444.6 71.2l5.0 -6M444.6 71.2l5.0 6"/><path d="M454.9 72.4L467.7 68.0M461.3 70.2l5.0 -6M461.3 70.2l5.0 6"/><path d="M445.4 74.7L463.6 75.7M454.5 75.2l5.0 -6M454.5 75.2l5.0 6"/><path d="M416.2 76.9L404.8 72.4M410.5 74.6l-5.0 -6M410.5 74.6l-5.0 6"/><path d="M440.0 79.1L459.0 85.7M449.5 82.4l5.0 -6M449.5 82.4l5.0 6"/><path d="M417.2 81.3L407.1 78.4M412.1 79.9l-5.0 -6M412.1 79.9l-5.0 6"/><path d="M445.2 83.5L468.8 86.7M457.0 85.1l5.0 -6M457.0 85.1l5.0 6"/><path d="M446.1 85.7L467.9 82.5M457.0 84.1l5.0 -6M457.0 84.1l5.0 6"/><path d="M428.8 88.0L418.9 93.8M423.9 90.9l-5.0 -6M423.9 90.9l-5.0 6"/><path d="M418.5 90.2L399.6 83.5M409.1 86.8l-5.0 -6M409.1 86.8l-5.0 6"/><path d="M448.2 92.4L470.5 89.9M459.4 91.2l5.0 -6M459.4 91.2l5.0 6"/><path d="M449.9 94.6L473.3 97.4M461.6 96.0l5.0 -6M461.6 96.0l5.0 6"/><path d="M420.3 96.8L398.4 108.7M409.3 102.8l-5.0 -6M409.3 102.8l-5.0 6"/><path d="M422.3 99.0L408.0 103.1M415.2 101.1l-5.0 -6M415.2 101.1l-5.0 6"/><path d="M417.7 101.3L405.1 105.1M411.4 103.2l-5.0 -6M411.4 103.2l-5.0 6"/><path d="M452.7 103.5L463.1 100.2M457.9 101.9l5.0 -6M457.9 101.9l5.0 6"/><path d="M445.6 105.7L464.0 93.7M454.8 99.7l5.0 -6M454.8 99.7l5.0 6"/><path d="M424.4 107.9L411.5 97.7M417.9 102.8l-5.0 -6M417.9 102.8l-5.0 6"/><path d="M430.3 110.1L414.8 98.7M422.6 104.4l-5.0 -6M422.6 104.4l-5.0 6"/><path d="M443.5 112.3L467.2 114.0M455.3 113.2l5.0 -6M455.3 113.2l5.0 6"/><path d="M429.8 114.6L418.5 124.0M424.2 119.3l-5.0 -6M424.2 119.3l-5.0 6"/><path d="M426.3 116.8L406.5 131.2M416.4 124.0l-5.0 -6M416.4 124.0l-5.0 6"/><path d="M452.9 119.0L462.3 114.1M457.6 116.5l5.0 -6M457.6 116.5l5.0 6"/><path d="M452.8 121.2L464.6 118.9M458.7 120.0l5.0 -6M458.7 120.0l5.0 6"/><path d="M449.3 123.4L467.1 122.4M458.2 122.9l5.0 -6M458.2 122.9l5.0 6"/><path d="M422.9 125.7L399.1 129.7M411.0 127.7l-5.0 -6M411.0 127.7l-5.0 6"/><path d="M454.0 127.9L474.4 131.7M464.2 129.8l5.0 -6M464.2 129.8l5.0 6"/><path d="M447.8 130.1L461.8 141.1M454.8 135.6l5.0 -6M454.8 135.6l5.0 6"/><path d="M426.0 132.3L403.1 142.1M414.6 137.2l-5.0 -6M414.6 137.2l-5.0 6"/><path d="M440.0 134.5L459.2 137.7M449.6 136.1l5.0 -6M449.6 136.1l5.0 6"/><path d="M444.6 136.7L464.8 135.8M454.7 136.3l5.0 -6M454.7 136.3l5.0 6"/><path d="M440.0 139.0L449.7 142.3M444.9 140.6l5.0 -6M444.9 140.6l5.0 6"/><path d="M423.7 141.2L412.7 149.5M418.2 145.3l-5.0 -6M418.2 145.3l-5.0 6"/><path d="M451.1 143.4L462.6 137.8M456.9 140.6l5.0 -6M456.9 140.6l5.0 6"/><path d="M451.4 145.6L466.4 141.3M458.9 143.4l5.0 -6M458.9 143.4l5.0 6"/><path d="M428.9 147.8L412.9 160.2M420.9 154.0l-5.0 -6M420.9 154.0l-5.0 6"/><path d="M425.8 150.0L412.0 153.0M418.9 151.5l-5.0 -6M418.9 151.5l-5.0 6"/><path d="M448.6 152.3L459.8 154.6M454.2 153.5l5.0 -6M454.2 153.5l5.0 6"/><path d="M452.0 154.5L464.9 157.7M458.4 156.1l5.0 -6M458.4 156.1l5.0 6"/><path d="M427.5 156.7L409.9 145.0M418.7 150.8l-5.0 -6M418.7 150.8l-5.0 6"/><path d="M439.5 158.9L460.2 152.0M449.9 155.5l5.0 -6M449.9 155.5l5.0 6"/><path d="M421.8 161.1L400.0 155.4M410.9 158.2l-5.0 -6M410.9 158.2l-5.0 6"/><path d="M440.4 163.3L462.2 158.4M451.3 160.9l5.0 -6M451.3 160.9l5.0 6"/><path d="M447.3 165.6L463.5 167.6M455.4 166.6l5.0 -6M455.4 166.6l5.0 6"/><path d="M443.6 167.8L463.1 166.8M453.4 167.3l5.0 -6M453.4 167.3l5.0 6"/></g><path d="M361 26Q370 28 370 38V185Q370 190 375 190H495Q500 190 500 185V30" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="135" y="214" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">solution incolore de nitrate d’argent</text><text x="435" y="214" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">solution bleue, dépôt gris</text><path d="M508 96L470 104" stroke="#64748B" stroke-width=".8"/><text x="513" y="99" font-size="12.5" fill="#64748B" text-anchor="start" font-weight="400">argent</text></svg>
 
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Deux changements visibles</p>
 <ul class="nt-facts">
-<li>Le dépôt gris est de l'<b>argent métallique</b>. Des ions $\ce{Ag+}$ sont devenus des atomes $\ce{Ag}$&nbsp;: chacun a <span class="imp nt-hole">gagné</span> un électron.</li>
-<li>La couleur bleue est celle des <b>ions cuivre&nbsp;II</b>. Des atomes $\ce{Cu}$ sont devenus des ions $\ce{Cu^2+}$&nbsp;: chacun a <span class="imp nt-hole">perdu</span> deux électrons.</li>
+<li>Le dépôt gris est de l'<b>argent métallique</b>&nbsp;: chaque ion $\ce{Ag+}$ a <span class="imp nt-hole">gagné</span> un électron. $\ce{Ag+ + e- = Ag}$</li>
+<li>La couleur bleue est celle des <b>ions cuivre II</b>&nbsp;: chaque atome $\ce{Cu}$ a <span class="imp nt-hole">perdu</span> deux électrons. $\ce{Cu = Cu^2+ + 2 e-}$</li>
 </ul>
+</div>
 
-<p>Ces deux changements s'écrivent&nbsp;:</p>
-<p class="nt-center">$\ce{Cu = Cu^2+ + 2 e-}$ &nbsp;&nbsp;et&nbsp;&nbsp; $\ce{Ag+ + e- = Ag}$</p>
+<div class="nt-b nt-demo-box">
+<p class="nt-tag"><i class="fa-solid fa-eye"></i>La solution de départ</p>
+<p>Elle est incolore et contient du nitrate d'argent&nbsp;: des ions argent $\ce{Ag+}$ et des ions nitrate $\ce{NO3-}$. Ces derniers ne participent pas&nbsp;: ce sont des <b>ions spectateurs</b>.</p>
+</div>
 
 ### Compter les électrons {.nt-h3}
 
-<p>Les électrons ne restent pas libres dans l'eau. Ceux que le cuivre abandonne sont donc tous captés par des ions argent. Un atome de cuivre en cède deux, un ion argent n'en capte qu'un&nbsp;: il faut <b>deux ions argent pour un atome de cuivre</b>.</p>
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
+<p>Les électrons ne restent pas libres dans l'eau&nbsp;: tous ceux qui sont cédés sont <span class="imp nt-hole">captés</span>. Ils ne figurent donc pas dans l'équation de la réaction.</p>
+<div class="nt-scroll"><p class="nt-center sy-eq">$\ce{Cu + 2 Ag+ -> Cu^2+ + 2 Ag}$</p></div>
+</div>
 
 <svg class="nt-svg nt-svg-m" viewBox="0 0 540 170" role="img" aria-label="Un atome de cuivre cède deux électrons, captés par deux ions argent : il se forme un ion cuivre II et deux atomes d’argent" font-family="system-ui, sans-serif"><g><circle cx="60" cy="75" r="26" fill="#DCEBF9" stroke="#1F78C8" stroke-width="1.1"/><text x="60" y="81.12" font-size="17" fill="#1F78C8" text-anchor="middle" font-weight="400">Cu</text></g><g><circle cx="205" cy="36" r="22" fill="#FBE3E0" stroke="#DC4A3D" stroke-width="1.1"/><text x="205" y="41.04" font-size="14" fill="#DC4A3D" text-anchor="middle" font-weight="400">Ag⁺</text></g><g><circle cx="205" cy="114" r="22" fill="#FBE3E0" stroke="#DC4A3D" stroke-width="1.1"/><text x="205" y="119.04" font-size="14" fill="#DC4A3D" text-anchor="middle" font-weight="400">Ag⁺</text></g><path d="M86 62Q130 20 174.2 30.6" stroke="#B7791F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M180.0 32.0L173.7 27.1L172.1 33.5Z" fill="#B7791F"/><path d="M86 88Q130 130 174.2 119.4" stroke="#B7791F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M180.0 118.0L172.1 116.5L173.7 122.9Z" fill="#B7791F"/><g><circle cx="130" cy="34" r="9" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="130" y="36.43" font-size="6.75" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="130" cy="116" r="9" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="130" y="118.43" font-size="6.75" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><path d="M262 75L315.6 75.0" stroke="#64748B" stroke-width="1.2" fill="none"/><path d="M322.0 75.0L314.7 71.7L314.7 78.3Z" fill="#64748B"/><g><circle cx="385" cy="75" r="26" fill="#FBE3E0" stroke="#DC4A3D" stroke-width="1.1"/><text x="385" y="80.76" font-size="16" fill="#DC4A3D" text-anchor="middle" font-weight="400">Cu²⁺</text></g><g><circle cx="480" cy="36" r="22" fill="#DCEBF9" stroke="#1F78C8" stroke-width="1.1"/><text x="480" y="41.04" font-size="14" fill="#1F78C8" text-anchor="middle" font-weight="400">Ag</text></g><g><circle cx="480" cy="114" r="22" fill="#DCEBF9" stroke="#1F78C8" stroke-width="1.1"/><text x="480" y="119.04" font-size="14" fill="#1F78C8" text-anchor="middle" font-weight="400">Ag</text></g><text x="60" y="160" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">cède 2 électrons</text><text x="205" y="160" font-size="12.5" fill="#64748B" text-anchor="middle" font-weight="400">captent 1 électron chacun</text></svg>
 
-<p>L'équation de la réaction s'en déduit, et les électrons n'y figurent plus&nbsp;:</p>
-<p class="nt-center">$\ce{Cu + 2 Ag+ -> Cu^2+ + 2 Ag}$</p>
-
-<p>La charge est conservée&nbsp;: $+2$ à gauche, $+2$ à droite. Quant aux ions nitrate, ils ne participent pas&nbsp;: ce sont des <b>ions spectateurs</b>.</p>
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi deux ions argent pour un atome de cuivre&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>Un atome de cuivre cède deux électrons, un ion argent n'en capte qu'un. La charge est conservée&nbsp;: $+2$ à gauche, $+2$ à droite.</p>
+</div>
+</details>
 
 <div class="nt-lab" id="lab-arbre">
 <p class="nt-tag"><i class="fa-solid fa-atom"></i>Animation</p>
 <p class="nt-lab-title">À la surface du cuivre</p>
 <div class="ox-w"></div>
-</div>
-
-<div class="nt-b nt-def">
-<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
-<p>Une <span class="imp nt-hole">réaction d'oxydo-réduction</span> modélise une transformation au cours de laquelle des <span class="imp nt-hole">électrons</span> passent d'un réactif à un autre.</p>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Pour un ion cuivre qui part, deux atomes d'argent se déposent.</b> C'est le compte des électrons qui l'impose.</div></div>
 </div>
 
 ## Oxydant et réducteur {.nt-h2}
@@ -139,8 +141,6 @@ draft = false
 <li>Un <b class="ox-red">réducteur</b> est une espèce capable de <span class="imp nt-hole">céder</span> des électrons.</li>
 </ul>
 </div>
-
-<p>Les ions argent sont ici l'oxydant&nbsp;; le cuivre est le réducteur. L'un ne va pas sans l'autre&nbsp;: pour capter un électron, il faut que quelqu'un le cède.</p>
 
 <div class="nt-scroll"><table class="nt-t">
 <thead><tr><th></th><th><span class="ox-ox">L'oxydant</span></th><th><span class="ox-red">Le réducteur</span></th></tr></thead>
@@ -159,16 +159,24 @@ draft = false
 
 ### Le couple oxydant-réducteur {.nt-h3}
 
-<p>Lorsqu'un ion $\ce{Ag+}$ a capté un électron, il devient un atome $\ce{Ag}$. Cet atome pourrait rendre l'électron&nbsp;: il est devenu un réducteur. $\ce{Ag+}$ et $\ce{Ag}$ sont deux états d'un même élément, à un électron près.</p>
-
-<svg class="nt-svg nt-svg-s" viewBox="0 0 430 180" role="img" aria-label="L’oxydant gagne n électrons et devient le réducteur : c’est une réduction. Le réducteur perd n électrons et devient l’oxydant : c’est une oxydation" font-family="system-ui, sans-serif"><g><circle cx="80" cy="90" r="32" fill="#FBE3E0" stroke="#DC4A3D" stroke-width="1.1"/><text x="80" y="96.48" font-size="18" fill="#DC4A3D" text-anchor="middle" font-weight="400">Ox</text></g><g><circle cx="350" cy="90" r="32" fill="#DCEBF9" stroke="#1F78C8" stroke-width="1.1"/><text x="350" y="96.48" font-size="18" fill="#1F78C8" text-anchor="middle" font-weight="400">Red</text></g><path d="M108 68Q215 8 315.7 63.1" stroke="#B7791F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M321.0 66.0L316.2 59.6L313.0 65.4Z" fill="#B7791F"/><path d="M321 114Q215 172 113.2 114.9" stroke="#B7791F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M108.0 112.0L112.8 118.4L116.0 112.7Z" fill="#B7791F"/><text x="215" y="24" font-size="13.5" fill="#1E293B" text-anchor="middle" font-weight="600">réduction</text><text x="215" y="58" font-size="12.5" fill="#B7791F" text-anchor="middle" font-weight="400">gagne <tspan font-style="italic">n</tspan> e⁻</text><text x="215" y="167" font-size="13.5" fill="#1E293B" text-anchor="middle" font-weight="600">oxydation</text><text x="215" y="131" font-size="12.5" fill="#B7791F" text-anchor="middle" font-weight="400">perd <tspan font-style="italic">n</tspan> e⁻</text></svg>
-
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
 <p>Un oxydant et un réducteur qui se transforment l'un en l'autre par transfert d'électrons forment un <span class="imp nt-hole">couple oxydant-réducteur</span>, noté <b class="ox-ox">Ox</b>&nbsp;/&nbsp;<b class="ox-red">Red</b>. L'<span class="imp nt-hole">oxydant</span> s'écrit toujours en premier. On dit que les deux espèces sont <b>conjuguées</b>.</p>
 </div>
 
-<p>L'arbre de Diane met en jeu les couples $\ce{Ag+ / Ag}$ et $\ce{Cu^2+ / Cu}$.</p>
+<svg class="nt-svg nt-svg-s" viewBox="0 0 430 180" role="img" aria-label="L’oxydant gagne n électrons et devient le réducteur : c’est une réduction. Le réducteur perd n électrons et devient l’oxydant : c’est une oxydation" font-family="system-ui, sans-serif"><g><circle cx="80" cy="90" r="32" fill="#FBE3E0" stroke="#DC4A3D" stroke-width="1.1"/><text x="80" y="96.48" font-size="18" fill="#DC4A3D" text-anchor="middle" font-weight="400">Ox</text></g><g><circle cx="350" cy="90" r="32" fill="#DCEBF9" stroke="#1F78C8" stroke-width="1.1"/><text x="350" y="96.48" font-size="18" fill="#1F78C8" text-anchor="middle" font-weight="400">Red</text></g><path d="M108 68Q215 8 315.7 63.1" stroke="#B7791F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M321.0 66.0L316.2 59.6L313.0 65.4Z" fill="#B7791F"/><path d="M321 114Q215 172 113.2 114.9" stroke="#B7791F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M108.0 112.0L112.8 118.4L116.0 112.7Z" fill="#B7791F"/><text x="215" y="24" font-size="13.5" fill="#1E293B" text-anchor="middle" font-weight="600">réduction</text><text x="215" y="58" font-size="12.5" fill="#B7791F" text-anchor="middle" font-weight="400">gagne <tspan font-style="italic">n</tspan> e⁻</text><text x="215" y="167" font-size="13.5" fill="#1E293B" text-anchor="middle" font-weight="600">oxydation</text><text x="215" y="131" font-size="12.5" fill="#B7791F" text-anchor="middle" font-weight="400">perd <tspan font-style="italic">n</tspan> e⁻</text></svg>
+
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Les couples de l'arbre de Diane</p>
+<p>$\ce{Ag+ / Ag}$ et $\ce{Cu^2+ / Cu}$. Les ions argent sont l'oxydant qui réagit&nbsp;; le cuivre, le réducteur.</p>
+</div>
+
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Deux états d'un même élément</span></summary>
+<div class="nt-d-body">
+<p>Lorsqu'un ion $\ce{Ag+}$ a capté un électron, il devient un atome $\ce{Ag}$. Cet atome pourrait rendre l'électron&nbsp;: il est devenu un réducteur. $\ce{Ag+}$ et $\ce{Ag}$ sont deux états d'un même élément, à un électron près.</p>
+</div>
+</details>
 
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
@@ -177,8 +185,8 @@ draft = false
 
 <svg class="nt-svg nt-svg-m" viewBox="0 0 478 180" role="img" aria-label="L’oxydant du premier couple réagit avec le réducteur du second ; il se forme l’oxydant du second et le réducteur du premier" font-family="system-ui, sans-serif"><text x="40" y="41.7" font-size="26.4" fill="#64748B" text-anchor="middle" font-weight="400">(</text><g><circle cx="75" cy="34" r="24" fill="#FBE3E0" stroke="#DC4A3D" stroke-width="1.1"/><text x="75" y="38.9104" font-size="13.64" fill="#DC4A3D" text-anchor="middle" font-weight="400">Ox₁</text></g><text x="115" y="41.7" font-size="22" fill="#64748B" text-anchor="middle" font-weight="400">/</text><g><circle cx="155" cy="34" r="24" fill="#DCEBF9" stroke="#1F78C8" stroke-width="1.1"/><text x="155" y="38.9104" font-size="13.64" fill="#1F78C8" text-anchor="middle" font-weight="400">Red₁</text></g><text x="190" y="41.7" font-size="26.4" fill="#64748B" text-anchor="middle" font-weight="400">)</text><text x="40" y="153.7" font-size="26.4" fill="#64748B" text-anchor="middle" font-weight="400">(</text><g><circle cx="75" cy="146" r="24" fill="#FBE3E0" stroke="#DC4A3D" stroke-width="1.1"/><text x="75" y="150.91" font-size="13.64" fill="#DC4A3D" text-anchor="middle" font-weight="400">Ox₂</text></g><text x="115" y="153.7" font-size="22" fill="#64748B" text-anchor="middle" font-weight="400">/</text><g><circle cx="155" cy="146" r="24" fill="#DCEBF9" stroke="#1F78C8" stroke-width="1.1"/><text x="155" y="150.91" font-size="13.64" fill="#1F78C8" text-anchor="middle" font-weight="400">Red₂</text></g><text x="190" y="153.7" font-size="26.4" fill="#64748B" text-anchor="middle" font-weight="400">)</text><path d="M88 58C125 82 140 96 140 106C140 116 90 116 90 106C90 94 110 84 136 66" fill="none" stroke="#B7791F" stroke-width="1.4" stroke-linecap="round"/><path d="M142.0 62.0L133.2 63.7L137.3 69.7Z" fill="#B7791F"/><text x="232" y="38" font-size="12.5" fill="#64748B" text-anchor="start" font-weight="400">l’oxydant du premier couple réagit…</text><text x="232" y="150" font-size="12.5" fill="#64748B" text-anchor="start" font-weight="400">… avec le réducteur du second</text></svg>
 
-<details class="nt-d">
-<summary><span class="nt-tag"><i class="fa-solid fa-plus"></i>Pour aller plus loin</span><span class="nt-sum">D'où viennent ces mots&nbsp;?</span></summary>
+<details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">D'où viennent ces mots&nbsp;?</span></summary>
 <div class="nt-d-body">
 <p>Les forgerons <b>réduisaient</b> le minerai&nbsp;: en lui arrachant son oxygène, ils passaient de $\pu{160 g}$ d'oxyde de fer $\ce{Fe2O3}$ à $\pu{112 g}$ de fer. La masse diminuait. À l'inverse, le fer qui rouille prend de l'<b>oxygène</b>&nbsp;: il est <b>oxydé</b>.</p>
 <svg class="nt-svg nt-svg-s" viewBox="0 0 330 150" role="img" aria-label="160 g d’oxyde de fer donnent 112 g de fer par réduction ; l’oxydation est la transformation inverse" font-family="system-ui, sans-serif"><rect x="28" y="22.8" width="70" height="99.2" rx="5" fill="#F3D3C5" stroke="#B4502A"/><text x="63" y="15.8" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="600">160 g</text><text x="63" y="141" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">rouille</text><rect x="232" y="52.6" width="70" height="69.4" rx="5" fill="#E2E8F0" stroke="#64748B"/><text x="267" y="45.56" font-size="14" fill="#1E293B" text-anchor="middle" font-weight="600">112 g</text><text x="267" y="141" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">fer</text><path d="M116 66L207.6 66.0" stroke="#64748B" stroke-width="1.2" fill="none"/><path d="M214.0 66.0L206.7 62.7L206.7 69.3Z" fill="#64748B"/><text x="165" y="56" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="600">réduction</text><path d="M214 92Q165 118 121.3 94.8" stroke="#64748B" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M116.0 92.0L120.9 98.3L124.0 92.5Z" fill="#64748B"/><text x="165" y="127" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="600">oxydation</text></svg>
@@ -188,12 +196,16 @@ draft = false
 
 ### Qui cède à qui&nbsp;? {.nt-h3}
 
-<p>Il ne suffit pas de mettre en présence un oxydant et un réducteur pour qu'ils réagissent. Certains métaux cèdent leurs électrons plus facilement que d'autres, et seule l'<b>expérience</b> permet de le savoir.</p>
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
+<p>Il ne suffit pas de mettre en présence un oxydant et un réducteur pour qu'ils réagissent. Certains métaux cèdent leurs électrons plus facilement que d'autres&nbsp;: seule l'<span class="imp nt-hole">expérience</span> permet de le savoir.</p>
+</div>
 
 <div class="nt-lab" id="lab-tubes">
 <p class="nt-tag"><i class="fa-solid fa-vial"></i>Animation</p>
 <p class="nt-lab-title">Quatre lames, quatre solutions</p>
 <div class="ox-w"></div>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Du cuivre dans une solution d'ions zinc&nbsp;: rien ne se passe.</b> L'inverse fonctionne très bien, car le zinc cède ses électrons plus facilement que le cuivre.</div></div>
 </div>
 
 <div class="nt-lab nt-quizlab" id="tr-roles">
@@ -219,28 +231,47 @@ draft = false
 <p>La <span class="imp nt-hole">demi-équation électronique</span> d'un couple traduit le passage de l'oxydant à son réducteur conjugué, ou l'inverse, en faisant apparaître les électrons échangés. Les électrons sont toujours écrits du côté de l'<span class="imp nt-hole">oxydant</span>.</p>
 </div>
 
-<ul class="nt-facts">
-<li>Si l'oxydant réagit, c'est une <b>réduction</b>&nbsp;: <b class="ox-ox">Ox</b> + $n\,\ce{e-}$ = <b class="ox-red">Red</b></li>
-<li>Si le réducteur réagit, c'est une <b>oxydation</b>&nbsp;: <b class="ox-red">Red</b> = <b class="ox-ox">Ox</b> + $n\,\ce{e-}$</li>
-</ul>
+<div class="nt-grid">
+<div class="nt-f" style="margin:0 auto;">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Réduction</p>
+<p class="nt-f-math">$$\text{Ox} + n\,\ce{e-} = \text{Red}$$</p>
+<div class="nt-f-units"><span>l'oxydant <b>capte</b> $n$ électrons</span></div>
+</div>
+<div class="nt-f" style="margin:0 auto;">
+<p class="nt-tag"><i class="fa-solid fa-equals"></i>Oxydation</p>
+<p class="nt-f-math">$$\text{Red} = \text{Ox} + n\,\ce{e-}$$</p>
+<div class="nt-f-units"><span>le réducteur <b>cède</b> $n$ électrons</span></div>
+</div>
 
+</div>
+
+<div class="nt-b nt-demo-box">
+<p class="nt-tag"><i class="fa-solid fa-eye"></i>Un signe égal</p>
 <p>Le signe ${=}$ remplace la flèche. Une demi-équation est un bilan&nbsp;: elle dit combien d'électrons sont échangés, sans décrire le trajet de chacun d'eux.</p>
+</div>
 
 ### L'ajuster en quatre étapes {.nt-h3}
 
-<p>Pour un couple comme $\ce{Fe^3+ / Fe^2+}$, il suffit de compter les charges&nbsp;: $\ce{Fe^3+ + e- = Fe^2+}$. Lorsque l'oxydant contient de l'oxygène, l'eau et les ions $\ce{H+}$ de la solution participent. Prenons le couple $\ce{MnO4- / Mn^2+}$, dont l'oxydant est l'ion permanganate, d'un violet intense.</p>
-
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-list-check"></i>Méthode&nbsp;: le couple $\ce{MnO4- / Mn^2+}$</p>
 <ol class="nt-steps">
 <li><p class="nt-step-t">L'élément commun</p><p>Un manganèse de chaque côté&nbsp;: rien à changer.</p><p class="nt-center">$\ce{MnO4-}$ &nbsp;⋯&nbsp; $\ce{Mn^2+}$</p></li>
 <li><p class="nt-step-t">L'oxygène, avec des molécules d'<span class="imp nt-hole">eau</span></p><p>Il y a 4&nbsp;O à gauche, et aucun à droite.</p><p class="nt-center">$\ce{MnO4-}$ &nbsp;⋯&nbsp; $\ce{Mn^2+}$ + <span class="ox-aj">$\ce{4 H2O}$</span></p></li>
 <li><p class="nt-step-t">L'hydrogène, avec des ions <span class="imp nt-hole">$\ce{H+}$</span></p><p>L'eau a apporté 8&nbsp;H à droite.</p><p class="nt-center">$\ce{MnO4-}$ + <span class="ox-aj">$\ce{8 H+}$</span> &nbsp;⋯&nbsp; $\ce{Mn^2+ + 4 H2O}$</p></li>
 <li><p class="nt-step-t">La charge, avec des <span class="imp nt-hole">électrons</span></p><p>À gauche, ${-1 + 8 = +7}$. À droite, $+2$. Chaque électron fait baisser la charge de&nbsp;1&nbsp;: il en faut 5.</p><p class="nt-center">$\ce{MnO4- + 8 H+}$ + <span class="ox-aj">$\ce{5 e-}$</span> $= \ce{Mn^2+ + 4 H2O}$</p></li>
 </ol>
+</div>
 
 <svg class="nt-svg nt-svg-m" viewBox="0 0 544 140" role="img" aria-label="Sur un axe des charges, cinq électrons font passer de +7 à +2" font-family="system-ui, sans-serif"><path d="M26 78H514" stroke="#1E293B" stroke-width="1.2"/><path d="M528.0 78.0L520.7 74.7L520.7 81.3Z" fill="#1E293B"/><path d="M40 73V83" stroke="#1E293B" stroke-width="1.1"/><text x="40" y="102" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">0</text><path d="M98 73V83" stroke="#1E293B" stroke-width="1.1"/><text x="98" y="102" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">+1</text><path d="M156 73V83" stroke="#1E293B" stroke-width="1.1"/><text x="156" y="102" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="600">+2</text><path d="M214 73V83" stroke="#1E293B" stroke-width="1.1"/><text x="214" y="102" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">+3</text><path d="M272 73V83" stroke="#1E293B" stroke-width="1.1"/><text x="272" y="102" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">+4</text><path d="M330 73V83" stroke="#1E293B" stroke-width="1.1"/><text x="330" y="102" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">+5</text><path d="M388 73V83" stroke="#1E293B" stroke-width="1.1"/><text x="388" y="102" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">+6</text><path d="M446 73V83" stroke="#1E293B" stroke-width="1.1"/><text x="446" y="102" font-size="13" fill="#1E293B" text-anchor="middle" font-weight="600">+7</text><path d="M504 73V83" stroke="#1E293B" stroke-width="1.1"/><text x="504" y="102" font-size="13" fill="#64748B" text-anchor="middle" font-weight="400">+8</text><path d="M443 68Q417.0 26 395.1 62.8" stroke="#B7791F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M392.0 68.0L398.5 63.4L392.9 60.1Z" fill="#B7791F"/><g><circle cx="417" cy="44" r="9" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="417" y="46.43" font-size="6.75" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><path d="M385 68Q359.0 26 337.1 62.8" stroke="#B7791F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M334.0 68.0L340.5 63.4L334.9 60.1Z" fill="#B7791F"/><g><circle cx="359" cy="44" r="9" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="359" y="46.43" font-size="6.75" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><path d="M327 68Q301.0 26 279.1 62.8" stroke="#B7791F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M276.0 68.0L282.5 63.4L276.9 60.1Z" fill="#B7791F"/><g><circle cx="301" cy="44" r="9" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="301" y="46.43" font-size="6.75" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><path d="M269 68Q243.0 26 221.1 62.8" stroke="#B7791F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M218.0 68.0L224.5 63.4L218.9 60.1Z" fill="#B7791F"/><g><circle cx="243" cy="44" r="9" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="243" y="46.43" font-size="6.75" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><path d="M211 68Q185.0 26 163.1 62.8" stroke="#B7791F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M160.0 68.0L166.5 63.4L160.9 60.1Z" fill="#B7791F"/><g><circle cx="185" cy="44" r="9" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="185" y="46.43" font-size="6.75" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><text x="446" y="126" font-size="12.5" fill="#1E293B" text-anchor="middle" font-weight="400">côté MnO₄⁻</text><text x="156" y="126" font-size="12.5" fill="#1E293B" text-anchor="middle" font-weight="400">côté Mn²⁺</text></svg>
 <p class="nt-cap">De $+7$ à $+2$, il y a cinq pas, donc cinq électrons, ajoutés du côté le plus positif.</p>
 
-<p>L'ordre compte&nbsp;: l'eau apporte de l'hydrogène, les ions $\ce{H+}$ apportent des charges, et les électrons, qui n'apportent aucun élément, viennent en dernier.</p>
+<details class="nt-d">
+<summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi cet ordre&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>L'eau apporte de l'hydrogène, les ions $\ce{H+}$ apportent des charges, et les électrons, qui n'apportent aucun élément, viennent en dernier.</p>
+<p>Si aucune espèce ne contient d'oxygène, il suffit de compter les charges&nbsp;: $\ce{Fe^3+ + e- = Fe^2+}$.</p>
+</div>
+</details>
 
 <div class="nt-lab" id="lab-demi">
 <p class="nt-tag"><i class="fa-solid fa-scale-balanced"></i>Animation</p>
@@ -263,20 +294,6 @@ draft = false
 
 ### Autant d'électrons cédés que captés {.nt-h3}
 
-<p>L'aluminium réagit avec le diiode. Un atome $\ce{Al}$ cède 3&nbsp;électrons, une molécule $\ce{I2}$ en capte 2. Pour que tous les électrons cédés soient captés, il faut <b>2&nbsp;atomes d'aluminium pour 3&nbsp;molécules de diiode</b>&nbsp;: 6&nbsp;électrons dans les deux cas.</p>
-
-<svg class="nt-svg nt-svg-s" viewBox="0 0 348 114" role="img" aria-label="2 atomes d’aluminium cèdent deux fois 3 électrons ; 3 molécules de diiode captent trois fois 2 électrons" font-family="system-ui, sans-serif"><text x="112" y="30.92" font-size="11.96" fill="#64748B" text-anchor="end" font-weight="400">cèdent</text><text x="112" y="45.92" font-size="13.26" fill="#1F78C8" text-anchor="end" font-weight="600">2 Al</text><rect x="133" y="20" width="96" height="26" rx="7" fill="#DCEBF9" fill-opacity="1" stroke="#1F78C8" stroke-width="1"/><g><circle cx="147" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="147" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="181" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="181" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="215" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="215" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><rect x="235" y="20" width="96" height="26" rx="7" fill="#DCEBF9" fill-opacity="1" stroke="#1F78C8" stroke-width="1"/><g><circle cx="249" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="249" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="283" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="283" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="317" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="317" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><text x="112" y="80.92" font-size="11.96" fill="#64748B" text-anchor="end" font-weight="400">captent</text><text x="112" y="95.92" font-size="13.26" fill="#DC4A3D" text-anchor="end" font-weight="600">3 I₂</text><rect x="133" y="70" width="62" height="26" rx="7" fill="#FBE3E0" fill-opacity="1" stroke="#DC4A3D" stroke-width="1"/><g><circle cx="147" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="147" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="181" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="181" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><rect x="201" y="70" width="62" height="26" rx="7" fill="#FBE3E0" fill-opacity="1" stroke="#DC4A3D" stroke-width="1"/><g><circle cx="215" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="215" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="249" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="249" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><rect x="269" y="70" width="62" height="26" rx="7" fill="#FBE3E0" fill-opacity="1" stroke="#DC4A3D" stroke-width="1"/><g><circle cx="283" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="283" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="317" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="317" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g></svg>
-
-<p>On multiplie donc chaque demi-équation, puis on les additionne&nbsp;:</p>
-
-<div class="nt-scroll"><table class="ox-somme">
-<tbody>
-<tr><td>$\ce{I2 + 2 e- = 2 I-}$</td><td>$\times\,3$</td></tr>
-<tr><td>$\ce{Al = Al^3+ + 3 e-}$</td><td>$\times\,2$</td></tr>
-<tr class="tot"><td>$\ce{3 I2 + 2 Al -> 6 I- + 2 Al^3+}$</td><td></td></tr>
-</tbody>
-</table></div>
-
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
 <ol class="ox-num">
@@ -285,6 +302,20 @@ draft = false
 <li>Les multiplier pour avoir <span class="imp nt-hole">autant d'électrons</span> cédés que captés.</li>
 <li>Les additionner&nbsp;: les électrons <span class="imp nt-hole">disparaissent</span> du bilan. Simplifier $\ce{H+}$ et $\ce{H2O}$ s'ils figurent des deux côtés.</li>
 </ol>
+</div>
+
+<svg class="nt-svg nt-svg-s" viewBox="0 0 348 114" role="img" aria-label="2 atomes d’aluminium cèdent deux fois 3 électrons ; 3 molécules de diiode captent trois fois 2 électrons" font-family="system-ui, sans-serif"><text x="112" y="30.92" font-size="11.96" fill="#64748B" text-anchor="end" font-weight="400">cèdent</text><text x="112" y="45.92" font-size="13.26" fill="#1F78C8" text-anchor="end" font-weight="600">2 Al</text><rect x="133" y="20" width="96" height="26" rx="7" fill="#DCEBF9" fill-opacity="1" stroke="#1F78C8" stroke-width="1"/><g><circle cx="147" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="147" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="181" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="181" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="215" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="215" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><rect x="235" y="20" width="96" height="26" rx="7" fill="#DCEBF9" fill-opacity="1" stroke="#1F78C8" stroke-width="1"/><g><circle cx="249" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="249" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="283" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="283" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="317" cy="33" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="317" y="35.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><text x="112" y="80.92" font-size="11.96" fill="#64748B" text-anchor="end" font-weight="400">captent</text><text x="112" y="95.92" font-size="13.26" fill="#DC4A3D" text-anchor="end" font-weight="600">3 I₂</text><rect x="133" y="70" width="62" height="26" rx="7" fill="#FBE3E0" fill-opacity="1" stroke="#DC4A3D" stroke-width="1"/><g><circle cx="147" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="147" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="181" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="181" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><rect x="201" y="70" width="62" height="26" rx="7" fill="#FBE3E0" fill-opacity="1" stroke="#DC4A3D" stroke-width="1"/><g><circle cx="215" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="215" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="249" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="249" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><rect x="269" y="70" width="62" height="26" rx="7" fill="#FBE3E0" fill-opacity="1" stroke="#DC4A3D" stroke-width="1"/><g><circle cx="283" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="283" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g><g><circle cx="317" cy="83" r="10" fill="#FFF3CC" stroke="#B7791F" stroke-width="1.1"/><text x="317" y="85.7" font-size="7.5" fill="#B7791F" text-anchor="middle" font-weight="400">e⁻</text></g></svg>
+
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>L'aluminium et le diiode</p>
+<p>Un atome $\ce{Al}$ cède 3 électrons, une molécule $\ce{I2}$ en capte 2. Il faut <b>2 atomes d'aluminium pour 3 molécules de diiode</b>&nbsp;: 6 électrons dans les deux cas.</p>
+<div class="nt-scroll"><table class="ox-somme">
+<tbody>
+<tr><td>$\ce{I2 + 2 e- = 2 I-}$</td><td>$\times\,3$</td></tr>
+<tr><td>$\ce{Al = Al^3+ + 3 e-}$</td><td>$\times\,2$</td></tr>
+<tr class="tot"><td>$\ce{3 I2 + 2 Al -> 6 I- + 2 Al^3+}$</td><td></td></tr>
+</tbody>
+</table></div>
 </div>
 
 <div class="nt-b nt-ex">
@@ -323,7 +354,10 @@ draft = false
 
 ### De l'équation aux quantités {.nt-h3}
 
+<div class="nt-b nt-demo-box">
+<p class="nt-tag"><i class="fa-solid fa-eye"></i>Remarque</p>
 <p>L'équation obtenue s'utilise comme toutes les autres, avec un <a href="../avancement">tableau d'avancement</a>.</p>
+</div>
 
 <div class="nt-b nt-ask">
 <p class="nt-tag"><i class="fa-solid fa-circle-question"></i>Exercice&nbsp;: combien d'argent sur le fil&nbsp;?</p>
@@ -518,20 +552,6 @@ ${\dfrac{\pu{2,00E-2}}{1} = \pu{2,00E-2}}$ et ${\dfrac{\pu{1,00E-2}}{2} = \pu{5,
     ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w || 2.2; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * L * 0.8, y2 - uy * L * 0.8); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * L - uy * W2, y2 - uy * L + ux * W2); ctx.lineTo(x2 - ux * L + uy * W2, y2 - uy * L - ux * W2); ctx.closePath(); ctx.fill(); ctx.restore();
-  }
-  function Prediction(root, avant, question, choix, bon, quand) {   /* « prédire avant d'observer » : boutons de choix, puis bilan après l'observation */
-    var d = document.createElement('div'), P = { choix: -1 }; d.className = 'nt-predi';
-    d.innerHTML = '<p><i class="fa-solid fa-lightbulb"></i>&nbsp; Avant d\u2019observer, faites une prédiction&nbsp;: ' + question + '</p><div class="nt-btns"></div>';
-    var bx = d.querySelector('.nt-btns');
-    choix.forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-btn'; b.textContent = c; b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () { if (P.choix >= 0) { return; } P.choix = i; $$(bx, 'button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); x.disabled = x !== b; }); d.classList.add('fait'); if (quand) { quand(i); } }); bx.appendChild(b); });   /* une seule prédiction, définitive */
-    avant.parentNode.insertBefore(d, avant);
-    P.el = d;
-    var res = document.createElement('div'); res.className = 'nt-predi-res'; res.hidden = true; var m = root.querySelector('.nt-msg'); m.parentNode.insertBefore(res, m.nextSibling);   /* verdict, séparé de l'explication et placé dessous */
-    P.montrer = function () { if (P.choix < 0 || P.vu) { return; } P.vu = true; var ok = P.choix === bon; res.className = 'nt-predi-res ' + (ok ? 'ok' : 'ko'); res.innerHTML = '<i class="fa-solid fa-' + (ok ? 'circle-check' : 'circle-xmark') + '"></i><div><b>' + (ok ? 'Prédiction confirmée&nbsp;!' : 'Prédiction infirmée') + '</b><span>Vous aviez prédit&nbsp;: «&nbsp;' + choix[P.choix] + '&nbsp;»' + (ok ? '' : '. La bonne réponse&nbsp;: «&nbsp;' + choix[bon] + '&nbsp;».') + '</span></div>'; res.hidden = false; };
-    P.cacher = function () {};   /* le verdict, une fois donné, reste affiché */
-    P.bilan = function () { if (P.choix < 0) { return ''; } return P.choix === bon ? '<b>Votre prédiction («&nbsp;' + choix[P.choix] + '&nbsp;») était juste&nbsp;!</b>' : '<b>Vous aviez prédit «&nbsp;' + choix[P.choix] + '&nbsp;»</b>&nbsp;: ce n\u2019est pas ce qu\u2019on observe.'; };
-    return P;
   }
   /* =================== quiz à choix =================== */
   function Quiz(root, BANQUE, nb, fabrique) {
@@ -734,16 +754,14 @@ ${\dfrac{\pu{2,00E-2}}{1} = \pu{2,00E-2}}$ et ${\dfrac{\pu{1,00E-2}}{2} = \pu{5,
 
   /* =================== 1. À la surface du cuivre =================== */
   (function () {
-    var root = document.getElementById('lab-arbre'), pred; if (!root) { return; }
-    Ox.arbre($(root, '.ox-w'), theme(root, { suite: function (n) { if (n && pred) { pred.montrer(); } } }));
-    pred = Prediction(root, $(root, '.ox-svg'), 'pour un ion cuivre qui part dans la solution, combien d\u2019atomes d\u2019argent se déposent&nbsp;?', ['un', 'deux', 'cela dépend'], 1);
+    var root = document.getElementById('lab-arbre'); if (!root) { return; }
+    Ox.arbre($(root, '.ox-w'), theme(root, {  }));
   })();
 
   /* =================== 2. Quatre lames, quatre solutions =================== */
   (function () {
-    var root = document.getElementById('lab-tubes'), pred; if (!root) { return; }
-    Ox.tubes($(root, '.ox-w'), theme(root, { suite: function (m, s, n) { if (n && m === 2 && s === 0 && pred) { pred.montrer(); } } }));
-    pred = Prediction(root, $(root, '.ox-tubes'), 'que se passe-t-il si une lame de cuivre plonge dans une solution d\u2019ions zinc&nbsp;?', ['du zinc se dépose', 'la solution bleuit, sans dépôt', 'rien'], 2);
+    var root = document.getElementById('lab-tubes'); if (!root) { return; }
+    Ox.tubes($(root, '.ox-w'), theme(root, {  }));
   })();
 
   /* =================== 3. Entraînement : les rôles =================== */
