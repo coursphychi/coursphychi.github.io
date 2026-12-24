@@ -4,7 +4,7 @@ date = 2021-03-06T14:20:50+01:00
 weight = 5
 chapter = false
 page_css = "css/ia-accueil.css"
-page_js = ["js/ia-hero.js"]
+page_js = ["js/ia-hero.js", "js/menu-page.js"]
 +++
 
 <!-- Le cours est dans les deux présentations (presentationssite.github.io/tes/biais et /tes/ia). Style : static/css/ia-accueil.css · yeux animés : static/js/ia-hero.js -->
@@ -16,7 +16,7 @@ page_js = ["js/ia-hero.js"]
 <h1>Intelligence artificielle</h1>
 </header>
 
-<section class="ia-duo">
+<section class="ia-duo" data-menu="Présentations">
 <a class="ia-porte ia-humain" href="https://presentationssite.github.io/tes/biais/">
 <span class="num">1</span>
 <b>Le cerveau et ses biais</b>

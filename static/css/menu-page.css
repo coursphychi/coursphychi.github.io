@@ -1,0 +1,21 @@
+/*
+ * Menu des parties de la page (icône de la barre du haut), rempli par static/js/menu-page.js.
+ * Chaque page donne ses couleurs : --mp-fond, --mp-texte, --mp-actif-fond, --mp-actif-texte, --mp-bord, --mp-ombre, --mp-rayon.
+ */
+:root:has(.demo-hero) { --mp-fond: #0d1433; --mp-texte: #e8ecff; --mp-actif-fond: #38f0c4; --mp-actif-texte: #06102a; --mp-bord: 1px solid rgba(92, 200, 255, .35); --mp-ombre: 0 12px 30px rgba(0, 0, 0, .55); }
+.menu-page #top-bar { position: relative; z-index: 1000; }
+.menu-page #body #breadcrumbs { box-sizing: content-box; margin-left: -8px; padding-left: 8px; } /* place pour le fond de l'icône, que la barre rognerait */
+.menu-page #breadcrumbs #toc-menu { display: inline-block; cursor: pointer; }
+.menu-page #breadcrumbs #toc-menu i { box-sizing: content-box; margin: -5px -6px; padding: 5px 6px; border-radius: 7px; transition: color .15s, background .15s; }
+.menu-page #top-bar #breadcrumbs #toc-menu:is(:hover, :focus-visible, .ouvert) i { color: var(--mp-actif-texte) !important; background: var(--mp-actif-fond); }
+.menu-page #toc-menu:focus-visible { outline: none; }
+.menu-page #top-bar .progress { display: block !important; opacity: 0; visibility: hidden; position: absolute; top: calc(100% + 6px); left: var(--mp-x, 1rem); min-width: 210px; max-width: min(340px, 80vw); background: var(--mp-fond); border: var(--mp-bord); border-radius: var(--mp-rayon, 12px); box-shadow: var(--mp-ombre); transform: translateY(-6px); transition: opacity .15s, transform .15s, visibility 0s .15s; }
+.menu-page #top-bar .progress.ouvert { opacity: 1 !important; visibility: visible; transform: none; transition: opacity .15s, transform .15s; }
+.menu-page #top-bar .progress::before { content: ""; position: absolute; left: 0; right: 0; top: -22px; height: 22px; } /* passerelle entre l'icône et le panneau */
+.menu-page .progress #TableOfContents { padding: 7px !important; font-size: 1rem !important; }
+.menu-page .progress ul { margin: 0; padding: 0; list-style: none; }
+.menu-page .progress li { margin: 0 !important; }
+.menu-page #top-bar .progress #TableOfContents a { display: block !important; margin: 0; padding: .5em .8em; font-weight: 600; line-height: 1.25; text-decoration: none; color: var(--mp-texte) !important; background-image: none !important; border-radius: calc(var(--mp-rayon, 12px) - 6px); transition: background .12s, color .12s; }
+.menu-page #top-bar .progress #TableOfContents a:is(:hover, :focus-visible) { color: var(--mp-actif-texte) !important; background-color: var(--mp-actif-fond); outline: none; }
+.menu-page #top-bar .progress #TableOfContents a::after { display: none; } /* trait animé du thème */
+@media (prefers-reduced-motion: reduce) { .menu-page #top-bar .progress { transition: none; transform: none; } }

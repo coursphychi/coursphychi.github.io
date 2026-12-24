@@ -4,7 +4,7 @@ date = 2021-03-06T14:20:50+01:00
 weight = 3
 chapter = false
 page_css = "css/premiere-accueil.css"
-page_js = ["js/demographie.js"]
+page_js = ["js/demographie.js", "js/menu-page.js"]
 +++
 
 <!--

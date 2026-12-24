@@ -27,6 +27,7 @@
 :root:has(.by-accueil) #body-inner { color: var(--creme); }
 :root:has(.by-accueil) #top-bar { background: rgba(0, 0, 0, .22) !important; border: 0; border-radius: 12px; }
 :root:has(.by-accueil) #top-bar, :root:has(.by-accueil) #top-bar :is(a, i), :root:has(.by-accueil) #breadcrumbs, :root:has(.by-accueil) #breadcrumbs a { color: var(--creme) !important; }
+:root:has(.by-accueil) { --mp-fond: #fffaf0; --mp-texte: #22202b; --mp-actif-fond: #f2b632; --mp-actif-texte: #22202b; --mp-bord: 0; --mp-ombre: 0 12px 28px rgba(0, 0, 0, .45); }
 :root:has(.by-accueil) #body .footline { color: rgba(255, 244, 220, .75); border-color: rgba(255, 244, 220, .2); }
 :root:has(.by-accueil) #navigation .nav { color: var(--creme); }
 

@@ -76,5 +76,9 @@
 {{- $f := printf "static/%s" (strings.TrimPrefix "/" .) }}{{ $v := "" }}{{ if fileExists $f }}{{ $v = printf "?v=%s" (substr (md5 (os.ReadFile $f)) 0 10) }}{{ end }}
 <link rel="stylesheet" href="{{ . | relURL }}{{ $v }}">
 {{ end }}
+{{- /* Menu des parties de la page (icône de la barre du haut) : front matter  page_js = [..., "js/menu-page.js"] */ -}}
+{{ if and (reflect.IsSlice $js) (in $js "js/menu-page.js") }}
+<link rel="stylesheet" href="{{ "css/menu-page.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/menu-page.css")) 0 10 }}">
+{{ end }}
 
 <link rel="stylesheet" href="{{ "css/notice.css" | relURL }}">

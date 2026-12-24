@@ -4,7 +4,7 @@ date = 2021-03-06T14:20:50+01:00
 weight = 3
 chapter = false
 page_css = "css/vivant-accueil.css"
-page_js = ["js/vivant-accueil.js", "js/bayes-hero.js"]
+page_js = ["js/vivant-accueil.js", "js/bayes-hero.js", "js/menu-page.js"]
 +++
 
 <!-- Accueil du thème : un arbre, trois chapitres. Style : static/css/vivant-accueil.css · arbre, courbe, HAL : static/js/vivant-accueil.js · jetons : static/js/bayes-hero.js -->

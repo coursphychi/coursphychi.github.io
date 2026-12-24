@@ -30,6 +30,7 @@
 :root:has(.ia-accueil) #body-inner { color: var(--encre); }
 :root:has(.ia-accueil) #top-bar { background: #fff !important; border: 2.5px solid var(--encre); border-radius: 12px; box-shadow: 4px 4px 0 var(--encre); }
 :root:has(.ia-accueil) #top-bar, :root:has(.ia-accueil) #top-bar :is(a, i), :root:has(.ia-accueil) #breadcrumbs, :root:has(.ia-accueil) #breadcrumbs a { color: var(--encre) !important; }
+:root:has(.ia-accueil) { --mp-fond: #fff; --mp-texte: #17173a; --mp-actif-fond: #ffd43b; --mp-actif-texte: #17173a; --mp-bord: 2.5px solid #17173a; --mp-ombre: 5px 5px 0 #17173a; }
 :root:has(.ia-accueil) #body .footline { color: var(--mut); border-color: rgba(23, 23, 58, .18); }
 :root:has(.ia-accueil) #body hr { border: 0; height: 3px; background: var(--encre); }
 :root:has(.ia-accueil) #navigation .nav { color: var(--encre); }

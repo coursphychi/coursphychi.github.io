@@ -22,6 +22,7 @@
 :root:has(.viv) #body-inner { color: var(--encre); }
 :root:has(.viv) #top-bar { background: rgba(63, 125, 78, .12) !important; border: 0; border-radius: 12px; }
 :root:has(.viv) #top-bar, :root:has(.viv) #top-bar :is(a, i), :root:has(.viv) #breadcrumbs, :root:has(.viv) #breadcrumbs a { color: var(--encre) !important; }
+:root:has(.viv) { --mp-fond: #fffdf5; --mp-texte: #2c2a22; --mp-actif-fond: #3f7d4e; --mp-actif-texte: #fff; --mp-bord: 1px solid rgba(44, 42, 34, .16); --mp-ombre: 0 10px 26px rgba(44, 42, 34, .2); }
 :root:has(.viv) #body .footline { color: var(--mut); border-color: rgba(44, 42, 34, .16); }
 :root:has(.viv) #navigation .nav { color: var(--encre); }
 
