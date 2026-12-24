@@ -90,12 +90,6 @@ page_css = "css/colles.css"
 <section class="cl-level" id="mp-sujets">
 <h2>MP&nbsp;: autres sujets de colle</h2>
 <div class="cl-themes">
-<div class="cl-th t-em" style="--n:1">
-<h3>Onde dans une cavité</h3>
-<div class="cl-fiches">
-<a class="cl-fiche" href="./cavite"><span class="cl-tache"><img class="inline" src="/colles/croquis/cavite.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Deux plans puis un troisième</span><span class="cl-d">Champ entre des plans métalliques, relation de dispersion, onde stationnaire</span></span></a>
-</div>
-</div>
 <div class="cl-th t-trans" style="--n:1">
 <h3>Transversal</h3>
 <div class="cl-fiches">
