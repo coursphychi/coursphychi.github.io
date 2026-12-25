@@ -35,6 +35,7 @@
 .cv-reglages label > span { display: flex; gap: .35em; }
 .cv-reglages output { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
 .cv input[type="range"] { width: 100%; margin: .25rem 0 0; accent-color: var(--p); cursor: pointer; }
+.cv.t-elec input[type="range"] { accent-color: #9A5B0A; }
 .cv-choix { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; }
 .cv-choix > span { margin-right: .3em; }
 .cv [hidden] { display: none !important; }
