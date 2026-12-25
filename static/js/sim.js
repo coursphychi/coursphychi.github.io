@@ -4,7 +4,7 @@
      o.etapes     libellés des grandes étapes (etat.etape = 0, 1, …)
      o.reglages   { type: 'curseur', cle, nom, min, max, pas, dit(S) } | { type: 'choix', cle, nom, options: [[valeur, libellé]] }
                   { type: 'bascule', cle, nom } | { type: 'boutons', nom, boutons: [[libellé, action]] } ; si(S) : visible ou non
-     o.graphes    [{ titre, aria, tire(x, y) }]  tire : le graphe se manipule à la souris, coordonnées en pixels
+     o.graphes    [{ titre, aria, tire(x, y) }]  titre : texte ou fonction ; tire : le graphe se manipule à la souris, coordonnées en pixels ; libre(S) : pas de manipulation à cette étape
      o.camera     { lacet, tangage, min, max, limite } : la vue principale tourne ; sinon o.tire(x, y)
      o.avance(dt) fait évoluer l'état ; o.dessine(scene, graphes) trace ; o.dit() rend { badge, couleur, phrase }
      o.change(cle, ancien) après une commande ; o.cote : graphes à droite de la vue ; o.note : ligne finale */
@@ -50,7 +50,7 @@
 
     var gr = el('div', { 'class': 'cv-graphes' }), toiles = (o.graphes || []).map(function (d) {
       var f = el('figure'), c = el('canvas', { 'class': 'cv-petit' + (d.tire ? ' cv-tire' : ''), role: 'img', 'aria-label': d.aria || '' }); if (d.tire && d.curseur) c.style.cursor = d.curseur;
-      f.appendChild(el('figcaption', {}, d.titre)); f.appendChild(c); gr.appendChild(f);
+      var ti = el('figcaption'), lu; vues.push(function () { var t = typeof d.titre === 'function' ? d.titre(S) : d.titre; if (t !== lu) ti.innerHTML = lu = t; if (d.tire && d.libre) c.style.cursor = d.libre(S) ? 'default' : d.curseur || ''; }); f.appendChild(ti); f.appendChild(c); gr.appendChild(f);
       if (d.tire) glisse(c, function (e) { tireSur(c, e, d.tire); }, function (e) { tireSur(c, e, d.tire); });
       return c;
     });
@@ -138,6 +138,11 @@
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), m = marge || 24, e = Math.min((P.w - 2 * m) / (x1 - x0), (P.h - 2 * m) / (y1 - y0));
     ox = P.w / 2 - e * (x0 + x1) / 2; oy = P.h / 2 - e * (y0 + y1) / 2; ech = e; proj.ech = e;
     return proj;
+  };
+  /* voile tendu entre l'axe (X, 0, 0) et la courbe (X, Y, D), partie lointaine d'abord ; rayons : un trait vers l'axe tous les n points */
+  Sim.ruban = function (g, q, X, Y, D, couleur, ep, voile, rayons) {
+    var n = X.length, a = [], p = [], i; for (i = 0; i < n; i++) { a.push(q(X[i], 0, 0)); p.push(q(X[i], Y[i], D[i])); }
+    [1, -1].forEach(function (c) { g.lineCap = c > 0 ? 'butt' : 'round'; for (i = 0; i + 1 < n; i++) if ((D[i] > 1e-9 ? 1 : -1) === c) { if (voile) Sim.poly(g, [a[i], p[i], p[i + 1], a[i + 1]], 'rgba(' + voile + ',' + (c > 0 ? .12 : .18) + ')'); g.globalAlpha = c > 0 ? .55 : 1; if (rayons && i % rayons === 0) Sim.trait(g, [a[i], p[i]], couleur, .9); Sim.trait(g, [p[i], p[i + 1]], couleur, c > 0 ? ep * .7 : ep); g.globalAlpha = 1; } });
   };
   /* repère plan : R.X(x), R.Y(y) en pixels ; R.x(px), R.y(py) l'inverse */
   Sim.repere = function (P, xa, xb, ya, yb, m) {
