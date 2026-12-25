@@ -289,7 +289,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: tester la loi de Mariotte</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Régler le piston sur 60&nbsp;mL, puis relier la seringue au capteur de pression</span>.</p>
 <p class="nt-ece">Le volume se règle <b>avant</b> de fermer, à la pression de la pièce. Utiliser un tuyau court&nbsp;: l'air qu'il contient n'est pas compté dans <i>V</i>.</p></li>
@@ -394,7 +394,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: tester la loi fondamentale de la statique des fluides</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Remplir d'eau une grande éprouvette et fixer une règle verticale, zéro à la surface de l'eau</span>.</p>
 <p class="nt-ece">Le zéro se règle une fois le tube en place&nbsp;: il fait monter légèrement le niveau.</p></li>

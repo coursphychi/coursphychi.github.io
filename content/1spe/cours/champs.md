@@ -175,7 +175,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: illustrer l'interaction électrostatique</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Suspendre une boule légère, recouverte de graphite ou d'aluminium, à un fil isolant</span>.</p>
 <p class="nt-ece">Un fil de soie ou de nylon. Travailler au sec&nbsp;: l'humidité évacue les charges.</p></li>
@@ -622,7 +622,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: cartographier un champ électrostatique</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Verser environ 1&nbsp;cm d'eau dans une cuve isolante posée sur du papier millimétré</span>.</p>
 <p class="nt-ece">Une pincée de sel ou l'eau du robinet suffit&nbsp;: elle doit conduire un peu. La cuve doit être bien horizontale.</p></li>

@@ -387,7 +387,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: vérifier la relation sur la vidéo d'un lancer</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Placer une règle verticale dans le plan du mouvement et fixer le téléphone, bien horizontal, face à ce plan</span>.</p>
 <p class="nt-ece">Le téléphone ne doit pas bouger pendant la vidéo. Se placer assez loin pour limiter les déformations sur les bords de l'image.</p></li>

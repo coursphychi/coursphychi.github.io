@@ -344,7 +344,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: interpréter le spectre d'une lampe spectrale</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Allumer la lampe spectrale et attendre quelques minutes</span>.</p>
 <p class="nt-ece">Ne pas toucher la lampe, qui devient brûlante, et ne pas regarder longtemps une lampe au mercure : elle peut émettre des ultraviolets. Une lampe éteinte ne se rallume qu'une fois refroidie.</p></li>

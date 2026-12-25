@@ -185,7 +185,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: tracer la caractéristique d'une pile</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Réaliser le circuit série&nbsp;: pile, rhéostat, ampèremètre, interrupteur ouvert</span>.</p>
 <p class="nt-ece">L'ampèremètre se branche en série, le courant entrant par la borne A (ou mA) et sortant par COM.</p></li>

@@ -446,7 +446,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: suivre l'énergie mécanique d'un pendule</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Fixer le téléphone sur un support, face au plan des oscillations</span>.</p>
 <p class="nt-ece">Appareil horizontal, à la hauteur du point le plus bas et à deux mètres au moins, pour limiter les déformations.</p></li>

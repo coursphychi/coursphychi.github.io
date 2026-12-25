@@ -334,11 +334,11 @@ ol.nt-steps p.nt-step-t { font-weight: 700; font-size: 1.05em; color: var(--navy
 .nt-flacon-label { position: absolute; left: 12px; right: 12px; top: 46px; padding: 0.4em 0.3em; border-radius: 6px; background: #fff; text-align: center; font-size: 0.8em; line-height: 1.45; color: var(--ink); }
 .nt-flacon-label span { color: var(--slate); }
 
-/* --- Protocoles : ce qui doit figurer sur une copie / gestes utiles en ECE --- */
+/* --- Protocoles : ce qui doit figurer sur une copie / gestes utiles en TP --- */
 .nt-proto { --c: var(--blue); --bg: #fff; border-left-width: 6px; box-shadow: 0 4px 16px rgba(42, 107, 196, 0.10); }
 .nt-must { font-weight: 700; color: var(--navy); background: linear-gradient(transparent 55%, rgba(251, 191, 36, 0.45) 55%); padding: 0 0.1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .nt-ece { display: block; margin: 0.25em 0 0.1em !important; padding: 0.35em 0.7em; border-radius: 8px; background: var(--slate-bg); border: 1px dashed var(--line); font-size: 0.88em; color: var(--slate); line-height: 1.55; }
-.nt-ece::before { content: "ECE"; display: inline-block; margin-right: 0.5em; padding: 0 0.45em; border-radius: 4px; font-size: 0.78em; font-weight: 800; letter-spacing: 0.05em; color: #fff; background: var(--slate); vertical-align: 0.1em; }
+.nt-ece::before { content: "TP"; display: inline-block; margin-right: 0.5em; padding: 0 0.45em; border-radius: 4px; font-size: 0.78em; font-weight: 800; letter-spacing: 0.05em; color: #fff; background: var(--slate); vertical-align: 0.1em; }
 .nt-proto-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 1.2em; font-size: 0.85em; color: var(--slate); margin: 0.2em 0 0.4em !important; }
 .nt-proto-legend .nt-ece { display: inline-block; margin: 0 !important; padding: 0.05em 0.5em; }
 
@@ -467,7 +467,7 @@ details.nt-d[open] > summary::after { content: "−"; color: #fff; background: v
 .nt-def:hover { box-shadow: 0 12px 30px rgba(107, 91, 210, 0.32); }
 details.nt-d.nt-plus { --c: #64748B; --bg: #F4F5F7; --c-ink: #475569; }
 
-/* protocoles des cours de seconde : on garde les gestes utiles, sans l'étiquette « ECE » */
+/* protocoles des cours de seconde : on garde les gestes utiles, sans l'étiquette « TP » */
 .nt-sans-ece .nt-ece::before { content: none; display: none; }
 
 /* boutons et étiquettes : retour à la ligne automatique sur les petits écrans plutôt que de déborder */

@@ -329,7 +329,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: estimer un pouvoir calorifique</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Peser une canette vide, y verser environ 200 mL d'eau, la peser de nouveau</span>.</p>
 <p class="nt-ece">La masse d'eau s'obtient par différence. Une canette en aluminium, très légère, absorbe peu de chaleur.</p></li>
