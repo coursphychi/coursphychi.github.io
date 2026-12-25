@@ -35,7 +35,7 @@ ECE&nbsp;: **évaluation des compétences expérimentales**. C'est la partie pra
 
 ## Ce qui est évalué {.nt-h2}
 
-Le résultat ne fait pas tout. Ce sont les cinq compétences de la démarche scientifique qui sont observées&nbsp;:
+Le résultat ne fait pas tout. L'épreuve s'appuie sur les compétences de la démarche scientifique&nbsp;:
 
 <div class="nt-scroll"><table class="nt-t oe-g">
 <thead><tr><th style="width:18%">Compétence</th><th>Ce que vous faites</th><th>Ce qui la montre</th></tr></thead>
@@ -66,7 +66,83 @@ Chaque compétence reçoit un niveau, de A à D. Ce qui les distingue n'est pas 
 <tr><td data-l="Une demande qui coûte">«&nbsp;Je fais quoi maintenant&nbsp;?&nbsp;»</td><td data-l="Une demande qui montre que l'on réfléchit">«&nbsp;J'hésite entre une pipette de 10 mL et une éprouvette. Comme ce volume sert au calcul, je prendrais la pipette.&nbsp;»</td></tr>
 </tbody></table></div>
 
-<p class="nt-note">D'après les <a href="https://phychim.ac-versailles.fr/IMG/pdf/evaluation_ece_physique-chimie_complement.pdf" target="_blank" rel="noopener">repères nationaux pour l'évaluation des ECE</a>, communs à toutes les situations (session 2023).</p>
+<p class="nt-note">D'après les <a href="https://phychim.ac-versailles.fr/IMG/pdf/evaluation_ece_physique-chimie_complement.pdf" target="_blank" rel="noopener">repères nationaux pour l'évaluation des ECE</a>, communs à toutes les situations (document relayé par l'académie de Versailles).</p>
+
+## Ce que demandent les sujets {.nt-h2}
+
+Les énoncés de la session 2026 (90 situations) ont presque tous la même forme&nbsp;:
+
+<ul class="nt-facts">
+<li>un <b>contexte</b> et un <b>but</b> en une phrase&nbsp;: c'est à lui qu'il faudra répondre à la fin&nbsp;;</li>
+<li><span class="imp nt-hole">trois parties</span> le plus souvent, avec une <b>durée conseillée</b> pour chacune&nbsp;: 10, 20 ou 30 minutes, 60 en tout&nbsp;;</li>
+<li><b>deux à quatre appels</b> à l'examinateur, et parfois un appel facultatif, prévu pour les difficultés&nbsp;;</li>
+<li>la <b>calculatrice</b> est autorisée, en mode examen.</li>
+</ul>
+
+### Les techniques qui reviennent {.nt-h3}
+
+Nombre de situations, classées par technique principale. Cliquez pour réviser.
+
+<div class="nt-freq">
+<a href="/tspe/cours/synthese/"><span>Synthèse, extraction, identification</span><i style="width:100%"></i><b>14</b></a>
+<a href="/tspe/cours/titrages/"><span>Titrages et pH</span><i style="width:86%"></i><b>12</b></a>
+<a href="/tspe/cours/piles/"><span>Piles et électrolyses</span><i style="width:71%"></i><b>10</b></a>
+<a href="/tspe/cours/cinetique/"><span>Cinétique</span><i style="width:57%"></i><b>8</b></a>
+<a href="/tspe/cours/champuni/"><span>Mouvement, vidéo, viscosité</span><i style="width:50%"></i><b>7</b></a>
+<a href="/tspe/cours/lunette/"><span>Lentilles et lunette</span><i style="width:50%"></i><b>7</b></a>
+<a href="/tspe/cours/diffint/"><span>Diffraction, interférences, spectres</span><i style="width:50%"></i><b>7</b></a>
+<a href="/tspe/cours/rc/"><span>Condensateurs et capteurs</span><i style="width:50%"></i><b>7</b></a>
+<a href="/tspe/cours/thermo/"><span>Transferts thermiques, gaz</span><i style="width:43%"></i><b>6</b></a>
+<a href="/tspe/cours/fluide/"><span>Fluides</span><i style="width:29%"></i><b>4</b></a>
+<a href="/tspe/cours/metphys/"><span>Dosages par étalonnage</span><i style="width:21%"></i><b>3</b></a>
+<a href="/tspe/cours/son/"><span>Son</span><i style="width:21%"></i><b>3</b></a>
+<a href="/tspe/cours/photons/"><span>Panneaux solaires</span><i style="width:14%"></i><b>2</b></a>
+</div>
+
+{{< bac titre="Les 90 situations de 2026, par technique" icone="fa-list" etiquette="Pour voir" >}}
+<ul>
+<li><b>Synthèse, extraction, identification</b>&nbsp;: Scorpions, Grenadine, Purification d’un conservateur, Mécanochimie, Un peu de menthe, Extraction(s) du diiode, Le benzile, Sucre aromatisé à la vanille, Finaliser le protocole, Senteur de jasmin, Atocas, L’heure du thé, Optimiser un rendement, Huile de lin.</li>
+<li><b>Titrages et pH</b>&nbsp;: Percarbonate de sodium, Titrage au curcuma, Poissons de rivière, Brossage dentaire, Acide oxalique, Nettoyage des légumes, Anti-scorbut, Ammoniaque, Terrain de golf, Force des acides, Pureté d’un échantillon, Jus de chou rouge.</li>
+<li><b>Piles et électrolyses</b>&nbsp;: Constante d’Avogadro, Anode sacrificielle, Une piscine bien entretenue, La pile Volta, Coût de fabrication, Constante de Faraday, Une pile au laboratoire, Protection de l’aluminium, Électrozingage, Source réelle de tension.</li>
+<li><b>Cinétique</b>&nbsp;: Suivi cinétique colorimétrique, Autocatalyse, Ordre de réaction, Réaction du magnésium, Transformation lente, Décoloration de l’érythrosine, Bleu de méthylène, Dismutation de l’ion thiosulfate.</li>
+<li><b>Mouvement, vidéo, viscosité</b>&nbsp;: Volant de badminton, Record de plongeon, Ascenseur à ballasts, Rebond, Viscosimètre, Top chrono&nbsp;!, Une sauce parfaite.</li>
+<li><b>Lentilles et lunette</b>&nbsp;: Vidéo projecteur de salon, Mise au point, Lunette de Kepler, Lunette afocale, Distance focale de lentilles, Focale d’un mobile multifonction, Agrandisseur de négatif.</li>
+<li><b>Diffraction, interférences, spectres</b>&nbsp;: Les phanères, Ferme verticale, Photographie numérique, Écran de smartphone, Un brin trop épais&nbsp;?, Mesures de longueur d’onde, Fil de suture.</li>
+<li><b>Condensateurs et capteurs</b>&nbsp;: Capteur capacitif, Film alimentaire, Condensateur artisanal, Défibrillateur, Témoin de charge, Écran tactile capacitif, Éclairage piloté.</li>
+<li><b>Transferts thermiques, gaz</b>&nbsp;: Étalonnage d’un calorimètre, Goûter d’anniversaire, Liquide de refroidissement, Liquide pour voiture, Radiateur à inertie sèche, Trempes.</li>
+<li><b>Fluides</b>&nbsp;: Un œuf frais… ou pas, Les fontaines de Versailles, Arrosage d’un potager, Modélisation d’une vidange.</li>
+<li><b>Dosages par étalonnage</b>&nbsp;: Des nitrates dans l’eau, Vanilline, Sirop à la loupe.</li>
+<li><b>Son</b>&nbsp;: Hamilton et doppler, Réduisons les décibels, Atténuation d’une onde sonore.</li>
+<li><b>Panneaux solaires</b>&nbsp;: Approvisionnement en énergie, Poulailler automatisé.</li>
+</ul>
+<p>Environ trois situations sur quatre avaient déjà été proposées lors d'une session précédente. S'entraîner sur les anciennes n'est donc pas du temps perdu. Le site <a href="https://www.vecteurbac.fr/terminale-physique-chimie-ece-evaluations-des-competences-experimentales/" target="_blank" rel="noopener">vecteurbac.fr</a> les rassemble par année&nbsp;; ses corrigés ne sont pas officiels.</p>
+{{< /bac >}}
+
+### Les questions qui reviennent {.nt-h3}
+
+<div class="nt-scroll"><table class="nt-t oe-g">
+<thead><tr><th style="width:27%">La consigne</th><th style="width:17%">Fréquence</th><th>Ce qu'il faut écrire</th></tr></thead>
+<tbody>
+<tr><td>Proposer un protocole permettant de…</td><td data-l="Fréquence">deux énoncés sur trois</td><td data-l="Ce qu'il faut écrire">Un schéma, puis des étapes courtes&nbsp;: ce que l'on mesure, avec quoi, combien de fois, et <b>quelle courbe</b> ou quel calcul donnera le résultat.</td></tr>
+<tr><td>Tracer et modéliser avec le tableur-grapheur</td><td data-l="Fréquence">un sur deux</td><td data-l="Ce qu'il faut écrire">L'équation du modèle avec les noms des grandeurs, l'unité du coefficient, et une phrase&nbsp;: les points suivent-ils la courbe&nbsp;?</td></tr>
+<tr><td>Compléter, puis exécuter le programme</td><td data-l="Fréquence">un sur quatre</td><td data-l="Ce qu'il faut écrire">Souvent une seule ligne&nbsp;: la liste de ses mesures, ou une formule. Point décimal, virgule entre les valeurs&nbsp;: <code>U = [1.52, 2.03, 2.51]</code>.</td></tr>
+<tr><td>Estimer l'incertitude, dire si c'est compatible</td><td data-l="Fréquence">un sur quatre</td><td data-l="Ce qu'il faut écrire">Le résultat avec son incertitude, l'écart divisé par l'incertitude, puis le mot «&nbsp;compatible&nbsp;» ou «&nbsp;non compatible&nbsp;».</td></tr>
+<tr><td>Compléter ou légender le schéma</td><td data-l="Fréquence">un sur six</td><td data-l="Ce qu'il faut écrire">Le contenu de chaque récipient, le nom de chaque appareil et la grandeur qu'il mesure.</td></tr>
+<tr><td>Expliquer un écart, améliorer le protocole</td><td data-l="Fréquence">souvent à la fin</td><td data-l="Ce qu'il faut écrire">Une cause précise, et dans quel sens elle fausse le résultat.</td></tr>
+</tbody></table></div>
+
+### Un sujet décortiqué&nbsp;: la lunette de Kepler {.nt-h3}
+
+But&nbsp;: fabriquer une lunette sur un banc d'optique, et mesurer son grossissement.
+
+<ol class="nt-steps">
+<li><p class="nt-step-t">Fabriquer un œil (10 min)</p><p>Une lentille et un écran jouent le rôle de l'œil et de la rétine. Un œil au repos voit net à l'infini&nbsp;: l'écran se place donc à la <b>distance focale</b> de la lentille. On vérifie avec l'objet à l'infini, et on ajuste. <b>Premier appel.</b></p></li>
+<li><p class="nt-step-t">Mesurer une distance focale, choisir (10 min)</p><p>L'image d'un objet à l'infini se forme dans le plan focal&nbsp;: il suffit de mesurer la distance entre la lentille et l'écran, avec son incertitude. L'objectif sera la lentille de <b>plus grande</b> distance focale, puisque $G = \dfrac{f'_\text{objectif}}{f'_\text{oculaire}}$ doit dépasser 1.</p></li>
+<li><p class="nt-step-t">Monter la lunette (30 min)</p><p>Les deux lentilles sont séparées de $f'_\text{objectif} + f'_\text{oculaire}$. On place l'œil fabriqué juste derrière, et on cherche la netteté en déplaçant l'<b>oculaire seul</b>. <b>Deuxième appel.</b> Puis on mesure la taille de l'image.</p></li>
+<li><p class="nt-step-t">Calculer et comparer (10 min)</p><p>Le rapport des deux angles donne le grossissement mesuré&nbsp;; le rapport des distances focales, le grossissement prévu. S'ils diffèrent, on cherche une cause&nbsp;: la position de netteté, difficile à fixer à quelques millimètres près, change les deux distances. <b>Troisième appel.</b></p></li>
+</ol>
+
+La moitié du temps va au montage&nbsp;: c'est dans les **deux premières parties** que l'on prend de l'avance.
 
 ## Gérer l'heure {.nt-h2}
 
@@ -77,7 +153,7 @@ Chaque compétence reçoit un niveau, de A à D. Ce qui les distingue n'est pas 
 <p class="nt-note">Répartition moyenne&nbsp;: le jour de l'épreuve, suivez les durées conseillées par le sujet.</p>
 </div>
 
-Le mot **APPEL**, dans le sujet, signale une étape à montrer à l'examinateur. Levez la main, puis continuez ce que vous pouvez faire sans lui&nbsp;: préparer le tableau de mesures, rincer la verrerie, relire la suite.
+Le mot **APPEL**, dans le sujet, signale une étape à montrer à l'examinateur&nbsp;: un montage, un protocole, une courbe. Levez la main, puis continuez ce que vous pouvez faire sans lui&nbsp;: préparer le tableau de mesures, rincer la verrerie, relire la suite.
 
 ## Écrire un protocole {.nt-h2}
 
@@ -262,7 +338,7 @@ Tout sur les calculs d'incertitude&nbsp;: <a href="/tspe/cours/incertitudes/">la
 <p class="nt-tag"><i class="fa-solid fa-calendar"></i>Le mois d'avant</p>
 <ul class="oe-liste">
 <li>Refaire de mémoire les schémas de montage, légendes comprises.</li>
-<li>Parcourir la banque nationale pour reconnaître les techniques, et non pour apprendre des réponses.</li>
+<li>Parcourir la banque nationale pour reconnaître les techniques, et non pour apprendre des réponses&nbsp;: il y a 90 situations, une seule sera la vôtre.</li>
 <li>Écrire trois protocoles, et les faire lire à quelqu'un.</li>
 </ul>
 </div>
@@ -270,7 +346,7 @@ Tout sur les calculs d'incertitude&nbsp;: <a href="/tspe/cours/incertitudes/">la
 <p class="nt-tag"><i class="fa-solid fa-flag-checkered"></i>Le jour même</p>
 <ul class="oe-liste">
 <li>Convocation, pièce d'identité, <b>blouse en coton</b>, cheveux attachés, chaussures fermées.</li>
-<li>Stylos, crayon, règle, et une calculatrice, au cas où elle serait autorisée.</li>
+<li>Stylos, crayon, règle, calculatrice avec le mode examen.</li>
 <li>Regarder le matériel posé devant soi&nbsp;: il indique déjà une partie du protocole.</li>
 </ul>
 </div>
