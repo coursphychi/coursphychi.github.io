@@ -725,3 +725,14 @@ ul.oe-liste > li::before { content: ""; position: absolute; left: 0.2em; top: 0.
   .oe-sv:not(.oe-note)::before { content: "faire glisser \2192"; position: sticky; left: 0; display: block; width: max-content; padding: 0.05em 0.8em; border-radius: 999px; background: var(--blue-bg); color: var(--blue); font-size: 0.75em; font-weight: 600; }
   .oe-note text { font-size: 25px; }
 }
+/* Pages « Réussir… » (classe nt-leger sur la barre du haut) : un gras plus léger.
+   La police n'existe qu'en 300 et 500 ; au-delà, le navigateur épaissit artificiellement les lettres. */
+#body-inner:has(> .nt-quizbar.nt-leger) :is(p, li, td, th, div, span):not(.nt-tag) > :is(b, strong),
+#body-inner:has(> .nt-quizbar.nt-leger) :is(.imp, .nt-step-t, .nt-lab-title, .nt-sum, .oe-q, .oe-cq, .oe-e, .oe-t b, .oe-grille th, .oe-grille td.ici, table.nt-t th, table.nt-t td:first-child) { font-weight: 500 !important; }
+#body-inner:has(> .nt-quizbar.nt-leger) svg.nt-fin text[font-weight="600"] { font-weight: 500; }
+#body-inner:has(> .nt-quizbar.nt-leger) svg.nt-fin text[font-weight="700"] { font-weight: 600; }
+
+/* tableau des TP : les chapitres dominent, les TP suivent */
+#body-inner .oe-tp tr.oe-chap th { padding: 0.75em 0.9em !important; text-align: left !important; font-size: 1.08em !important; color: #fff !important; background: linear-gradient(100deg, #1F4E8F, #2A6BC4) !important; border: 0 !important; }
+#body-inner .oe-tp tr.oe-chap i { width: 1.6em; margin-right: 0.35em; text-align: center; opacity: 0.9; }
+#body-inner:has(> .nt-quizbar.nt-leger) table.nt-t.oe-tp tr td:first-child { padding-left: 1.6em !important; font-weight: 300 !important; color: var(--ink) !important; background: transparent !important; }

@@ -8,7 +8,7 @@ draft = false
 <script src="/js/bac.js" defer></script>
 <script src="/js/tspe-labs.js" defer></script>
 
-<div class="nt-quizbar">
+<div class="nt-quizbar nt-leger">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
 <p>Le mode révision masque les mots-clés&nbsp;: essayez de les retrouver de mémoire, puis cliquez dessus pour vérifier.</p>
 </div>

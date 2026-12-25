@@ -8,7 +8,7 @@ draft = false
 <script src="/js/bac.js" defer></script>
 <script src="/js/oral-ece.js" defer></script>
 
-<div class="nt-quizbar">
+<div class="nt-quizbar nt-leger">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
 <p>Le mode révision masque les mots-clés&nbsp;: essayez de les retrouver de mémoire, puis cliquez dessus pour vérifier.</p>
 </div>
@@ -363,7 +363,7 @@ Tout sur les calculs d'incertitude&nbsp;: <a href="/tspe/cours/incertitudes/">la
 
 <div class="nt-scroll"><table class="nt-t oe-g oe-tp">
 <tbody>
-<tr><th colspan="3" style="text-align:left">Constitution et transformations de la matière</th></tr>
+<tr class="oe-chap"><th colspan="3"><i class="fa-solid fa-flask"></i>Constitution et transformations de la matière</th></tr>
 <tr><td>Mesures de pH et dilutions</td><td><a href="/tp-tsacide.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/acide/">revoir le cours</a></td></tr>
 <tr><td>Dosage par étalonnage conductimétrique</td><td><a href="/tp-etalconduct.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/metphys/">revoir le cours</a></td></tr>
 <tr><td>Titrage pH-métrique</td><td><a href="/tp-titrageph.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/titrages/">revoir le cours</a></td></tr>
@@ -375,11 +375,11 @@ Tout sur les calculs d'incertitude&nbsp;: <a href="/tspe/cours/incertitudes/">la
 <tr><td>Constante d'acidité</td><td><a href="/tp-acidefaible.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/ka/">revoir le cours</a></td></tr>
 <tr><td>Électrolyse</td><td><a href="/tp-electrolyse.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/electrolyse/">revoir le cours</a></td></tr>
 <tr><td>Synthèse de l'aspirine</td><td><a href="/tp-syntheseaspirine.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/synthese/">revoir le cours</a></td></tr>
-<tr><th colspan="3" style="text-align:left">Mouvement et interactions</th></tr>
+<tr class="oe-chap"><th colspan="3"><i class="fa-solid fa-rocket"></i>Mouvement et interactions</th></tr>
 <tr><td>Étude d'un mouvement par vidéo</td><td><a href="/tp-mouvement.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/champuni/">revoir le cours</a></td></tr>
 <tr><td>Viscosimètre à bille</td><td><a href="/tp-viscosimetre.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/newton/">revoir le cours</a></td></tr>
 <tr><td>Saut lunaire (type ECE)</td><td><a href="/ece-lune.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/champuni/">revoir le cours</a></td></tr>
-<tr><th colspan="3" style="text-align:left">Ondes et signaux</th></tr>
+<tr class="oe-chap"><th colspan="3"><i class="fa-solid fa-wave-square"></i>Ondes et signaux</th></tr>
 <tr><td>Atténuation d'un son</td><td><a href="/tp-attenuation.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/son/">revoir le cours</a></td></tr>
 <tr><td>Épaisseur d'un cheveu par diffraction</td><td><a href="/tp-cheveu.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/diffint/">revoir le cours</a></td></tr>
 <tr><td>Irisations</td><td><a href="/tp-irisations.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i>&nbsp;TP</a></td><td><a href="/tspe/cours/diffint/">revoir le cours</a></td></tr>
