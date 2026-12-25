@@ -382,7 +382,7 @@ draft = false
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: tester la relation de conjugaison</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Placer sur le banc l'objet lumineux, la lentille et l'écran, dans cet ordre</span>.</p>
 <p class="nt-ece">Les centres sont à la même hauteur, la lentille et l'écran perpendiculaires au banc.</p></li>

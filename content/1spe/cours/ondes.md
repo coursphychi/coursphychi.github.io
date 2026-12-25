@@ -407,7 +407,7 @@ plt.show()
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: mesurer la célérité des ultrasons dans l'air</p>
-<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en ECE</span></p>
+<p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Placer l'émetteur face aux deux récepteurs, côte à côte au zéro de la règle</span>.</p>
 <p class="nt-ece">Les trois appareils sont alignés et à la même hauteur.</p></li>
