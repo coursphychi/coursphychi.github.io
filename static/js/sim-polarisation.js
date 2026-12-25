@@ -1,7 +1,7 @@
 /* sim-polarisation.js — états de polarisation, polariseurs (fiche-ondes, S4, S5, S6).
    Onde selon z (vers la droite), y vers le haut, x vers le fond.  E = Re[A exp i(ωt - kz)], A = (Ax, Ay) complexe : [axr, axi, ayr, ayi]. */
-(function () {
-  'use strict'; if (!window.Sim) return;
+window.Sim && Sim.page('polarisation', function () {
+  'use strict';
   var PI = Math.PI, RAD = PI / 180, S = { etape: 0, d: 90, rho: 1, comp: true, B: false, src: 'B', lame: false, th: 60, N: 3, al: 90 }, wt = 0, LX = 2.7, k = 2 * PI / 1.35;
   var cam = { lacet: -.5, tangage: .3, min: -.1, max: 1.3, limite: 1.3, foc: 11 };
   var MES = { A: [.59, .97, .88, .41, .03, .12], B: [.5, .5, .49, .5, .51, .5] };
@@ -144,4 +144,4 @@
     Sim.fleche(g, [R.x0, R.y0], [R.x1 + 8, R.y0], Sim.ENCRE, 1.2, 8); Sim.trait(g, [[R.x0, R.y0], [R.x0, R.y1]], Sim.ENCRE, 1.2);
   }
   sim.maj();
-})();
+});

@@ -1,8 +1,8 @@
 /* sim-sodium.js — Michelson en lame d'air éclairé par le doublet du sodium (fiche-michelson, S5).
    Épaisseurs en µm. I(i) = Σ 2 I0 [1 + cos(4π e cos i / λ)].  Les franges au centre défilent bien plus vite que le contraste ne varie :
    la phase au centre (S.fin, en interfranges λm/2) avance donc à part, ce qui revient à déplacer e de moins de λm/2. */
-(function () {
-  'use strict'; if (!window.Sim) return;
+window.Sim && Sim.page('sodium', function () {
+  'use strict';
   var LM = .5893, EMAX = 3000, S = { etape: 0, e: 250, d: .6, vis: 'lente', fin: 0 }, IMAX = .082, PI = Math.PI;
   function l1() { return LM - S.d / 2000; } function l2() { return LM + S.d / 2000; }
   function per() { return LM * LM / (2 * S.d / 1000); }                    /* écart entre deux brouillages */
@@ -25,7 +25,7 @@
       { type: 'curseur', cle: 'e', nom: 'Épaisseur <i>e</i>', min: 0, max: EMAX, pas: 1, dit: function () { return mm(S.e); } },
       { type: 'curseur', cle: 'd', nom: 'Écart du doublet <i>Δλ</i>', min: .2, max: 1.5, pas: .01, dit: function () { return Sim.nb(S.d, 2) + ' nm'; }, si: function () { return S.etape === 1; } },
       { type: 'choix', cle: 'vis', nom: 'Miroir', options: [['fixe', 'fixe'], ['lente', 'lent'], ['rapide', 'rapide']] },
-      { type: 'boutons', nom: 'Brouillage', boutons: [['précédent', function () { brouille(-1); S.vis = 'lente'; }], ['suivant', function () { brouille(1); S.vis = 'lente'; }]], si: function () { return S.etape === 1; } }
+      { type: 'boutons', cle: 'brouille', nom: 'Brouillage', boutons: [['précédent', function () { brouille(-1); S.vis = 'lente'; }], ['suivant', function () { brouille(1); S.vis = 'lente'; }]], si: function () { return S.etape === 1; } }
     ],
     graphes: [
       { titre: 'Intensité au centre quand on déplace le miroir', aria: 'Enveloppe de l’intensité au centre en fonction de l’épaisseur', curseur: 'ew-resize', tire: function (x) { S.e = Sim.borne(R1.x(x), 0, EMAX); } },
@@ -37,7 +37,7 @@
       if (S.vis === 'rapide') { S.e += dt * 70; S.fin += dt * .8; if (S.fin >= .5) S.fin -= 1; if (S.e >= EMAX) S.e = 0; majCurseur(); }
     },
     dit: function () {
-      if (S.etape === 0) return { badge: 'Contraste 1', couleur: Sim.VERT, phrase: 'Une radiation seule donne des anneaux bien contrastés à toute épaisseur. Quand <i>e</i> augmente, ils naissent au centre et se resserrent.' };
+      if (S.etape === 0) return { badge: 'Contraste 1', couleur: Sim.VERT, phrase: 'Une radiation seule donne des anneaux bien contrastés à toute épaisseur. Quand <i>e</i> augmente, ils naissent au centre et se resserrent ; quand elle diminue, ils rentrent au centre et grossissent.' };
       var c = contraste(), a = 'contraste ' + Sim.nb(c, 1); a = a.charAt(0).toUpperCase() + a.slice(1);
       return c < .12 ? { badge: 'Brouillage', couleur: Sim.ROUGE, phrase: 'Les anneaux brillants d’une radiation tombent sur les anneaux sombres de l’autre : la somme est presque uniforme.' }
         : c > .88 ? { badge: a, couleur: Sim.VERT, phrase: 'Les deux systèmes d’anneaux coïncident et se renforcent.' }
@@ -45,8 +45,7 @@
     },
     dessine: function (P, G) { scene(P); enveloppe(G[0]); zoom(G[1]); }
   });
-  var curseur = document.querySelector('#sim input[type=range]'), sortie = document.querySelector('#sim output');
-  function majCurseur() { if (!curseur) return; curseur.value = S.e; sortie.innerHTML = mm(S.e); }
+  function majCurseur() { sim.montre(); }
 
   function tables() { var e = reel(); for (var k = 0; k < LUT; k++) { var c = Math.cos(IMAX * k / (LUT - 1)); A[k] = .5 + .5 * Math.cos(4 * PI * e * c / l1()); B[k] = .5 + .5 * Math.cos(4 * PI * e * c / l2()); } }
   /* mode 0 : λ1 seule ; 1 : moitié λ1, moitié λ2 ; 2 : somme */
@@ -85,4 +84,4 @@
     var y = R.y0 + 13, u = LM / 2; Sim.trait(g, [[R.X(e0), y], [R.X(e0 + u), y]], Sim.GRIS, 1.3); [e0, e0 + u].forEach(function (v) { Sim.trait(g, [[R.X(v), y - 4], [R.X(v), y + 4]], Sim.GRIS, 1.3); }); Sim.texte(g, 'λ/2 = 0,29 µm', R.X(e0) - 8, y, Sim.GRIS, 'd', 13);
   }
   sim.maj();
-})();
+});

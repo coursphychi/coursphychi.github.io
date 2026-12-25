@@ -1,7 +1,7 @@
 /* sim-anneau.js — perle sur un anneau tournant (fiche-mecanique, S2).
    Unités : a = 1, g = 1, donc temps en √(a/g). Paramètre w = ω √(a/g).  θ'' = sin θ (w² cos θ - 1) - γ θ' */
-(function () {
-  'use strict'; if (!window.Sim) return;
+window.Sim && Sim.page('anneau', function () {
+  'use strict';
   var S = { etape: 0, w: 0.8, ref: 'sol', forces: true, th: 1.1, v: 0, phi: 0.5 }, trace = [], VITE = 2, PI = Math.PI;
   var cam = { lacet: 0, tangage: 0.28, min: -0.2, max: 1.2 };
   function ep(t) { return -Math.cos(t) - S.w * S.w / 2 * Math.sin(t) * Math.sin(t); }
@@ -88,4 +88,4 @@
     Sim.trait(g, [[R.X(S.w), R.y1], [R.X(S.w), R.y0]], 'rgba(115,80,181,.55)', 1.4); Sim.rond(g, R.X(S.w), R.Y(S.th), 7, Sim.ROSE);
   }
   sim.maj();
-})();
+});

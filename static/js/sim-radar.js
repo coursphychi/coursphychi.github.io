@@ -1,8 +1,8 @@
 /* sim-radar.js — N antennes en réseau, déphasage ψ entre voisines (fiche-reseaux, S7).  Longueurs en λ.
    Antenne m : cos(ωt - 2πr - mψ)/√r.  À l'infini, déphasage entre voisines φ = 2πa sin θ - ψ.
    Champ = C cos ωt + D sin ωt ; les contributions de chaque antenne sont gardées en table, seul ψ les recombine. */
-(function () {
-  'use strict'; if (!window.Sim) return;
+window.Sim && Sim.page('radar', function () {
+  'use strict';
   var PI = Math.PI, S = { etape: 0, N: 12, psi: 0, a: .5, obs: 0, balaie: false }, wt = 0, sens = 1;
   var tab = null, champ = null, tampon = document.createElement('canvas'), ctx = tampon.getContext('2d'), img;
   function psi() { return S.etape === 0 ? 0 : S.psi * PI / 180; }
@@ -35,7 +35,7 @@
     },
     avance: function (dt) {
       wt = (wt + 2 * PI * .55 * dt) % (2 * PI);
-      if (S.balaie && S.etape) { S.psi += sens * 40 * dt; var m = S.a <= .5 ? 160 : 180; if (Math.abs(S.psi) > m) { S.psi = sens * m; sens = -sens; } champ = null; var o = vise(); if (o !== null) S.obs = o * 180 / PI; requestAnimationFrame(function () { document.querySelectorAll('#sim input')[1].value = S.psi; document.querySelectorAll('#sim output')[1].textContent = Sim.nb(S.psi, 0) + '°'; }); }
+      if (S.balaie && S.etape) { S.psi += sens * 40 * dt; var m = S.a <= .5 ? 160 : 180; if (Math.abs(S.psi) > m) { S.psi = sens * m; sens = -sens; } champ = null; var o = vise(); if (o !== null) S.obs = o * 180 / PI; sim.montre(); }
     },
     dit: function () {
       var o = ordres(), v = vise();
@@ -93,4 +93,4 @@
     Sim.droit(g, 'intensité : ' + Sim.nb(inten(S.obs * PI / 180), inten(S.obs * PI / 180) < 10 ? 1 : 0) + ' fois celle d’une antenne', P.w / 2, P.h - 10, Sim.ROSE, 'c', 14);
   }
   sim.maj();
-})();
+});

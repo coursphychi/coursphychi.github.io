@@ -1,7 +1,7 @@
 /* sim-superposition.js — superposition d'états dans un puits infini (fiche-quantique, S2).
    x en unités de a, temps tel que E1/ħ = 1, donc En/ħ = n².  ψ = Σ cn √2 sin(nπx) exp(-i n² t).  Valeurs affichées : électron, a = 1 nm. */
-(function () {
-  'use strict'; if (!window.Sim) return;
+window.Sim && Sim.page('superposition', function () {
+  'use strict';
   var PI = Math.PI, E1 = .376, H = 4.136, NX = 240, S = { etape: 0, n: 1, m: 2, p: 50, comp: true }, t = 0, LX = 2.1, paq = null, tapis = document.createElement('canvas'), tapisOk = false;
   var cam = { lacet: -.36, tangage: .38, min: -.1, max: 1.3, limite: 1.2, foc: 12 };
   var SIN = []; for (var n = 0; n <= 44; n++) { SIN.push(new Float32Array(NX + 1)); for (var i = 0; i <= NX; i++) SIN[n][i] = Math.SQRT2 * Math.sin(n * PI * i / NX); }
@@ -28,7 +28,7 @@
       { type: 'choix', cle: 'm', nom: 'État 1 avec l’état', options: [[2, '2'], [3, '3'], [4, '4']], si: function () { return S.etape === 1; } },
       { type: 'curseur', cle: 'p', nom: 'Part du second état', min: 0, max: 100, pas: 1, dit: function () { return S.p + ' %'; }, si: function () { return S.etape === 1; } },
       { type: 'bascule', cle: 'comp', nom: 'les deux états', si: function () { return S.etape === 1; } },
-      { type: 'boutons', nom: 'Aller à', boutons: [['<i>t</i> = 0', function () { t = 0; }], ['<i>T</i>/4', function () { t = periode() / 4; S.joue = false; }], ['<i>T</i>/2', function () { t = periode() / 2; S.joue = false; }]], si: function () { return S.etape === 1; } },
+      { type: 'boutons', cle: 'aller', nom: 'Aller à', boutons: [['<i>t</i> = 0', function () { t = 0; }], ['<i>T</i>/4', function () { t = periode() / 4; S.joue = false; }], ['<i>T</i>/2', function () { t = periode() / 2; S.joue = false; }]], si: function () { return S.etape === 1; } },
       { type: 'boutons', nom: '', boutons: [['relancer', function () { t = 0; }]], si: function () { return S.etape === 2; } }
     ],
     graphes: [
@@ -76,4 +76,4 @@
     Sim.fleche(g, [R.x0, R.y0], [R.x0, R.y1 - 10], Sim.ENCRE, 1.2, 8); Sim.trait(g, [[R.x0, R.Y(s.E)], [R.x1, R.Y(s.E)]], Sim.ROSE, 1.4, [5, 4]); if (s.d > 0) Sim.droit(g, S.etape === 2 ? 'énergie moyenne ± ΔE' : 'moyenne ± ΔE', R.x1, S.etape === 2 ? R.Y(s.E + s.d) - 9 : R.Y(s.E) - 1, Sim.ROSE, 'd', 13);
   }
   sim.maj();
-})();
+});
