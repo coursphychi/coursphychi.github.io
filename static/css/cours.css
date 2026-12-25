@@ -718,3 +718,10 @@ ul.oe-liste > li::before { content: ""; position: absolute; left: 0.2em; top: 0.
   .nt-t.oe-g:not(.oe-tp) td[data-l]::before { content: attr(data-l); display: block; font-size: 0.78em; font-weight: 700; color: var(--slate); }
   .oe-tp td:last-child, .oe-tp td:nth-child(2) { font-size: 0.86em; padding: 0.4em !important; }
 }
+/* grands schémas : sur téléphone, taille lisible et défilement horizontal */
+@media (max-width: 620px) {
+  .oe-sv:not(.oe-note) { overflow-x: auto; margin: 0.6em 0 1em; padding-bottom: 0.3em; -webkit-overflow-scrolling: touch; }
+  .oe-sv:not(.oe-note) > svg { width: 640px; max-width: none; margin: 0; }
+  .oe-sv:not(.oe-note)::before { content: "faire glisser \2192"; position: sticky; left: 0; display: block; width: max-content; padding: 0.05em 0.8em; border-radius: 999px; background: var(--blue-bg); color: var(--blue); font-size: 0.75em; font-weight: 600; }
+  .oe-note text { font-size: 25px; }
+}
