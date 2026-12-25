@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -102,6 +104,29 @@ draft = false
 <p class="nt-f-math">$$G =  \frac{\alpha'}{\alpha} = \frac{f'_\mathrm{ob}}{f'_\mathrm{oc}}$$</p>
 <div class="nt-f-units"><span>$G > 1 \Leftrightarrow$ <b>$f'_\mathrm{ob} > f'_\mathrm{oc}$</b></span></div>
 </div>
+
+<!-- corps:debut -->
+### Distinguer un détail&nbsp;: le pouvoir séparateur {.nt-h3}
+
+<p class="nt-lead">À quoi bon grossir&nbsp;? À voir <b>séparés</b> deux points que l'œil confondait.</p>
+
+<div class="nt-b nt-def">
+<p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
+<p>Le <span class="imp nt-hole">pouvoir séparateur</span> $\varepsilon$ d'un œil est le plus petit angle sous lequel il voit deux points distincts. Il vaut environ $\pu{3E-4 rad}$, soit une minute d'arc&nbsp;: 1&nbsp;mm vu à 3&nbsp;m. Sa valeur est donnée dans les énoncés.</p>
+</div>
+
+{{< anim id="lab-separ" titre="Un point ou deux&nbsp;?" h="320" >}}Les deux taches représentent les deux extrémités de l'objet, telles que l'œil les reçoit.{{< /anim >}}
+
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>Méthode&nbsp;: distingue-t-on l'objet&nbsp;?</p>
+<ol class="nt-steps">
+<li><p>Calculer le <b>diamètre apparent</b>&nbsp;: objet de taille $d$ à la distance $D$, $\theta \approx \tan\theta = \dfrac dD$, en radians, avec $d$ et $D$ dans la même unité.</p></li>
+<li><p>À l'œil nu&nbsp;: comparer $\theta$ à $\varepsilon$. À travers la lunette&nbsp;: comparer $\theta' = G\,\theta$ à $\varepsilon$.</p></li>
+<li><p>Conclure&nbsp;: si l'angle est plus grand que $\varepsilon$, les deux points sont vus séparés.</p></li>
+</ol>
+<p>Le grossissement minimal est donc $G_\text{min} = \dfrac{\varepsilon}{\theta}$.</p>
+</div>
+<!-- corps:fin -->
 
 ## Tuto&nbsp;: tracer la marche des rayons {.nt-h2}
 
@@ -281,6 +306,65 @@ draft = false
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "lunette" >}}Le même exercice, à chaque fois&nbsp;: <b>compléter le schéma, démontrer $G = f'_1/f'_2$, puis dire si l'on distingue un détail</b>. Un élève entraîné y prend tous les points.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Tracer la marche des deux rayons issus du point B, situé à l'infini. Faire apparaître l'image intermédiaire $A_1B_1$.&nbsp;» {{< sujet "26-PYCJ1AG1" "3" >}} {{< sujet "24-PYCJ1ME1" "2" >}} {{< sujet "24-PYCJ1JA1" "2" >}} {{< sujet "24-PYCJ1PO1" "3" >}} {{< sujet "22-PYCJ1ME3" "A" >}}</li>
+<li>«&nbsp;Montrer que le grossissement s'exprime par $G = \dfrac{f'_1}{f'_2}$.&nbsp;» {{< sujet "26-PYCJ1AG1" "3" >}} {{< sujet "24-PYCJ1JA1" "2" >}} {{< sujet "22-PYCJ1ME3" "A" >}}</li>
+<li>«&nbsp;Donner la signification du terme <i>afocal</i>.&nbsp;» L'image d'un objet à l'infini est à l'infini. {{< sujet "24-PYCJ1PO1" "3" >}} {{< sujet "24-PYCJ1ME1" "2" >}}</li>
+<li>«&nbsp;Déterminer si on peut distinguer les deux bords verticaux d'un hublot de l'avion.&nbsp;» {{< sujet "24-PYCJ1ME1" "2" >}}</li>
+<li>«&nbsp;Déterminer si la Grande Lunette de Meudon permet de distinguer deux points diamétralement opposés de l'astéroïde.&nbsp;» {{< sujet "26-PYCJ1AG1" "3" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Le schéma en annexe&nbsp;: ce que regarde le correcteur" icone="fa-ruler" >}}
+<ul>
+<li>L'objectif est la lentille de <b>plus grande</b> distance focale, du côté de l'objet.</li>
+<li>$F'_1$ et $F_2$ au même point&nbsp;; $F'_2$ symétrique de $F_2$ par rapport à $O_2$.</li>
+<li>Le rayon passant par $O_1$ n'est pas dévié. Il donne $B_1$, dans le plan focal, <b>à l'aplomb</b> de $F'_1$.</li>
+<li>Aucun rayon ne casse en $B_1$&nbsp;: il n'y a pas de lentille à cet endroit.</li>
+<li>Le rayon de construction $(B_1O_2)$ est en pointillés&nbsp;; les rayons émergents lui sont parallèles.</li>
+<li>Des flèches sur les rayons, les angles $\theta$ et $\theta'$ repérés par rapport à l'axe, le tout à la règle.</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: voir une éolienne corse depuis le Mercantour" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "24-PYCJ1JA1" "2" >}} Une pale d'éolienne, longue de $\pu{44 m}$, se trouve à $\pu{195 km}$. Pouvoir séparateur de l'œil&nbsp;: $\varepsilon = \pu{3,0E-4 rad}$.</p>
+<p>1. La distingue-t-on à l'œil nu&nbsp;? 2. Quel grossissement minimal faut-il&nbsp;? 3. Avec un oculaire de distance focale $\pu{50 mm}$, quelle distance focale choisir pour l'objectif si l'on veut $G = 4$&nbsp;?</p>
+{{< indice >}}<p>La pale et l'œil forment un triangle très allongé&nbsp;: que vaut l'angle en radians&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. $\tan\theta \approx \theta = \dfrac{44}{195\times10^3} = \pu{2,3E-4 rad} \lt \varepsilon$&nbsp;: on ne la distingue pas à l'œil nu.</p>
+<p>2. Il faut $\theta' = G\,\theta \gt \varepsilon$, soit $G \gt \dfrac{3{,}0\times10^{-4}}{2{,}3\times10^{-4}} = 1{,}3$.</p>
+<p>3. $G = \dfrac{f'_1}{f'_2}$, donc $f'_1 = G\,f'_2 = 4\times50 = \pu{200 mm}$. L'angle devient $\pu{9E-4 rad}$, trois fois $\varepsilon$&nbsp;: l'observation est confortable. (La question 3 a été ajoutée à l'énoncé.)</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="Démontrer l'expression du grossissement" consigne="Les notations sont celles du schéma&nbsp;: image intermédiaire A₁B₁, angles θ et θ′." >}}
+<li>Par définition, $G = \dfrac{\theta'}{\theta}$.</li>
+<li>Dans le triangle rectangle $O_1F'_1B_1$&nbsp;: $\tan\theta = \dfrac{A_1B_1}{f'_1}$.</li>
+<li>Dans le triangle rectangle $O_2F_2B_1$&nbsp;: $\tan\theta' = \dfrac{A_1B_1}{f'_2}$.</li>
+<li>Les angles sont petits et exprimés en radians&nbsp;: $\tan\theta \approx \theta$ et $\tan\theta' \approx \theta'$.</li>
+<li>D'où $G = \dfrac{A_1B_1}{f'_2}\times\dfrac{f'_1}{A_1B_1}$.</li>
+<li>L'image intermédiaire se simplifie&nbsp;: $G = \dfrac{f'_1}{f'_2}$.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Grossir ne suffit pas&nbsp;: la limite de la diffraction" voies="prepa licence" >}}
+<p>On pourrait croire qu'avec un oculaire assez court, on verrait n'importe quel détail. Mais l'objectif, de diamètre $D$, est une ouverture&nbsp;: il <b>diffracte</b> la lumière. Un point objet donne une petite tache de rayon angulaire $1{,}22\,\dfrac{\lambda}{D}$. Deux points plus proches que cet angle resteront confondus (critère de Rayleigh), quel que soit le grossissement&nbsp;: on ne ferait qu'agrandir du flou.</p>
+<p>Un grossissement est donc utile jusqu'au moment où l'œil voit tout ce que l'objectif a séparé&nbsp;: $G_\text{utile} \approx \dfrac{\varepsilon D}{1{,}22\,\lambda}$. Pour $D = \pu{70 mm}$ et $\lambda = \pu{550 nm}$, on trouve environ 30&nbsp;; en pratique, on va jusqu'à deux fois le diamètre en millimètres pour le confort. Un vendeur qui promet «&nbsp;× 525&nbsp;» sur une lunette de 70 mm vend du flou. Le sujet {{< sujet "23-PYCJ1NC1" "2" >}} fait ce raisonnement sur Saturne.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="L'œil, le microscope, l'endoscope" voies="sante but licence" icone="fa-microscope" >}}
+<ul><li><b>L'œil</b> a une vergence d'environ 60 dioptries, dont 40 pour la cornée. Un œil trop long est <b>myope</b>&nbsp;: l'image se forme devant la rétine, on corrige avec une lentille divergente. Les vergences de deux lentilles accolées s'ajoutent, d'où l'intérêt de cette grandeur.</li><li><b>Le microscope</b> reprend l'architecture de la lunette (un objectif, une image intermédiaire, un oculaire-loupe), mais avec un objectif de très <b>courte</b> focale et un objet presque au foyer. Il n'est pas afocal.</li><li><b>L'endoscope</b> transporte l'image dans des fibres optiques, par réflexion totale.</li></ul>
+<p>En première année, la relation de conjugaison vue en première, $\dfrac{1}{\overline{OA'}} - \dfrac{1}{\overline{OA}} = \dfrac{1}{f'}$, redevient l'outil de base&nbsp;: gardez-la en tête, avec ses mesures algébriques.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

@@ -6,6 +6,8 @@ draft = false
 <link rel="stylesheet" href="/css/cours.css">
 <link rel="stylesheet" href="/css/cours-1spe.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 <script src="/js/cours-1spe.js" defer></script>
 
 <style>
@@ -782,6 +784,28 @@ print("incertitude-type :", np.std(e, ddof=1), "nm")
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next">Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Composer des incertitudes&nbsp;: d'où vient la formule de Pythagore" voies="prepa licence but" >}}
+<p>Deux erreurs indépendantes ont peu de chances d'être grandes en même temps, et <b>dans le même sens</b>. Les ajouter bêtement serait trop pessimiste. Tout se passe comme si elles étaient perpendiculaires&nbsp;: la résultante est l'hypoténuse, $u = \sqrt{u_1^2 + u_2^2}$.</p>
+<p>Pour une grandeur $y = f(a, b)$, une petite erreur sur $a$ se répercute sur $y$ avec un facteur égal à la <b>dérivée</b> de $f$ par rapport à $a$, $b$ restant fixé (dérivée partielle, notée $\dfrac{\partial f}{\partial a}$). D'où la formule générale que vous verrez en première année&nbsp;:</p>
+<p class="nt-big">$u(y) = \sqrt{\left(\dfrac{\partial f}{\partial a}\,u(a)\right)^2 + \left(\dfrac{\partial f}{\partial b}\,u(b)\right)^2}$</p>
+<p>Essayez avec $y = ab$&nbsp;: vous retrouvez la formule des incertitudes relatives donnée au bac.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Laisser l'ordinateur jeter les dés&nbsp;: la méthode de Monte-Carlo" voies="prepa licence but" icone="fa-dice" >}}
+<p>Quand la formule devient compliquée, on s'en passe&nbsp;: on demande à Python de refaire l'expérience dix mille fois, en tirant chaque mesure au hasard autour de sa valeur, avec sa propre dispersion.</p>
+<pre><code>import numpy as np
+N = 10000
+L = np.random.normal(8.0e-3, 0.5e-3, N)     # tache centrale (m)
+k = np.random.normal(3.85e-6, 0.05e-6, N)   # étalonnage (m²)
+a = k / L                                   # 10 000 diamètres simulés
+print(np.mean(a), np.std(a, ddof=1))        # environ 0,48 mm et 0,03 mm</code></pre>
+<p>L'écart-type des résultats <b>est</b> l'incertitude-type. Cette méthode figure explicitement aux programmes de prépa et de BUT.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

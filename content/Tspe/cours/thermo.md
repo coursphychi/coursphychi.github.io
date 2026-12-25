@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <style>
 .nt-ql-q { font-size: 1.05em; text-align: center; margin: 0.5em 0 0.7em !important; min-height: 1.6em; }
@@ -786,6 +788,73 @@ Où on a utilisé la loi de Newton, $\Phi=hS\left(T_\mathrm{ext}-T\right)$.</p><
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "thermo" >}}Le premier principe est au centre de chaque exercice&nbsp;: <b>chauffe-eau, aquarium, yaourtière, sprinkler, plongeur</b>. On passe d'un bilan entre deux états à une équation différentielle dès que la température évolue.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Nommer les trois modes de transfert thermique.&nbsp;» Question offerte, à ne jamais manquer. {{< sujet "26-PYCJ2ME1" "2" >}} {{< sujet "26-PYCJ1ME1" "1" >}} {{< sujet "24-PYCJ1JA1" "3" >}} {{< sujet "25-PYCJ1JA1" "1" >}}</li>
+<li>«&nbsp;Donner l'expression de la variation d'énergie interne. En déduire le transfert thermique en appliquant le premier principe.&nbsp;» {{< sujet "25-PYCJ1JA1" "1" >}} {{< sujet "21-PYCJ1G11" "C" >}}</li>
+<li>«&nbsp;En appliquant le premier principe pendant une durée $\Delta t$, montrer que…&nbsp;» {{< sujet "26-PYCJ2AG1" "1" >}} {{< sujet "22-PYCJ2ME3" "1" >}} {{< sujet "21-PYCJ1G11" "C" >}}</li>
+<li>«&nbsp;Indiquer, en justifiant, comment varie le flux thermique au cours du temps.&nbsp;» L'écart de température diminue, donc le flux aussi. {{< sujet "26-PYCJ2ME1" "2" >}}</li>
+<li>«&nbsp;Comparer, sans calcul, les flux à travers les deux isolants.&nbsp;» Conductivité $\lambda$ plus petite, résistance plus grande, flux plus faible. {{< sujet "25-PYCJ1JA1" "1" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Rédiger un bilan d'énergie sans se tromper de signe" icone="fa-pen-to-square" >}}
+<ol class="nt-steps">
+<li><p><b>Nommer le système</b>&nbsp;: {l'eau}, {l'eau + le ballon}, {l'habitation}… Tout dépend de ce choix.</p></li>
+<li><p><b>Lister les transferts</b> avec leur signe&nbsp;: reçu, positif&nbsp;; cédé, négatif.</p></li>
+<li><p><b>Écrire le premier principe</b>&nbsp;: système immobile, donc $\Delta U = W + Q$. Pas de travail&nbsp;: $\Delta U = Q$.</p></li>
+<li><p><b>Remplacer $\Delta U$</b> par $m\,c\,(T_f - T_i)$, <b>final moins initial</b>, et $Q$ par $\Phi\,\Delta t$.</p></li>
+</ol>
+<p>Un écart de température a la même valeur en kelvins et en degrés Celsius&nbsp;: inutile de convertir. En revanche, $PV = nRT$ et $\sigma T^4$ exigent des kelvins.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: refroidir un yaourt" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ2ME1" "2" >}} Un pot de yaourt ($m = \pu{0,19 kg}$, $c = \pu{2,5E3 J*kg-1*K-1}$, surface $S = \pu{0,019 m2}$), à 30 °C, est placé dans un réfrigérateur à 4,0 °C. Le flux qu'il cède est $\Phi = hS(\theta - \theta_\text{réfri})$, avec $h = \pu{10 W*m-2*K-1}$.</p>
+<p>1. Calculer le flux initial $\Phi_0$. 2. Quelle énergie le yaourt cède-t-il en tout&nbsp;? 3. Combien de temps cela prendrait-il si le flux restait égal à $\Phi_0$&nbsp;? 4. Comparer avec $\tau = \dfrac{mc}{hS}$, et commenter.</p>
+{{< indice >}}<p>Question 4&nbsp;: sur la courbe $\theta(t)$, à quoi correspond un refroidissement qui garderait son rythme initial&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. $\Phi_0 = 10\times0{,}019\times(30-4{,}0) = \pu{4,9 W}$.</p>
+<p>2. Au bout d'un temps très long, le yaourt est à 4,0 °C. Sans travail échangé, le premier principe donne $Q = \Delta U = mc\,(4{,}0 - 30) = 0{,}19\times2{,}5\times10^3\times(-26) = -\pu{12 kJ}$&nbsp;: le yaourt a cédé 12 kJ.</p>
+<p>3. $\Delta t_0 = \dfrac{|Q|}{\Phi_0} = \dfrac{12{,}35\times10^3}{4{,}94} = \pu{2,5E3 s}$, environ 42 min. On garde des chiffres en plus dans le calcul, et on n'arrondit qu'à la fin.</p>
+<p>4. $\tau = \dfrac{0{,}19\times2{,}5\times10^3}{10\times0{,}019} = \pu{2,5E3 s}$&nbsp;: exactement la même durée. Ce n'est pas un hasard&nbsp;: garder le flux initial, c'est suivre la <b>tangente à l'origine</b>, qui atteint la température finale à la date $\tau$. En réalité, le flux faiblit à mesure que le yaourt refroidit, et il faut environ $5\tau$, soit 3 h 30.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="Du premier principe à l'équation différentielle" consigne="Un système incompressible de masse m, à la température T(t), est placé dans l'air à la température constante T<sub>ext</sub>. Le flux reçu est Φ = hS(T<sub>ext</sub> − T)." >}}
+<li>Système {tasse de thé}, immobile, étudié entre $t$ et $t + \Delta t$.</li>
+<li>Premier principe&nbsp;: $\Delta U = W + Q$, avec $W = 0$.</li>
+<li>Système incompressible&nbsp;: $\Delta U = mc\,\Delta T$. Transfert reçu pendant $\Delta t$&nbsp;: $Q = \Phi\,\Delta t = hS\,(T_\text{ext} - T)\,\Delta t$.</li>
+<li>D'où $mc\,\dfrac{\Delta T}{\Delta t} = hS\,(T_\text{ext} - T)$.</li>
+<li>Quand $\Delta t$ tend vers 0, $\dfrac{\Delta T}{\Delta t}$ tend vers $\dfrac{\mathrm{d}T}{\mathrm{d}t}$.</li>
+<li>On obtient $\dfrac{\mathrm{d}T}{\mathrm{d}t} + \dfrac{T}{\tau} = \dfrac{T_\text{ext}}{\tau}$, avec $\tau = \dfrac{mc}{hS}$.</li>
+<li>Solution&nbsp;: $T(t) = (T_0 - T_\text{ext})\,\mathrm{e}^{-t/\tau} + T_\text{ext}$, qui vérifie bien $T(0) = T_0$.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Le deuxième principe&nbsp;: pourquoi le thé ne se réchauffe jamais tout seul" voies="prepa licence but sante" >}}
+<p>Un thé tiède qui redeviendrait brûlant en refroidissant l'air respecterait parfaitement le premier principe&nbsp;: l'énergie serait conservée. Pourtant, cela n'arrive jamais. Il manque donc une loi, qui donne le <b>sens</b> des transformations.</p>
+<p>Comptons. Quatre molécules dans une boîte à deux compartiments&nbsp;: une seule disposition les met toutes à gauche, six en mettent deux de chaque côté. Avec $10^{23}$ molécules, les répartitions équilibrées sont si écrasantes en nombre que l'on n'observe jamais rien d'autre. Boltzmann mesure ce nombre $\Omega$ de dispositions par l'<b>entropie</b> $S = k_B\ln\Omega$, et le deuxième principe affirme que l'entropie d'un système isolé ne diminue pas.</p>
+<p>Conséquence pour les ingénieurs&nbsp;: aucune machine thermique ne convertit toute la chaleur en travail. Entre une source chaude $T_c$ et une source froide $T_f$, le rendement ne dépasse pas $1 - \dfrac{T_f}{T_c}$ (en kelvins). Pour une centrale à 570 K refroidie à 290 K&nbsp;: 49 % au mieux, environ 33 % en pratique.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Le travail des forces de pression, et la pompe à chaleur" voies="prepa but licence" icone="fa-fan" >}}
+<p>Un piston de surface $S$ avance de $\mathrm{d}x$ sous la pression extérieure $P_\text{ext}$. Il fournit le travail $P_\text{ext}S\,\mathrm{d}x$. Le volume du gaz diminue de $S\,\mathrm{d}x$, donc $\delta W = -P_\text{ext}\,\mathrm{d}V$. Le signe est naturel&nbsp;: on comprime ($\mathrm{d}V \lt 0$), le gaz reçoit de l'énergie.</p>
+<p>Avec cet outil, on comprend les cycles&nbsp;: moteur, réfrigérateur, pompe à chaleur. Celle-ci reçoit un travail $W$, puise $Q_f$ dans l'air froid et cède $Q_c$ à la maison. Bilan&nbsp;: $Q_c = W + Q_f$. Pour 1 kWh électrique, elle peut livrer 3 ou 4 kWh de chauffage, sans violer la conservation de l'énergie, puisqu'elle en déplace plus qu'elle n'en consomme.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="La même équation dans cinq chapitres" voies="prepa licence but sante" icone="fa-clone" >}}
+{{< anim id="lab-equadiff" titre="Un écart qui fond proportionnellement à lui-même" h="330" >}}{{< /anim >}}
+<p>Chaque fois qu'une grandeur <b>évolue d'autant plus vite qu'elle est loin de sa valeur finale</b>, on retrouve cette courbe. L'écart $E(t) = y(t) - y_\infty$ vérifie $\dfrac{\mathrm{d}E}{\mathrm{d}t} = -\dfrac{E}{\tau}$, donc $E(t) = E(0)\,\mathrm{e}^{-t/\tau}$&nbsp;: inutile de réapprendre la solution à chaque chapitre.</p>
+<p>En première année s'ajoute l'<b>ordre 2</b>, où la dérivée seconde intervient&nbsp;: des oscillations, comme pour un ressort, un pendule ou un circuit RLC. En pharmacologie, la même loi donne la demi-vie d'élimination d'un médicament.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

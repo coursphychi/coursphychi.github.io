@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 <script src="/js/mol3d.js"></script>
 
 <style>
@@ -556,6 +558,51 @@ draft = false
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "molecules" >}}La <b>première question</b> de la plupart des exercices de chimie organique&nbsp;: reconnaître des groupes, passer d'une formule à l'autre. Les règles de nomenclature, elles, sont fournies.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Recopier la formule topologique. Entourer les groupes caractéristiques et nommer les familles fonctionnelles associées.&nbsp;» {{< sujet "26-PYCJ1AN1" "1" >}} {{< sujet "26-PYCJ1G11" "3" >}} {{< sujet "26-PYCJ2G11" "2" >}} {{< sujet "24-PYCJ2AN1" "3" >}} {{< sujet "24-PYCJ1PO1" "1" >}}</li>
+<li>«&nbsp;Écrire la formule semi-développée de…&nbsp;» {{< sujet "26-PYCJ2AG1" "2" >}} {{< sujet "25-PYCJ1G11" "1" >}} {{< sujet "25-PYCJ1AN1" "1" >}} {{< sujet "24-PYCJ1G11" "1" >}}</li>
+<li>«&nbsp;Déterminer si ces produits sont des isomères du thymol.&nbsp;» Comparer les <b>formules brutes</b>, puis constater que les enchaînements diffèrent. {{< sujet "24-PYCJ1ME1" "1" >}} {{< sujet "25-PYCJ1JA1" "3" >}}</li>
+<li>«&nbsp;Exploiter les règles de nomenclature fournies pour nommer la molécule.&nbsp;» {{< sujet "26-PYCJ2G11" "2" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Les confusions que l'on voit chaque année" icone="fa-triangle-exclamation" >}}
+<ul>
+<li><b>Groupe ou famille&nbsp;?</b> On <b>entoure</b> un groupe (hydroxyle, carboxyle, carbonyle, amino), on <b>nomme</b> une famille (alcool, acide carboxylique, aldéhyde ou cétone, amine).</li>
+<li><b>Entourer trop peu.</b> Dans un acide carboxylique, le groupe est $\ce{-COOH}$ tout entier&nbsp;: ce n'est ni un carbonyle, ni un alcool. Même chose pour l'ester $\ce{-COO-}$ et l'amide $\ce{-CO-N}$.</li>
+<li><b>Amine ou amide&nbsp;?</b> Si l'azote est lié à un C=O, c'est un amide.</li>
+<li><b>Compter les hydrogènes</b> dans une formule topologique&nbsp;: chaque sommet est un carbone, complété à quatre liaisons. Se tromper d'un H fausse la formule brute, donc la masse molaire et toute la suite.</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="S'entraîner&nbsp;: la molécule de paracétamol" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ2AG1" "2" >}} Le paracétamol a pour formule $\ce{HO-C6H4-NH-CO-CH3}$. 1. Nommer ses groupes caractéristiques. 2. Écrire sa formule brute, et calculer sa masse molaire ($M(\ce{H}) = 1{,}0$&nbsp;; $M(\ce{C}) = 12{,}0$&nbsp;; $M(\ce{N}) = 14{,}0$&nbsp;; $M(\ce{O}) = \pu{16,0 g*mol-1}$).</p>
+{{< corrige >}}
+<p>1. Un groupe hydroxyle $\ce{-OH}$ et un groupe amide $\ce{-NH-CO-}$. L'azote est lié à un C=O&nbsp;: ce n'est pas une amine.</p>
+<p>2. Carbone&nbsp;: $6 + 1 + 1 = 8$. Hydrogène&nbsp;: $1 + 4 + 1 + 3 = 9$. Azote&nbsp;: 1. Oxygène&nbsp;: 2. Formule brute $\ce{C8H9NO2}$, et $M = 8\times12{,}0 + 9\times1{,}0 + 14{,}0 + 2\times16{,}0 = \pu{151 g*mol-1}$.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Lire dans une formule combien elle cache de cycles et de doubles liaisons" voies="prepa licence sante but" >}}
+<p>Un alcane à $n$ carbones, sans cycle, porte $2n + 2$ hydrogènes. Chaque cycle et chaque double liaison en font perdre <b>deux</b>. En comptant les hydrogènes manquants, on connaît donc le <b>nombre d'insaturations</b>. Pour $\ce{C_nH_mN_qO_p}$&nbsp;:</p>
+<p class="nt-big">$i = \dfrac{2n + 2 + q - m}{2}$</p>
+<p>L'oxygène n'intervient pas (il s'intercale sans rien changer)&nbsp;; chaque azote apporte une liaison, donc un H de plus. Paracétamol, $\ce{C8H9NO2}$&nbsp;: $i = \dfrac{16+2+1-9}{2} = 5$, soit un cycle, trois doubles liaisons dans le noyau benzénique, et un C=O. Avant même de regarder un spectre, un chimiste fait ce calcul.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="La forme des molécules décide de leurs effets" voies="sante licence prepa" icone="fa-hand" >}}
+<p>Un carbone lié à quatre groupes différents existe en deux versions, images l'une de l'autre dans un miroir, comme vos mains. Nos récepteurs biologiques sont eux-mêmes chiraux&nbsp;: une main droite n'entre bien que dans un gant droit. L'ibuprofène (S) soulage la douleur, l'ibuprofène (R) presque pas.</p>
+<p>Pour nommer ces versions, on classe les quatre groupes par numéro atomique, on place le plus petit à l'arrière, et on regarde dans quel sens tournent les trois autres&nbsp;: <b>R</b> dans le sens des aiguilles d'une montre, <b>S</b> dans l'autre. Ce sont les règles CIP, l'un des premiers chapitres de chimie organique du supérieur. S'y ajoutent les représentations de Cram et de Newman, pour dessiner des molécules en trois dimensions sur une feuille.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

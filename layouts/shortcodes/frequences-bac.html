@@ -1,0 +1,8 @@
+{{- /* Fréquence de chaque chapitre dans les sujets de data/sujets_bac.yaml. {{< frequences-bac >}} */ -}}
+{{- $l := slice -}}{{- $max := 1 -}}
+{{- range partial "bac-chapitres.html" . }}{{ $c := .c }}{{ $nb := 0 }}{{ range hugo.Data.sujets_bac }}{{ $ok := false }}{{ range .ex }}{{ if in .ch $c }}{{ $ok = true }}{{ end }}{{ end }}{{ if $ok }}{{ $nb = add $nb 1 }}{{ end }}{{ end }}{{ if gt $nb $max }}{{ $max = $nb }}{{ end }}{{ $l = $l | append (dict "c" .c "n" .n "nb" $nb) }}{{ end -}}
+<div class="nt-freq">
+{{- range sort $l "nb" "desc" }}
+<a href="/tspe/{{ if ne .c "python" }}cours/{{ end }}{{ .c }}/"><span>{{ .n }}</span><i style="width:{{ div (mul 100.0 .nb) $max }}%"></i><b>{{ .nb }}</b></a>
+{{- end }}
+</div>

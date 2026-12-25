@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 <script src="/js/mol3d.js"></script>
 
 <style>
@@ -486,6 +488,61 @@ $$
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "acide" >}}Ces notions ouvrent les exercices de chimie&nbsp;: <b>définition de Brønsted, couples, équation avec l'eau, caractère amphotère</b>. Des points rapides, avant les calculs de titrage ou de p$K_\mathrm{A}$.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Donner la définition d'un acide au sens de Brønsted.&nbsp;» Espèce chimique capable de <b>céder</b> un ion hydrogène $\ce{H+}$. {{< sujet "26-PYCJ2AG1" "3" >}} {{< sujet "25-PYCJ1JA1" "2" >}}</li>
+<li>«&nbsp;Justifier le caractère amphotère de l'ion hydrogénocarbonate.&nbsp;» Citer les <b>deux couples</b> où il intervient, une fois comme acide, une fois comme base. {{< sujet "26-PYCJ1AG1" "1" >}} {{< sujet "24-PYCJ1G11" "1" >}} {{< sujet "25-PYCJ2NC1" "1" >}}</li>
+<li>«&nbsp;Écrire l'équation de la réaction entre l'acide sulfureux et l'eau.&nbsp;» {{< sujet "24-PYCJ1G11" "1" >}} {{< sujet "25-PYCJ1NC1" "1" >}}</li>
+<li>«&nbsp;Représenter le schéma de Lewis de l'ammoniac&nbsp;», «&nbsp;de la base conjuguée de l'acide éthanoïque&nbsp;». {{< sujet "25-PYCJ1JA1" "2" >}} {{< sujet "22-PYCJ2ME3" "B" >}}</li>
+<li>«&nbsp;Écrire l'équation de la réaction entre $\ce{H3O+}$ et $\ce{HCO3-}$. Justifier l'effervescence.&nbsp;» Il se forme $\ce{CO2}$, un gaz peu soluble. {{< sujet "24-PYCJ2ME1" "2" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Les pièges qui coûtent des points" icone="fa-triangle-exclamation" >}}
+<ul>
+<li><b>Flèche ou double flèche&nbsp;?</b> Avec l'eau, un acide faible donne $\ce{<=>}$. Une réaction de titrage, totale, s'écrit avec $\ce{->}$.</li>
+<li><b>Les charges.</b> Compter la charge totale de chaque côté&nbsp;: c'est la vérification la plus rapide.</li>
+<li><b>Pas de $\ce{H+}$ seul</b> dans l'équation d'une réaction acide-base&nbsp;: il passe d'une espèce à l'autre.</li>
+<li><b>Le logarithme ne prend pas d'unité</b>&nbsp;: $\mathrm{pH} = -\log\left(\dfrac{\ce{[H3O+]}}{c°}\right)$, avec $c° = \pu{1 mol*L-1}$. Oublier $c°$ dans une démonstration est sanctionné.</li>
+<li><b>Lewis</b>&nbsp;: l'oxygène neutre porte deux doublets non liants, trois s'il porte une charge −. L'azote en porte un, zéro dans l'ion ammonium.</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: du pH d'une chaux au pH d'un sol" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ1JA1" "1" >}} Une solution d'hydroxyde de calcium a pour concentration en ions hydroxyde $\ce{[HO-]} = \pu{3,38E-2 mol*L-1}$. Donnée&nbsp;: $K_\mathrm{e} = 1{,}0\times10^{-14}$. Calculer son pH.</p>
+{{< indice >}}<p>Le pH ne parle que de $\ce{H3O+}$. Quelle relation lie toujours $\ce{[H3O+]}$ et $\ce{[HO-]}$ dans l'eau&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>Le produit ionique de l'eau donne $\ce{[H3O+]} = \dfrac{K_\mathrm{e}\,(c°)^2}{\ce{[HO-]}} = \dfrac{1{,}0\times10^{-14}}{3{,}38\times10^{-2}} = \pu{3,0E-13 mol*L-1}$.</p>
+<p>$\mathrm{pH} = -\log(3{,}0\times10^{-13}) = 12{,}5$. La solution est bien basique ($\mathrm{pH} \gt 7$), ce qui convient pour relever le pH d'un sol trop acide.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< copie-eleve titre="Une copie à corriger&nbsp;: diluer un acide" enonce="Une solution d'acide chlorhydrique a un pH de 2,0. On la dilue 100 fois. Quel est le nouveau pH&nbsp;?" >}}
+<li><span class="nt-copie-l">$\ce{[H3O+]} = c°\times10^{-\mathrm{pH}} = \pu{1,0E-2 mol*L-1}$.</span></li>
+<li><span class="nt-copie-l">Diluer 100 fois divise le pH par 100.</span>{{< faux >}}Diluer divise la <b>concentration</b> par 100, pas le pH.{{< /faux >}}</li>
+<li><span class="nt-copie-l">Nouvelle concentration&nbsp;: $\pu{1,0E-4 mol*L-1}$, donc $\mathrm{pH} = 4{,}0$.</span></li>
+<li><span class="nt-copie-l">Le pH a augmenté, donc la solution est devenue plus acide.</span>{{< faux >}}Un pH plus <b>grand</b> correspond à une solution <b>moins</b> acide.{{< /faux >}}</li>
+{{< /copie-eleve >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Pourquoi l'acide éthanoïque cède-t-il son proton, et pas l'éthanol&nbsp;?" voies="prepa licence sante" >}}
+<p>Les deux molécules possèdent un groupe $\ce{-OH}$. Pourtant, l'acide est plus fort que l'alcool d'un facteur $10^{11}$. Il faut regarder ce qui <b>reste</b> après le départ du proton.</p>
+<ul><li>Dans l'ion éthanolate $\ce{CH3CH2O-}$, la charge négative est concentrée sur un seul atome d'oxygène.</li><li>Dans l'ion éthanoate, elle est <b>partagée</b> entre deux oxygènes&nbsp;: on peut écrire deux schémas de Lewis équivalents, et la réalité est une moyenne des deux. C'est la <b>mésomérie</b>. Une charge étalée est plus stable, donc l'ion se forme plus volontiers.</li></ul>
+<p>Avec trois atomes de chlore voisins, qui attirent les électrons, la charge s'étale encore plus&nbsp;: l'acide trichloroéthanoïque a un p$K_\mathrm{A}$ de 0,7, contre 4,8. C'est l'<b>effet inductif</b>. Ces deux idées, mésomérie et effet inductif, expliquent l'essentiel de la chimie organique de première année.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Une définition plus large encore&nbsp;: les acides de Lewis" voies="prepa licence" icone="fa-puzzle-piece" >}}
+<p>Quand l'ammoniac capte $\ce{H+}$, c'est son doublet non liant qui agit. Mais ce doublet peut aussi bien combler une autre lacune&nbsp;: celle du bore dans $\ce{BF3}$, ou celle d'un ion métallique. Lewis propose donc&nbsp;: une <b>base</b> donne un doublet, un <b>acide</b> accepte un doublet.</p>
+<p>Les réactions de Brønsted deviennent un cas particulier, et l'on inclut d'un coup la fixation du dioxygène sur le fer de l'hémoglobine, les complexes colorés comme $\ce{[Cu(NH3)4]^2+}$, bleu nuit, et bien des catalyseurs. Le formalisme de la flèche courbe ne dit pas autre chose&nbsp;: du site donneur vers le site accepteur.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

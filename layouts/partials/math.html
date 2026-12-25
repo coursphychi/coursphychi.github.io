@@ -8,6 +8,8 @@
     options: { ignoreHtmlClass: 'quizdown' },
     tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
   };
+  // une seule animation affichée (adresse?anim=lab-xxx) : seules ses formules sont composées, l'affichage est plus rapide
+  (function () { var m = location.search.match(/[?&]anim=([\w-]+)/); if (m) { window.MathJax.startup = { elements: ['#' + m[1]] }; } })();
 </script>
 <script async id="MathJax-script"
         src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>

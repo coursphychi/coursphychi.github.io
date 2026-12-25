@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <style>
 .nt-verres { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; margin: 0.8em 0; }
@@ -281,6 +283,42 @@ draft = false
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "dilution" >}}Une ou deux questions, au début d'un exercice de chimie&nbsp;: <b>choisir la verrerie, écrire un protocole, calculer un volume à prélever</b>.{{< /bac-bilan >}}
+
+{{< bac titre="Le protocole type, mot à mot" icone="fa-pen-to-square" >}}
+<p>«&nbsp;Proposer un protocole pour préparer… en précisant la verrerie.&nbsp;» {{< sujet "25-PYCJ2ME1" "2" >}} {{< sujet "25-PYCJ2AN1" "1" >}} {{< sujet "24-PYCJ1G11" "1" >}} {{< sujet "24-PYCJ1JA1" "1" >}} {{< sujet "24-PYCJ1PO1" "1" >}}</p>
+<ol class="nt-steps">
+<li><p><b>Calcul</b>&nbsp;: $C_\text{mère}V_\text{mère} = C_\text{fille}V_\text{fille}$, d'où le volume à prélever.</p></li>
+<li><p>Prélever ce volume de solution mère, versée au préalable dans un bécher, avec une <b>pipette jaugée</b> de … mL munie d'une propipette.</p></li>
+<li><p>Le verser dans une <b>fiole jaugée</b> de … mL.</p></li>
+<li><p>Ajouter de l'eau distillée aux trois quarts, boucher, agiter.</p></li>
+<li><p>Compléter jusqu'au trait de jauge, boucher, <b>homogénéiser</b>.</p></li>
+</ol>
+<p>Les deux volumes numériques sont attendus&nbsp;: «&nbsp;une pipette jaugée&nbsp;» sans volume ne rapporte pas tout. Éprouvettes, béchers et erlenmeyers ne servent jamais à mesurer un volume précis.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: une dilution impossible en une seule fois" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "25-PYCJ1ME1" "1" >}} On veut 200,0 mL d'acide chlorhydrique de pH = 2,0. La solution commerciale a un titre massique de 37 % et une densité de 1,18 ($M(\ce{HCl}) = \pu{36,5 g*mol-1}$). On dispose de pipettes jaugées de 1,0 mL à 50,0 mL. Montrer qu'une seule dilution ne suffit pas, puis proposer une solution.</p>
+{{< indice >}}<p>Raisonnez sur un litre de solution commerciale&nbsp;: quelle est sa masse&nbsp;? Quelle masse de $\ce{HCl}$ contient-il&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>Un litre pèse $\pu{1180 g}$, dont 37 % de $\ce{HCl}$, soit $\pu{437 g}$&nbsp;: $C_0 = \dfrac{437}{36{,}5} = \pu{12 mol*L-1}$.</p>
+<p>La solution voulue a pour concentration $10^{-2{,}0} = \pu{1,0E-2 mol*L-1}$. Volume à prélever&nbsp;: $V = \dfrac{1{,}0\times10^{-2}\times200{,}0}{12} = \pu{0,17 mL}$, plus petit que la plus petite pipette disponible.</p>
+<p>On procède en deux temps&nbsp;: une première dilution au centième (par exemple 2,0 mL dans 200,0 mL), qui donne $\pu{0,12 mol*L-1}$, puis on prélève $\dfrac{1{,}0\times10^{-2}\times200{,}0}{0{,}12} \approx \pu{17 mL}$ de cette solution, à la pipette graduée ou à la burette. (La seconde partie de la question a été ajoutée.)</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Diluer en cascade&nbsp;: du laboratoire de biologie à l'homéopathie" voies="sante but licence" >}}
+<p>Dix dilutions au dixième d'affilée divisent la concentration par $10^{10}$, avec du matériel ordinaire. En microbiologie, on compte ainsi les bactéries d'un échantillon&nbsp;: on dilue jusqu'à pouvoir compter les colonies une à une, puis on remonte par le facteur de dilution.</p>
+<p>Poussons plus loin. Partons d'une mole de molécules, $6\times10^{23}$. Une dilution «&nbsp;1 CH&nbsp;» divise par 100. À 12 CH, on a divisé par $10^{24}$&nbsp;: il reste, en moyenne, <b>moins d'une</b> molécule dans tout le flacon. À 30 CH, il faudrait boire une sphère d'eau près de trente fois plus large que le Soleil pour espérer en avaler une.</p>
+<p>Chaque dilution apporte aussi son incertitude. Pour $k$ dilutions identiques d'incertitude relative $r$, elles se composent en $r\sqrt k$&nbsp;: mieux vaut deux dilutions soignées que dix approximatives.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

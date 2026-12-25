@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -512,6 +514,66 @@ draft = false
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "cinetique" >}}Un chapitre qui se glisse partout&nbsp;: <b>un temps de demi-réaction à lire, une tangente à tracer, un catalyseur à définir, des flèches courbes à dessiner</b>. L'ordre 1 est de plus en plus souvent démontré.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Donner la définition d'un catalyseur.&nbsp;» Espèce qui <b>accélère</b> la transformation, sans apparaître dans l'équation de la réaction&nbsp;: elle est consommée puis régénérée. {{< sujet "25-PYCJ2ME1" "3" >}} {{< sujet "25-PYCJ1AN1" "1" >}} {{< sujet "24-PYCJ1ME1" "1" >}} {{< sujet "21-PYCJ1G11" "1" >}}</li>
+<li>«&nbsp;Définir puis déterminer le temps de demi-réaction.&nbsp;» {{< sujet "26-PYCJ1ME1" "2" >}} {{< sujet "26-PYCJ2ME1" "1" >}} {{< sujet "25-PYCJ1ME1" "1" >}} {{< sujet "24-PYCJ1JA1" "1" >}} {{< sujet "23-PYCJ1NC1" "1" >}}</li>
+<li>«&nbsp;Justifier, sans calcul, comment évolue la vitesse au cours du temps.&nbsp;» La <b>pente de la tangente</b> diminue, donc la vitesse aussi&nbsp;; facteur cinétique&nbsp;: la concentration du réactif. {{< sujet "26-PYCJ2AG1" "2" >}} {{< sujet "25-PYCJ1NC1" "1" >}} {{< sujet "24-PYCG11BIS" "1" >}}</li>
+<li>«&nbsp;Représenter les flèches courbes en justifiant leur sens.&nbsp;» Du site <b>donneur</b> vers le site <b>accepteur</b> de doublet d'électrons. {{< sujet "26-PYCJ1ME1" "3" >}} {{< sujet "26-PYCJ1AN1" "1" >}} {{< sujet "25-PYCJ1G11" "1" >}} {{< sujet "25-PYCJ2ME1" "3" >}} {{< sujet "25-PYCJ1NC1" "1" >}} {{< sujet "24-PYCJ1AN1" "3" >}}</li>
+<li>«&nbsp;Identifier un intermédiaire réactionnel.&nbsp;» Formé dans une étape, consommé dans une suivante, absent du bilan. {{< sujet "26-PYCJ1ME1" "3" >}} {{< sujet "25-PYCJ2G11" "1" >}} {{< sujet "25-PYCJ2NC1" "1" >}}</li>
+<li>«&nbsp;Justifier que l'on a affaire à une loi d'ordre 1.&nbsp;» $\ln\ce{[A]}$ en fonction du temps donne une droite. {{< sujet "26-PYCJ2ME1" "1" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Les pièges qui coûtent des points" icone="fa-triangle-exclamation" >}}
+<ul>
+<li><b>$t_{1/2}$ n'est pas la moitié de la durée de la réaction.</b> C'est la date où l'avancement atteint la moitié de sa valeur <b>finale</b>. Lire d'abord $x_f$, puis $x_f/2$.</li>
+<li><b>La tangente se lit sur deux points éloignés de la droite tracée</b>, pas sur la courbe.</li>
+<li><b>Vitesse de disparition&nbsp;: le signe −.</b> $v_\mathrm{disp} = -\dfrac{\mathrm{d}\ce{[A]}}{\mathrm{d}t}$ est positive.</li>
+<li><b>Le catalyseur ne change pas l'état final</b>&nbsp;: ni le rendement, ni la constante d'équilibre.</li>
+<li><b>Verser dans l'eau glacée</b> est une <b>trempe</b>&nbsp;: on refroidit et on dilue, deux facteurs cinétiques à la fois, pour bloquer la réaction avant le dosage. {{< sujet "26-PYCJ1ME1" "2" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: quand reprendre du paracétamol&nbsp;?" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ2AG1" "2" >}} Après un pic à $\pu{132 µmol*L-1}$, la concentration de paracétamol ($M = \pu{151 g*mol-1}$) dans le sang suit une loi d'ordre 1, avec $k = \pu{0,28 h-1}$. Le pic est atteint 30 min après la prise. L'effet disparaît en dessous de $\pu{8 mg*L-1}$. La notice impose au moins 6 h entre deux prises. Commenter.</p>
+{{< indice >}}<p>Une concentration en masse et une concentration en quantité de matière ne se comparent pas directement. Ensuite, il faudra isoler $t$ dans une exponentielle.</p>{{< /indice >}}
+{{< corrige >}}
+<p>Seuil&nbsp;: $\dfrac{8\times10^{-3}}{151} = \pu{5,3E-5 mol*L-1} = \pu{53 µmol*L-1}$.</p>
+<p>Ordre 1&nbsp;: $C(t) = C_0\,\mathrm{e}^{-kt}$, donc $t = \dfrac1k\ln\dfrac{C_0}{C} = \dfrac{1}{0{,}28}\ln\dfrac{132}{53} = \pu{3,3 h}$.</p>
+<p>Avec les 30 min précédant le pic, l'effet s'atténue environ 3 h 45 min après la prise. La notice demande pourtant d'attendre 6 h&nbsp;: ce délai ne dépend pas de l'efficacité, mais de la <b>sécurité</b>. Un produit de dégradation est toxique et doit avoir le temps d'être éliminé.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="Montrer qu'une loi d'ordre 1 donne une exponentielle" consigne="Le réactif A disparaît selon une loi de vitesse d'ordre 1, de constante de vitesse k." >}}
+<li>Par définition, $v_\mathrm{disp} = -\dfrac{\mathrm{d}\ce{[A]}}{\mathrm{d}t}$.</li>
+<li>La loi de vitesse est d'ordre 1&nbsp;: $v_\mathrm{disp} = k\,\ce{[A]}$.</li>
+<li>En égalant les deux expressions&nbsp;: $\dfrac{\mathrm{d}\ce{[A]}}{\mathrm{d}t} = -k\,\ce{[A]}$.</li>
+<li>Les solutions de cette équation différentielle sont $\ce{[A]}(t) = C\,\mathrm{e}^{-kt}$.</li>
+<li>À $t = 0$, $\ce{[A]} = \ce{[A]}_0$, donc $C = \ce{[A]}_0$.</li>
+<li>Finalement $\ce{[A]}(t) = \ce{[A]}_0\,\mathrm{e}^{-kt}$, et $\ln\ce{[A]} = \ln\ce{[A]}_0 - kt$&nbsp;: une droite de pente $-k$.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Pourquoi 10 °C de plus suffisent à doubler une vitesse" voies="prepa licence but" >}}
+<p>Entre 25 et 35 °C, la température absolue n'augmente que de 3 %, et l'agitation des molécules de 2 %. La vitesse d'une réaction, elle, double souvent. L'explication est dans la <b>queue</b> de la distribution&nbsp;: seuls comptent les chocs, très rares, dont l'énergie dépasse un seuil, l'<b>énergie d'activation</b> $E_a$.</p>
+{{< anim id="lab-boltz" titre="Peu de chocs assez énergétiques, mais tout dépend d'eux" h="340" >}}L'énergie d'activation de départ est volontairement petite, pour que la zone colorée soit visible.{{< /anim >}}
+<p>La proportion de chocs efficaces varie comme $\mathrm{e}^{-E_a/RT}$. D'où la <b>loi d'Arrhenius</b>&nbsp;: $k = A\,\mathrm{e}^{-E_a/RT}$. En traçant $\ln k$ en fonction de $\dfrac1T$, on obtient une droite de pente $-\dfrac{E_a}{R}$. C'est ainsi que l'on prévoit la durée de conservation d'un médicament ou d'un aliment&nbsp;: on le fait vieillir vite, à chaud, et on extrapole.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Un site saturé&nbsp;: les enzymes et les médicaments" voies="sante licence" icone="fa-pills" >}}
+<p>Une enzyme E fixe son substrat S, puis le transforme. S'il y a peu de substrat, doubler $\ce{[S]}$ double la vitesse&nbsp;: ordre 1. S'il y en a beaucoup, toutes les enzymes sont occupées, comme des caisses de supermarché un samedi&nbsp;: en ajouter ne change plus rien, ordre 0. La loi de <b>Michaelis-Menten</b> relie les deux régimes&nbsp;:</p>
+<p class="nt-big">$v = v_\text{max}\,\dfrac{\ce{[S]}}{K_M + \ce{[S]}}$</p>
+<p>Essayez $\ce{[S]} \ll K_M$, puis $\ce{[S]} \gg K_M$, puis $\ce{[S]} = K_M$&nbsp;: vous retrouvez $v$ proportionnelle à $\ce{[S]}$, puis $v_\text{max}$, puis $\frac12v_\text{max}$. L'élimination de l'alcool par le foie est saturée&nbsp;: elle se fait à vitesse <b>constante</b>, environ $\pu{0,1}$ à $\pu{0,15 g*L-1}$ par heure. Il n'y a pas de demi-vie, et rien ne l'accélère.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {
