@@ -6,6 +6,7 @@ hidden = true
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/mol3d.js"></script>
 
 <style>
 .nt-ql-q { font-size: 1.05em; text-align: center; margin: 0.5em 0 0.7em !important; min-height: 1.6em; }
@@ -785,42 +786,7 @@ hidden = true
   /* ================= Modèles moléculaires 3D ================= */
   (function () {
     var MODELS = {"saccharose": {"a": [["O", 2.12, -0.988, -2.478], ["C", 3.405, -0.405, -2.268], ["C", 3.523, 0.288, -0.908], ["O", 2.559, 1.378, -0.848], ["C", 1.631, 1.074, 0.225], ["C", 1.116, 2.403, 0.812], ["O", 0.547, 2.233, 2.118], ["O", 0.617, 0.273, -0.386], ["C", -0.551, -0.014, 0.382], ["O", -1.494, 1.027, 0.095], ["C", -2.878, 0.675, 0.107], ["C", -3.363, 0.439, 1.546], ["O", -4.782, 0.35, 1.592], ["C", -3.207, -0.5, -0.845], ["O", -3.796, -0.03, -2.071], ["C", -1.955, -1.296, -1.231], ["O", -2.335, -2.605, -1.688], ["C", -1.051, -1.426, -0.014], ["O", 0.019, -2.345, -0.256], ["C", 2.516, 0.303, 1.221], ["O", 1.861, -0.378, 2.283], ["C", 3.248, -0.637, 0.282], ["O", 4.452, -1.117, 0.88], ["H", 1.466, -0.42, -2.02], ["H", 3.558, 0.322, -3.072], ["H", 4.155, -1.196, -2.367], ["H", 4.519, 0.739, -0.831], ["H", 1.939, 3.121, 0.905], ["H", 0.362, 2.85, 0.156], ["H", 0.146, 3.093, 2.346], ["H", -0.343, -0.018, 1.453], ["H", -3.411, 1.561, -0.261], ["H", -3.035, 1.251, 2.205], ["H", -2.954, -0.484, 1.964], ["H", -5.131, 1.256, 1.666], ["H", -3.957, -1.166, -0.402], ["H", -4.661, 0.357, -1.846], ["H", -1.416, -0.83, -2.065], ["H", -2.906, -2.447, -2.465], ["H", -1.631, -1.862, 0.807], ["H", -0.34, -3.005, -0.884], ["H", 3.249, 0.977, 1.685], ["H", 1.387, 0.318, 2.782], ["H", 2.639, -1.509, 0.021], ["H", 4.164, -1.611, 1.672]], "b": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 6, 1], [4, 7, 1], [7, 8, 1], [8, 9, 1], [9, 10, 1], [10, 11, 1], [11, 12, 1], [10, 13, 1], [13, 14, 1], [13, 15, 1], [15, 16, 1], [15, 17, 1], [17, 18, 1], [4, 19, 1], [19, 20, 1], [19, 21, 1], [21, 22, 1], [21, 2, 1], [17, 8, 1], [0, 23, 1], [1, 24, 1], [1, 25, 1], [2, 26, 1], [5, 27, 1], [5, 28, 1], [6, 29, 1], [8, 30, 1], [10, 31, 1], [11, 32, 1], [11, 33, 1], [12, 34, 1], [13, 35, 1], [14, 36, 1], [15, 37, 1], [16, 38, 1], [17, 39, 1], [18, 40, 1], [19, 41, 1], [20, 42, 1], [21, 43, 1], [22, 44, 1]]}};   /* coordonnées produites par chem.model3d() : { nom: { a: [[élément, x, y, z], …], b: [[i, j, ordre], …] } } */
-    var EL = { C: ['#4B5563', 0.36], H: ['#F8FAFC', 0.24], O: ['#DC2626', 0.36], N: ['#2563EB', 0.36], Cl: ['#16A34A', 0.44], S: ['#EAB308', 0.44] };
-    function shade(hex, f) { var r = parseInt(hex.substr(1, 2), 16), g = parseInt(hex.substr(3, 2), 16), b = parseInt(hex.substr(5, 2), 16); function c(v) { return Math.max(0, Math.min(255, Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f)))); } return 'rgb(' + c(r) + ',' + c(g) + ',' + c(b) + ')'; }
-    Array.prototype.forEach.call(document.querySelectorAll('.nt-mol3d'), function (box) {
-      var M = MODELS[box.getAttribute('data-mol')]; if (!M) { return; }
-      var cv = document.createElement('canvas'); cv.style.width = '100%'; cv.style.height = '100%'; cv.style.cursor = 'grab'; cv.style.touchAction = 'none'; box.appendChild(cv);
-      var ctx, W, H, rx = -0.4, ry = 0.6, auto = true, drag = null, R = 0;
-      M.a.forEach(function (a) { R = Math.max(R, Math.hypot(a[1], a[2], a[3])); });
-      function size() { var dpr = window.devicePixelRatio || 1; W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-      function draw() {
-        var s = Math.min(W, H) / (2 * (Math.max(R, 1.6) + 0.45)), cx = W / 2, cy = H / 2, cX = Math.cos(rx), sX = Math.sin(rx), cY = Math.cos(ry), sY = Math.sin(ry);
-        var P = M.a.map(function (a) { var x = a[1] * cY + a[3] * sY, z1 = -a[1] * sY + a[3] * cY, y = a[2] * cX - z1 * sX, z = a[2] * sX + z1 * cX; return [cx + x * s, cy - y * s, z]; });
-        var items = [];
-        M.a.forEach(function (a, i) { items.push({ z: P[i][2], f: function () {
-          var e = EL[a[0]] || EL.C, r = e[1] * s * (1 + 0.06 * P[i][2] / R), g = ctx.createRadialGradient(P[i][0] - r * 0.35, P[i][1] - r * 0.35, r * 0.1, P[i][0], P[i][1], r);
-          g.addColorStop(0, shade(e[0], 0.55)); g.addColorStop(0.7, e[0]); g.addColorStop(1, shade(e[0], -0.35));
-          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(P[i][0], P[i][1], r, 0, 2 * Math.PI); ctx.fill();
-          ctx.strokeStyle = 'rgba(15,23,42,.25)'; ctx.lineWidth = 0.6; ctx.stroke(); } }); });
-        M.b.forEach(function (b) {
-          var p = P[b[0]], q = P[b[1]], z = (p[2] + q[2]) / 2 - 0.01;
-          items.push({ z: z, f: function () {
-            var dx = q[0] - p[0], dy = q[1] - p[1], n = Math.hypot(dx, dy) || 1, nx = -dy / n, ny = dx / n, off = b[2] > 1 ? [-0.09 * s, 0.09 * s] : [0];
-            off.forEach(function (o) {
-              ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = b[2] > 1 ? 0.07 * s : 0.11 * s; ctx.lineCap = 'round';
-              ctx.beginPath(); ctx.moveTo(p[0] + nx * o, p[1] + ny * o); ctx.lineTo(q[0] + nx * o, q[1] + ny * o); ctx.stroke();
-            }); } });
-        });
-        items.sort(function (u, v) { return u.z - v.z; });
-        ctx.clearRect(0, 0, W, H); items.forEach(function (it) { it.f(); });
-      }
-      cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; auto = false; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
-      cv.addEventListener('pointermove', function (e) { if (!drag) { return; } ry += (e.clientX - drag[0]) * 0.01; rx += (e.clientY - drag[1]) * 0.01; drag = [e.clientX, e.clientY]; draw(); });
-      cv.addEventListener('pointerup', function () { drag = null; cv.style.cursor = 'grab'; });
-      var visible = true; if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; }).observe(box); }
-      size(); draw(); window.addEventListener('resize', function () { size(); draw(); });
-      (function spin() { if (auto && visible) { ry += 0.006; draw(); } requestAnimationFrame(spin); })();
-    });
+    Mol3D.modeles(MODELS);   /* dessin et rotation : /js/mol3d.js */
   })();
 })();
 </script>

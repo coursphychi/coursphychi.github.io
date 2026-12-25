@@ -7,6 +7,7 @@ draft = false
 <link rel="stylesheet" href="/css/cours-1spe.css">
 <script src="/js/cours.js" defer></script>
 <script src="/js/cours-1spe.js" defer></script>
+<script src="/js/mol3d.js"></script>
 
 <style>
 .nt-lab [hidden] { display: none !important; }
@@ -839,12 +840,11 @@ draft = false
     A.forEach(function (p, i) { A.forEach(function (q, j) { if (i < j && !B.some(function (l) { return (l[0] === i && l[1] === j) || (l[0] === j && l[1] === i); })) { D = Math.min(D, Math.hypot(p[1] - q[1], p[2] - q[2], p[3] - q[3])); } }); });
     return { d: D, a: A, b: B, r: Math.max.apply(0, A.map(function (p) { return Math.hypot(p[1], p[2], p[3]); })) };
   }
-  function rendu(T, M, x, y, R, rx, ry) {
-    var s = R / (M.r + .5), cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), I = [], RA = { C: .38, O: .37, H: .26 };
-    var P = M.a.map(function (p) { var X = p[1] * cy + p[3] * sy, Z = -p[1] * sy + p[3] * cy, Y = p[2] * cx - Z * sx; Z = p[2] * sx + Z * cx; var f = 1 + Z * .035; return [x + X * s * f, y - Y * s * f, Z, f]; });
-    M.b.forEach(function (l) { var A = P[l[0]], B = P[l[1]], p = M.a[l[0]], w = M.a[l[1]], D = Math.hypot(p[1] - w[1], p[2] - w[2], p[3] - w[3]), ta = RA[p[0]] * .93 / D, tb = RA[w[0]] * .93 / D; A = [A[0] + (B[0] - A[0]) * ta, A[1] + (B[1] - A[1]) * ta, A[2]]; B = [B[0] + (P[l[0]][0] - B[0]) * tb / 1, B[1] + (P[l[0]][1] - B[1]) * tb, B[2]]; var n = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, k, e, q = ''; for (k = 0; k < l[2]; k++) { e = (k - (l[2] - 1) / 2) * s * .2; q += trait(A[0] - (B[1] - A[1]) / n * e, A[1] + (B[0] - A[0]) / n * e, B[0] - (B[1] - A[1]) / n * e, B[1] + (B[0] - A[0]) / n * e, T.tige, s * .1); } I.push([(A[2] + B[2]) / 2 - .05, q]); });
-    M.a.forEach(function (p, i) { var a = T.at[p[0]], r = RA[p[0]] * s * P[i][3]; I.push([P[i][2], '<circle cx="' + f1(P[i][0]) + '" cy="' + f1(P[i][1]) + '" r="' + f1(r) + '" fill="' + a[0] + '" stroke="' + a[1] + '" stroke-width="' + T.ep + '"/>' + (r > 11 ? txt(T, P[i][0], P[i][1] + r * .36, p[0], f1(r), a[2]) : '')]); });
-    return I.sort(function (p, q) { return p[0] - q[0]; }).map(function (p) { return p[1]; }).join('');
+  function rendu(T, cv, M, W, H, R, rx, ry) {   /* boules et bâtons, dessinés par /js/mol3d.js */
+    var s = R / (M.r + .5), cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), L = [], RA = { C: .38, O: .37, H: .26 };
+    var P = M.a.map(function (p) { var X = p[1] * cy + p[3] * sy, Z = -p[1] * sy + p[3] * cy, Y = p[2] * cx - Z * sx; Z = p[2] * sx + Z * cx; var f = 1 + Z * .035; return [W / 2 + X * s * f, H / 2 - Y * s * f, Z * s, f]; });
+    M.b.forEach(function (l) { var A = P[l[0]], B = P[l[1]], n = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, k, e, x, y; for (k = 0; k < l[2]; k++) { e = (k - (l[2] - 1) / 2) * s * .2; x = -(B[1] - A[1]) / n * e; y = (B[0] - A[0]) / n * e; L.push({ a: [A[0] + x, A[1] + y, A[2]], b: [B[0] + x, B[1] + y, B[2]], r: s * .055, c: T.tige }); } });
+    Mol3D.peindre(cv, { l: W, h: H, tiges: L, spheres: M.a.map(function (p, i) { var a = T.at[p[0]]; return { p: P[i], r: RA[p[0]] * s * P[i][3], c: a[0], bord: a[1], ep: T.ep, t: p[0], ct: a[2] }; }) });
   }
 
   /* ------------------------------------------------------------------ l'atelier : construire une molécule atome par atome ; o.cibles : molécules à dessiner d'après leur nom */
@@ -852,10 +852,10 @@ draft = false
     o = o || {}; var W = 600, H = 300, U = 78, V = 62, m, vue = 0, outil = 0, defi = 0, trouves = {}, ry = .5, rx = .25, M3 = null, tire = null, org = null, but = null, cib = -1, score = 0, fini = false, der = '', K = o.cibles;
     var DEFIS = [null, ['C5H12', 3, 'isomères'], ['C4H10O', 4, 'alcools'], ['C3H6O', 2, 'molécules']];
     el.innerHTML = (K ? '<p class="or-cible"></p>' : '<div class="le-deuxch">' + choixDe(T, 'v', ['semi-développée', 'développée', 'dans l\u2019espace']) + '</div>')
-      + '<svg class="le-svg" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Zone de construction de la molécule"></svg><p class="' + T.msg + '" aria-live="polite"></p>'
+      + '<svg class="le-svg" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Zone de construction de la molécule"></svg><canvas class="le-svg le-3d or-3d" style="display:none; max-width:560px" role="img" aria-label="Modèle de la molécule dans l\u2019espace ; faire glisser pour tourner"></canvas><p class="' + T.msg + '" aria-live="polite"></p>'
       + '<div class="' + T.rang + ' or-out"><div class="' + T.seg + '">' + ['ajouter C', 'ajouter OH', 'ajouter =O', 'gommer'].map(function (x, i) { return bouton('', 'data-u="' + i + '"', x); }).join('') + '</div>' + (K ? bouton(T.go, 'data-ok', 'Vérifier') : '') + bouton(T.bt, 'data-raz', 'Recommencer') + '</div>'
       + (K ? '' : '<div class="' + T.rang + '"><span>défi&nbsp;:</span>' + choixDe(T, 'd', ['aucun'].concat(DEFIS.slice(1).map(function (d) { return d[1] + ' ' + d[2] + ' ' + fh(d[0]); }))) + '</div><p class="le-cpt or-tr"></p>');
-    var svg = $(el, 'svg'), msg = $(el, '.le-m'), tr = $(el, '.or-tr');
+    var svg = $(el, 'svg'), cv = $(el, 'canvas'), msg = $(el, '.le-m'), tr = $(el, '.or-tr');
     function debut() { m = { a: [{ e: 'C', x: 0, y: 0 }], b: [] }; org = null; maj(); }
     function libres(i) { return DIR.map(function (d) { return [m.a[i].x + d[0], m.a[i].y + d[1]]; }).filter(function (c) { if (m.a.some(function (p) { return p.x === c[0] && p.y === c[1]; })) { return false; } var k = cadre({ a: m.a.concat([{ x: c[0], y: c[1] }]) }); return k.l <= 6 && k.h <= 3; }); }
     function maj() {
@@ -868,7 +868,7 @@ draft = false
         tr.innerHTML = '<b class="' + (n >= D[1] ? 'ok' : '') + '">' + n + '&nbsp;/&nbsp;' + D[1] + '</b>' + (n ? '&ensp;' + Object.keys(trouves).map(function (x) { return trouves[x]; }).join(', ') : '&ensp;' + fh(D[0]) + '&nbsp;: à vous de jouer.') + (n >= D[1] ? '&ensp;<b class="ok">Tout est trouvé&nbsp;!</b>' : ''); } else { tr.innerHTML = '&nbsp;'; }
     }
     function dessin() {
-      if (vue === 2) { svg.innerHTML = rendu(T, M3, W / 2, H / 2, 142, rx, ry); return; }
+      svg.style.display = vue === 2 ? 'none' : ''; cv.style.display = vue === 2 ? '' : 'none'; if (vue === 2) { rendu(T, cv, M3, W, H, 142, rx, ry); return; }
       var X = W / 2 - (vue ? 0 : 8), Y = H / 2, b = '', P = m.a.map(function (p) { return { x: p.x - org[0], y: p.y - org[1] }; }), S = [];
       b = plan(T, { a: m.a.map(function (p, i) { return { e: p.e, x: P[i].x, y: P[i].y }; }), b: m.b }, { x: X, y: Y, u: U, v: V, z: vue ? 20 : 22, dev: vue === 1, fixe: 1 });
       if (outil < 3) { m.a.forEach(function (p, i) { if (p.e !== 'C' || nH(m, i) < (outil === 2 ? 2 : 1) || (outil === 0 && m.a.filter(function (q) { return q.e === 'C'; }).length >= 8)) { return; } libres(i).forEach(function (c) { if (S.indexOf(c.join()) < 0) { S.push(c.join()); b += '<g class="or-plus" tabindex="0" role="button" aria-label="Ajouter ici" data-i="' + i + '" data-c="' + c.join() + '"><circle cx="' + f1(X + (c[0] - org[0]) * U) + '" cy="' + f1(Y + (c[1] - org[1]) * V) + '" r="20"/>' + txt(T, X + (c[0] - org[0]) * U, Y + (c[1] - org[1]) * V + 6.5, '+', 20, T.gris) + '</g>'; } }); }); }
@@ -883,9 +883,7 @@ draft = false
     }
     svg.addEventListener('click', function (e) { agir(e.target.closest('.or-plus')); });
     svg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); agir(e.target.closest('.or-plus')); } });
-    svg.addEventListener('pointerdown', function (e) { if (vue === 2) { tire = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); } });
-    svg.addEventListener('pointermove', function (e) { if (!tire) { return; } ry += (e.clientX - tire[0]) * .01; rx += (e.clientY - tire[1]) * .01; tire = [e.clientX, e.clientY]; dessin(); });
-    ['pointerup', 'pointercancel'].forEach(function (n) { svg.addEventListener(n, function () { tire = null; }); });
+    Mol3D.tourner(cv, function (x, y) { ry += x * .01; rx += y * .01; dessin(); }, function (p) { tire = p; });
     function cible() { cib++; if (cib >= K.length) { fini = true; $(el, '.or-cible').innerHTML = 'Score&nbsp;: <b>' + score + '&nbsp;/&nbsp;' + K.length + '</b>'; msg.innerHTML = 'Terminé&nbsp;!'; $(el, '[data-ok]').hidden = true; $(el, '[data-raz]').textContent = 'Rejouer'; return; } $(el, '.or-cible').innerHTML = '<span class="or-n">' + (cib + 1) + '&nbsp;/&nbsp;' + K.length + '</span> Dessinez&nbsp;: <b>' + nommer(K[cib]).nom + '</b>'; msg.innerHTML = '&nbsp;'; $(el, '[data-ok]').textContent = 'Vérifier'; aide = 0; outil = 0; debut(); }
     var aide = 0; if (K) { $(el, '[data-ok]').addEventListener('click', function () {
       if (this.textContent === 'Suivante') { cible(); return; } var N = nommer(m);

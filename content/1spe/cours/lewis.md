@@ -7,6 +7,7 @@ draft = false
 <link rel="stylesheet" href="/css/cours-1spe.css">
 <script src="/js/cours.js" defer></script>
 <script src="/js/cours-1spe.js" defer></script>
+<script src="/js/mol3d.js"></script>
 
 <style>
 .nt-lab [hidden] { display: none !important; }
@@ -24,6 +25,11 @@ draft = false
 .le-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; font-family: system-ui, sans-serif; }
 .le-3d { max-width: 400px; cursor: grab; touch-action: pan-y; } .le-3d:active { cursor: grabbing; }
 .le-clic { fill: #2A6BC4; fill-opacity: 0; cursor: pointer; outline: none; } .le-clic:hover { fill-opacity: 0.1; } .le-clic:focus-visible { fill-opacity: 0.12; stroke: #2A6BC4; stroke-width: 1.5; }
+.le-formes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 1.2em 0; }
+.le-formes figure { flex: 0 1 calc(33.33% - 8px); min-width: 0; box-sizing: border-box; margin: 0; padding: 0.7em 0.5em 0.8em; border: 1px solid #E1EAF5; border-radius: 14px; background: linear-gradient(#fff, #F1F6FC); text-align: center; }
+.le-formes .le-fo { margin: 0 !important; font-weight: 600; font-size: 1.05em; } .le-formes canvas { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; touch-action: pan-y; }
+.le-formes figcaption { margin: 0; line-height: 1.35; } .le-formes figcaption b { display: block; color: #047857; font-weight: 600; } .le-formes figcaption span { display: block; margin-top: 0.2em; font-size: 0.85em; color: var(--slate); }
+@media (max-width: 620px) { .le-formes figure { flex-basis: calc(50% - 6px); } }
 .le-cpt { margin: 0.2em 0 0 !important; } .le-m b.ok { color: #047857; }
 .le-w .le-m { min-height: 3.4em; }
 .le-rang { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6em; margin: 0.8em 0 0.4em; }
@@ -213,7 +219,13 @@ draft = false
 
 ### Cinq formes {.nt-h3}
 
-<svg class="nt-svg nt-svg-l" viewBox="0 0 640 452" role="img" aria-label="Cinq géométries : linéaire, triangulaire, tétraédrique, pyramidale à base triangulaire, coudée" font-family="system-ui, sans-serif"><rect x="5" y="6" width="202" height="214" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><text x="106.0" y="30.0" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="600">CO₂</text><path d="M90.0 95.0L65.2 95.0" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M90.0 89.0L65.2 89.0" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M122.0 89.0L146.8 89.0" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M122.0 95.0L146.8 95.0" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="106.0" cy="92.0" r="16.0" fill="#E2E8F0" stroke="#64748B" stroke-width="1.1"/><text x="106.0" y="97.4" font-size="15.2" fill="#1E293B" text-anchor="middle" font-weight="400">C</text><circle cx="50.0" cy="92.0" r="15.2" fill="#FDE2E1" stroke="#D63B3B" stroke-width="1.1"/><text x="50.0" y="97.2" font-size="14.4" fill="#A32626" text-anchor="middle" font-weight="400">O</text><circle cx="162.0" cy="92.0" r="15.2" fill="#FDE2E1" stroke="#D63B3B" stroke-width="1.1"/><text x="162.0" y="97.2" font-size="14.4" fill="#A32626" text-anchor="middle" font-weight="400">O</text><text x="106.0" y="174.0" font-size="17" fill="#047857" text-anchor="middle" font-weight="600">linéaire</text><text x="106.0" y="208.0" font-size="13.5" fill="#64748B" text-anchor="middle" font-weight="400">2 groupes · 180°</text><rect x="219" y="6" width="202" height="214" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><text x="320.0" y="30.0" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="600">CH₂O</text><path d="M317.0 92.0L317.0 71.2" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M323.0 92.0L323.0 71.2" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M306.1 116.0L284.9 128.2" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M333.9 116.0L355.1 128.2" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="320.0" cy="108.0" r="16.0" fill="#E2E8F0" stroke="#64748B" stroke-width="1.1"/><text x="320.0" y="113.4" font-size="15.2" fill="#1E293B" text-anchor="middle" font-weight="400">C</text><circle cx="320.0" cy="56.0" r="15.2" fill="#FDE2E1" stroke="#D63B3B" stroke-width="1.1"/><text x="320.0" y="61.2" font-size="14.4" fill="#A32626" text-anchor="middle" font-weight="400">O</text><circle cx="275.0" cy="134.0" r="11.5" fill="#fff" stroke="#94A3B8" stroke-width="1.1"/><text x="275.0" y="137.9" font-size="10.9" fill="#334155" text-anchor="middle" font-weight="400">H</text><circle cx="365.0" cy="134.0" r="11.5" fill="#fff" stroke="#94A3B8" stroke-width="1.1"/><text x="365.0" y="137.9" font-size="10.9" fill="#334155" text-anchor="middle" font-weight="400">H</text><text x="320.0" y="174.0" font-size="17" fill="#047857" text-anchor="middle" font-weight="600">triangulaire</text><text x="320.0" y="208.0" font-size="13.5" fill="#64748B" text-anchor="middle" font-weight="400">3 groupes · ≈ 120°</text><rect x="433" y="6" width="202" height="214" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><text x="534.0" y="30.0" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="600">CH₄</text><circle cx="526.4" cy="128.9" r="10.3" fill="#fff" stroke="#94A3B8" stroke-width="1.1"/><text x="526.4" y="132.4" font-size="9.8" fill="#334155" text-anchor="middle" font-weight="400">H</text><path d="M529.6 117.4L529.2 118.9" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="534.0" cy="53.8" r="11.1" fill="#fff" stroke="#94A3B8" stroke-width="1.1"/><text x="534.0" y="57.6" font-size="10.6" fill="#334155" text-anchor="middle" font-weight="400">H</text><path d="M534.0 86.0L534.0 64.9" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="534.0" cy="102.0" r="16.0" fill="#E2E8F0" stroke="#64748B" stroke-width="1.1"/><text x="534.0" y="107.4" font-size="15.2" fill="#1E293B" text-anchor="middle" font-weight="400">C</text><path d="M549.5 106.0L570.8 111.6" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M518.3 105.3L505.4 108.0" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="582.5" cy="114.6" r="12.1" fill="#fff" stroke="#94A3B8" stroke-width="1.1"/><text x="582.5" y="118.8" font-size="11.5" fill="#334155" text-anchor="middle" font-weight="400">H</text><circle cx="493.1" cy="110.6" r="12.5" fill="#fff" stroke="#94A3B8" stroke-width="1.1"/><text x="493.1" y="114.9" font-size="11.9" fill="#334155" text-anchor="middle" font-weight="400">H</text><text x="534.0" y="174.0" font-size="17" fill="#047857" text-anchor="middle" font-weight="600">tétraédrique</text><text x="534.0" y="208.0" font-size="13.5" fill="#64748B" text-anchor="middle" font-weight="400">4 doublets liants · 109,5°</text><rect x="112" y="232" width="202" height="214" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><text x="213.0" y="256.0" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="600">NH₃</text><circle cx="205.5" cy="356.5" r="10.4" fill="#fff" stroke="#94A3B8" stroke-width="1.1"/><text x="205.5" y="360.0" font-size="9.8" fill="#334155" text-anchor="middle" font-weight="400">H</text><path d="M208.9 343.5L208.1 346.4" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><g transform="translate(213.0 328.0) rotate(-90.0)"><path d="M0 0C12.0 -14.0 40.0 -23.9 40.0 0C40.0 23.9 12.0 14.0 0 0Z" fill="#1F78C8" fill-opacity="0.16" stroke="#1F78C8" stroke-width="1.1"/><circle cx="26.4" cy="-5" r="2.6" fill="#1E293B"/><circle cx="26.4" cy="5" r="2.6" fill="#1E293B"/></g><circle cx="213.0" cy="328.0" r="16.0" fill="#DCEBF9" stroke="#1F78C8" stroke-width="1.1"/><text x="213.0" y="333.4" font-size="15.2" fill="#17609F" text-anchor="middle" font-weight="400">N</text><path d="M228.3 332.7L249.3 339.1" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M197.5 332.1L184.8 335.5" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="260.9" cy="342.7" r="12.1" fill="#fff" stroke="#94A3B8" stroke-width="1.1"/><text x="260.9" y="346.8" font-size="11.5" fill="#334155" text-anchor="middle" font-weight="400">H</text><circle cx="172.7" cy="338.8" r="12.5" fill="#fff" stroke="#94A3B8" stroke-width="1.1"/><text x="172.7" y="343.0" font-size="11.9" fill="#334155" text-anchor="middle" font-weight="400">H</text><text x="213.0" y="333.4" font-size="15.2" fill="#17609F" text-anchor="middle" font-weight="400">N</text><text x="213.0" y="392.0" font-size="16" fill="#047857" text-anchor="middle" font-weight="600">pyramidale</text><text x="213.0" y="410.0" font-size="13.5" fill="#047857" text-anchor="middle" font-weight="600">à base triangulaire</text><text x="213.0" y="434.0" font-size="13.5" fill="#64748B" text-anchor="middle" font-weight="400">3 liants, 1 non liant · ≈ 107°</text><rect x="326" y="232" width="202" height="214" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/><text x="427.0" y="256.0" font-size="17" fill="#1E293B" text-anchor="middle" font-weight="600">H₂O</text><circle cx="456.8" cy="345.5" r="10.8" fill="#fff" stroke="#94A3B8" stroke-width="1.1"/><text x="456.8" y="349.2" font-size="10.2" fill="#334155" text-anchor="middle" font-weight="400">H</text><g transform="translate(427.0 316.0) rotate(-144.7)"><path d="M0 0C9.6 -14.0 32.1 -23.9 32.1 0C32.1 23.9 9.6 14.0 0 0Z" fill="#1F78C8" fill-opacity="0.16" stroke="#1F78C8" stroke-width="1.1"/><circle cx="21.2" cy="-5" r="2.6" fill="#1E293B"/><circle cx="21.2" cy="5" r="2.6" fill="#1E293B"/></g><path d="M438.4 327.3L449.2 338.0" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="427.0" cy="316.0" r="16.0" fill="#FDE2E1" stroke="#D63B3B" stroke-width="1.1"/><text x="427.0" y="321.4" font-size="15.2" fill="#A32626" text-anchor="middle" font-weight="400">O</text><path d="M416.7 328.3L406.3 340.6" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" fill="none"/><g transform="translate(427.0 316.0) rotate(-50.3)"><path d="M0 0C10.5 -14.0 34.9 -23.9 34.9 0C34.9 23.9 10.5 14.0 0 0Z" fill="#1F78C8" fill-opacity="0.16" stroke="#1F78C8" stroke-width="1.1"/><circle cx="23.1" cy="-5" r="2.6" fill="#1E293B"/><circle cx="23.1" cy="5" r="2.6" fill="#1E293B"/></g><circle cx="398.4" cy="350.1" r="12.4" fill="#fff" stroke="#94A3B8" stroke-width="1.1"/><text x="398.4" y="354.3" font-size="11.8" fill="#334155" text-anchor="middle" font-weight="400">H</text><text x="427.0" y="321.4" font-size="15.2" fill="#A32626" text-anchor="middle" font-weight="400">O</text><text x="427.0" y="400.0" font-size="17" fill="#047857" text-anchor="middle" font-weight="600">coudée</text><text x="427.0" y="434.0" font-size="13.5" fill="#64748B" text-anchor="middle" font-weight="400">2 liants, 2 non liants · ≈ 104,5°</text></svg>
+<div class="le-formes" id="le-formes">
+<figure><p class="le-fo">CO₂</p><canvas width="420" height="380" role="img" aria-label="Molécule CO₂ en trois dimensions : linéaire, les trois atomes alignés ; faire glisser pour tourner"></canvas><figcaption><b>linéaire</b><span>2 groupes<br>180°</span></figcaption></figure>
+<figure><p class="le-fo">CH₂O</p><canvas width="420" height="380" role="img" aria-label="Molécule CH₂O en trois dimensions : triangulaire, tous les atomes dans un plan ; faire glisser pour tourner"></canvas><figcaption><b>triangulaire</b><span>3 groupes<br>≈&nbsp;120°</span></figcaption></figure>
+<figure><p class="le-fo">CH₄</p><canvas width="420" height="380" role="img" aria-label="Molécule CH₄ en trois dimensions : tétraédrique ; faire glisser pour tourner"></canvas><figcaption><b>tétraédrique</b><span>4 doublets liants<br>109,5°</span></figcaption></figure>
+<figure><p class="le-fo">NH₃</p><canvas width="420" height="380" role="img" aria-label="Molécule NH₃ en trois dimensions : pyramidale à base triangulaire, un doublet non liant au sommet ; faire glisser pour tourner"></canvas><figcaption><b>pyramidale à base triangulaire</b><span>3 liants, 1 non liant<br>≈&nbsp;107°</span></figcaption></figure>
+<figure><p class="le-fo">H₂O</p><canvas width="420" height="380" role="img" aria-label="Molécule H₂O en trois dimensions : coudée, deux doublets non liants ; faire glisser pour tourner"></canvas><figcaption><b>coudée</b><span>2 liants, 2 non liants<br>≈&nbsp;104,5°</span></figcaption></figure>
+</div>
 
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
@@ -681,51 +693,71 @@ draft = false
 
   /* ------------------------------------------------------------------ des doublets qui se repoussent (sphère, forces en 1/d²) */
   var GEO = [['CO2', 'C', [['O', 2], ['O', 2]], 0, 'linéaire'], ['CH2O', 'C', [['O', 2], ['H', 1], ['H', 1]], 0, 'triangulaire'], ['CH4', 'C', [['H', 1], ['H', 1], ['H', 1], ['H', 1]], 0, 'tétraédrique'], ['NH3', 'N', [['H', 1], ['H', 1], ['H', 1]], 1, 'pyramidale à base triangulaire'], ['H2O', 'O', [['H', 1], ['H', 1]], 2, 'coudée']];
+  function produit(A, B) { return A.map(function (l) { return [0, 1, 2].map(function (j) { return l[0] * B[0][j] + l[1] * B[1][j] + l[2] * B[2][j]; }); }); }
+  function rot(ax, ay) { var c = Math.cos(ax), s = Math.sin(ax), C = Math.cos(ay), S = Math.sin(ay); return produit([[1, 0, 0], [0, c, -s], [0, s, c]], [[C, 0, S], [0, 1, 0], [-S, 0, C]]); }
+  function app(M, p) { return M.map(function (l) { return l[0] * p[0] + l[1] * p[1] + l[2] * p[2]; }); }
+  /* une entité en trois dimensions, à peindre avec /js/mol3d.js. D : directions des doublets (les liants d'abord) ; e : échelle ; vus : 0 sans nuage, 1 nuages non liants, 2 tous */
+  function entite(T, G, D, W, H, e, vus) {
+    var S = [], L = [], N = [], nl = G[2].length;
+    function pt(d, l) { var k = 1 + d[2] * .16 * l / 104; l *= e; return [W / 2 + d[0] * l * k, H / 2 + d[1] * l * k, d[2] * l]; }   /* légère perspective */
+    function atome(p, r, s) { var a = T.at[s]; S.push({ p: p, r: r * e, c: a[0], bord: a[1], ep: T.ep, t: s, ct: a[2] }); }
+    atome(pt([0, 0, 0], 0), 21, G[1]);
+    D.forEach(function (d, i) {
+      var k = 1 + d[2] * .16, li = i < nl, s = Math.hypot(d[0], d[1]) || 1, x = -d[1] / s, y = d[0] / s, n, j, q, a, b;
+      if (vus > (li ? 1 : 0)) {
+        a = pt(d, 12); b = pt(d, 98); q = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; n = Math.hypot(q[0], q[1], q[2]);
+        N.push({ p: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], u: [q[0] / n, q[1] / n, q[2] / n], a: n / 2, b: (li ? 25 : 30) * e * (1 + d[2] * .08), c: li ? T.L : T.N, o: T.nua3 });
+        if (!li) { b = pt(d, 62); [-6, 6].forEach(function (t) { S.push({ p: [b[0] + x * t * e, b[1] + y * t * e, b[2]], r: 3.3 * e, c: T.N }); }); }
+      }
+      if (!li) { return; }
+      n = G[2][i][1]; b = pt(d, 104); atome(b, (G[2][i][0] === 'H' ? 14 : 19) * k, G[2][i][0]);
+      for (j = 0; j < n; j++) { q = (j - (n - 1) / 2) * 9 * e; L.push({ a: [W / 2 + x * q, H / 2 + y * q, 0], b: [b[0] + x * q, b[1] + y * q, b[2]], r: (n > 1 ? 2 : 2.4) * e, c: T.tige }); }
+    });
+    return { l: W, h: H, spheres: S, tiges: L, nuages: N };
+  }
   Le.nuages = function (el, T, debut) {
     var g = debut === undefined ? 2 : debut, P = [], R, vus = true, vit = 0, W = 330, H = 300, der = '', prise = null, auto = 0;
-    el.innerHTML = '<div class="' + T.seg + '">' + GEO.map(function (x, i) { return bouton('', 'data-g="' + i + '"', fh(x[0])); }).join('') + '</div><svg class="le-svg le-3d" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Doublets d’électrons qui se repoussent autour d’un atome ; faire glisser pour tourner"></svg><p class="' + T.msg + '" aria-live="polite"></p><div class="' + T.rang + '">' + bouton(T.go, 'data-choc', 'Bousculer') + bouton(T.bt, 'data-vus', 'Cacher les nuages') + '</div>';
-    var svg = $(el, 'svg'), msg = $(el, '.le-m');
+    el.innerHTML = '<div class="' + T.seg + '">' + GEO.map(function (x, i) { return bouton('', 'data-g="' + i + '"', fh(x[0])); }).join('') + '</div><canvas class="le-svg le-3d" role="img" aria-label="Doublets d’électrons qui se repoussent autour d’un atome ; faire glisser pour tourner"></canvas><p class="' + T.msg + '" aria-live="polite"></p><div class="' + T.rang + '">' + bouton(T.go, 'data-choc', 'Bousculer') + bouton(T.bt, 'data-vus', 'Cacher les nuages') + '</div>';
+    var cv = $(el, 'canvas'), msg = $(el, '.le-m');
     function unite(a) { var r = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / r, a[1] / r, a[2] / r]; }
-    function produit(A, B) { return A.map(function (l) { return [0, 1, 2].map(function (j) { return l[0] * B[0][j] + l[1] * B[1][j] + l[2] * B[2][j]; }); }); }
-    function rot(ax, ay) { var c = Math.cos(ax), s = Math.sin(ax), C = Math.cos(ay), S = Math.sin(ay); return produit([[1, 0, 0], [0, c, -s], [0, s, c]], [[C, 0, S], [0, 1, 0], [-S, 0, C]]); }
-    function app(M, p) { return M.map(function (l) { return l[0] * p[0] + l[1] * p[1] + l[2] * p[2]; }); }
     function choc() { var n = GEO[g][2].length + GEO[g][3], i, a = unite([Math.random() - .5, Math.random() - .5, Math.random() - .5]); P = []; for (i = 0; i < n; i++) { P.push(unite([a[0] + (Math.random() - .5) * .9, a[1] + (Math.random() - .5) * .9, a[2] + (Math.random() - .5) * .9])); } vit = 1; der = ''; }
     function relax(h) {
       var nl = GEO[g][2].length, F = P.map(function (a, i) { var s = [0, 0, 0]; P.forEach(function (b, j) { if (i === j) { return; } var d = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], r = Math.max(.35, Math.hypot(d[0], d[1], d[2])), q = (i < nl ? 1 : 1.24) * (j < nl ? 1 : 1.24) / (r * r * r); s[0] += q * d[0]; s[1] += q * d[1]; s[2] += q * d[2]; }); return s; });
       vit = 0; P = P.map(function (a, i) { var k = F[i][0] * a[0] + F[i][1] * a[1] + F[i][2] * a[2], t = [F[i][0] - k * a[0], F[i][1] - k * a[1], F[i][2] - k * a[2]]; vit = Math.max(vit, Math.hypot(t[0], t[1], t[2])); return unite([a[0] + h * t[0], a[1] + h * t[1], a[2] + h * t[2]]); });
     }
-    function petale(d, c) {   /* nuage allongé dans la direction d, vu en perspective */
-      var L = 92, w = 25, s = Math.hypot(d[0], d[1]), a = Math.atan2(d[1], d[0]) * 180 / Math.PI, k = 1 + d[2] * .16, l = L * s, e = w * (1 - s) * .9;
-      return '<g transform="translate(' + W / 2 + ' ' + H / 2 + ') rotate(' + f1(a) + ') scale(' + k.toFixed(3) + ')" fill="' + c + '" fill-opacity="' + T.nua + '" stroke="' + c + '" stroke-width="' + T.ep + '"><path d="M' + f1(-e) + ' 0C' + f1(l * .28 - e) + ' ' + f1(-w * 1.05) + ' ' + f1(l * 1.02 + e) + ' ' + f1(-w * 1.5) + ' ' + f1(l + e) + ' 0C' + f1(l * 1.02 + e) + ' ' + f1(w * 1.5) + ' ' + f1(l * .28 - e) + ' ' + f1(w * 1.05) + ' ' + f1(-e) + ' 0Z"/></g>';
-    }
     function dessin() {
-      var G = GEO[g], nl = G[2].length, L = [], cx = W / 2, cy = H / 2;
-      L.push([0, boule(T, cx, cy, 21, G[1])]);
-      P.forEach(function (p, i) {
-        var d = app(R, p), k = 1 + d[2] * .16, x = cx + d[0] * 104 * k, y = cy + d[1] * 104 * k, at = i < nl, b = '', n, j, e, px, py, s;
-        if (vus) { L.push([d[2] * .55, petale(d, at ? T.L : T.N)]); }
-        if (!at) { if (vus) { s = Math.hypot(d[0], d[1]) || 1; px = -d[1] / s; py = d[0] / s; [-1, 1].forEach(function (q) { b += '<circle cx="' + f1(cx + d[0] * 66 * k + px * q * 6) + '" cy="' + f1(cy + d[1] * 66 * k + py * q * 6) + '" r="3.2" fill="' + T.txt + '"/>'; }); L.push([d[2] * .6, b]); } return; }
-        n = G[2][i][1]; s = Math.hypot(d[0], d[1]) || 1; px = -d[1] / s; py = d[0] / s;
-        var D = Math.hypot(x - cx, y - cy) || 1, a0 = 21 / D, a1 = (D - (G[2][i][0] === 'H' ? 14 : 19) * k) / D;   /* la tige s'arrête au bord des boules */
-        if (a1 - a0 > .04) { for (j = 0; j < n; j++) { e = (j - (n - 1) / 2) * 8; b += trait(cx + (x - cx) * a0 + px * e, cy + (y - cy) * a0 + py * e, cx + (x - cx) * a1 + px * e, cy + (y - cy) * a1 + py * e, T.tige, T.epd); } }
-        L.push([d[2] * .5, b]); L.push([d[2] + .01, boule(T, x, y, (G[2][i][0] === 'H' ? 14 : 19) * k, G[2][i][0])]);
-      });
-      if (vus) { L.push([9, txt(T, cx, cy + 7, G[1], 20, T.at[G[1]][2])]); }
-      L.sort(function (a, b) { return a[0] - b[0]; }); svg.innerHTML = L.map(function (x) { return x[1]; }).join('');
+      var G = GEO[g], nl = G[2].length;
+      Mol3D.peindre(cv, entite(T, G, P.map(function (p) { return app(R, p); }), W, H, 1, vus ? 2 : 0));
       var i1 = g === 1 ? 1 : 0, a = Math.acos(Math.max(-1, Math.min(1, P[i1][0] * P[i1 + 1][0] + P[i1][1] * P[i1 + 1][1] + P[i1][2] * P[i1 + 1][2]))) * 180 / Math.PI, cal = vit < .012, n = P.length, m = n + (n > nl ? '&nbsp;doublets, dont ' + G[3] + '&nbsp;non liant' + (G[3] > 1 ? 's' : '') : g < 2 ? '&nbsp;groupes d\u2019électrons' : '&nbsp;doublets liants') + '. Angle ' + G[2][i1][0] + '\u2013' + G[1] + '\u2013' + G[2][i1 + 1][0] + '&nbsp;: <b class="nb">' + (cal ? dec(Math.round(a * 2) / 2, 1).replace(',0', '') : Math.round(a)) + '°</b>.' + (cal ? ' ' + fh(G[0]) + ' est <b>' + G[4] + '</b>.' : ' Les électrons se repoussent…');
       if (m !== der) { der = m; msg.innerHTML = m; }
     }
     function choix() { $$(el, '[data-g]').forEach(function (x) { x.classList.toggle('on', +x.dataset.g === g); x.setAttribute('aria-pressed', +x.dataset.g === g); }); }
     function pas(dt) { var i; dt = Math.min(dt, .05); for (i = 0; i < 4; i++) { relax(dt * (vit < .3 ? 1.8 : .55)); } if (!prise && !CALME) { auto += dt; R = produit(rot(0, dt * .35), R); } dessin(); }
-    svg.addEventListener('pointerdown', function (e) { prise = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); });
-    svg.addEventListener('pointermove', function (e) { if (!prise) { return; } R = produit(rot(-(e.clientY - prise[1]) * .01, (e.clientX - prise[0]) * .01), R); prise = [e.clientX, e.clientY]; dessin(); });
-    ['pointerup', 'pointercancel'].forEach(function (n) { svg.addEventListener(n, function () { prise = null; }); });
+    Mol3D.tourner(cv, function (x, y) { R = produit(rot(-y * .01, x * .01), R); dessin(); }, function (p) { prise = p; });
     el.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) { return; } if (T.blur) { b.blur(); }
       if (b.dataset.g) { g = +b.dataset.g; choix(); choc(); } if (b.hasAttribute('data-choc')) { choc(); }
       if (b.hasAttribute('data-vus')) { vus = !vus; b.innerHTML = vus ? 'Cacher les nuages' : 'Montrer les nuages'; } if (T.suite) { T.suite(g); } dessin();
     });
     R = rot(.45, .5); choix(); choc(); for (var i = 0; i < 4000; i++) { relax(.02); } dessin(); return { pas: pas };
+  };
+
+  /* ------------------------------------------------------------------ les cinq formes, qui se balancent doucement */
+  Le.formes = function (el, T) {
+    var W = 210, H = 190, D2 = Math.PI / 180, cv = $$(el, 'canvas');
+    function cone(n, a, y) { var L = [], i, s = Math.sin(a), c = Math.cos(a); for (i = 0; i < n; i++) { L.push([s * Math.cos(i * 2 * Math.PI / n + y), c, s * Math.sin(i * 2 * Math.PI / n + y)]); } return L; }   /* n directions régulières autour de la verticale, à l'angle a du bas */
+    var t = 109.47 * D2, b = 107 * D2, p = Math.asin(2 / Math.sqrt(3) * Math.sin(b / 2)), h = 104.5 / 2 * D2, l = 57 * D2;
+    var F = [   /* directions (y vers le bas), inclinaison et orientation de départ */
+      [[[-1, 0, 0], [1, 0, 0]], .12, .35],
+      [[[0, -1, 0], [-Math.sin(Math.PI / 3), .5, 0], [Math.sin(Math.PI / 3), .5, 0]], -.3, .4],
+      [[[0, -1, 0]].concat(cone(3, Math.PI - t, 1.15)), -.3, 0],
+      [cone(3, p, 1.15).concat([[0, -1, 0]]), -.3, 0],
+      [[[-Math.sin(h), Math.cos(h), 0], [Math.sin(h), Math.cos(h), 0], [0, -Math.cos(l), Math.sin(l)], [0, -Math.cos(l), -Math.sin(l)]], -.2, .75]];
+    var E = F.map(function (f, i) { var o = { x: f[1], y: f[2], t: i * .8, p: false }; Mol3D.tourner(cv[i], function (x, y) { o.y += x * .01; o.x -= y * .01; un(i); }, function (p) { o.p = p; }); return o; });
+    function un(i) { var o = E[i], M = produit(rot(o.x, 0), rot(0, o.y + .35 * Math.sin(o.t))); var e = entite(T, GEO[i], F[i][0].map(function (d) { return app(M, d); }), W, H + [0, 34, 30, 16, 0][i], .78, 1); e.h = H; Mol3D.peindre(cv[i], e); }   /* molécule un peu descendue si elle pointe vers le haut */
+    function tous() { E.forEach(function (o, i) { un(i); }); }
+    tous(); window.addEventListener('resize', tous);
+    return { pas: function (dt) { if (CALME) { return false; } E.forEach(function (o, i) { if (!o.p) { o.t += dt * .7; un(i); } }); return true; } };
   };
 
   /* ------------------------------------------------------------------ tirer sur un doublet liant */
@@ -808,7 +840,7 @@ draft = false
 
   /* habillage : trait fin, fond clair. Doublets liants en ambre, non liants en bleu, lacunes en rose */
   function theme(o) {
-    var T = { W: function (el) { return Math.min(560, el.clientWidth || 560); }, txt: INK, gris: '#64748B', fantome: '#94A3B8', L: '#C27A0E', N: '#1F78C8', V: '#C2257A', ok: '#10B981', plus: '#D63B3B', moins: '#1F78C8', champ: '#A78BFA', fond: '#fff', tige: '#64748B', nua: .16, pto: .5, pt: 1.7, ep: 1.1, epd: 2.2, gras: 500,
+    var T = { W: function (el) { return Math.min(560, el.clientWidth || 560); }, txt: INK, gris: '#64748B', fantome: '#94A3B8', L: '#C27A0E', N: '#1F78C8', V: '#C2257A', ok: '#10B981', plus: '#D63B3B', moins: '#1F78C8', champ: '#A78BFA', fond: '#fff', tige: '#64748B', nua3: .42, pto: .5, pt: 1.7, ep: 1.1, epd: 2.2, gras: 500,
       zone: ['#E2E8F0', '#FBD9A0', '#F6B6D2'],
       at: { H: ['#fff', '#94A3B8', '#334155'], C: ['#E2E8F0', '#64748B', '#1E293B'], N: ['#DCEBF9', '#1F78C8', '#17609F'], O: ['#FDE2E1', '#D63B3B', '#A32626'], B: ['#FCE7D6', '#C46A2B', '#8F4715'], F: ['#E3F6D8', '#5F9E2F', '#3F6E1B'], Cl: ['#DDF3DF', '#3F9B4F', '#2B6E38'], Na: ['#EDE4FB', '#7C5AC2', '#553A94'] },
       go: 'nt-btn nt-btn-main', bt: 'nt-btn', seg: 'le-seg', rang: 'le-rang', msg: 'nt-msg le-m', redim: true };
@@ -824,6 +856,9 @@ draft = false
     a = Le.nuages($(root, '.le-w'), theme({  }), 0);
     Loop(root, function (dt) { a.pas(dt); }).kick();
   })();
+
+  /* =================== Cinq formes =================== */
+  (function () { var root = document.getElementById('le-formes'), a; if (!root) { return; } a = Le.formes(root, theme()); Loop(root, function (dt) { return a.pas(Math.min(dt, .05)); }).kick(); })();
 
   /* =================== 3. Tirer sur un doublet =================== */
   (function () { var root = document.getElementById('lab-corde'), L, a; if (!root) { return; } a = Le.corde($(root, '.le-w'), theme({ reveil: function () { if (L) { L.kick(); } } })); L = Loop(root, function (dt) { return a.pas(Math.min(dt, .05)); }); a.raz('H', 'O'); L.kick(); })();
