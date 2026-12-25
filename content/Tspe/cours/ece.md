@@ -47,6 +47,8 @@ Le résultat ne fait pas tout. L'épreuve s'appuie sur les compétences de la d�
 <tr><td><b>Communiquer</b></td><td data-l="Ce que vous faites">Expliquer, à l'oral ou par écrit.</td><td data-l="Ce qui la montre">Le mot exact&nbsp;: «&nbsp;fiole jaugée&nbsp;», pas «&nbsp;le flacon&nbsp;».</td></tr>
 </tbody></table></div>
 
+Une heure est trop courte pour tout noter&nbsp;: un sujet n'en retient que <b>trois</b>, dont toujours <b>Réaliser</b>. Aucun commentaire, si brillant soit-il, ne remplace donc une manipulation soignée.
+
 ### Demander de l'aide {.nt-h3}
 
 <svg class="nt-svg nt-svg-l" viewBox="0 0 716 196" role="img" aria-label="Quatre marches descendantes : niveau A, seul ; B, quelques interventions ; C, une partie de la solution donnée ; D, toute la solution donnée" font-family="system-ui, sans-serif"><rect x="10" y="22" width="168" height="128" rx="8" fill="#1B8A52" fill-opacity=".14" stroke="#1B8A52" stroke-width="2"/><circle cx="34" cy="22" r="17" fill="#1B8A52"/><text x="34" y="28.5" font-size="19" fill="#fff" text-anchor="middle" font-weight="800">A</text><text x="58" y="42" font-size="14" fill="#1B8A52" text-anchor="start" font-weight="700">Seul</text><text x="94" y="170" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="400">une ou deux</text><text x="94" y="186" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="400">questions, bien posées</text><rect x="186" y="48" width="168" height="102" rx="8" fill="#2A6BC4" fill-opacity=".14" stroke="#2A6BC4" stroke-width="2"/><circle cx="210" cy="48" r="17" fill="#2A6BC4"/><text x="210" y="54.5" font-size="19" fill="#fff" text-anchor="middle" font-weight="800">B</text><text x="234" y="68" font-size="14" fill="#2A6BC4" text-anchor="start" font-weight="700">Un peu guidé</text><text x="270" y="170" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="400">l'examinateur vous fait</text><text x="270" y="186" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="400">réfléchir</text><rect x="362" y="74" width="168" height="76" rx="8" fill="#C2701C" fill-opacity=".14" stroke="#C2701C" stroke-width="2"/><circle cx="386" cy="74" r="17" fill="#C2701C"/><text x="386" y="80.5" font-size="19" fill="#fff" text-anchor="middle" font-weight="800">C</text><text x="410" y="94" font-size="14" fill="#C2701C" text-anchor="start" font-weight="700">Bloqué</text><text x="446" y="170" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="400">on vous donne</text><text x="446" y="186" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="400">une partie de la solution</text><rect x="538" y="100" width="168" height="50" rx="8" fill="#BE3A34" fill-opacity=".14" stroke="#BE3A34" stroke-width="2"/><circle cx="562" cy="100" r="17" fill="#BE3A34"/><text x="562" y="106.5" font-size="19" fill="#fff" text-anchor="middle" font-weight="800">D</text><text x="586" y="120" font-size="14" fill="#BE3A34" text-anchor="start" font-weight="700">Toujours bloqué</text><text x="622" y="170" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="400">on vous donne</text><text x="622" y="186" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="400">toute la solution</text></svg>
@@ -55,6 +57,7 @@ Chaque compétence reçoit un niveau, de A à D. Ce qui les distingue n'est pas 
 
 <ul class="nt-facts">
 <li>On peut garder un <b>A</b> en appelant une ou deux fois, si l'on sait <span class="imp nt-hole">expliquer sa difficulté</span> et la résoudre presque seul.</li>
+<li>L'examinateur répond d'abord par une <b>question</b>. Ce n'est pas un piège&nbsp;: elle est là pour vous remettre sur la voie.</li>
 <li>Rester bloqué dix minutes sans rien dire coûte bien plus&nbsp;: la suite du sujet est perdue aussi.</li>
 <li>Recevoir une solution n'arrête pas l'épreuve&nbsp;: elle permet de faire la suite, qui est notée à part.</li>
 </ul>
@@ -66,7 +69,7 @@ Chaque compétence reçoit un niveau, de A à D. Ce qui les distingue n'est pas 
 <tr><td data-l="Une demande qui coûte">«&nbsp;Je fais quoi maintenant&nbsp;?&nbsp;»</td><td data-l="Une demande qui montre que l'on réfléchit">«&nbsp;J'hésite entre une pipette de 10 mL et une éprouvette. Comme ce volume sert au calcul, je prendrais la pipette.&nbsp;»</td></tr>
 </tbody></table></div>
 
-<p class="nt-note">D'après les <a href="https://phychim.ac-versailles.fr/IMG/pdf/evaluation_ece_physique-chimie_complement.pdf" target="_blank" rel="noopener">repères nationaux pour l'évaluation des ECE</a>, communs à toutes les situations (document relayé par l'académie de Versailles).</p>
+<p class="nt-note">D'après les <a href="https://pedagogie.ac-reunion.fr/fileadmin/ANNEXES-ACADEMIQUES/03-PEDAGOGIE/02-COLLEGE/sciences-physiques-chimiques/file_pdf/evaluation_ece_physique-chimie_complement.pdf" target="_blank" rel="noopener">repères nationaux pour l'évaluation des ECE</a>, communs à toutes les situations (session 2023, document publié par l'académie de La Réunion).</p>
 
 ## Ce que demandent les sujets {.nt-h2}
 
@@ -286,11 +289,14 @@ On regarde d'abord **les points**, ensuite le coefficient donné par le logiciel
 
 <ul class="nt-facts">
 <li>Le coefficient directeur a une <b>unité</b>, et une signification physique. Pour la droite $u = f(i)$, c'est une résistance.</li>
+<li>«&nbsp;Tracer $A = f(C)$&nbsp;» veut dire $A$ en <b>ordonnée</b> et $C$ en <b>abscisse</b>. Dans l'autre sens, la pente est l'inverse de celle que l'on cherche.</li>
 <li>Avant de modéliser, exclure ce qui n'obéit pas à la loi&nbsp;: les images avant le lâcher, la fin où le signal est saturé.</li>
 <li>Écrire le modèle avec les <b>noms des grandeurs</b>&nbsp;: $A = 0{,}152\,C$, et non $y = 0{,}152\,x$.</li>
 </ul>
 
 ### Valider {.nt-h3}
+
+Votre valeur s'éloigne de celle du livre&nbsp;? Gardez-la. Chaque montage donne ses propres nombres, et une conclusion **fidèle à vos mesures** vaut mieux qu'un résultat arrangé, qui ne correspond plus au tableau.
 
 {{< copie-eleve titre="Une conclusion à corriger" enonce="On a mesuré g avec un pendule de longueur 1,000 m et de période 2,01 s. L'incertitude-type vaut 0,05 m·s⁻². Référence&nbsp;: 9,81 m·s⁻²." >}}
 <li><span class="nt-copie-l">$g = \dfrac{4\pi^2\,\ell}{T^2}$</span></li>
