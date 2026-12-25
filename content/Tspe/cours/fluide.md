@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -387,6 +389,72 @@ Les condensats de Bose-Einstein sont aussi superfluides, et le plasma de quarks 
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "fluide" >}}Archimède et l'enchaînement <b>débit, puis Bernoulli</b> se partagent les questions. La relation de Bernoulli est toujours donnée&nbsp;: ce qui est évalué, c'est la façon de la simplifier.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Déterminer le volume immergé de la bouée à l'équilibre.&nbsp;» {{< sujet "25-PYCJ1AN1" "3" >}}</li>
+<li>«&nbsp;Recopier la formule permettant de calculer le débit volumique, en justifiant par une analyse des unités.&nbsp;» $\pu{m2}\times\pu{m*s-1} = \pu{m3*s-1}$&nbsp;: c'est $D_V = S\,v$. {{< sujet "25-PYCJ1AN1" "3" >}}</li>
+<li>«&nbsp;Exploiter la conservation du débit volumique pour montrer que la vitesse au point B vaut…&nbsp;» {{< sujet "25-PYCJ1AN1" "3" >}} {{< sujet "25-PYCJ2AN1" "3" >}}</li>
+<li>«&nbsp;Nommer le phénomène physique responsable de l'aspiration de l'air.&nbsp;» L'effet Venturi. {{< sujet "25-PYCJ1AN1" "3" >}}</li>
+<li>«&nbsp;Déterminer la pression de l'eau à la sortie du robinet à l'étage.&nbsp;» Cette fois, les altitudes ne se simplifient pas. {{< sujet "25-PYCJ1JA1" "1" >}}</li>
+<li>«&nbsp;À l'aide de la relation de Bernoulli appliquée à la statique des fluides, montrer que 1,00 mmHg correspond à 133 Pa.&nbsp;» {{< sujet "25-PYCJ1NC1" "2" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Simplifier Bernoulli&nbsp;: la question à se poser pour chaque terme" icone="fa-scissors" >}}
+<div class="nt-scroll"><table class="nt-t"><thead><tr><th>Ce que dit l'énoncé</th><th>Ce qu'on simplifie</th></tr></thead><tbody>
+<tr><td>conduite horizontale</td><td>$z_A = z_B$&nbsp;: les termes $\rho g z$ disparaissent</td></tr>
+<tr><td>à l'air libre, sortie de tuyau, surface d'un réservoir</td><td>$P = P_\text{atm}$ en ce point</td></tr>
+<tr><td>surface d'un très grand réservoir</td><td>$v \approx 0$&nbsp;: le niveau baisse très lentement</td></tr>
+<tr><td>section constante</td><td>$v_A = v_B$, par conservation du débit</td></tr>
+<tr><td>fluide au repos</td><td>$v = 0$ partout&nbsp;: on retrouve la statique des fluides</td></tr></tbody></table></div>
+<p>Écrire d'abord la relation <b>complète</b> entre les deux points, puis barrer les termes en justifiant chacun. Et vérifier les unités&nbsp;: pressions en pascals, sections en mètres carrés ($\pu{1 cm2} = \pu{E-4 m2}$).</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: aérer l'eau d'un bassin d'orage" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "25-PYCJ1AN1" "3" >}} Dans une conduite horizontale, l'eau ($\rho = \pu{1,00E3 kg*m-3}$) passe d'une section de diamètre $d_A = \pu{55 mm}$, où sa vitesse est $v_A = \pu{5,6 m*s-1}$, à un rétrécissement de diamètre $d_B = \pu{33 mm}$. Une entrée d'air débouche en B.</p>
+<p>1. Calculer $v_B$. 2. Calculer $\Delta p = p_B - p_A$ et expliquer pourquoi l'air est aspiré.</p>
+{{< indice >}}<p>L'aire d'un disque est proportionnelle au carré de son diamètre&nbsp;: le facteur $\pi/4$ se simplifie. Pour la question 2, quels termes de la relation de Bernoulli s'éliminent&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. L'eau est incompressible et le régime permanent&nbsp;: $S_A v_A = S_B v_B$, donc $v_B = v_A\left(\dfrac{d_A}{d_B}\right)^2 = 5{,}6\times\left(\dfrac{55}{33}\right)^2 = \pu{16 m*s-1}$.</p>
+<p>2. La conduite est horizontale, donc $p_A + \frac12\rho v_A^2 = p_B + \frac12\rho v_B^2$ et $\Delta p = \frac12\rho\left(v_A^2 - v_B^2\right) = -\pu{1,1E5 Pa}$.</p>
+<p>La pression en B est inférieure d'environ 1,1 bar à celle en A&nbsp;: elle devient plus faible que la pression atmosphérique, et l'air est poussé dans la conduite. C'est l'effet Venturi.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< copie-eleve titre="Une copie à corriger&nbsp;: le bateau et le bouchon" enonce="Un bouchon de volume V et de masse volumique ρ₁ flotte à la surface de l'eau, de masse volumique ρ₂. Exprimer le volume immergé." >}}
+<li><span class="nt-copie-l">Système {bouchon}, référentiel terrestre supposé galiléen.</span></li>
+<li><span class="nt-copie-l">Le bouchon est immobile, donc $\vec{P} + \vec{\Pi} = \vec{0}$.</span></li>
+<li><span class="nt-copie-l">Le poids a pour valeur $P = \rho_2\,V g$.</span>{{< faux >}}Le poids du bouchon fait intervenir la masse volumique <b>du bouchon</b>&nbsp;: $P = \rho_1 V g$.{{< /faux >}}</li>
+<li><span class="nt-copie-l">La poussée d'Archimède a pour valeur $\Pi = \rho_2\,V g$.</span>{{< faux >}}Seule la partie immergée déplace de l'eau&nbsp;: $\Pi = \rho_2\,V_\text{imm}\,g$.{{< /faux >}}</li>
+<li><span class="nt-copie-l">D'où $V_\text{imm} = \dfrac{\rho_1}{\rho_2}\,V$.</span></li>
+{{< /copie-eleve >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Quand la viscosité compte&nbsp;: la loi de Poiseuille et les artères" voies="sante prepa licence but" >}}
+<p>Dans un tube fin, le fluide colle aux parois et file au centre. En régime permanent, la différence de pression ne sert plus à accélérer le fluide, mais à vaincre les frottements. Le débit suit la loi de Poiseuille&nbsp;:</p>
+<p class="nt-big">$D_V = \dfrac{\pi\,r^4}{8\,\eta\,L}\;\Delta P$</p>
+{{< anim id="lab-pois" titre="Un vaisseau qui se rétrécit" h="300" >}}Les pointillés marquent le diamètre normal.{{< /anim >}}
+<p>D'où vient ce $r^4$&nbsp;? D'un rayon deux fois plus petit, on perd un facteur 4 sur la section. Et la vitesse au centre est elle aussi divisée par 4, car les couches de fluide sont deux fois plus proches des parois qui les freinent. En tout, 16.</p>
+<p>On écrit souvent $\Delta P = R_H\,D_V$&nbsp;: la <b>résistance hydraulique</b> joue le rôle de $R$ dans $U = RI$, et les vaisseaux en série ou en parallèle s'associent comme des conducteurs ohmiques. C'est ainsi que l'on raisonne en physiologie. Le sujet {{< sujet "25-PYCJ1NC1" "2" >}} donnait déjà cette loi en terminale.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Vidanger un réservoir&nbsp;: la formule de Torricelli" voies="prepa but" icone="fa-faucet-drip" >}}
+<p>Un grand réservoir est percé à une profondeur $h$ sous la surface. Bernoulli entre la surface et le trou&nbsp;: la pression vaut $P_\text{atm}$ des deux côtés, la surface est presque immobile. Il reste $\rho g h = \frac12\rho v^2$, soit $v = \sqrt{2gh}$.</p>
+<p>C'est la vitesse d'une bille lâchée de la même hauteur&nbsp;! Logique&nbsp;: l'énergie potentielle de l'eau «&nbsp;perdue&nbsp;» en surface est devenue cinétique au niveau du trou.</p>
+<p>Suite classique&nbsp;: le niveau baisse, donc la vitesse diminue. La conservation du volume donne $S\dfrac{\mathrm{d}h}{\mathrm{d}t} = -s\sqrt{2gh}$, une équation différentielle <b>non linéaire</b>, que l'on sait résoudre dès la première année en séparant les variables. La hauteur suit une parabole, et non une exponentielle.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Respirer, plonger, perfuser" voies="sante" icone="fa-lungs" >}}
+<ul><li><b>Tension artérielle</b>&nbsp;: 120 mmHg au niveau du cœur. Debout, la pression dans une cheville est plus grande de $\rho g h = 1\,060\times9{,}8\times1{,}2 \approx \pu{12 kPa}$, soit 93 mmHg&nbsp;: c'est pourquoi on la mesure au bras, à hauteur du cœur.</li><li><b>Perfusion</b>&nbsp;: pour que le liquide entre dans la veine, la poche doit être assez haute&nbsp;: $\rho g h$ doit dépasser la surpression du sang.</li><li><b>Souffle au cœur</b>&nbsp;: dans un rétrécissement, la vitesse augmente (débit conservé), l'écoulement devient turbulent, et cela s'entend.</li></ul>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

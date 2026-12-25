@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -351,6 +353,67 @@ draft = false
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "gravitation" >}}Presque toujours le même scénario&nbsp;: <b>force, deuxième loi dans le repère de Frenet, vitesse, période, troisième loi de Kepler</b>. Le satellite change, la rédaction reste.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Donner, dans le repère de Frenet, l'expression vectorielle de la force… et la représenter.&nbsp;» {{< sujet "26-PYCJ1JA1" "2" >}} {{< sujet "25-PYCJ1G11" "3" >}} {{< sujet "25-PYCJ1NC1" "3" >}} {{< sujet "24-PYCJ1AN1" "1" >}} {{< sujet "22-PYCJ1ME3" "B" >}}</li>
+<li>«&nbsp;Montrer que ce mouvement circulaire est uniforme.&nbsp;» {{< sujet "26-PYCJ1JA1" "2" >}} {{< sujet "25-PYCJ1NC1" "3" >}}</li>
+<li>«&nbsp;Établir que la masse de l'étoile est donnée par $M_E = \dfrac{4\pi^2R_2^3}{G\,T_2^2}$.&nbsp;» {{< sujet "26-PYCJ2ME1" "3" >}}</li>
+<li>«&nbsp;Montrer que l'altitude du satellite géostationnaire est environ 36 000 km.&nbsp;» Penser à retrancher le rayon de la Terre. {{< sujet "26-PYCJ1JA1" "2" >}}</li>
+<li>«&nbsp;Sachant que la Lune tourne sur elle-même en environ 28 jours, expliquer pourquoi on ne voit qu'une seule face.&nbsp;» {{< sujet "25-PYCJ1G11" "3" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Les pièges qui coûtent des points" icone="fa-triangle-exclamation" >}}
+<ul>
+<li><b>$R$ n'est pas l'altitude.</b> C'est la distance entre les <b>centres</b>&nbsp;: $R = R_\mathrm{T} + h$.</li>
+<li><b>Le sens de $\vec{u}_N$.</b> Vers le centre, la force s'écrit $+\dfrac{GMm}{R^2}\vec{u}_N$. Si l'énoncé donne un vecteur dirigé vers l'extérieur, il faut un signe −. Regardez toujours la figure.</li>
+<li><b>Unités</b>&nbsp;: les kilomètres en mètres, les jours en secondes, <b>avant</b> d'élever au carré ou au cube.</li>
+<li><b>Une période se compare avec un rapport</b>&nbsp;: $\dfrac{T_1^2}{R_1^3} = \dfrac{T_2^2}{R_2^3}$ permet de garder les jours et les kilomètres, sans connaître $G$ ni $M$.</li>
+<li><b>«&nbsp;Retrouver la troisième loi&nbsp;»</b>&nbsp;: la phrase finale compte. «&nbsp;Le quotient $T^2/R^3$ ne dépend que de $M$&nbsp;: il est le même pour tous les satellites.&nbsp;»</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: peser une étoile avec le satellite TESS" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ2ME1" "3" >}} Deux exoplanètes tournent autour de l'étoile TOI 270 sur des orbites circulaires&nbsp;: $R_1 = \pu{6,77E6 km}$ et $R_2 = \pu{1,08E7 km}$. La seconde fait un tour en $T_2 = 11{,}4$ jours. $G = \pu{6,67E-11 m3*kg-1*s-2}$.</p>
+<p>1. Calculer la masse de l'étoile. 2. Déterminer la période $T_1$, en jours.</p>
+{{< indice >}}<p>La troisième loi de Kepler contient la masse de l'astre central. Pour la question 2, faut-il vraiment convertir&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. $\dfrac{T_2^2}{R_2^3} = \dfrac{4\pi^2}{GM}$, donc $M = \dfrac{4\pi^2R_2^3}{G\,T_2^2} = \dfrac{4\pi^2\times(1{,}08\times10^{10})^3}{6{,}67\times10^{-11}\times(11{,}4\times 86\,400)^2} = \pu{7,69E29 kg}$, soit environ 0,4 fois la masse du Soleil.</p>
+<p>2. $\dfrac{T_1^2}{R_1^3} = \dfrac{T_2^2}{R_2^3}$, donc $T_1 = T_2\left(\dfrac{R_1}{R_2}\right)^{3/2} = 11{,}4\times\left(\dfrac{6{,}77}{10{,}8}\right)^{3/2} = 5{,}66$ jours. Aucune conversion&nbsp;: les unités se simplifient dans le rapport.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="De la force à la troisième loi de Kepler" consigne="Un satellite S de masse m est en orbite circulaire de rayon R autour d'un astre de masse M." >}}
+<li>Système {satellite}, dans le référentiel astrocentrique supposé galiléen. Seule force&nbsp;: $\vec{F} = \dfrac{GMm}{R^2}\,\vec{u}_N$.</li>
+<li>Deuxième loi de Newton&nbsp;: $m\vec{a} = \vec{F}$, donc $\vec{a} = \dfrac{GM}{R^2}\,\vec{u}_N$.</li>
+<li>Or, sur un cercle, $\vec{a} = \dfrac{\mathrm{d}v}{\mathrm{d}t}\,\vec{u}_T + \dfrac{v^2}{R}\,\vec{u}_N$.</li>
+<li>Selon $\vec{u}_T$&nbsp;: $\dfrac{\mathrm{d}v}{\mathrm{d}t} = 0$. La valeur de la vitesse est constante&nbsp;: le mouvement est uniforme.</li>
+<li>Selon $\vec{u}_N$&nbsp;: $\dfrac{v^2}{R} = \dfrac{GM}{R^2}$, donc $v = \sqrt{\dfrac{GM}{R}}$.</li>
+<li>Le satellite parcourt $2\pi R$ pendant une période&nbsp;: $T = \dfrac{2\pi R}{v} = 2\pi\sqrt{\dfrac{R^3}{GM}}$.</li>
+<li>En élevant au carré&nbsp;: $\dfrac{T^2}{R^3} = \dfrac{4\pi^2}{GM}$, qui ne dépend que de l'astre central.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Pourquoi des ellipses&nbsp;? La preuve de Feynman par les vitesses" voies="prepa licence" >}}
+<p>Newton savait démontrer que les orbites sont des ellipses, mais sa preuve est rude. Dans un cours resté longtemps inédit (<i>Feynman's Lost Lecture</i>, 1964), Feynman part d'une question plus simple&nbsp;: que fait la pointe du vecteur vitesse&nbsp;?</p>
+{{< anim id="lab-hodok" titre="Une ellipse à gauche, toujours un cercle à droite" h="330" >}}{{< /anim >}}
+<ul><li>Loi des aires&nbsp;: pour balayer un même angle, la planète met une durée proportionnelle à $r^2$.</li><li>Loi de la gravitation&nbsp;: son accélération est proportionnelle à $\dfrac{1}{r^2}$.</li><li>Donc, <b>pour un même angle balayé, la variation de vitesse a toujours la même norme</b>&nbsp;: les $r^2$ se simplifient&nbsp;!</li><li>Des petits vecteurs de même longueur, qui tournent régulièrement&nbsp;: mis bout à bout, ils forment un cercle.</li></ul>
+<p>Ce cercle n'est pas centré sur l'origine des vitesses, sauf si l'orbite est circulaire. C'est ce décalage qui donne à l'orbite son excentricité. Avec toute autre loi que $1/r^2$, la simplification n'aurait pas lieu.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="L'énergie d'une orbite et la vitesse de libération" voies="prepa licence but" icone="fa-rocket" >}}
+<p>Loin du sol, $E_{pp} = mgz$ ne suffit plus, car $g$ diminue. L'énergie potentielle de gravitation s'écrit $E_p = -\dfrac{GMm}{r}$&nbsp;: nulle à l'infini, négative près de l'astre. L'astre est au fond d'un puits.</p>
+<p>Pour s'échapper, il faut arriver «&nbsp;en haut du puits&nbsp;» avec au moins $E_m = 0$&nbsp;: $\frac12mv^2 - \dfrac{GMm}{R} = 0$, soit $v_\text{lib} = \sqrt{\dfrac{2GM}{R}}$. C'est exactement $\sqrt2$ fois la vitesse de l'orbite circulaire au même endroit&nbsp;: $7{,}9\times1{,}41 = \pu{11,2 km*s-1}$ pour la Terre.</p>
+<p>Sur une orbite circulaire, $E_c = \dfrac{GMm}{2R}$, donc $E_m = -\dfrac{GMm}{2R}$. Un satellite freiné par la haute atmosphère perd de l'énergie, descend… et <b>va plus vite</b>.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

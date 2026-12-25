@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -583,6 +585,77 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "champuni" >}}Le grand classique de la mécanique&nbsp;: <b>basket, golf, rugby, tennis de table, lance à incendie…</b> La démonstration des équations horaires est demandée presque chaque fois. Celle de l'accélération d'une particule chargée, dans un champ électrique, revient avec les cyclotrons.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Montrer que les équations horaires du mouvement sont…&nbsp;» {{< sujet "26-PYCJ1AN1" "3" >}} {{< sujet "26-PYCJ2JA1" "1" >}} {{< sujet "25-PYCJ2NC1" "2" >}} {{< sujet "24-PYCJ1G11" "3" >}}</li>
+<li>«&nbsp;En déduire que l'équation de la trajectoire peut s'écrire…&nbsp;» {{< sujet "24-PYCJ2ME1" "1" >}} {{< sujet "26-PYCJ2JA1" "1" >}}</li>
+<li>«&nbsp;Associer chaque courbe à une forme d'énergie, en justifiant.&nbsp;» $E_{pp}$ suit l'altitude&nbsp;; $E_c$ varie en sens inverse&nbsp;; $E_m$ est la somme. {{< sujet "24-PYCJ2ME1" "1" >}} {{< sujet "24-PYCJ1ME1" "3" >}} {{< sujet "25-PYCJ2NC1" "2" >}}</li>
+<li>«&nbsp;À l'aide d'un raisonnement énergétique, déterminer la vitesse à l'arrivée.&nbsp;» {{< sujet "24-PYCJ1G11" "3" >}}</li>
+<li>«&nbsp;Comparer avec la longueur du record. Déterminer si le modèle de la chute libre est adapté.&nbsp;» La réponse attendue nomme les frottements de l'air et dit dans quel sens ils jouent. {{< sujet "24-PYCJ1G11" "3" >}}</li>
+<li>«&nbsp;Montrer que le poids est négligeable devant la force électrique.&nbsp;» On calcule le quotient $\dfrac{F_e}{P}$&nbsp;: on ne dit jamais «&nbsp;négligeable&nbsp;» sans comparer. {{< sujet "26-PYCJ2G11" "1" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Traduire la question en équation" icone="fa-language" >}}
+<p>Après la démonstration, toutes les questions reviennent à choisir la bonne condition&nbsp;:</p>
+<div class="nt-scroll"><table class="nt-t"><thead><tr><th>L'énoncé demande…</th><th>On écrit…</th></tr></thead><tbody>
+<tr><td>la durée du vol, la date d'impact</td><td>$z(t) = 0$, et on garde la solution positive</td></tr>
+<tr><td>la portée</td><td>$z(x) = 0$, ou bien $x(t_\text{vol})$</td></tr>
+<tr><td>la hauteur maximale</td><td>$v_z(t) = 0$, puis $z$ à cette date</td></tr>
+<tr><td>si le ballon passe au-dessus du mur, entre dans le panier</td><td>$z(x_\text{mur})$, comparé à la hauteur du mur</td></tr>
+<tr><td>la vitesse à l'arrivée</td><td>$E_m$ constante (plus rapide), ou $v = \sqrt{v_x^2 + v_z^2}$</td></tr>
+<tr><td>la vitesse à la sortie d'un accélérateur</td><td>$\Delta E_c = W(\vec{F}_e) = |q|U$</td></tr></tbody></table></div>
+<p>Et si le ballon a un rayon, ou part d'une hauteur $h$&nbsp;: faire un schéma avant d'écrire la condition.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: la portée d'une lance à incendie" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ2AG1" "1" >}} L'eau sort d'une lance à la vitesse $v_\mathrm{B} = \pu{38 m*s-1}$, à la hauteur $z_\mathrm{B} = \pu{1,30 m}$, avec l'angle $\alpha = 44{,}7°$. En chute libre, sa trajectoire a pour équation $z(x) = -6{,}72\times10^{-3}\,x^2 + 0{,}990\,x + 1{,}30$. La documentation annonce une portée maximale de 40 m.</p>
+<p>1. Retrouver le coefficient $-6{,}72\times10^{-3}$. 2. Calculer la portée prévue. 3. Interpréter l'écart.</p>
+{{< indice >}}<p>La goutte touche le sol quand $z(x) = 0$&nbsp;: c'est une équation du second degré. Combien de solutions ont un sens ici&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. $-\dfrac{g}{2\,v_\mathrm{B}^2\cos^2\alpha} = -\dfrac{9{,}81}{2\times 38^2\times\cos^2(44{,}7°)} = -6{,}72\times10^{-3}\ \pu{m-1}$.</p>
+<p>2. $z(x) = 0$&nbsp;: $\Delta = 0{,}990^2 + 4\times 6{,}72\times10^{-3}\times 1{,}30 = 1{,}015$. La solution négative est derrière la lance&nbsp;; l'autre vaut $x_\mathrm{max} = \dfrac{0{,}990+\sqrt{1{,}015}}{2\times 6{,}72\times10^{-3}} = \pu{149 m}$.</p>
+<p>3. C'est presque quatre fois la portée réelle. Le modèle néglige les frottements de l'air, or le jet se disperse en gouttelettes rapides et légères, très freinées&nbsp;: la chute libre ne convient pas ici.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="Des forces à l'équation de la trajectoire" consigne=`Un ballon est lancé de l'origine O avec une vitesse $\vec{v}_0$ inclinée d'un angle α. L'axe (Oz) est vertical, vers le haut.` >}}
+<li>Système {ballon}, dans le référentiel terrestre supposé galiléen. Seule force&nbsp;: le poids $\vec{P} = m\vec{g}$ (chute libre).</li>
+<li>Deuxième loi de Newton&nbsp;: $m\vec{a} = m\vec{g}$, donc $\vec{a} = \vec{g}$.</li>
+<li>En projection&nbsp;: $a_x = 0$ et $a_z = -g$.</li>
+<li>On cherche des primitives&nbsp;: $v_x = C_1$ et $v_z = -gt + C_2$.</li>
+<li>À $t = 0$, $\vec{v} = \vec{v}_0$&nbsp;: $C_1 = v_0\cos\alpha$ et $C_2 = v_0\sin\alpha$.</li>
+<li>Nouvelles primitives, avec le ballon en O à $t = 0$&nbsp;: $x = (v_0\cos\alpha)\,t$ et $z = -\frac12 gt^2 + (v_0\sin\alpha)\,t$.</li>
+<li>On isole le temps&nbsp;: $t = \dfrac{x}{v_0\cos\alpha}$.</li>
+<li>On le reporte dans $z$&nbsp;: $z(x) = -\dfrac{g}{2v_0^2\cos^2\alpha}\,x^2 + x\tan\alpha$.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Le cyclotron&nbsp;: un champ pour accélérer, un autre pour tourner" voies="prepa licence sante but" >}}
+<p>Un accélérateur linéaire doit être long. L'idée de Lawrence (1931)&nbsp;: faire repasser la particule des dizaines de fois dans le <b>même</b> petit champ électrique, en la ramenant au départ grâce à un champ magnétique $\vec{B}$. Celui-ci exerce sur une charge en mouvement une force de valeur $qvB$, <b>toujours perpendiculaire à la vitesse</b>&nbsp;: elle ne travaille pas, et ne fait que courber la trajectoire.</p>
+{{< anim id="lab-cyclo" titre="Un proton dans un cyclotron" h="400" >}}Le nombre de tours est réduit pour que la trajectoire reste lisible.{{< /anim >}}
+<p>Mouvement circulaire uniforme dans un demi-cylindre&nbsp;: $\dfrac{mv^2}{R} = qvB$, d'où $R = \dfrac{mv}{qB}$. Le rayon grandit avec la vitesse, mais la durée d'un demi-tour, $\dfrac{\pi R}{v} = \dfrac{\pi m}{qB}$, <b>n'en dépend pas</b>&nbsp;: il suffit d'inverser la tension à une cadence fixe. C'est ce petit miracle qui rend la machine possible.</p>
+<p>Deux sujets l'ont proposé, avec la force magnétique donnée&nbsp;: la protonthérapie {{< sujet "24-PYCJ1PO1" "2" >}} et la production de fluor 18 pour l'imagerie {{< sujet "26-PYCJ2G11" "1" >}}.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Champ, potentiel, énergie&nbsp;: le trio du supérieur" voies="prepa licence" icone="fa-mountain" >}}
+<p>Dans un condensateur, $E = U/d$&nbsp;: le champ est la <b>pente</b> du potentiel électrique, comme le poids est lié à la pente de l'altitude. Une charge positive «&nbsp;dévale&nbsp;» les potentiels, une charge négative les «&nbsp;remonte&nbsp;».</p>
+<p>D'où une relation valable pour toute force conservative, que l'on écrit dès la première année&nbsp;: $F_x = -\dfrac{\mathrm{d}E_p}{\mathrm{d}x}$. Vérifiez-la sur deux exemples connus&nbsp;: avec $E_{pp} = mgz$, on trouve $F_z = -mg$, le poids&nbsp;; avec un ressort, $E_p = \frac12kx^2$ donne $F_x = -kx$.</p>
+<p>Conséquence pratique&nbsp;: le tracé de $E_p(x)$ suffit à décrire un mouvement sans résoudre d'équation. La particule ne peut aller que là où $E_p(x) \leq E_m$, et elle fait demi-tour où $E_p = E_m$.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Un peu d'aire et de géométrie&nbsp;: l'angle de portée maximale" voies="prepa but" icone="fa-ruler-combined" >}}
+<p>Depuis le sol, la portée vaut $x_P = \dfrac{v_0^2\sin(2\alpha)}{g}$. Elle est maximale quand $\sin(2\alpha) = 1$, soit $\alpha = 45°$. Et comme $\sin(2\alpha) = \sin(180° - 2\alpha)$, deux tirs d'angles complémentaires (30° et 60°) tombent au même endroit.</p>
+<p>Lancé d'une hauteur $h$, l'angle optimal est <b>inférieur</b> à 45°&nbsp;: un lanceur de poids vise plutôt 38° à 42°. Dans l'animation du lancer, plus haut dans la page, cherchez-le à la main pour $h = \pu{2 m}$, puis pour une hauteur plus grande.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

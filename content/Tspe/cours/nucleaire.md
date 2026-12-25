@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -558,6 +560,66 @@ print(f"t1/2 théorique : {log(2)/lbda:.2f} s")</code></pre>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
 
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "nucleaire" >}}Datations et médecine nucléaire dominent. La <b>datation au rubidium-strontium</b> est tombée en 2025 et en 2026, chaque fois avec une droite à exploiter.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Écrire l'équation de désintégration. Préciser le type de radioactivité.&nbsp;» {{< sujet "26-PYCJ1AG1" "2" >}} {{< sujet "26-PYCJ2JA1" "2" >}} {{< sujet "26-PYCJ2G11" "1" >}} {{< sujet "25-PYCJ1ME1" "2" >}} {{< sujet "25-PYCJ1G11" "3" >}}</li>
+<li>«&nbsp;Donner une définition du temps de demi-vie.&nbsp;» Durée au bout de laquelle la <b>moitié des noyaux radioactifs</b> d'un échantillon se sont désintégrés. {{< sujet "26-PYCJ2JA1" "2" >}} {{< sujet "25-PYCJ1ME1" "2" >}} {{< sujet "25-PYCJ1G11" "3" >}}</li>
+<li>«&nbsp;Vérifier que $N(t) = N_0\,\mathrm{e}^{-\lambda t}$ est solution de l'équation différentielle.&nbsp;» {{< sujet "26-PYCJ1AG1" "2" >}} {{< sujet "26-PYCJ2G11" "1" >}} {{< sujet "25-PYCJ1ME1" "2" >}}</li>
+<li>«&nbsp;Montrer que $\lambda = \dfrac{\ln 2}{t_{1/2}}$.&nbsp;» {{< sujet "26-PYCJ1AG1" "2" >}} {{< sujet "26-PYCJ2JA1" "2" >}} {{< sujet "25-PYCJ2AN1" "2" >}}</li>
+<li>«&nbsp;Calculer la durée nécessaire pour qu'il reste moins de 1 % du traceur.&nbsp;» {{< sujet "26-PYCJ2G11" "1" >}}</li>
+<li>«&nbsp;Expliquer pourquoi l'uranium 238 est toujours présent sur Terre, contrairement au plutonium 239.&nbsp;» Comparer les demi-vies à l'âge de la Terre. {{< sujet "25-PYCJ2AN1" "2" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Dater une roche&nbsp;: la méthode de l'isochrone" icone="fa-hourglass-half" >}}
+<p>Pour le carbone 14, on suppose connue l'activité de départ. Pour une roche, on ne connaît ni la quantité initiale de rubidium 87, ni celle de strontium 87 déjà présente. L'astuce&nbsp;: mesurer <b>plusieurs minéraux de la même roche</b>, et rapporter tout au strontium 86, stable.</p>
+{{< anim id="lab-isochrone" titre="Une droite qui pivote&nbsp;: l'horloge des roches" h="350" >}}Faites vieillir la roche&nbsp;: chaque minéral perd du rubidium et gagne autant de strontium.{{< /anim >}}
+<p>Un noyau de rubidium disparu donne un noyau de strontium&nbsp;: $N_\text{Sr}(t) = N_\text{Sr}(0) + N_\text{Rb}(0) - N_\text{Rb}(t)$. Comme $N_\text{Rb}(0) = N_\text{Rb}(t)\,\mathrm{e}^{\lambda t}$, on obtient, en divisant par $N(\ce{^86Sr})$&nbsp;:</p>
+<p class="nt-big">$y = \left(\mathrm{e}^{\lambda t} - 1\right)x + y_0$</p>
+<p>La <b>pente</b> donne l'âge, l'ordonnée à l'origine la composition de départ.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: une roche lunaire d'Apollo 17" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ2JA1" "2" >}} Le rubidium 87 ($Z = 37$, $t_{1/2} = \pu{4,88E10}$ ans) se transforme en strontium 87 ($Z = 38$). Huit échantillons d'une roche lunaire donnent la droite $y = 0{,}0650\,x + 0{,}6990$.</p>
+<p>1. Écrire l'équation de la désintégration. 2. Déterminer l'âge de la roche.</p>
+{{< indice >}}<p>Que représente la pente de la droite dans l'encadré précédent&nbsp;? Il reste à isoler $t$ dans une exponentielle.</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. $\ce{^87_37Rb -> ^87_38Sr} + {}^{\,0}_{-1}\mathrm{e} + {}^0_0\bar{\nu}_e$&nbsp;: la charge et le nombre de nucléons se conservent. Un électron est émis, c'est une radioactivité $\beta^-$.</p>
+<p>2. $\lambda = \dfrac{\ln 2}{t_{1/2}} = \pu{1,42E-11}\ \text{an}^{-1}$. La pente vaut $\mathrm{e}^{\lambda t} - 1 = 0{,}0650$, donc</p>
+<p>$t = \dfrac{\ln(1{,}0650)}{\lambda} = \dfrac{0{,}0630}{1{,}42\times10^{-11}} = \pu{4,43E9}$ ans.</p>
+<p>La roche a cristallisé il y a 4,4 milliards d'années, peu après la formation du Système solaire (4,57 milliards d'années)&nbsp;: la Lune a conservé des roches bien plus anciennes que celles que l'on trouve sur Terre, où la tectonique les recycle.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="Relier la constante radioactive et la demi-vie" consigne="On part de la loi de décroissance." >}}
+<li>Loi de décroissance&nbsp;: $N(t) = N_0\,\mathrm{e}^{-\lambda t}$.</li>
+<li>Par définition de la demi-vie, $N(t_{1/2}) = \dfrac{N_0}{2}$.</li>
+<li>Donc $N_0\,\mathrm{e}^{-\lambda t_{1/2}} = \dfrac{N_0}{2}$, soit $\mathrm{e}^{-\lambda t_{1/2}} = \dfrac12$.</li>
+<li>On applique le logarithme népérien&nbsp;: $-\lambda\,t_{1/2} = \ln\dfrac12 = -\ln 2$.</li>
+<li>D'où $t_{1/2} = \dfrac{\ln 2}{\lambda}$.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="D'où vient l'énergie&nbsp;? La courbe d'Aston" voies="prepa licence" >}}
+<p>Un noyau est toujours <b>plus léger</b> que ses nucléons séparés. Le défaut de masse $\Delta m$ correspond à l'énergie qu'il faudrait fournir pour le disloquer&nbsp;: $E_\ell = \Delta m\,c^2$. Ce qui compte pour la stabilité est l'énergie <b>par nucléon</b>, $\dfrac{E_\ell}{A}$&nbsp;:</p>
+<svg class='nt-svg nt-svg-m' viewBox='0 0 560 300' role='img' aria-label="Courbe de l'énergie de liaison par nucléon en fonction du nombre de nucléons : elle monte vite, culmine vers le fer 56 à 8,8 MeV, puis redescend lentement jusqu'à l'uranium 238 à 7,6 MeV"><g font-family='system-ui, sans-serif'><path d='M60 250H530M60 250V24' stroke='#1E293B' stroke-width='1.6' fill='none'/><g font-size='12' fill='#64748B' text-anchor='middle'><text x='60' y='268'>0</text><text x='160' y='268'>50</text><text x='260' y='268'>100</text><text x='360' y='268'>150</text><text x='460' y='268'>200</text><text x='46' y='154'>4</text><text x='46' y='54'>8</text></g><text x='530' y='286' font-size='13' font-weight='700' text-anchor='end' fill='#1E293B'>nombre de nucléons A</text><text x='68' y='22' font-size='13' font-weight='700' fill='#1E293B'>énergie de liaison par nucléon (MeV)</text><path d='M64 222L66 180L68 73L74 111L84 58L92 50L100 44L120 36L172 30L230 34L300 40L360 46L420 54L480 60L536 60' stroke='#2A6BC4' stroke-width='3' fill='none' stroke-linejoin='round'/><g fill='#E11D48'><circle cx='68' cy='73' r='5'/><circle cx='172' cy='30' r='5'/><circle cx='530' cy='60' r='5'/></g><g font-size='13' font-weight='700' fill='#1E293B'><text x='78' y='88'>hélium 4</text><text x='172' y='54' text-anchor='middle'>fer 56</text><text x='530' y='84' text-anchor='end'>uranium 235</text></g><path d='M88 200Q120 190 140 80' stroke='#D97706' stroke-width='3' fill='none'/><path d='M140 76l-8 12 14 2z' fill='#D97706'/><text x='150' y='160' font-size='14' font-weight='700' fill='#D97706'>fusion</text><path d='M500 130Q400 150 330 80' stroke='#059669' stroke-width='3' fill='none'/><path d='M326 75l4 14 10-8z' fill='#059669'/><text x='430' y='160' font-size='14' font-weight='700' fill='#059669' text-anchor='middle'>fission</text></g></svg>
+<p>Toute réaction qui <b>monte</b> sur cette courbe libère de l'énergie&nbsp;: assembler des noyaux légers (fusion, dans les étoiles) ou couper un noyau lourd (fission, dans les centrales). Le fer, au sommet, est la cendre de l'Univers&nbsp;: une étoile qui en est faite n'a plus de combustible. Une fission d'uranium 235 libère environ $\pu{200 MeV}$&nbsp;; la combustion d'un atome de carbone, $\pu{4 eV}$.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Demi-vie effective, dose, distance" voies="sante but licence" icone="fa-user-doctor" >}}
+<p>Dans le corps, un traceur disparaît de deux façons à la fois&nbsp;: il se désintègre (constante $\lambda_p$) et il est éliminé (constante $\lambda_b$). Les <b>probabilités par unité de temps s'ajoutent</b>&nbsp;: $\lambda = \lambda_p + \lambda_b$, d'où la demi-vie effective&nbsp;:</p>
+<p class="nt-big">$\dfrac{1}{T_\text{eff}} = \dfrac{1}{T_p} + \dfrac{1}{T_b}$</p>
+<p>Technétium 99m&nbsp;: $T_p = \pu{6 h}$&nbsp;; s'il est éliminé avec $T_b = \pu{12 h}$, alors $T_\text{eff} = \pu{4 h}$. Même formule que deux résistances en parallèle, et pour la même raison&nbsp;: deux chemins de fuite.</p>
+<p>Trois unités à ne pas confondre&nbsp;: le <b>becquerel</b> (désintégrations par seconde), le <b>gray</b> (énergie déposée, $\pu{1 J*kg-1}$), le <b>sievert</b> (effet biologique&nbsp;: à énergie égale, les α sont vingt fois plus nocifs que les β ou les γ). Et un écran suit la même loi exponentielle que le temps&nbsp;: $I = I_0\,\mathrm{e}^{-\mu x}$.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
+
 <script>
 (function () {
   'use strict';
@@ -723,7 +785,7 @@ print(f"t1/2 théorique : {log(2)/lbda:.2f} s")</code></pre>
     }
     cv.addEventListener('click', function (e) {
       if (!G) { return; }
-      var rc = cv.getBoundingClientRect(), mx = e.clientX - rc.left, my = e.clientY - rc.top, best = null, bd = 1e9;
+      var rc = cv.getBoundingClientRect(), ech = cv.clientWidth / rc.width, mx = (e.clientX - rc.left) * ech, my = (e.clientY - rc.top) * ech, best = null, bd = 1e9;
       D.n.forEach(function (r) { var d = Math.hypot(G.X(r[0]) - mx, G.Y(r[1]) - my); if (d < bd) { bd = d; best = r; } });
       if (bd < Math.max(10, G.cs)) { select(best); }
     });

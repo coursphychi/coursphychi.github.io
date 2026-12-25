@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <style>
 .nt-mol { max-width: 100%; height: auto; vertical-align: middle; }
@@ -433,6 +435,67 @@ details.nt-etape-d > summary .nt-tag { color: var(--c); }
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "synthese" >}}Un protocole à commenter, un rendement à calculer, une catégorie de réaction à identifier. <b>L'estérification</b> revient à elle seule dans plus d'un sujet sur trois.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Citer deux avantages du chauffage à reflux.&nbsp;» <b>Accélérer</b> la réaction en chauffant, <b>sans perdre</b> de matière&nbsp;: les vapeurs se condensent et retombent. {{< sujet "25-PYCJ1JA1" "3" >}} {{< sujet "24-PYCG11BIS" "1" >}} {{< sujet "22-PYCJ1ME3" "1" >}} {{< sujet "21-PYCJ1G11" "1" >}}</li>
+<li>«&nbsp;Schématiser l'ampoule à décanter, justifier la position des phases.&nbsp;» La moins dense au-dessus&nbsp;; dire <b>dans quelle phase</b> se trouve le produit, et pourquoi (solubilité). {{< sujet "25-PYCJ2ME1" "3" >}} {{< sujet "25-PYCJ2G11" "1" >}} {{< sujet "25-PYCJ1AN1" "1" >}} {{< sujet "22-PYCJ2ME3" "A" >}}</li>
+<li>«&nbsp;Calculer la valeur du rendement. Commenter.&nbsp;» {{< sujet "26-PYCJ1ME1" "3" >}} {{< sujet "25-PYCJ2ME1" "3" >}} {{< sujet "25-PYCJ1AN1" "1" >}} {{< sujet "25-PYCJ2G11" "1" >}} {{< sujet "24-PYCJ2ME1" "2" >}}</li>
+<li>«&nbsp;Parmi les catégories suivantes, identifier celle de cette transformation&nbsp;: oxydoréduction, acide-base, addition, élimination, substitution.&nbsp;» {{< sujet "25-PYCJ1NC1" "1" >}} {{< sujet "25-PYCJ2NC1" "1" >}} {{< sujet "24-PYCJ2ME1" "2" >}}</li>
+<li>«&nbsp;Proposer une stratégie pour s'assurer de la formation de l'aspartame uniquement.&nbsp;» Protection, puis déprotection. {{< sujet "25-PYCJ2NC1" "1" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Rendement ou vitesse&nbsp;? Le tableau à avoir en tête" icone="fa-table" >}}
+<div class="nt-scroll"><table class="nt-t"><thead><tr><th>On agit sur…</th><th>Vitesse</th><th>Rendement</th></tr></thead><tbody>
+<tr><td>la température (chauffer)</td><td>augmente</td><td>inchangé pour une estérification</td></tr>
+<tr><td>un catalyseur</td><td>augmente</td><td>inchangé</td></tr>
+<tr><td>un réactif en excès</td><td>augmente (concentration)</td><td>augmente</td></tr>
+<tr><td>l'élimination d'un produit (distillation, Dean-Stark)</td><td>peu d'effet</td><td>augmente</td></tr>
+<tr><td>un réactif plus réactif (chlorure d'acyle, anhydride)</td><td>augmente</td><td>la transformation devient totale</td></tr></tbody></table></div>
+<p>«&nbsp;Optimiser la vitesse&nbsp;» et «&nbsp;optimiser le rendement&nbsp;» sont deux questions différentes. Répondre à l'une pour l'autre est l'erreur la plus fréquente du chapitre.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: l'arôme du champignon matsutake" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "24-PYCJ2ME1" "2" >}} On fait réagir $\pu{8,3 g}$ de chlorure de cinnamoyle ($M = \pu{166,6 g*mol-1}$) avec $\pu{4,0 mL}$ de méthanol ($M = \pu{32,0 g*mol-1}$, $\rho = \pu{0,792 g*mL-1}$). Il se forme du cinnamate de méthyle ($M = \pu{162,2 g*mol-1}$) et du chlorure d'hydrogène, mole à mole. On récupère $\pu{6,2 g}$ de solide pur.</p>
+<p>1. De quelle catégorie de réaction s'agit-il&nbsp;? 2. Calculer le rendement et proposer une explication.</p>
+{{< indice >}}<p>Le rendement se calcule par rapport au réactif <b>limitant</b>&nbsp;: il faut donc deux quantités de matière avant de conclure.</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. Un atome de chlore est remplacé par un groupe $\ce{-OCH3}$&nbsp;: c'est une <b>substitution</b>.</p>
+<p>2. $n(\text{chlorure}) = \dfrac{8{,}3}{166{,}6} = \pu{5,0E-2 mol}$&nbsp;; $n(\text{méthanol}) = \dfrac{0{,}792\times4{,}0}{32{,}0} = \pu{9,9E-2 mol}$. Le chlorure de cinnamoyle est limitant.</p>
+<p>Masse maximale d'ester&nbsp;: $5{,}0\times10^{-2}\times162{,}2 = \pu{8,1 g}$. Rendement&nbsp;: $\eta = \dfrac{6{,}2}{8{,}1} = 77\ \%$.</p>
+<p>La transformation est totale&nbsp;: les 23 % manquants ont été perdus lors du lavage, du séchage, de la filtration ou des transferts. On fait tout de même bien mieux qu'avec l'acide cinnamique (40 %).</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="Calculer un rendement, sans sauter d'étape" consigne="On connaît les masses des deux réactifs, l'équation de la réaction et la masse m de produit pur obtenue." >}}
+<li>Calculer la quantité de matière initiale de chaque réactif&nbsp;: $n = \dfrac mM$ (ou $\dfrac{\rho V}{M}$ pour un liquide).</li>
+<li>Diviser chaque quantité par son nombre stœchiométrique&nbsp;: la plus petite valeur donne $x_\text{max}$ et le réactif limitant.</li>
+<li>En déduire la quantité maximale de produit, d'après l'équation&nbsp;: $n_\text{max}$.</li>
+<li>La convertir en masse&nbsp;: $m_\text{max} = n_\text{max}\,M_\text{produit}$.</li>
+<li>Rendement&nbsp;: $\eta = \dfrac{m_\text{obtenue}}{m_\text{max}}$, toujours inférieur à 100 %.</li>
+<li>Commenter&nbsp;: transformation non totale, pertes à l'extraction, à la purification, lors des transferts.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Penser à l'envers&nbsp;: la rétrosynthèse" voies="prepa licence sante but" >}}
+<p>Un chimiste ne se demande pas «&nbsp;que puis-je faire avec ce flacon&nbsp;?&nbsp;» mais «&nbsp;quelle liaison de ma molécule cible serait facile à <b>former en dernier</b>&nbsp;?&nbsp;». Il la coupe par la pensée, obtient deux morceaux plus simples, et recommence jusqu'à des produits du commerce. Cette méthode a valu le prix Nobel à Elias Corey en 1990.</p>
+<svg class='nt-svg nt-svg-m' viewBox='0 0 620 150' role='img' aria-label="Rétrosynthèse d'un ester : on coupe la liaison entre le groupe C=O et l'oxygène, et l'on retrouve un acide carboxylique et un alcool"><g font-family='system-ui, sans-serif' text-anchor='middle'><rect x='10' y='45' width='190' height='60' rx='12' fill='#EFF8FA' stroke='#0F6E84' stroke-width='1.6'/><text x='105' y='82' font-size='21' font-weight='700' fill='#1E293B'>R–CO<tspan fill='#E11D48'> ┊ </tspan>O–R′</text><path d='M218 68H276M218 80H276M268 58L286 74L268 90' stroke='#1E293B' stroke-width='2.2' fill='none' stroke-linejoin='round'/><rect x='305' y='45' width='130' height='60' rx='12' fill='#FFF8EC' stroke='#C98A2B' stroke-width='1.6'/><text x='370' y='82' font-size='21' font-weight='700' fill='#1E293B'>R–COOH</text><text x='457' y='82' font-size='22' fill='#1E293B'>+</text><rect x='480' y='45' width='130' height='60' rx='12' fill='#FFF8EC' stroke='#C98A2B' stroke-width='1.6'/><text x='545' y='82' font-size='21' font-weight='700' fill='#1E293B'>HO–R′</text><text x='105' y='30' font-size='13' fill='#0F6E84' font-weight='700'>la cible</text><text x='457' y='30' font-size='13' fill='#8A5A12' font-weight='700'>ce qu'il faut acheter</text><text x='105' y='132' font-size='13' fill='#E11D48'>la liaison à former en dernier</text></g></svg>
+<p>La double flèche $\Rightarrow$ se lit «&nbsp;s'obtient à partir de&nbsp;». Où couper&nbsp;? Là où se rencontrent un carbone pauvre en électrons (δ+) et un site riche en électrons&nbsp;: les deux morceaux s'attireront d'eux-mêmes. C'est encore la logique donneur-accepteur des flèches courbes.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="SN1 ou SN2&nbsp;: la vitesse révèle le mécanisme" voies="prepa licence" icone="fa-shuffle" >}}
+<p>Une substitution $\ce{R-X + Nu- -> R-Nu + X-}$ peut se dérouler de deux façons. On ne voit pas les molécules, mais on peut mesurer des vitesses&nbsp;:</p>
+<ul><li>$v = k\,\ce{[RX]}\,\ce{[Nu^-]}$&nbsp;: les deux réactifs doivent se rencontrer. Un seul acte, le nucléophile arrive pendant que X part. <b>SN2</b>.</li><li>$v = k\,\ce{[RX]}$&nbsp;: ajouter du nucléophile ne change rien&nbsp;! L'étape lente ne concerne donc que RX&nbsp;: X part d'abord, laissant un carbocation, que le nucléophile capture aussitôt. <b>SN1</b>.</li></ul>
+<p>Belle leçon de méthode&nbsp;: la <b>cinétique</b>, grandeur macroscopique, tranche entre deux scénarios microscopiques. Un carbone très encombré favorise SN1, un carbone dégagé SN2.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {
