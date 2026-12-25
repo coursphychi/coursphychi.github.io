@@ -5,6 +5,7 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/mol3d.js"></script>
 
 <style>
 .nt-mol { max-width: 100%; height: auto; vertical-align: middle; }
@@ -621,42 +622,7 @@ draft = false
   /* ================= Modèles moléculaires 3D (boules et bâtons), à faire tourner ================= */
   (function () {
     var MODELS = {"ethanol": {"a": [["C", -0.863, 0.22, 0.155], ["C", 0.406, -0.375, -0.417], ["O", 1.527, 0.404, -0.025], ["H", -1.738, -0.359, -0.152], ["H", -0.988, 1.255, -0.179], ["H", -0.821, 0.242, 1.249], ["H", 0.551, -1.401, -0.067], ["H", 0.365, -0.387, -1.51], ["H", 1.561, 0.4, 0.947]], "b": [[0, 1, 1], [1, 2, 1], [0, 3, 1], [0, 4, 1], [0, 5, 1], [1, 6, 1], [1, 7, 1], [2, 8, 1]]}, "vitc": {"a": [["O", -3.03, -1.31, -0.699], ["C", -2.1, -0.224, -0.729], ["C", -1.173, -0.306, 0.488], ["O", -1.95, 0.006, 1.666], ["C", 0.011, 0.676, 0.425], ["O", 0.778, 0.508, 1.649], ["C", 2.055, 0.147, 1.346], ["O", 2.951, -0.101, 2.132], ["C", 2.204, 0.113, -0.113], ["O", 3.359, -0.157, -0.789], ["C", 1.023, 0.426, -0.63], ["O", 0.747, 0.571, -1.962], ["H", -3.745, -1.089, -1.32], ["H", -2.673, 0.709, -0.714], ["H", -1.558, -0.303, -1.672], ["H", -0.821, -1.336, 0.625], ["H", -1.349, -0.095, 2.428], ["H", -0.34, 1.714, 0.41], ["H", 4.032, -0.331, -0.098], ["H", 1.579, 0.383, -2.444]], "b": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [2, 4, 1], [4, 5, 1], [5, 6, 1], [6, 7, 2], [6, 8, 1], [8, 9, 1], [8, 10, 2], [10, 11, 1], [10, 4, 1], [0, 12, 1], [1, 13, 1], [1, 14, 1], [2, 15, 1], [3, 16, 1], [4, 17, 1], [9, 18, 1], [11, 19, 1]]}};
-    var EL = { C: ['#4B5563', 0.36], H: ['#F8FAFC', 0.24], O: ['#DC2626', 0.36], N: ['#2563EB', 0.36], Cl: ['#16A34A', 0.42] };
-    function shade(hex, f) { var r = parseInt(hex.substr(1, 2), 16), g = parseInt(hex.substr(3, 2), 16), b = parseInt(hex.substr(5, 2), 16); function c(v) { return Math.max(0, Math.min(255, Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f)))); } return 'rgb(' + c(r) + ',' + c(g) + ',' + c(b) + ')'; }
-    Array.prototype.forEach.call(document.querySelectorAll('.nt-mol3d'), function (box) {
-      var M = MODELS[box.getAttribute('data-mol')]; if (!M) { return; }
-      var cv = document.createElement('canvas'); cv.style.width = '100%'; cv.style.height = '100%'; cv.style.cursor = 'grab'; cv.style.touchAction = 'none'; box.appendChild(cv);
-      var ctx, W, H, rx = -0.4, ry = 0.6, auto = true, drag = null, R = 0;
-      M.a.forEach(function (a) { R = Math.max(R, Math.hypot(a[1], a[2], a[3])); });
-      function size() { var dpr = window.devicePixelRatio || 1; W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-      function draw() {
-        var s = Math.min(W, H) / (2 * (R + 0.35)), cx = W / 2, cy = H / 2, cX = Math.cos(rx), sX = Math.sin(rx), cY = Math.cos(ry), sY = Math.sin(ry);
-        var P = M.a.map(function (a) { var x = a[1] * cY + a[3] * sY, z1 = -a[1] * sY + a[3] * cY, y = a[2] * cX - z1 * sX, z = a[2] * sX + z1 * cX; return [cx + x * s, cy - y * s, z]; });
-        var items = [];
-        M.a.forEach(function (a, i) { items.push({ z: P[i][2], f: function () {
-          var e = EL[a[0]] || EL.C, r = e[1] * s * (1 + 0.06 * P[i][2] / R), g = ctx.createRadialGradient(P[i][0] - r * 0.35, P[i][1] - r * 0.35, r * 0.1, P[i][0], P[i][1], r);
-          g.addColorStop(0, shade(e[0], 0.55)); g.addColorStop(0.7, e[0]); g.addColorStop(1, shade(e[0], -0.35));
-          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(P[i][0], P[i][1], r, 0, 2 * Math.PI); ctx.fill();
-          ctx.strokeStyle = 'rgba(15,23,42,.25)'; ctx.lineWidth = 0.6; ctx.stroke(); } }); });
-        M.b.forEach(function (b) {
-          var p = P[b[0]], q = P[b[1]], z = (p[2] + q[2]) / 2 - 0.01;
-          items.push({ z: z, f: function () {
-            var dx = q[0] - p[0], dy = q[1] - p[1], n = Math.hypot(dx, dy) || 1, nx = -dy / n, ny = dx / n, off = b[2] > 1 ? [-0.09 * s, 0.09 * s] : [0];
-            off.forEach(function (o) {
-              ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = b[2] > 1 ? 0.07 * s : 0.11 * s; ctx.lineCap = 'round';
-              ctx.beginPath(); ctx.moveTo(p[0] + nx * o, p[1] + ny * o); ctx.lineTo(q[0] + nx * o, q[1] + ny * o); ctx.stroke();
-            }); } });
-        });
-        items.sort(function (u, v) { return u.z - v.z; });
-        ctx.clearRect(0, 0, W, H); items.forEach(function (it) { it.f(); });
-      }
-      cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; auto = false; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
-      cv.addEventListener('pointermove', function (e) { if (!drag) { return; } ry += (e.clientX - drag[0]) * 0.01; rx += (e.clientY - drag[1]) * 0.01; drag = [e.clientX, e.clientY]; draw(); });
-      cv.addEventListener('pointerup', function () { drag = null; cv.style.cursor = 'grab'; });
-      var visible = true; if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; }).observe(box); }
-      size(); draw(); window.addEventListener('resize', function () { size(); draw(); });
-      (function spin() { if (auto && visible) { ry += 0.006; draw(); } requestAnimationFrame(spin); })();
-    });
+    Mol3D.modeles(MODELS);   /* dessin et rotation : /js/mol3d.js */
   })();
 })();
 </script>
