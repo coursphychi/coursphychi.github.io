@@ -24,7 +24,6 @@ page_css = "css/niveau-accueil.css"
 <li><a href="./cours/ecrit/"><i class="fas fa-pen-nib"></i> Réussir l'écrit</a></li>
 <li><a href="https://www.education.gouv.fr/reussir-au-lycee/baccalaureat-comment-se-passe-le-grand-oral-100028"><i class="fas fa-microphone"></i> Grand Oral</a></li>
 <li><a href="/grillego.pdf"><i class="fas fa-table-list"></i> Grille de notation GO</a></li>
-<li><a href="/verbesdaction.pdf"><i class="fas fa-list-check"></i> Verbes d'action au bac</a></li>
 </ul>
 </div>
 </header>
