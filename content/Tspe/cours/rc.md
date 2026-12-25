@@ -457,12 +457,18 @@ $$u_C(t) = A\,\mathrm{e}^{-t/RC} + E$$</p></li>
 {{< bac titre="Extrait de sujet&nbsp;: mesurer l'épaisseur d'un film alimentaire" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "25-PYCJ2ME1" "1" >}} Une couche de film alimentaire est serrée entre deux feuilles d'aluminium de $\pu{21 cm}\times\pu{28 cm}$&nbsp;: c'est un condensateur, de capacité $C = \dfrac{\varepsilon_0\,\varepsilon_r\,S}{e}$. L'étude de sa charge donne $C = \pu{69,8 nF}$.</p>
 <p>Données&nbsp;: $\varepsilon_0 = \pu{8,85E-12 F*m-1}$&nbsp;; $\varepsilon_r = 2{,}3$&nbsp;; épaisseur annoncée $\pu{7,6 µm}$&nbsp;; $u(e) = \pu{1,0 µm}$.</p>
-<p>1. Calculer l'épaisseur $e$ déduite de cette mesure. 2. Est-elle compatible avec la valeur annoncée&nbsp;? 3. Proposer une explication.</p>
+<ol class="nt-q">
+<li><p>Calculer l'épaisseur $e$ déduite de cette mesure.</p></li>
+<li><p>Est-elle compatible avec la valeur annoncée&nbsp;?</p></li>
+<li><p>Proposer une explication.</p></li>
+</ol>
 {{< indice >}}<p>Isolez $e$, puis convertissez la surface en mètres carrés. Pour la question 3&nbsp;: le film est-il parfaitement plaqué contre l'aluminium&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. $e = \dfrac{\varepsilon_0\varepsilon_rS}{C} = \dfrac{8{,}85\times10^{-12}\times2{,}3\times0{,}21\times0{,}28}{69{,}8\times10^{-9}} = \pu{1,7E-5 m} = \pu{17 µm}$.</p>
-<p>2. $z = \dfrac{|17 - 7{,}6|}{1{,}0} \approx 9 \gt 2$&nbsp;: la mesure n'est pas compatible.</p>
-<p>3. Il reste de l'air entre le film et l'aluminium. Les armatures sont donc plus éloignées, et la capacité plus faible que prévu&nbsp;: on croit le film plus épais. La suite du sujet montre qu'une couche d'air de 4 µm suffit à expliquer l'écart.</p>
+<ol class="nt-q">
+<li><p>$e = \dfrac{\varepsilon_0\varepsilon_rS}{C} = \dfrac{8{,}85\times10^{-12}\times2{,}3\times0{,}21\times0{,}28}{69{,}8\times10^{-9}} = \pu{1,7E-5 m} = \pu{17 µm}$.</p></li>
+<li><p>$z = \dfrac{|17 - 7{,}6|}{1{,}0} \approx 9 \gt 2$&nbsp;: la mesure n'est pas compatible.</p></li>
+<li><p>Il reste de l'air entre le film et l'aluminium. Les armatures sont donc plus éloignées, et la capacité plus faible que prévu&nbsp;: on croit le film plus épais. La suite du sujet montre qu'une couche d'air de 4 µm suffit à expliquer l'écart.</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

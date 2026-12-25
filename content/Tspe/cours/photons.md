@@ -441,11 +441,16 @@ draft = false
 
 {{< bac titre="Extrait de sujet&nbsp;: arracher un électron au zinc" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "26-PYCJ1AN1" "2" >}} Travail d'extraction du zinc&nbsp;: $\pu{4,3 eV}$. On éclaire une plaque avec un rayonnement de longueur d'onde $\lambda = \pu{250 nm}$. $h = \pu{6,63E-34 J*s}$&nbsp;; $m_e = \pu{9,11E-31 kg}$.</p>
-<p>1. L'effet photoélectrique se produit-il&nbsp;? 2. Quelle est la vitesse des électrons émis&nbsp;?</p>
+<ol class="nt-q">
+<li><p>L'effet photoélectrique se produit-il&nbsp;?</p></li>
+<li><p>Quelle est la vitesse des électrons émis&nbsp;?</p></li>
+</ol>
 {{< indice >}}<p>Comparez l'énergie d'un photon au travail d'extraction, dans la même unité. Où part la différence&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. $W_\text{ext} = 4{,}3\times1{,}60\times10^{-19} = \pu{6,9E-19 J}$. Un photon transporte $E = \dfrac{hc}{\lambda} = \dfrac{6{,}63\times10^{-34}\times3{,}00\times10^{8}}{250\times10^{-9}} = \pu{8,0E-19 J}$. Comme $E \gt W_\text{ext}$, l'effet se produit.</p>
-<p>2. Bilan d'énergie&nbsp;: $E = W_\text{ext} + \frac12m_ev^2$, donc $v = \sqrt{\dfrac{2(E - W_\text{ext})}{m_e}} = \pu{4,9E5 m*s-1}$. (Gardez les valeurs non arrondies dans la calculatrice&nbsp;: la différence $E - W_\text{ext}$ est petite, elle amplifie les erreurs d'arrondi.)</p>
+<ol class="nt-q">
+<li><p>$W_\text{ext} = 4{,}3\times1{,}60\times10^{-19} = \pu{6,9E-19 J}$. Un photon transporte $E = \dfrac{hc}{\lambda} = \dfrac{6{,}63\times10^{-34}\times3{,}00\times10^{8}}{250\times10^{-9}} = \pu{8,0E-19 J}$. Comme $E \gt W_\text{ext}$, l'effet se produit.</p></li>
+<li><p>Bilan d'énergie&nbsp;: $E = W_\text{ext} + \frac12m_ev^2$, donc $v = \sqrt{\dfrac{2(E - W_\text{ext})}{m_e}} = \pu{4,9E5 m*s-1}$. (Gardez les valeurs non arrondies dans la calculatrice&nbsp;: la différence $E - W_\text{ext}$ est petite, elle amplifie les erreurs d'arrondi.)</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

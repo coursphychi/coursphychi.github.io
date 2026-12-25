@@ -115,11 +115,11 @@
   an: 2025
   centre: "Amérique du Nord"
   jour: 2
-  url: "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2an1-a20pdf-124892.pdf"
+  url: "https://www.sujetdebac.fr/annales-pdf/2025/spe-physique-chimie-2025-amerique-nord-2-sujet-officiel.pdf"
   ex:
-    - { n: "1", t: "Le Schweppes : un bon antipaludique ?", ch: [ka, metphys, dilution, titrages] }
-    - { n: "2", t: "Combustible MOX", ch: [nucleaire] }
-    - { n: "3", t: "Mostiglass, le vitrage moustiquaire", ch: [diffint, fluide, incertitudes] }
+    - { n: "1", t: "Le Schweppes : un bon antipaludique ?", p: "9", ch: [ka, metphys, dilution, titrages] }
+    - { n: "2", t: "Combustible MOX", p: "5", ch: [nucleaire] }
+    - { n: "3", t: "Mostiglass, le vitrage moustiquaire", p: "6", ch: [diffint, fluide, incertitudes] }
 - code: "25-PYCJ1G11"
   an: 2025
   centre: "Centres étrangers"
@@ -133,11 +133,11 @@
   an: 2025
   centre: "Centres étrangers"
   jour: 2
-  url: "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2g11-a24pdf-125042.pdf"
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2g11v1-123761.pdf"
   ex:
-    - { n: "1", t: "Fabrication et aromatisation d'un yaourt", ch: [cinetique, titrages, molecules, metphys, synthese] }
+    - { n: "1", t: "Fabrication et aromatisation d'un yaourt", p: "9", ch: [cinetique, titrages, molecules, metphys, synthese] }
     - { n: "2", t: "Le trombone de Koenig", p: "5", ch: [diffint, python] }
-    - { n: "3", t: "La viscosité du glycérol", ch: [newton, fluide, incertitudes] }
+    - { n: "3", t: "La viscosité du glycérol", p: "6", ch: [newton, fluide, incertitudes] }
 - code: "25-PYCJ1JA1"
   an: 2025
   centre: "Asie"

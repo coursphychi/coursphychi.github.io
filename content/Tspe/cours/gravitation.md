@@ -381,11 +381,16 @@ draft = false
 
 {{< bac titre="Extrait de sujet&nbsp;: peser une étoile avec le satellite TESS" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "26-PYCJ2ME1" "3" >}} Deux exoplanètes tournent autour de l'étoile TOI 270 sur des orbites circulaires&nbsp;: $R_1 = \pu{6,77E6 km}$ et $R_2 = \pu{1,08E7 km}$. La seconde fait un tour en $T_2 = 11{,}4$ jours. $G = \pu{6,67E-11 m3*kg-1*s-2}$.</p>
-<p>1. Calculer la masse de l'étoile. 2. Déterminer la période $T_1$, en jours.</p>
+<ol class="nt-q">
+<li><p>Calculer la masse de l'étoile.</p></li>
+<li><p>Déterminer la période $T_1$, en jours.</p></li>
+</ol>
 {{< indice >}}<p>La troisième loi de Kepler contient la masse de l'astre central. Pour la question 2, faut-il vraiment convertir&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. $\dfrac{T_2^2}{R_2^3} = \dfrac{4\pi^2}{GM}$, donc $M = \dfrac{4\pi^2R_2^3}{G\,T_2^2} = \dfrac{4\pi^2\times(1{,}08\times10^{10})^3}{6{,}67\times10^{-11}\times(11{,}4\times 86\,400)^2} = \pu{7,69E29 kg}$, soit environ 0,4 fois la masse du Soleil.</p>
-<p>2. $\dfrac{T_1^2}{R_1^3} = \dfrac{T_2^2}{R_2^3}$, donc $T_1 = T_2\left(\dfrac{R_1}{R_2}\right)^{3/2} = 11{,}4\times\left(\dfrac{6{,}77}{10{,}8}\right)^{3/2} = 5{,}66$ jours. Aucune conversion&nbsp;: les unités se simplifient dans le rapport.</p>
+<ol class="nt-q">
+<li><p>$\dfrac{T_2^2}{R_2^3} = \dfrac{4\pi^2}{GM}$, donc $M = \dfrac{4\pi^2R_2^3}{G\,T_2^2} = \dfrac{4\pi^2\times(1{,}08\times10^{10})^3}{6{,}67\times10^{-11}\times(11{,}4\times 86\,400)^2} = \pu{7,69E29 kg}$, soit environ 0,4 fois la masse du Soleil.</p></li>
+<li><p>$\dfrac{T_1^2}{R_1^3} = \dfrac{T_2^2}{R_2^3}$, donc $T_1 = T_2\left(\dfrac{R_1}{R_2}\right)^{3/2} = 11{,}4\times\left(\dfrac{6{,}77}{10{,}8}\right)^{3/2} = 5{,}66$ jours. Aucune conversion&nbsp;: les unités se simplifient dans le rapport.</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

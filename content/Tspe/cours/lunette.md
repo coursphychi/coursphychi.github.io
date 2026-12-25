@@ -335,12 +335,18 @@ draft = false
 
 {{< bac titre="Extrait de sujet&nbsp;: voir une éolienne corse depuis le Mercantour" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "24-PYCJ1JA1" "2" >}} Une pale d'éolienne, longue de $\pu{44 m}$, se trouve à $\pu{195 km}$. Pouvoir séparateur de l'œil&nbsp;: $\varepsilon = \pu{3,0E-4 rad}$.</p>
-<p>1. La distingue-t-on à l'œil nu&nbsp;? 2. Quel grossissement minimal faut-il&nbsp;? 3. Avec un oculaire de distance focale $\pu{50 mm}$, quelle distance focale choisir pour l'objectif si l'on veut $G = 4$&nbsp;?</p>
+<ol class="nt-q">
+<li><p>La distingue-t-on à l'œil nu&nbsp;?</p></li>
+<li><p>Quel grossissement minimal faut-il&nbsp;?</p></li>
+<li><p>Avec un oculaire de distance focale $\pu{50 mm}$, quelle distance focale choisir pour l'objectif si l'on veut $G = 4$&nbsp;?</p></li>
+</ol>
 {{< indice >}}<p>La pale et l'œil forment un triangle très allongé&nbsp;: que vaut l'angle en radians&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. $\tan\theta \approx \theta = \dfrac{44}{195\times10^3} = \pu{2,3E-4 rad} \lt \varepsilon$&nbsp;: on ne la distingue pas à l'œil nu.</p>
-<p>2. Il faut $\theta' = G\,\theta \gt \varepsilon$, soit $G \gt \dfrac{3{,}0\times10^{-4}}{2{,}3\times10^{-4}} = 1{,}3$.</p>
-<p>3. $G = \dfrac{f'_1}{f'_2}$, donc $f'_1 = G\,f'_2 = 4\times50 = \pu{200 mm}$. L'angle devient $\pu{9E-4 rad}$, trois fois $\varepsilon$&nbsp;: l'observation est confortable. (La question 3 a été ajoutée à l'énoncé.)</p>
+<ol class="nt-q">
+<li><p>$\tan\theta \approx \theta = \dfrac{44}{195\times10^3} = \pu{2,3E-4 rad} \lt \varepsilon$&nbsp;: on ne la distingue pas à l'œil nu.</p></li>
+<li><p>Il faut $\theta' = G\,\theta \gt \varepsilon$, soit $G \gt \dfrac{3{,}0\times10^{-4}}{2{,}3\times10^{-4}} = 1{,}3$.</p></li>
+<li><p>$G = \dfrac{f'_1}{f'_2}$, donc $f'_1 = G\,f'_2 = 4\times50 = \pu{200 mm}$. L'angle devient $\pu{9E-4 rad}$, trois fois $\varepsilon$&nbsp;: l'observation est confortable. (La question 3 a été ajoutée à l'énoncé.)</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

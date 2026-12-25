@@ -586,13 +586,18 @@ print(f"t1/2 théorique : {log(2)/lbda:.2f} s")</code></pre>
 
 {{< bac titre="Extrait de sujet&nbsp;: une roche lunaire d'Apollo 17" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "26-PYCJ2JA1" "2" >}} Le rubidium 87 ($Z = 37$, $t_{1/2} = \pu{4,88E10}$ ans) se transforme en strontium 87 ($Z = 38$). Huit échantillons d'une roche lunaire donnent la droite $y = 0{,}0650\,x + 0{,}6990$.</p>
-<p>1. Écrire l'équation de la désintégration. 2. Déterminer l'âge de la roche.</p>
+<ol class="nt-q">
+<li><p>Écrire l'équation de la désintégration.</p></li>
+<li><p>Déterminer l'âge de la roche.</p></li>
+</ol>
 {{< indice >}}<p>Que représente la pente de la droite dans l'encadré précédent&nbsp;? Il reste à isoler $t$ dans une exponentielle.</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. $\ce{^87_37Rb -> ^87_38Sr} + {}^{\,0}_{-1}\mathrm{e} + {}^0_0\bar{\nu}_e$&nbsp;: la charge et le nombre de nucléons se conservent. Un électron est émis, c'est une radioactivité $\beta^-$.</p>
-<p>2. $\lambda = \dfrac{\ln 2}{t_{1/2}} = \pu{1,42E-11}\ \text{an}^{-1}$. La pente vaut $\mathrm{e}^{\lambda t} - 1 = 0{,}0650$, donc</p>
+<ol class="nt-q">
+<li><p>$\ce{^87_37Rb -> ^87_38Sr} + {}^{\,0}_{-1}\mathrm{e} + {}^0_0\bar{\nu}_e$&nbsp;: la charge et le nombre de nucléons se conservent. Un électron est émis, c'est une radioactivité $\beta^-$.</p></li>
+<li><p>$\lambda = \dfrac{\ln 2}{t_{1/2}} = \pu{1,42E-11}\ \text{an}^{-1}$. La pente vaut $\mathrm{e}^{\lambda t} - 1 = 0{,}0650$, donc</p>
 <p>$t = \dfrac{\ln(1{,}0650)}{\lambda} = \dfrac{0{,}0630}{1{,}42\times10^{-11}} = \pu{4,43E9}$ ans.</p>
-<p>La roche a cristallisé il y a 4,4 milliards d'années, peu après la formation du Système solaire (4,57 milliards d'années)&nbsp;: la Lune a conservé des roches bien plus anciennes que celles que l'on trouve sur Terre, où la tectonique les recycle.</p>
+<p>La roche a cristallisé il y a 4,4 milliards d'années, peu après la formation du Système solaire (4,57 milliards d'années)&nbsp;: la Lune a conservé des roches bien plus anciennes que celles que l'on trouve sur Terre, où la tectonique les recycle.</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

@@ -616,12 +616,18 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
 
 {{< bac titre="Extrait de sujet&nbsp;: la portée d'une lance à incendie" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "26-PYCJ2AG1" "1" >}} L'eau sort d'une lance à la vitesse $v_\mathrm{B} = \pu{38 m*s-1}$, à la hauteur $z_\mathrm{B} = \pu{1,30 m}$, avec l'angle $\alpha = 44{,}7°$. En chute libre, sa trajectoire a pour équation $z(x) = -6{,}72\times10^{-3}\,x^2 + 0{,}990\,x + 1{,}30$. La documentation annonce une portée maximale de 40 m.</p>
-<p>1. Retrouver le coefficient $-6{,}72\times10^{-3}$. 2. Calculer la portée prévue. 3. Interpréter l'écart.</p>
+<ol class="nt-q">
+<li><p>Retrouver le coefficient $-6{,}72\times10^{-3}$.</p></li>
+<li><p>Calculer la portée prévue.</p></li>
+<li><p>Interpréter l'écart.</p></li>
+</ol>
 {{< indice >}}<p>La goutte touche le sol quand $z(x) = 0$&nbsp;: c'est une équation du second degré. Combien de solutions ont un sens ici&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. $-\dfrac{g}{2\,v_\mathrm{B}^2\cos^2\alpha} = -\dfrac{9{,}81}{2\times 38^2\times\cos^2(44{,}7°)} = -6{,}72\times10^{-3}\ \pu{m-1}$.</p>
-<p>2. $z(x) = 0$&nbsp;: $\Delta = 0{,}990^2 + 4\times 6{,}72\times10^{-3}\times 1{,}30 = 1{,}015$. La solution négative est derrière la lance&nbsp;; l'autre vaut $x_\mathrm{max} = \dfrac{0{,}990+\sqrt{1{,}015}}{2\times 6{,}72\times10^{-3}} = \pu{149 m}$.</p>
-<p>3. C'est presque quatre fois la portée réelle. Le modèle néglige les frottements de l'air, or le jet se disperse en gouttelettes rapides et légères, très freinées&nbsp;: la chute libre ne convient pas ici.</p>
+<ol class="nt-q">
+<li><p>$-\dfrac{g}{2\,v_\mathrm{B}^2\cos^2\alpha} = -\dfrac{9{,}81}{2\times 38^2\times\cos^2(44{,}7°)} = -6{,}72\times10^{-3}\ \pu{m-1}$.</p></li>
+<li><p>$z(x) = 0$&nbsp;: $\Delta = 0{,}990^2 + 4\times 6{,}72\times10^{-3}\times 1{,}30 = 1{,}015$. La solution négative est derrière la lance&nbsp;; l'autre vaut $x_\mathrm{max} = \dfrac{0{,}990+\sqrt{1{,}015}}{2\times 6{,}72\times10^{-3}} = \pu{149 m}$.</p></li>
+<li><p>C'est presque quatre fois la portée réelle. Le modèle néglige les frottements de l'air, or le jet se disperse en gouttelettes rapides et légères, très freinées&nbsp;: la chute libre ne convient pas ici.</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

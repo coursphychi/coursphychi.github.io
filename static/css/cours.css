@@ -269,6 +269,11 @@ body.nt-quiz .nt-b .nt-hole:focus-visible { outline-color: var(--c-ink); }
 .nt-wheel .nt-wseg:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
 
 /* --- Étapes numérotées (protocoles, méthodes, démonstrations) --- */
+/* questions d'un énoncé et réponses du corrigé : une par ligne, numéro bien détaché */
+ol.nt-q { counter-reset: ntq; list-style: none !important; padding: 0 !important; margin: 0.8em 0 0.3em !important; }
+ol.nt-q > li { counter-increment: ntq; position: relative; min-height: 1.8em; margin: 0 !important; padding: 0.1em 0 0.55em 2.5em; }
+ol.nt-q > li::before { content: counter(ntq); position: absolute; left: 0; top: 0.12em; display: grid; place-items: center; width: 1.75em; height: 1.75em; border-radius: 50%; border: 1.5px solid currentColor; color: var(--c, var(--blue)); background: #fff; font-weight: 800; font-size: 0.92em; line-height: 1; }
+ol.nt-q > li > p { margin: 0 0 0.35em !important; }
 ol.nt-steps { counter-reset: ntstep; list-style: none !important; padding: 0 !important; margin: 0.9em 0 0.3em !important; }
 ol.nt-steps > li { counter-increment: ntstep; position: relative; padding: 0.2em 0 1.05em 3em; min-height: 2.2em; }
 ol.nt-steps > li::before {
@@ -581,6 +586,8 @@ table.nt-sujets td:first-child { width: 1%; white-space: nowrap; }
 .nt-freq { display: grid; gap: 5px; margin: 1em 0; }
 #body .nt-freq a { display: grid !important; grid-template-columns: minmax(9em, 15em) 1fr 2.4em; align-items: center; gap: 0.8em; padding: 0.1em 0.4em; border-radius: 6px; color: var(--ink); font-size: 0.94em; text-decoration: none; }
 #body .nt-freq a:hover { background: #FBE6F0; }
+#body .nt-freq a, #body .nt-freq a *, #body .nt-freq a:hover * { background-image: none !important; text-decoration: none !important; }   /* pas de soulignement des liens dans l'histogramme */
+#body .nt-freq a:hover span { color: #8C1A54; }
 .nt-freq i { display: block; height: 14px; border-radius: 0 7px 7px 0; background: #C23A78; }
 .nt-freq b { text-align: right; color: #8C1A54; }
 @media (max-width: 560px) { #body .nt-freq a { grid-template-columns: 8.5em 1fr 1.8em; gap: 0.5em; font-size: 0.86em; } }
@@ -648,3 +655,66 @@ html.nt-proj .nt-lab.nt-plein > .nt-tag:first-child { display: none !important; 
 html.nt-proj .nt-lab.nt-plein { opacity: 0; transition: opacity .2s; }
 html.nt-proj.nt-pret .nt-lab.nt-plein { opacity: 1; }
 @media print { .nt-agr { display: none; } }
+
+/* ==================================================================
+   Pages « Réussir le Grand oral » et « Réussir les ECE » (js/oral-ece.js)
+   ================================================================== */
+.oe-bande { position: relative; display: flex; height: 46px; margin: 0.8em 0 1em; border-radius: 10px; overflow: hidden; }
+.oe-bande button { min-width: 0; padding: 0 4px; border: 0; border-right: 1.5px solid #fff; color: #fff; font: inherit; font-size: 0.74em; font-weight: 700; line-height: 1.15; cursor: pointer; opacity: 0.55; overflow: hidden; }
+.oe-bande button.ici { opacity: 1; } .oe-bande button.fait { opacity: 0.3; }
+.oe-bande button:focus-visible { outline: 3px solid #FDE68A; outline-offset: -3px; }
+.oe-cur { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #1E293B; pointer-events: none; }
+.oe-aff { display: grid; grid-template-columns: 6.6em 1fr 6.6em; gap: 1em; align-items: center; min-height: 6.6em; }
+.oe-aff > :only-child { grid-column: 1 / -1; text-align: center; }
+.oe-t { text-align: center; } .oe-t b { display: block; font-size: 2.3em; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--navy); } .oe-t small { color: var(--slate); }
+.oe-t2 b { font-size: 1.5em; color: var(--slate); }
+.oe-e { margin: 0 !important; font-size: 1.2em; font-weight: 800; } .oe-c { margin: 0.2em 0 0 !important; line-height: 1.5; }
+@media (max-width: 620px) { .oe-aff { grid-template-columns: 1fr 1fr; } .oe-aff > div:nth-child(2) { grid-row: 2; grid-column: 1 / -1; } .oe-bande button span { display: none; } }
+
+.oe-sel select { font: inherit; padding: 0.25em 0.5em; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; max-width: 100%; }
+.oe-carte { min-height: 8.5em; margin: 0.8em 0; padding: 1em 1.3em; border-radius: 14px; background: linear-gradient(120deg, #EEF5FE, #fff 80%); border: 1px solid #CFE0F6; }
+.oe-q { display: flex; gap: 0.7em; margin: 0 0 0.6em !important; font-size: 1.16em; font-weight: 700; line-height: 1.45; color: var(--navy); } .oe-q i { flex: none; margin-top: 0.2em; color: var(--blue); }
+.oe-a { margin: 0 !important; color: var(--slate); line-height: 1.6; } .oe-a.oe-vu { color: var(--ink); }
+
+/* grille d'évaluation du Grand oral */
+.oe-grille table { border: 0 !important; box-shadow: none !important; width: 100%; border-collapse: separate; border-spacing: 5px; margin: 0.6em 0 !important; table-layout: fixed; }
+.oe-grille th, .oe-grille td { border: 0 !important; vertical-align: top; text-align: left; line-height: 1.42; }
+.oe-grille thead th { padding: 0.5em 0.4em !important; border-radius: 10px; text-align: center; font-size: 0.86em; color: #fff; background: var(--n) !important; } .oe-grille thead th span { display: block; font-size: 1.7em; line-height: 1.2; }
+.oe-grille thead th:first-child { background: none !important; }
+.oe-grille tbody th { padding: 0.6em 0.5em !important; border-radius: 10px; background: var(--navy) !important; color: #fff; font-size: 0.78em; font-weight: 700; vertical-align: middle; text-align: center; hyphens: auto; overflow-wrap: anywhere; } .oe-grille tbody th i { display: block; margin-bottom: 0.3em; font-size: 1.4em; }
+.oe-grille tbody td { padding: 0.55em 0.65em !important; border-radius: 10px; font-size: 0.82em; color: var(--ink); background: var(--b) !important; box-shadow: inset 0 0 0 1.5px transparent; cursor: pointer; transition: box-shadow 0.15s; }
+.oe-grille tbody td:hover, .oe-grille tbody td:focus-visible { box-shadow: inset 0 0 0 2px var(--n); outline: none; }
+.oe-grille tbody td.ici { box-shadow: inset 0 0 0 3px var(--n); font-weight: 600; }
+.oe-grille ul { margin: 0 !important; padding: 0 0 0 1em; } .oe-grille li { margin: 0 0 0.25em; }
+.oe-grille .n0 { --n: #BE3A34; --b: #FDF0EF; } .oe-grille .n1 { --n: #C2701C; --b: #FFF6EA; } .oe-grille .n2 { --n: #2A6BC4; --b: #EEF5FE; } .oe-grille .n3 { --n: #1B8A52; --b: #EDFAF2; }
+.oe-grille thead th.n0, .oe-grille thead th.n1, .oe-grille thead th.n2, .oe-grille thead th.n3 { --b: none; }
+.oe-grille td::before { display: none; }
+@media (max-width: 760px) {
+  .oe-grille table, .oe-grille tbody, .oe-grille tr, .oe-grille td, .oe-grille tbody th { display: block; width: auto; } .oe-grille thead { display: none; }
+  .oe-grille tbody th, .oe-grille tbody td { margin: 0 0 5px; } .oe-grille tbody td { font-size: 0.92em; } .oe-grille tbody tr { margin-bottom: 1.2em; }
+  .oe-grille td::before { display: block; content: attr(data-l); font-weight: 800; color: var(--n); }
+}
+
+.oe-fig svg { display: block; width: 100%; max-width: 400px; margin: 0.4em auto; }
+.oe-rep { align-items: center; } .oe-rep input { width: 7.5em; padding: 0.35em 0.6em; border: 1.5px solid var(--line); border-radius: 8px; font: inherit; margin: 0; }
+.oe-cq { min-height: 2.9em; margin: 0.4em 0 0.7em !important; font-size: 1.12em; font-weight: 700; color: var(--navy); line-height: 1.4; } .oe-cq small { font-weight: 600; color: var(--slate); margin-right: 0.5em; }
+.oe-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: 8px; }
+.oe-opts button { white-space: normal; line-height: 1.4; padding: 0.6em 0.9em; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.oe-opts button:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-bg); } .oe-opts button.oui { border-color: #16A34A; background: #F0FDF4; } .oe-opts button.non { border-color: #E11D48; background: #FFF1F2; } .oe-opts button:disabled { cursor: default; color: var(--ink); }
+
+/* liste à cocher, étapes d'entraînement */
+ul.oe-liste { list-style: none !important; margin: 0.4em 0 !important; padding: 0 !important; }
+ul.oe-liste > li { position: relative; margin: 0.35em 0; padding-left: 2em; line-height: 1.55; }
+ul.oe-liste > li::before { content: ""; position: absolute; left: 0.2em; top: 0.3em; width: 1em; height: 1em; border: 2px solid var(--c, var(--blue)); border-radius: 4px; background: #fff; }
+.nt-t.oe-g td { text-align: left !important; vertical-align: top; }
+.nt-t.oe-g td:first-child mjx-container { white-space: nowrap; }
+/* sur téléphone, chaque ligne devient une fiche */
+@media (max-width: 620px) {
+  .nt-t.oe-g:not(.oe-tp), .nt-t.oe-g:not(.oe-tp) tbody, .nt-t.oe-g:not(.oe-tp) tr, .nt-t.oe-g:not(.oe-tp) td { display: block; width: auto !important; min-width: 0 !important; white-space: normal !important; }
+  .nt-t.oe-g:not(.oe-tp) thead { display: none; }
+  .nt-scroll > .oe-g, .nt-scroll > .oe-g td:first-child mjx-container { min-width: 0 !important; }
+  .nt-t.oe-g:not(.oe-tp) tr { border-bottom: 2px solid var(--line); }
+  .nt-t.oe-g:not(.oe-tp) td { border: 0 !important; padding: 0.45em 0.8em !important; }
+  .nt-t.oe-g:not(.oe-tp) td[data-l]::before { content: attr(data-l); display: block; font-size: 0.78em; font-weight: 700; color: var(--slate); }
+  .oe-tp td:last-child, .oe-tp td:nth-child(2) { font-size: 0.86em; padding: 0.4em !important; }
+}

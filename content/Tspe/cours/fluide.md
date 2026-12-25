@@ -418,12 +418,17 @@ Les condensats de Bose-Einstein sont aussi superfluides, et le plasma de quarks 
 
 {{< bac titre="Extrait de sujet&nbsp;: aérer l'eau d'un bassin d'orage" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "25-PYCJ1AN1" "3" >}} Dans une conduite horizontale, l'eau ($\rho = \pu{1,00E3 kg*m-3}$) passe d'une section de diamètre $d_A = \pu{55 mm}$, où sa vitesse est $v_A = \pu{5,6 m*s-1}$, à un rétrécissement de diamètre $d_B = \pu{33 mm}$. Une entrée d'air débouche en B.</p>
-<p>1. Calculer $v_B$. 2. Calculer $\Delta p = p_B - p_A$ et expliquer pourquoi l'air est aspiré.</p>
+<ol class="nt-q">
+<li><p>Calculer $v_B$.</p></li>
+<li><p>Calculer $\Delta p = p_B - p_A$ et expliquer pourquoi l'air est aspiré.</p></li>
+</ol>
 {{< indice >}}<p>L'aire d'un disque est proportionnelle au carré de son diamètre&nbsp;: le facteur $\pi/4$ se simplifie. Pour la question 2, quels termes de la relation de Bernoulli s'éliminent&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. L'eau est incompressible et le régime permanent&nbsp;: $S_A v_A = S_B v_B$, donc $v_B = v_A\left(\dfrac{d_A}{d_B}\right)^2 = 5{,}6\times\left(\dfrac{55}{33}\right)^2 = \pu{16 m*s-1}$.</p>
-<p>2. La conduite est horizontale, donc $p_A + \frac12\rho v_A^2 = p_B + \frac12\rho v_B^2$ et $\Delta p = \frac12\rho\left(v_A^2 - v_B^2\right) = -\pu{1,1E5 Pa}$.</p>
-<p>La pression en B est inférieure d'environ 1,1 bar à celle en A&nbsp;: elle devient plus faible que la pression atmosphérique, et l'air est poussé dans la conduite. C'est l'effet Venturi.</p>
+<ol class="nt-q">
+<li><p>L'eau est incompressible et le régime permanent&nbsp;: $S_A v_A = S_B v_B$, donc $v_B = v_A\left(\dfrac{d_A}{d_B}\right)^2 = 5{,}6\times\left(\dfrac{55}{33}\right)^2 = \pu{16 m*s-1}$.</p></li>
+<li><p>La conduite est horizontale, donc $p_A + \frac12\rho v_A^2 = p_B + \frac12\rho v_B^2$ et $\Delta p = \frac12\rho\left(v_A^2 - v_B^2\right) = -\pu{1,1E5 Pa}$.</p>
+<p>La pression en B est inférieure d'environ 1,1 bar à celle en A&nbsp;: elle devient plus faible que la pression atmosphérique, et l'air est poussé dans la conduite. C'est l'effet Venturi.</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

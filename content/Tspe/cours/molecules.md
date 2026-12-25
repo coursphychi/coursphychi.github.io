@@ -583,10 +583,16 @@ draft = false
 {{< /bac >}}
 
 {{< bac titre="S'entraîner&nbsp;: la molécule de paracétamol" icone="fa-pen-nib" etiquette="S'entraîner" >}}
-<p>{{< sujet "26-PYCJ2AG1" "2" >}} Le paracétamol a pour formule $\ce{HO-C6H4-NH-CO-CH3}$. 1. Nommer ses groupes caractéristiques. 2. Écrire sa formule brute, et calculer sa masse molaire ($M(\ce{H}) = 1{,}0$&nbsp;; $M(\ce{C}) = 12{,}0$&nbsp;; $M(\ce{N}) = 14{,}0$&nbsp;; $M(\ce{O}) = \pu{16,0 g*mol-1}$).</p>
+<p>{{< sujet "26-PYCJ2AG1" "2" >}} Le paracétamol a pour formule $\ce{HO-C6H4-NH-CO-CH3}$.</p>
+<ol class="nt-q">
+<li><p>Nommer ses groupes caractéristiques.</p></li>
+<li><p>Écrire sa formule brute, et calculer sa masse molaire ($M(\ce{H}) = 1{,}0$&nbsp;; $M(\ce{C}) = 12{,}0$&nbsp;; $M(\ce{N}) = 14{,}0$&nbsp;; $M(\ce{O}) = \pu{16,0 g*mol-1}$).</p></li>
+</ol>
 {{< corrige >}}
-<p>1. Un groupe hydroxyle $\ce{-OH}$ et un groupe amide $\ce{-NH-CO-}$. L'azote est lié à un C=O&nbsp;: ce n'est pas une amine.</p>
-<p>2. Carbone&nbsp;: $6 + 1 + 1 = 8$. Hydrogène&nbsp;: $1 + 4 + 1 + 3 = 9$. Azote&nbsp;: 1. Oxygène&nbsp;: 2. Formule brute $\ce{C8H9NO2}$, et $M = 8\times12{,}0 + 9\times1{,}0 + 14{,}0 + 2\times16{,}0 = \pu{151 g*mol-1}$.</p>
+<ol class="nt-q">
+<li><p>Un groupe hydroxyle $\ce{-OH}$ et un groupe amide $\ce{-NH-CO-}$. L'azote est lié à un C=O&nbsp;: ce n'est pas une amine.</p></li>
+<li><p>Carbone&nbsp;: $6 + 1 + 1 = 8$. Hydrogène&nbsp;: $1 + 4 + 1 + 3 = 9$. Azote&nbsp;: 1. Oxygène&nbsp;: 2. Formule brute $\ce{C8H9NO2}$, et $M = 8\times12{,}0 + 9\times1{,}0 + 14{,}0 + 2\times16{,}0 = \pu{151 g*mol-1}$.</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

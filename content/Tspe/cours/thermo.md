@@ -816,13 +816,20 @@ Où on a utilisé la loi de Newton, $\Phi=hS\left(T_\mathrm{ext}-T\right)$.</p><
 
 {{< bac titre="Extrait de sujet&nbsp;: refroidir un yaourt" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "26-PYCJ2ME1" "2" >}} Un pot de yaourt ($m = \pu{0,19 kg}$, $c = \pu{2,5E3 J*kg-1*K-1}$, surface $S = \pu{0,019 m2}$), à 30 °C, est placé dans un réfrigérateur à 4,0 °C. Le flux qu'il cède est $\Phi = hS(\theta - \theta_\text{réfri})$, avec $h = \pu{10 W*m-2*K-1}$.</p>
-<p>1. Calculer le flux initial $\Phi_0$. 2. Quelle énergie le yaourt cède-t-il en tout&nbsp;? 3. Combien de temps cela prendrait-il si le flux restait égal à $\Phi_0$&nbsp;? 4. Comparer avec $\tau = \dfrac{mc}{hS}$, et commenter.</p>
+<ol class="nt-q">
+<li><p>Calculer le flux initial $\Phi_0$.</p></li>
+<li><p>Quelle énergie le yaourt cède-t-il en tout&nbsp;?</p></li>
+<li><p>Combien de temps cela prendrait-il si le flux restait égal à $\Phi_0$&nbsp;?</p></li>
+<li><p>Comparer avec $\tau = \dfrac{mc}{hS}$, et commenter.</p></li>
+</ol>
 {{< indice >}}<p>Question 4&nbsp;: sur la courbe $\theta(t)$, à quoi correspond un refroidissement qui garderait son rythme initial&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. $\Phi_0 = 10\times0{,}019\times(30-4{,}0) = \pu{4,9 W}$.</p>
-<p>2. Au bout d'un temps très long, le yaourt est à 4,0 °C. Sans travail échangé, le premier principe donne $Q = \Delta U = mc\,(4{,}0 - 30) = 0{,}19\times2{,}5\times10^3\times(-26) = -\pu{12 kJ}$&nbsp;: le yaourt a cédé 12 kJ.</p>
-<p>3. $\Delta t_0 = \dfrac{|Q|}{\Phi_0} = \dfrac{12{,}35\times10^3}{4{,}94} = \pu{2,5E3 s}$, environ 42 min. On garde des chiffres en plus dans le calcul, et on n'arrondit qu'à la fin.</p>
-<p>4. $\tau = \dfrac{0{,}19\times2{,}5\times10^3}{10\times0{,}019} = \pu{2,5E3 s}$&nbsp;: exactement la même durée. Ce n'est pas un hasard&nbsp;: garder le flux initial, c'est suivre la <b>tangente à l'origine</b>, qui atteint la température finale à la date $\tau$. En réalité, le flux faiblit à mesure que le yaourt refroidit, et il faut environ $5\tau$, soit 3 h 30.</p>
+<ol class="nt-q">
+<li><p>$\Phi_0 = 10\times0{,}019\times(30-4{,}0) = \pu{4,9 W}$.</p></li>
+<li><p>Au bout d'un temps très long, le yaourt est à 4,0 °C. Sans travail échangé, le premier principe donne $Q = \Delta U = mc\,(4{,}0 - 30) = 0{,}19\times2{,}5\times10^3\times(-26) = -\pu{12 kJ}$&nbsp;: le yaourt a cédé 12 kJ.</p></li>
+<li><p>$\Delta t_0 = \dfrac{|Q|}{\Phi_0} = \dfrac{12{,}35\times10^3}{4{,}94} = \pu{2,5E3 s}$, environ 42 min. On garde des chiffres en plus dans le calcul, et on n'arrondit qu'à la fin.</p></li>
+<li><p>$\tau = \dfrac{0{,}19\times2{,}5\times10^3}{10\times0{,}019} = \pu{2,5E3 s}$&nbsp;: exactement la même durée. Ce n'est pas un hasard&nbsp;: garder le flux initial, c'est suivre la <b>tangente à l'origine</b>, qui atteint la température finale à la date $\tau$. En réalité, le flux faiblit à mesure que le yaourt refroidit, et il faut environ $5\tau$, soit 3 h 30.</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 
