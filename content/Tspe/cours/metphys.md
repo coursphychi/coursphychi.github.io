@@ -572,7 +572,8 @@ Pourtant son nombre d'onde est bien dans l'infrarouge 🧐
 <li>«&nbsp;Attribuer chacun des deux spectres… Justifier.&nbsp;» {{< sujet "26-PYCJ2ME1" "1" >}} {{< sujet "25-PYCJ2ME1" "3" >}} {{< sujet "24-PYCG11BIS" "1" >}} {{< sujet "23-PYCJ1NC1" "1" >}} {{< sujet "22-PYCJ1ME3" "1" >}}</li>
 <li>«&nbsp;Déterminer la longueur d'onde pertinente pour les mesures d'absorbance.&nbsp;» Celle du <b>maximum d'absorption</b>&nbsp;: la mesure y est la plus sensible. {{< sujet "25-PYCJ1AN1" "1" >}} {{< sujet "24-PYCJ1G11" "1" >}}</li>
 <li>«&nbsp;Justifier que la courbe d'étalonnage vérifie la loi de Beer-Lambert.&nbsp;» Une droite <b>passant par l'origine</b>&nbsp;: $A$ est proportionnelle à $C$. {{< sujet "25-PYCJ1AN1" "1" >}} {{< sujet "24-PYCJ1G11" "1" >}} {{< sujet "22-PYCJ2ME3" "C" >}}</li>
-<li>«&nbsp;Montrer que la solution est de couleur jaune.&nbsp;» Elle absorbe vers 430 nm, dans le violet-bleu&nbsp;; elle apparaît de la couleur complémentaire. {{< sujet "25-PYCJ1ME1" "1" >}} {{< sujet "26-PYCJ1ME1" "3" >}} {{< sujet "24-PYCJ1PO1" "1" >}}</li>
+<li>«&nbsp;Montrer que la solution est de couleur jaune.&nbsp;» Elle absorbe vers 430 nm, dans le violet-bleu&nbsp;; elle apparaît de la couleur complémentaire. {{< sujet "25-PYCJ1ME1" "1" >}}</li>
+<li>«&nbsp;En utilisant le spectre, déterminer la couleur de ce colorant.&nbsp;» Même raisonnement, dans l'autre sens&nbsp;: lire $\lambda_\text{max}$, nommer la couleur absorbée, puis prendre celle qui lui est <b>opposée</b> sur le cercle chromatique. {{< sujet "26-PYCJ1ME1" "3" >}} {{< sujet "24-PYCJ1PO1" "1" >}}</li>
 </ul>
 {{< /bac >}}
 

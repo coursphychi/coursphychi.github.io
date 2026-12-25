@@ -22,8 +22,9 @@ draft = false
 <li>La partie écrite compte pour <span class="imp nt-hole">80 %</span> de la note de spécialité, l'épreuve pratique (ECE) pour <span class="imp nt-hole">20 %</span>.</li>
 <li>Tout le programme de <b>terminale</b> peut tomber. Les notions de première non reprises en terminale doivent être connues, mais ne peuvent pas être le cœur du sujet.</li>
 <li>Chaque sujet comporte des questions avec <b>prise d'initiative</b>, des aspects <b>expérimentaux</b> et souvent quelques lignes de <b>Python</b>.</li>
+<li>Depuis la session 2027, la <b>maîtrise de la langue</b> compte pour <span class="imp nt-hole">2 points sur 20</span>&nbsp;: orthographe, phrases bien construites, vocabulaire précis, raisonnement organisé.</li>
 </ul>
-<p class="nt-note">Source&nbsp;: <a href="https://eduscol.education.gouv.fr/sites/default/files/document/nds-consolidee-definition-epreuve-bac-physique-chimie-102096.pdf" target="_blank" rel="noopener">définition officielle de l'épreuve</a> (version consolidée, août 2024). Le <a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe249annexe1158929pdf-82269.pdf" target="_blank" rel="noopener">programme de terminale</a> liste les «&nbsp;capacités exigibles&nbsp;»&nbsp;: ce sont, presque mot pour mot, les questions posées.</p>
+<p class="nt-note">Source&nbsp;: <a href="https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf#page=117" target="_blank" rel="noopener">définition officielle de l'épreuve</a> (Bulletin officiel spécial n°&nbsp;4 du 17 septembre 2026, page 117), en vigueur à partir de la session 2027. Le <a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe249annexe1158929pdf-82269.pdf" target="_blank" rel="noopener">programme de terminale</a> liste les «&nbsp;capacités exigibles&nbsp;»&nbsp;: ce sont, presque mot pour mot, les questions posées.</p>
 </div>
 
 ### Ce qui tombe le plus {.nt-h3}
@@ -64,7 +65,7 @@ Le premier mot de la question dit ce qui sera noté.
 <tr><td><b>Établir</b></td><td style="text-align:left">Une démonstration complète, à partir d'une loi que l'on nomme, avec système et référentiel en mécanique.</td></tr>
 <tr><td><b>Déterminer</b></td><td style="text-align:left">Trouver une valeur ou une expression, par le moyen de son choix (calcul, graphique), en expliquant la démarche.</td></tr>
 <tr><td><b>Calculer</b></td><td style="text-align:left">Expression littérale, application numérique, résultat avec unité et chiffres significatifs.</td></tr>
-<tr><td><b>Justifier</b></td><td style="text-align:left">Un argument, introduit par «&nbsp;car&nbsp;» ou «&nbsp;donc&nbsp;». Une réponse juste sans justification ne rapporte presque rien.</td></tr>
+<tr><td><b>Justifier</b></td><td style="text-align:left">Un argument, introduit par «&nbsp;car&nbsp;» ou «&nbsp;donc&nbsp;», tiré d'une loi, d'un calcul ou d'un document. La réponse seule ne suffit pas.</td></tr>
 <tr><td><b>En déduire</b></td><td style="text-align:left">Utiliser la réponse précédente. Refaire un autre calcul est hors sujet.</td></tr>
 <tr><td><b>Définir, citer, nommer</b></td><td style="text-align:left">Du cours, en une phrase précise. Des points à prendre en trente secondes.</td></tr>
 <tr><td><b>Estimer</b></td><td style="text-align:left">Un ordre de grandeur, avec des arrondis assumés. Un ou deux chiffres significatifs suffisent.</td></tr>
@@ -95,6 +96,21 @@ Le premier mot de la question dit ce qui sera noté.
 <li><span class="nt-copie-l">C'est à peu près pareil.</span>{{< faux >}}Il faut conclure <b>avec le critère de l'énoncé</b>&nbsp;: «&nbsp;$z \leq 2$, la valeur mesurée est compatible avec celle de l'étiquette&nbsp;».{{< /faux >}}</li>
 {{< /copie-eleve >}}
 
+### Écrire des phrases qui comptent {.nt-h3}
+
+Deux points sur vingt, c'est autant qu'une ou deux grosses questions. Et ils se gagnent sur toute la copie, même dans les exercices moins réussis.
+
+<div class="nt-scroll"><table class="nt-t">
+<thead><tr><th>Sur la copie</th><th>Mieux</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">«&nbsp;ça augmente&nbsp;»</td><td style="text-align:left">«&nbsp;La conductivité de la solution augmente.&nbsp;»</td><td style="text-align:left">On nomme la <b>grandeur</b>.</td></tr>
+<tr><td style="text-align:left">«&nbsp;ça chauffe donc il perd de la température&nbsp;»</td><td style="text-align:left">«&nbsp;Le thé cède de l'énergie à l'air&nbsp;: sa température diminue.&nbsp;»</td><td style="text-align:left">Une température ne s'échange pas, une <b>énergie</b> si.</td></tr>
+<tr><td style="text-align:left">«&nbsp;C=n/V=0,104&nbsp;»</td><td style="text-align:left">«&nbsp;La concentration vaut $C = \dfrac nV = \pu{0,104 mol*L-1}$.&nbsp;»</td><td style="text-align:left">Un calcul s'insère dans une <b>phrase</b>.</td></tr>
+<tr><td style="text-align:left">«&nbsp;c'est accéléré car il y a une force&nbsp;»</td><td style="text-align:left">«&nbsp;D'après la deuxième loi de Newton, l'accélération a la direction et le sens de la résultante des forces.&nbsp;»</td><td style="text-align:left">On cite la <b>loi</b>, puis sa conséquence.</td></tr>
+</tbody></table></div>
+
+Des phrases courtes suffisent&nbsp;: un sujet, un verbe, une idée. Et un mot de liaison à la fois&nbsp;: «&nbsp;or&nbsp;» apporte une information, «&nbsp;donc&nbsp;» en tire la conséquence.
+
 ### «&nbsp;Le candidat est invité à prendre des initiatives&nbsp;» {.nt-h3}
 
 Cette phrase annonce une question à plusieurs étapes, sans étapes indiquées. Elle précise que la démarche est évaluée <b>même si elle n'a pas abouti</b>&nbsp;: une page blanche est la seule mauvaise réponse.
@@ -118,7 +134,7 @@ Cette phrase annonce une question à plusieurs étapes, sans étapes indiquées.
 <li><b>Où est $f_0$&nbsp;?</b> Nulle part. Mais la seconde mesure donne une seconde équation&nbsp;: $f_E = f_0\dfrac{c}{c+v}$.</li>
 <li><b>Deux équations, deux inconnues</b>&nbsp;: le quotient $\dfrac{f_A}{f_E}$ élimine $f_0$.</li>
 </ul>
-<p>Même sans finir le calcul, avoir écrit ces quatre lignes rapporte une bonne partie des points. La fin est dans <a href="/tspe/cours/doppler/">la page sur l'effet Doppler</a>.</p>
+<p>Même si le calcul n'aboutit pas, ces quatre lignes montrent une démarche&nbsp;: il faut les écrire. La fin est dans <a href="/tspe/cours/doppler/">la page sur l'effet Doppler</a>.</p>
 {{< /bac >}}
 
 ### Annexes, schémas et graphiques {.nt-h3}
@@ -170,6 +186,7 @@ Condensateur, thermos, noyaux, cinétique, bille dans l'huile&nbsp;: la même é
 <li>L'<b>ordre de grandeur</b> est-il plausible&nbsp;? Un avion à 6 500 km·h⁻¹ ou un ballon à 3 mm·s⁻¹ signalent une conversion oubliée.</li>
 <li>Les <b>flèches</b> sur les vecteurs, les <b>charges</b> dans les équations, les <b>doubles flèches</b> des équilibres.</li>
 <li>Les questions de cours laissées vides&nbsp;: une définition se tente toujours.</li>
+<li>L'<b>orthographe</b>&nbsp;: accords du verbe avec son sujet, accords dans le groupe nominal, «&nbsp;a/à&nbsp;», «&nbsp;ou/où&nbsp;».</li>
 <li>Les numéros des questions et les annexes.</li>
 </ul>
 </div>
