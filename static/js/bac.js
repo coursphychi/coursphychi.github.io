@@ -54,6 +54,14 @@
     etat();
   });
 
+  /* --- Plusieurs copies au choix (.nt-copies) : une seule affichée à la fois --- */
+  Array.prototype.forEach.call(document.querySelectorAll('.nt-copies'), function (root) {
+    var c = Array.prototype.slice.call(root.querySelectorAll('.nt-copie')); if (c.length < 2) { return; }
+    var barre = el('div', 'nt-idx-f nt-copies-b'), bs = c.map(function (x, i) { var b = el('button', '', x.querySelector('.nt-lab-title').innerHTML); b.type = 'button'; b.addEventListener('click', function () { voir(i); }); barre.appendChild(b); return b; });
+    function voir(i) { c.forEach(function (x, k) { x.hidden = k !== i; bs[k].setAttribute('aria-pressed', k === i ? 'true' : 'false'); }); }
+    root.insertBefore(barre, root.firstChild); voir(0);
+  });
+
   /* --- Index des sujets : filtre par chapitre --- */
   Array.prototype.forEach.call(document.querySelectorAll('.nt-idx'), function (root) {
     var bs = root.querySelectorAll('.nt-idx-f button'), trs = root.querySelectorAll('tr'), msg = root.querySelector('.nt-msg');

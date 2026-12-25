@@ -7,6 +7,7 @@ draft = false
 <script src="/js/cours.js" defer></script>
 <script src="/js/bac.js" defer></script>
 <script src="/js/tspe-labs.js" defer></script>
+<script src="/js/oral-ece.js" defer></script>
 
 <div class="nt-quizbar nt-leger">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -83,33 +84,124 @@ Le premier mot de la question dit ce qui sera noté.
 <p class="nt-tag"><i class="fa-solid fa-pen-to-square"></i>Le modèle, en quatre temps</p>
 <ol class="nt-steps">
 <li><p><b>La loi, nommée</b>&nbsp;: «&nbsp;D'après la troisième loi de Kepler…&nbsp;»</p></li>
-<li><p><b>L'expression littérale</b> de la grandeur cherchée, isolée&nbsp;: $M = \dfrac{4\pi^2R^3}{G\,T^2}$.</p></li>
-<li><p><b>L'application numérique</b>, où l'on voit les conversions&nbsp;: $M = \dfrac{4\pi^2\times(1{,}08\times10^{10})^3}{6{,}67\times10^{-11}\times(11{,}4\times86\,400)^2}$.</p></li>
-<li><p><b>Le résultat</b>, avec son unité et le bon nombre de chiffres significatifs, puis une <b>phrase</b> si la question le demande&nbsp;: $M = \pu{7,7E29 kg}$.</p></li>
+<li><p><b>L'expression littérale</b> de la grandeur cherchée, isolée&nbsp;:<br>$M = \dfrac{4\pi^2R^3}{G\,T^2}$.</p></li>
+<li><p><b>L'application numérique</b>, où l'on voit les conversions&nbsp;:<br>$M = \dfrac{4\pi^2\times(1{,}08\times10^{10})^3}{6{,}67\times10^{-11}\times(11{,}4\times86\,400)^2}$.</p></li>
+<li><p><b>Le résultat</b>, avec son unité et le bon nombre de chiffres significatifs, puis une <b>phrase</b> si la question le demande&nbsp;:<br>$M = \pu{7,7E29 kg}$.</p></li>
 </ol>
 </div>
 
-{{< copie-eleve titre="Trouvez ce qui fait perdre des points" enonce="«&nbsp;Déterminer la concentration de la solution, puis comparer à l'étiquette (0,100 mol·L⁻¹, avec u(C) = 0,002 mol·L⁻¹).&nbsp;» On a mesuré n = 1,04 × 10⁻³ mol dans V = 10,0 mL." >}}
+<p>Un calcul se présente <b>seul sur sa ligne</b>, détaché du texte&nbsp;: une phrase l'annonce, une autre conclut.</p>
+
+<div class="oe-pages">
+<figure><div class="oe-page oe-tasse">Q3. on a C=n/V donc C=1,04×10^-3/10×10^-3=0,104 et sur l'étiquette c'est 0,100 donc z=0,104-0,100/0,002=2 donc c'est bon Q4. l'équation c'est…</div><figcaption><i class="fa-solid fa-xmark"></i>Tout se suit&nbsp;: rien ne ressort.</figcaption></figure>
+<figure><div class="oe-page"><p><b>Q3.</b> La concentration de la solution est&nbsp;:</p><p class="oe-calc">$C = \dfrac nV = \dfrac{1{,}04\times10^{-3}}{10{,}0\times10^{-3}}$</p><p class="oe-calc"><span class="oe-res">$C = \pu{0,104 mol*L-1}$</span></p><p>Elle est compatible avec celle de l'étiquette.</p></div><figcaption><i class="fa-solid fa-check"></i>On suit d'un coup d'œil.</figcaption></figure>
+</div>
+
+### La langue&nbsp;: deux points sur vingt {.nt-h3}
+
+En physique-chimie comme en maths, en NSI et en sciences de l'ingénieur, deux points portent sur l'orthographe et la syntaxe, mais aussi sur la capacité à <b>formuler un raisonnement</b> et à employer un <b>vocabulaire juste</b>. Le correcteur s'appuie sur une grille officielle à quatre lignes&nbsp;:
+
+<div class="nt-lab oe-grille" data-top="garder ce niveau quand le temps presse." id="lab-langue">
+<p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>S'évaluer</p>
+<p class="nt-lab-title">Prenez une de vos copies&nbsp;: où en est-elle&nbsp;?</p>
+<table><colgroup><col style="width:17%"><col><col><col><col></colgroup><thead><tr><th></th><th class="n0"><span>😭</span>Très insuffisant</th><th class="n1"><span>😥</span>Insuffisant</th><th class="n2"><span>😄</span>Satisfaisant</th><th class="n3"><span>😍</span>Très satisfaisant</th></tr></thead>
+<tbody>
+<tr data-c0="relisez en ne cherchant qu'une chose&nbsp;: pour chaque verbe, trouvez son sujet." data-c1="notez les deux erreurs qui reviennent dans vos copies, et relisez seulement pour elles." data-c2="vérifiez les participes passés et les homophones&nbsp;: a/à, et/est, ce/se, quel que/quelque." data-c3="gardez cinq minutes de relecture&nbsp;: les dernières fautes sont celles de la fatigue."><th scope="row" data-n="Orthographe"><i class="fa-solid fa-spell-check"></i>Orthographe</th><td class="n0" data-l="😭 Très insuffisant">Erreurs très fréquentes, notamment sur des règles simples (accords sujet-verbe, accords dans le groupe nominal, etc.).</td><td class="n1" data-l="😥 Insuffisant">Erreurs fréquentes et/ou répétées (accords, conjugaison, homophones, etc.).</td><td class="n2" data-l="😄 Satisfaisant">Erreurs ponctuelles, lexicales ou grammaticales (accords, homophones grammaticaux, etc.), mais qui ne se répètent pas de façon systématique.</td><td class="n3" data-l="😍 Très satisfaisant">Orthographe lexicale et grammaticale maîtrisée&nbsp;; erreurs rares, isolées, sans caractère systématique.</td></tr>
+<tr data-c0="une idée par phrase&nbsp;: un sujet, un verbe, un point." data-c1="ne commencez pas une phrase par «&nbsp;car&nbsp;» ou «&nbsp;parce que&nbsp;»&nbsp;: rattachez-la à la précédente." data-c2="remplacez «&nbsp;c'est quoi&nbsp;» et «&nbsp;ça&nbsp;» par des mots précis." data-c3="reliez cause et conséquence dans la même phrase&nbsp;: «&nbsp;comme…, …&nbsp;»."><th scope="row" data-n="Syntaxe, construction des phrases"><i class="fa-solid fa-align-left"></i>Syntaxe, construction des phrases</th><td class="n0" data-l="😭 Très insuffisant">Syntaxe très défaillante&nbsp;: nombreuses phrases mal construites, incorrectes, incompréhensibles ou à la ponctuation inopérante.</td><td class="n1" data-l="😥 Insuffisant">Construction de phrases fragile&nbsp;: maladresses récurrentes, phrases parfois mal structurées.</td><td class="n2" data-l="😄 Satisfaisant">Phrases globalement bien construites malgré quelques maladresses syntaxiques ponctuelles.</td><td class="n3" data-l="😍 Très satisfaisant">Phrases correctement construites, syntaxe maîtrisée voire riche (subordination, coordination, etc.).</td></tr>
+<tr data-c0="apprenez les définitions du cours mot pour mot&nbsp;: ce sont les mots attendus." data-c1="nommez toujours la grandeur&nbsp;: «&nbsp;la tension&nbsp;», et non «&nbsp;ça&nbsp;» ou «&nbsp;la valeur&nbsp;»." data-c2="distinguez les mots proches&nbsp;: fondre et dissoudre, chaleur et température, affine et linéaire." data-c3="utilisez les verbes précis&nbsp;: céder, dissoudre, diffracter, prédominer."><th scope="row" data-n="Lexique"><i class="fa-solid fa-book"></i>Lexique</th><td class="n0" data-l="😭 Très insuffisant">Le lexique, notamment celui de la discipline, est employé à mauvais escient ou très pauvre.</td><td class="n1" data-l="😥 Insuffisant">Le lexique, notamment celui de la discipline, est pauvre et parfois employé à mauvais escient.</td><td class="n2" data-l="😄 Satisfaisant">Le lexique, notamment celui de la discipline, est globalement correct.</td><td class="n3" data-l="😍 Très satisfaisant">Le lexique, notamment celui de la discipline, est riche et correctement utilisé.</td></tr>
+<tr data-c0="numérotez chaque réponse comme dans le sujet, et sautez une ligne entre deux questions." data-c1="annoncez avant de calculer, concluez après." data-c2="un mot de liaison à la fois&nbsp;: «&nbsp;or&nbsp;» apporte une information, «&nbsp;donc&nbsp;» en tire la conséquence." data-c3="encadrez les résultats&nbsp;: le correcteur suit votre raisonnement d'un coup d'œil."><th scope="row" data-n="Mise en forme et organisation de la réflexion"><i class="fa-solid fa-list-ol"></i>Mise en forme et organisation de la réflexion</th><td class="n0" data-l="😭 Très insuffisant">Le propos n'est pas organisé.</td><td class="n1" data-l="😥 Insuffisant">Le propos est organisé de manière peu pertinente.</td><td class="n2" data-l="😄 Satisfaisant">Le propos est organisé de manière globalement cohérente.</td><td class="n3" data-l="😍 Très satisfaisant">Le propos est organisé de manière cohérente. Il suit un fil conducteur perceptible et pertinent.</td></tr>
+</tbody></table>
+<p class="nt-msg" aria-live="polite" data-vide="Cliquez dans chaque ligne sur la case qui lui ressemble."></p>
+</div>
+
+<p class="nt-note">Source&nbsp;: <a href="https://www.education.gouv.fr/sites/default/files/document/20260917boenjsspe4pdf-520753.pdf#page=119" target="_blank" rel="noopener">Bulletin officiel spécial n°&nbsp;4 du 17 septembre 2026</a>, annexe de l'épreuve de physique-chimie. Le texte ne dit pas comment les deux points se partagent entre les quatre lignes.</p>
+
+Quelques fautes fréquentes, critère par critère&nbsp;:
+
+<div class="nt-scroll"><table class="nt-t oe-g">
+<thead><tr><th style="width:14%">Critère</th><th>Sur la copie</th><th>Mieux</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><td><b>Orthographe</b></td><td data-l="Sur la copie">«&nbsp;Les forces <s>exercée</s> sur le système…&nbsp;»</td><td data-l="Mieux">«&nbsp;Les forces <u>exercées</u> sur le système…&nbsp;»</td><td data-l="Pourquoi">accord avec «&nbsp;les forces&nbsp;»</td></tr>
+<tr><td></td><td data-l="Sur la copie">«&nbsp;La vitesse a <s>augmentée</s>.&nbsp;»</td><td data-l="Mieux">«&nbsp;La vitesse a <u>augmenté</u>.&nbsp;»</td><td data-l="Pourquoi">avec «&nbsp;avoir&nbsp;», pas d'accord avec le sujet</td></tr>
+<tr><td></td><td data-l="Sur la copie">«&nbsp;<s>Quelque soit</s> la masse, la chute est la même.&nbsp;»</td><td data-l="Mieux">«&nbsp;<u>Quelle que soit</u> la masse…&nbsp;»</td><td data-l="Pourquoi">trois mots, accord avec «&nbsp;la masse&nbsp;»</td></tr>
+<tr><td><b>Syntaxe</b></td><td data-l="Sur la copie">«&nbsp;Le réactif est épuisé. <s>Car</s> la réaction est totale.&nbsp;»</td><td data-l="Mieux">«&nbsp;Le réactif est épuisé, <u>car</u> la réaction est totale.&nbsp;»</td><td data-l="Pourquoi">«&nbsp;car&nbsp;» relie deux idées, il n'ouvre pas une phrase</td></tr>
+<tr><td></td><td data-l="Sur la copie">«&nbsp;En dérivant, <s>la vitesse</s> est obtenue.&nbsp;»</td><td data-l="Mieux">«&nbsp;En dérivant la position, <u>on</u> obtient la vitesse.&nbsp;»</td><td data-l="Pourquoi">ce n'est pas la vitesse qui dérive</td></tr>
+<tr><td></td><td data-l="Sur la copie">«&nbsp;On cherche <s>c'est quoi</s> la concentration.&nbsp;»</td><td data-l="Mieux">«&nbsp;On cherche <u>quelle est</u> la concentration.&nbsp;»</td><td data-l="Pourquoi">interrogation indirecte</td></tr>
+<tr><td><b>Lexique</b></td><td data-l="Sur la copie">«&nbsp;Le sucre <s>a fondu</s> dans l'eau.&nbsp;»</td><td data-l="Mieux">«&nbsp;Le sucre <u>s'est dissous</u> dans l'eau.&nbsp;»</td><td data-l="Pourquoi">fondre, c'est passer à l'état liquide</td></tr>
+<tr><td></td><td data-l="Sur la copie">«&nbsp;Le thé <s>perd de la température</s>.&nbsp;»</td><td data-l="Mieux">«&nbsp;Le thé <u>cède de l'énergie</u>&nbsp;: sa température diminue.&nbsp;»</td><td data-l="Pourquoi">une température ne s'échange pas</td></tr>
+<tr><td><b>Organisation</b></td><td data-l="Sur la copie">«&nbsp;<s>Donc</s> pH = 3,4 <s>donc</s> l'acide est faible <s>donc</s>…&nbsp;»</td><td data-l="Mieux">«&nbsp;Le pH vaut 3,4. <u>Or</u> un acide fort donnerait 2,0. <u>Donc</u> l'acide est faible.&nbsp;»</td><td data-l="Pourquoi">«&nbsp;or&nbsp;» apporte un fait, «&nbsp;donc&nbsp;» conclut</td></tr>
+</tbody></table></div>
+
+### Être précis {.nt-h3}
+
+Ces phrases-ci sont correctes en français. C'est la physique qui n'y est pas&nbsp;: elles peuvent coûter des points dans la question elle-même.
+
+<div class="nt-scroll"><table class="nt-t oe-g">
+<thead><tr><th>Trop vague</th><th>Précis</th><th>Ce qui change</th></tr></thead>
+<tbody>
+<tr><td>«&nbsp;Ça augmente.&nbsp;»</td><td data-l="Précis">«&nbsp;La conductivité de la solution augmente.&nbsp;»</td><td data-l="Ce qui change">on nomme la <b>grandeur</b></td></tr>
+<tr><td>«&nbsp;C'est accéléré car il y a une force.&nbsp;»</td><td data-l="Précis">«&nbsp;D'après la deuxième loi de Newton, l'accélération a la direction et le sens de la résultante des forces.&nbsp;»</td><td data-l="Ce qui change">on cite la <b>loi</b></td></tr>
+<tr><td>«&nbsp;On néglige les frottements.&nbsp;»</td><td data-l="Précis">«&nbsp;On néglige la force de frottement de l'air devant le poids.&nbsp;»</td><td data-l="Ce qui change">on dit <b>devant quoi</b></td></tr>
+<tr><td>«&nbsp;D'après la courbe, c'est bon.&nbsp;»</td><td data-l="Précis">«&nbsp;Les points sont alignés avec l'origine&nbsp;: l'absorbance est proportionnelle à la concentration.&nbsp;»</td><td data-l="Ce qui change">on dit <b>ce que l'on voit</b></td></tr>
+</tbody></table></div>
+
+### Corriger une copie {.nt-h3}
+
+Six copies à corriger. Repérez les lignes fausses avant de lire l'explication.
+
+<div class="nt-copies">
+
+{{< copie-eleve titre="Une concentration" enonce="«&nbsp;Déterminer la concentration de la solution, puis comparer à l'étiquette (0,100 mol·L⁻¹, avec u(C) = 0,002 mol·L⁻¹).&nbsp;» On a mesuré n = 1,04 × 10⁻³ mol dans V = 10,0 mL." >}}
 <li><span class="nt-copie-l">$C = \dfrac nV$</span></li>
 <li><span class="nt-copie-l">$C = \dfrac{1{,}04\times10^{-3}}{10{,}0} = 0{,}000104$</span>{{< faux >}}Deux oublis&nbsp;: le volume doit être en <b>litres</b>, et le résultat n'a pas d'<b>unité</b>. $C = \dfrac{1{,}04\times10^{-3}}{10{,}0\times10^{-3}} = \pu{0,104 mol*L-1}$.{{< /faux >}}</li>
 <li><span class="nt-copie-l">Comparaison&nbsp;: $z = \dfrac{|0{,}104 - 0{,}100|}{0{,}002} = 2$.</span></li>
 <li><span class="nt-copie-l">C'est à peu près pareil.</span>{{< faux >}}Il faut conclure <b>avec le critère de l'énoncé</b>&nbsp;: «&nbsp;$z \leq 2$, la valeur mesurée est compatible avec celle de l'étiquette&nbsp;».{{< /faux >}}</li>
 {{< /copie-eleve >}}
 
-### Écrire des phrases qui comptent {.nt-h3}
+{{< copie-eleve titre="Une chute" enonce="Un ballon part de l'origine O avec une vitesse horizontale. L'axe (Oz) est orienté vers le haut. On néglige l'air. Établir z(t)." >}}
+<li><span class="nt-copie-l">Système {ballon}, référentiel terrestre supposé galiléen.</span></li>
+<li><span class="nt-copie-l">La seule force est le poids&nbsp;: $\vec P = mg$.</span>{{< faux >}}Un vecteur n'est pas égal à un nombre. On écrit $\vec P = m\vec g$.{{< /faux >}}</li>
+<li><span class="nt-copie-l">Deuxième loi de Newton&nbsp;: $m\vec a = m\vec g$, donc $\vec a = \vec g$.</span></li>
+<li><span class="nt-copie-l">Sur l'axe vertical&nbsp;: $a_z = g$.</span>{{< faux >}}L'axe monte, la pesanteur descend&nbsp;: $a_z = -g$. Le signe vient du choix de l'axe.{{< /faux >}}</li>
+<li><span class="nt-copie-l">La vitesse initiale est horizontale, donc $v_z(0) = 0$ et $v_z(t) = -g\,t$.</span></li>
+<li><span class="nt-copie-l">De même, $z(t) = -g\,t^2$, car $z(0) = 0$.</span>{{< faux >}}Une primitive de $t$ est $\dfrac{t^2}{2}$&nbsp;: $z(t) = -\dfrac12\,g\,t^2$. Dériver le résultat aurait montré l'oubli.{{< /faux >}}</li>
+{{< /copie-eleve >}}
 
-Deux points sur vingt, c'est autant qu'une ou deux grosses questions. Et ils se gagnent sur toute la copie, même dans les exercices moins réussis.
+{{< copie-eleve titre="Un condensateur" enonce="On charge un condensateur sous 6,0 V à travers R = 10 kΩ. Déterminer C à partir de la courbe de la tension." >}}
+<li><span class="nt-copie-l">La courbe tend vers 6,0 V&nbsp;: c'est la tension finale.</span></li>
+<li><span class="nt-copie-l">$\tau$ est la date où la tension atteint la moitié de sa valeur finale.</span>{{< faux >}}C'est à <b>63&nbsp;%</b> de la valeur finale. La moitié correspond à une durée plus courte, $\tau\ln 2$.{{< /faux >}}</li>
+<li><span class="nt-copie-l">$0{,}63\times6{,}0 = \pu{3,8 V}$&nbsp;: on lit $\tau = \pu{2,2 ms}$.</span></li>
+<li><span class="nt-copie-l">$C = \tau R = 2{,}2\times10^{-3}\times10\times10^3 = \pu{22 F}$.</span>{{< faux >}}$\tau = RC$, donc $C = \dfrac{\tau}{R} = \dfrac{2{,}2\times10^{-3}}{10\times10^3} = \pu{2,2E-7 F}$. L'ordre de grandeur devait alerter&nbsp;: un condensateur courant vaut bien moins d'un millième de farad.{{< /faux >}}</li>
+<li><span class="nt-copie-l">Après $5\tau$, soit 11 ms, la charge est pratiquement terminée.</span></li>
+{{< /copie-eleve >}}
 
-<div class="nt-scroll"><table class="nt-t">
-<thead><tr><th>Sur la copie</th><th>Mieux</th><th>Pourquoi</th></tr></thead>
-<tbody>
-<tr><td style="text-align:left">«&nbsp;ça augmente&nbsp;»</td><td style="text-align:left">«&nbsp;La conductivité de la solution augmente.&nbsp;»</td><td style="text-align:left">On nomme la <b>grandeur</b>.</td></tr>
-<tr><td style="text-align:left">«&nbsp;ça chauffe donc il perd de la température&nbsp;»</td><td style="text-align:left">«&nbsp;Le thé cède de l'énergie à l'air&nbsp;: sa température diminue.&nbsp;»</td><td style="text-align:left">Une température ne s'échange pas, une <b>énergie</b> si.</td></tr>
-<tr><td style="text-align:left">«&nbsp;C=n/V=0,104&nbsp;»</td><td style="text-align:left">«&nbsp;La concentration vaut $C = \dfrac nV = \pu{0,104 mol*L-1}$.&nbsp;»</td><td style="text-align:left">Un calcul s'insère dans une <b>phrase</b>.</td></tr>
-<tr><td style="text-align:left">«&nbsp;c'est accéléré car il y a une force&nbsp;»</td><td style="text-align:left">«&nbsp;D'après la deuxième loi de Newton, l'accélération a la direction et le sens de la résultante des forces.&nbsp;»</td><td style="text-align:left">On cite la <b>loi</b>, puis sa conséquence.</td></tr>
-</tbody></table></div>
+{{< copie-eleve titre="Une bouilloire" enonce="Une bouilloire de 2 000 W porte 1,5 kg d'eau de 20 °C à 100 °C. c = 4,18 × 10³ J·kg⁻¹·K⁻¹. Quelle est la durée minimale&nbsp;?" >}}
+<li><span class="nt-copie-l">Système {eau}. Sans travail échangé, le premier principe donne $\Delta U = Q$.</span></li>
+<li><span class="nt-copie-l">Or $\Delta U = m\,c\,(T_f - T_i)$.</span></li>
+<li><span class="nt-copie-l">$T_f - T_i = 80\ °\mathrm{C}$, soit $\pu{353 K}$.</span>{{< faux >}}Un <b>écart</b> de température a la même valeur dans les deux unités&nbsp;: $\pu{80 K}$. On n'ajoute 273 qu'à une température.{{< /faux >}}</li>
+<li><span class="nt-copie-l">$Q = 1{,}5\times4{,}18\times10^3\times80 = \pu{5,0E5 J}$.</span></li>
+<li><span class="nt-copie-l">$\Delta t = Q\times\mathcal P = \pu{1,0E9 s}$.</span>{{< faux >}}$Q = \mathcal P\,\Delta t$, donc $\Delta t = \dfrac{Q}{\mathcal P} = \dfrac{5{,}0\times10^5}{2\,000} = \pu{250 s}$, un peu plus de 4 min. Un milliard de secondes, c'est trente ans.{{< /faux >}}</li>
+<li><span class="nt-copie-l">La durée réelle est plus longue, car la bouilloire chauffe aussi l'air et ses propres parois.</span></li>
+{{< /copie-eleve >}}
 
-Des phrases courtes suffisent&nbsp;: un sujet, un verbe, une idée. Et un mot de liaison à la fois&nbsp;: «&nbsp;or&nbsp;» apporte une information, «&nbsp;donc&nbsp;» en tire la conséquence.
+{{< copie-eleve titre="Un acide" enonce="Une solution d'acide éthanoïque de concentration C = 1,0 × 10⁻² mol·L⁻¹ a un pH de 3,4. Cet acide est-il fort ou faible&nbsp;?" >}}
+<li><span class="nt-copie-l">$[\ce{H3O+}] = c°\times10^{-\mathrm{pH}} = \pu{4,0E-4 mol*L-1}$.</span></li>
+<li><span class="nt-copie-l">Si l'acide était fort, on aurait $[\ce{H3O+}] = C$.</span></li>
+<li><span class="nt-copie-l">Le taux d'avancement final vaut $\tau = \dfrac{C}{[\ce{H3O+}]} = 25$.</span>{{< faux >}}C'est l'inverse&nbsp;: $\tau = \dfrac{[\ce{H3O+}]}{C} = 0{,}040$, soit 4&nbsp;%. Un taux d'avancement ne dépasse jamais 1.{{< /faux >}}</li>
+<li><span class="nt-copie-l">Or un acide fort donnerait un pH de 2,0&nbsp;: l'acide est faible.</span></li>
+<li><span class="nt-copie-l">L'équation est $\ce{CH3COOH + H2O -> CH3COO- + H3O+}$.</span>{{< faux >}}La réaction n'est pas totale&nbsp;: on écrit une <b>double flèche</b>, $\ce{CH3COOH + H2O <=> CH3COO- + H3O+}$.{{< /faux >}}</li>
+{{< /copie-eleve >}}
+
+{{< copie-eleve titre="La langue seulement" enonce="La physique est juste. Quatre lignes contiennent une faute de français." >}}
+<li><span class="nt-copie-l">Le système étudié est le thé contenu dans la tasse.</span></li>
+<li><span class="nt-copie-l">Sa température et supérieure à celle de la pièce.</span>{{< faux >}}«&nbsp;Sa température <b>est</b> supérieure&nbsp;»&nbsp;: on peut dire «&nbsp;était&nbsp;», c'est donc le verbe.{{< /faux >}}</li>
+<li><span class="nt-copie-l">Le thé cède de l'énergie à l'air qui l'entoure.</span></li>
+<li><span class="nt-copie-l">Une partie des transferts thermiques ce fait par convection.</span>{{< faux >}}«&nbsp;<b>se</b> fait&nbsp;»&nbsp;: devant un verbe pronominal, c'est «&nbsp;se&nbsp;».{{< /faux >}}</li>
+<li><span class="nt-copie-l">L'écart de température diminue peu à peu. Donc le flux aussi.</span>{{< faux >}}La seconde phrase n'a pas de verbe&nbsp;: «&nbsp;L'écart de température diminue peu à peu, donc le flux <b>diminue</b> aussi.&nbsp;»{{< /faux >}}</li>
+<li><span class="nt-copie-l">Quelque soit la tasse, la température finale est celle de la pièce.</span>{{< faux >}}«&nbsp;<b>Quelle que</b> soit la tasse&nbsp;».{{< /faux >}}</li>
+{{< /copie-eleve >}}
+
+</div>
 
 ### «&nbsp;Le candidat est invité à prendre des initiatives&nbsp;» {.nt-h3}
 

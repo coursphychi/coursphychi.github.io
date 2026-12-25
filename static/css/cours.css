@@ -737,3 +737,14 @@ ul.oe-liste > li::before { content: ""; position: absolute; left: 0.2em; top: 0.
 #body-inner .oe-tp tr.oe-chap th { padding: 0.75em 0.9em !important; text-align: left !important; font-size: 1.08em !important; color: #fff !important; background: linear-gradient(100deg, #1F4E8F, #2A6BC4) !important; border: 0 !important; }
 #body-inner .oe-tp tr.oe-chap i { width: 1.6em; margin-right: 0.35em; text-align: center; opacity: 0.9; }
 #body-inner:has(> .nt-quizbar.nt-leger) table.nt-t.oe-tp tr td:first-child { padding-left: 1.6em !important; font-weight: 300 !important; color: var(--ink) !important; background: transparent !important; }
+/* page « Réussir l'écrit » : mise en page d'un calcul, copies au choix */
+.nt-copies > .nt-copie[hidden] { display: none !important; }
+.oe-pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18em, 100%), 1fr)); gap: 1.1em; margin: 1em 0; }
+.oe-pages figure { margin: 0; } .oe-pages figcaption { margin-top: 0.5em; text-align: center; font-size: 0.92em; color: var(--slate); }
+.oe-pages figcaption i { margin-right: 0.4em; color: #16A34A; } .oe-pages figcaption i.fa-xmark { color: #E11D48; }
+.oe-page { min-height: 12.5em; padding: 1em 1.1em 1em 2.6em; border: 1px solid #D7E0EA; border-radius: 6px; line-height: 1.6; color: #26324A; background: linear-gradient(90deg, transparent 1.7em, #F3B4BF 1.7em, #F3B4BF calc(1.7em + 1px), transparent calc(1.7em + 1px)), #FFFEFB; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08); }
+.oe-page p { margin: 0 0 0.5em !important; } .oe-page .oe-calc { text-align: center; margin: 0.7em 0 !important; }
+.oe-res { display: inline-block; padding: 0.15em 0.7em; border: 1.5px solid #2A6BC4; border-radius: 5px; }
+.oe-tasse { line-height: 1.45; }
+.oe-g s { text-decoration-color: #E11D48; color: #9F1239; } .oe-g u { text-decoration-color: #16A34A; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+@media (max-width: 760px) { .oe-g td:first-child:empty { display: none !important; } }

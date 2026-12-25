@@ -100,9 +100,9 @@
     function maj(i) {
       trs.forEach(function (tr, k) { Array.prototype.forEach.call(tr.querySelectorAll('td'), function (td, n) { td.classList.toggle('ici', choix[k] === n); td.setAttribute('aria-pressed', choix[k] === n ? 'true' : 'false'); }); });
       var faits = choix.filter(function (c) { return c >= 0; }).length;
-      if (!faits) { msg.innerHTML = 'Après un entraînement, cliquez dans chaque ligne sur la case qui vous ressemble.'; return; }
+      if (!faits) { msg.innerHTML = msg.getAttribute('data-vide') || 'Après un entraînement, cliquez dans chaque ligne sur la case qui vous ressemble.'; return; }
       var tr = trs[i], n = choix[i], c = tr.getAttribute('data-c' + n), txt = '<b>' + tr.querySelector('th').getAttribute('data-n') + '</b>&nbsp;: ' + c;
-      if (faits === trs.length) { var m = Math.min.apply(null, choix), k = choix.indexOf(m); txt += '<br><b>Votre priorité</b>&nbsp;: ' + (m === 3 ? 'tenir ce niveau devant quelqu\u2019un qui ne vous connaît pas.' : trs[k].querySelector('th').getAttribute('data-n').toLowerCase() + '. ' + trs[k].getAttribute('data-c' + m).replace(/^./, function (x) { return x.toUpperCase(); })); }
+      if (faits === trs.length) { var m = Math.min.apply(null, choix), k = choix.indexOf(m); txt += '<br><b>Votre priorité</b>&nbsp;: ' + (m === 3 ? root.getAttribute('data-top') || 'tenir ce niveau devant quelqu\u2019un qui ne vous connaît pas.' : trs[k].querySelector('th').getAttribute('data-n').toLowerCase() + '. ' + trs[k].getAttribute('data-c' + m).replace(/^./, function (x) { return x.toUpperCase(); })); }
       msg.innerHTML = txt;
     }
     trs.forEach(function (tr, i) { Array.prototype.forEach.call(tr.querySelectorAll('td'), function (td, n) {
