@@ -22,8 +22,13 @@ page_css = "css/niveau-accueil.css"
 <ul class="niv-res">
 <li><a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe249annexe1158929pdf-82269.pdf"><i class="fas fa-file-pdf"></i> Programme officiel</a></li>
 <li><a href="./cours/ecrit/"><i class="fas fa-pen-nib"></i> Réussir l'écrit</a></li>
+<<<<<<< HEAD
+<li><a href="https://www.education.gouv.fr/reussir-au-lycee/baccalaureat-comment-se-passe-le-grand-oral-100028"><i class="fas fa-microphone"></i> Grand Oral</a></li>
+<li><a href="/grillego.pdf"><i class="fas fa-table-list"></i> Grille de notation GO</a></li>
+=======
 <li><a href="./cours/ece/"><i class="fas fa-flask-vial"></i> Réussir les ECE</a></li>
 <li><a href="./cours/grandoral/"><i class="fas fa-microphone"></i> Réussir le Grand oral</a></li>
+>>>>>>> 9cb7365371f42f9460d01f2f628dfd6c489286c9
 </ul>
 </div>
 </header>
