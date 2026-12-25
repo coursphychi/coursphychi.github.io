@@ -134,18 +134,17 @@ Nombre de situations, classées par technique principale. Cliquez pour réviser.
 <tr><td>Expliquer un écart, améliorer le protocole</td><td data-l="Fréquence">souvent à la fin</td><td data-l="Ce qu'il faut écrire">Une cause précise, et dans quel sens elle fausse le résultat.</td></tr>
 </tbody></table></div>
 
-### Un sujet décortiqué&nbsp;: la lunette de Kepler {.nt-h3}
+### Un sujet décortiqué&nbsp;: l'épaisseur d'un film alimentaire {.nt-h3}
 
-But&nbsp;: fabriquer une lunette sur un banc d'optique, et mesurer son grossissement.
+But&nbsp;: mesurer l'épaisseur d'un film plastique, bien trop mince pour une règle. L'idée&nbsp;: en faire l'isolant d'un condensateur, puis mesurer une **durée**.
 
 <ol class="nt-steps">
-<li><p class="nt-step-t">Fabriquer un œil (10 min)</p><p>Une lentille et un écran jouent le rôle de l'œil et de la rétine. Un œil au repos voit net à l'infini&nbsp;: l'écran se place donc à la <b>distance focale</b> de la lentille. On vérifie avec l'objet à l'infini, et on ajuste. <b>Premier appel.</b></p></li>
-<li><p class="nt-step-t">Mesurer une distance focale, choisir (10 min)</p><p>L'image d'un objet à l'infini se forme dans le plan focal&nbsp;: il suffit de mesurer la distance entre la lentille et l'écran, avec son incertitude. L'objectif sera la lentille de <b>plus grande</b> distance focale, puisque $G = \dfrac{f'_\text{objectif}}{f'_\text{oculaire}}$ doit dépasser 1.</p></li>
-<li><p class="nt-step-t">Monter la lunette (30 min)</p><p>Les deux lentilles sont séparées de $f'_\text{objectif} + f'_\text{oculaire}$. On place l'œil fabriqué juste derrière, et on cherche la netteté en déplaçant l'<b>oculaire seul</b>. <b>Deuxième appel.</b> Puis on mesure la taille de l'image.</p></li>
-<li><p class="nt-step-t">Calculer et comparer (10 min)</p><p>Le rapport des deux angles donne le grossissement mesuré&nbsp;; le rapport des distances focales, le grossissement prévu. S'ils diffèrent, on cherche une cause&nbsp;: la position de netteté, difficile à fixer à quelques millimètres près, change les deux distances. <b>Troisième appel.</b></p></li>
+<li><p class="nt-step-t">Fabriquer le condensateur (20 min)</p><p>Deux feuilles d'aluminium de 20 cm de côté, et le film entre les deux. Le film doit <b>dépasser partout</b>&nbsp;: si les feuilles se touchent, c'est un court-circuit. On presse pour chasser l'air. Un schéma légendé suffit comme protocole. <b>Premier appel.</b></p></li>
+<li><p class="nt-step-t">Mesurer sa capacité (30 min)</p><p>On le charge à travers une résistance connue, par exemple $R = \pu{47 kΩ}$, et on enregistre $u_C(t)$. <b>Deuxième appel</b>, avant de brancher. La charge dure environ 10 ms&nbsp;: c'est la durée d'acquisition à régler. On lit $\tau$ à 63&nbsp;% de la tension finale. Avec $\tau = \pu{2,2 ms}$, $C = \dfrac{\tau}{R} = \pu{47 nF}$. <b>Troisième appel.</b></p></li>
+<li><p class="nt-step-t">En déduire l'épaisseur (10 min)</p><p>$d = \dfrac{\varepsilon A}{C} = \dfrac{2{,}0\times10^{-11}\times0{,}20^2}{47\times10^{-9}} = \pu{1,7E-5 m}$, soit 17 µm. Les fabricants annoncent une dizaine de micromètres&nbsp;: l'ordre de grandeur est bon. L'écart a une cause précise, et dans le bon sens&nbsp;: un peu d'<b>air</b> est resté coincé, les feuilles sont donc plus éloignées que le film n'est épais.</p></li>
 </ol>
 
-La moitié du temps va au montage&nbsp;: c'est dans les **deux premières parties** que l'on prend de l'avance.
+Dix centimes d'aluminium et une horloge mesurent un centième de millimètre. La même idée, à l'écrit&nbsp;: <a href="/tspe/cours/rc/">l'exercice de la page Circuit RC</a>.
 
 ## Gérer l'heure {.nt-h2}
 
