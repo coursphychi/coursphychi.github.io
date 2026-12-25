@@ -540,3 +540,111 @@ li:has(mjx-container), td:has(mjx-container), .nt-f-units > span:has(mjx-contain
 .nt-cle > i { flex: none; display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #F59E0B, #EA580C); box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3); }
 .nt-cle b { color: #9A3412; }
 @media (max-width: 600px) { .nt-cle { align-items: flex-start; padding: 0.7em 0.8em; } }
+
+/* ==================================================================
+   CAP SUR LE BAC et TREMPLINS VERS LE SUPÉRIEUR (pages de terminale)
+   Raccourcis Hugo : bac, bac-bilan, sujet, indice, corrige, ordre, copie, tremplin (voir RACCOURCIS-BAC.md)
+   ================================================================== */
+/* --- Repliables --- */
+details.nt-d.nt-bac { --c: #B0246B; --bg: #FDF3F8; --c-ink: #8C1A54; }          /* bac : framboise */
+details.nt-d.nt-sup { --c: #0F6E84; --bg: #EFF8FA; --c-ink: #0B5567; }          /* supérieur : bleu canard */
+details.nt-d.nt-coup { --c: #C98A2B; --bg: #FFF8EC; --c-ink: #8A5A12; margin: 0.8em 0; }   /* coup de pouce : ambre */
+.nt-bac .nt-d-body > ul:not([class]) > li, .nt-sup .nt-d-body > ul:not([class]) > li { margin: 0.35em 0; line-height: 1.6; }
+.nt-bac .nt-d-body details.nt-d { background: #fff; }
+
+/* --- Lien vers un sujet officiel --- */
+#body a.nt-sujet {
+  display: inline-block; padding: 0 0.65em; border-radius: 999px; font-size: 0.78em; font-weight: 700; line-height: 1.75; white-space: nowrap; vertical-align: 0.08em;
+  color: #8C1A54; background: #FBE6F0; border: 1px solid #EFBAD3; text-decoration: none;
+}
+#body a.nt-sujet:hover { color: #fff; background: #B0246B; border-color: #B0246B; }
+
+/* --- Bilan « combien de fois est-ce tombé ? » (raccourci bac-bilan) --- */
+.nt-bilanbac { display: grid; grid-template-columns: auto 1fr; gap: 0.3em 1.3em; align-items: center; margin: 1.2em 0; padding: 0.9em 1.3em; border-radius: 14px; background: linear-gradient(120deg, #FBE6F0, #FFF9FC 70%); border: 1px solid #EFBAD3; }
+.nt-bilanbac-n { font-size: 2.5em; font-weight: 800; line-height: 1; color: #B0246B; white-space: nowrap; }
+.nt-bilanbac-n small { font-size: 0.42em; font-weight: 600; color: #8C1A54; }
+.nt-bilanbac p { margin: 0 !important; line-height: 1.5; }
+.nt-bilanbac-pts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 0.45em; }
+.nt-bilanbac-pts i { width: 13px; height: 13px; border-radius: 4px; background: #F0D3E0; }
+.nt-bilanbac-pts i.oui { background: #B0246B; }
+@media (max-width: 560px) { .nt-bilanbac { grid-template-columns: 1fr; } }
+table.nt-sujets { width: 100%; border-collapse: collapse; font-size: 0.94em; margin: 0.4em 0 !important; }
+table.nt-sujets td { padding: 5px 8px !important; border: 0 !important; border-bottom: 1px solid #F0D3E0 !important; background: none !important; text-align: left; vertical-align: baseline; }
+table.nt-sujets td:first-child { width: 1%; white-space: nowrap; }
+
+@media (max-width: 620px) { table.nt-sujets td { display: block; width: auto !important; border: 0 !important; } table.nt-sujets td:first-child { padding-bottom: 0 !important; } table.nt-sujets tr { border-bottom: 1px solid #F0D3E0; } }
+/* listes à puces : la puce reste visible même quand la ligne contient une formule */
+.nt-bac .nt-d-body > ul > li:has(mjx-container), .nt-sup .nt-d-body > ul > li:has(mjx-container) { overflow: visible; }
+.nt-bac .nt-d-body > ul:not([class]), .nt-sup .nt-d-body > ul:not([class]) { margin: 0.5em 0 !important; padding-left: 1.4em; }
+
+/* --- Page « Réussir l'écrit » : fréquence des chapitres, index filtrable, plan de route --- */
+.nt-freq { display: grid; gap: 5px; margin: 1em 0; }
+#body .nt-freq a { display: grid !important; grid-template-columns: minmax(9em, 15em) 1fr 2.4em; align-items: center; gap: 0.8em; padding: 0.1em 0.4em; border-radius: 6px; color: var(--ink); font-size: 0.94em; text-decoration: none; }
+#body .nt-freq a:hover { background: #FBE6F0; }
+.nt-freq i { display: block; height: 14px; border-radius: 0 7px 7px 0; background: #C23A78; }
+.nt-freq b { text-align: right; color: #8C1A54; }
+@media (max-width: 560px) { #body .nt-freq a { grid-template-columns: 8.5em 1fr 1.8em; gap: 0.5em; font-size: 0.86em; } }
+.nt-idx-f { display: flex; flex-wrap: wrap; gap: 0.4em; margin: 0.8em 0 1em; }
+.nt-idx-f button { padding: 0.2em 0.8em; border: 1.5px solid #EFBAD3; border-radius: 999px; background: #fff; color: #8C1A54; font: inherit; font-size: 0.84em; cursor: pointer; }
+.nt-idx-f button[aria-pressed="true"] { background: #B0246B; border-color: #B0246B; color: #fff; }
+.nt-idx-ch { display: block; font-size: 0.86em; color: var(--slate); } #body .nt-idx-ch a { color: #8C1A54; }
+.nt-route-b { display: flex; height: 46px; margin: 1em 0 0.3em; border-radius: 10px; overflow: hidden; }
+.nt-route-b > div { display: grid; place-items: center; min-width: 0; font-size: 0.82em; font-weight: 700; color: #fff; overflow: hidden; white-space: nowrap; transition: flex 0.3s; }
+
+/* --- Formulations relevées dans les sujets --- */
+ul.nt-tombe { list-style: none !important; margin: 0.3em 0 !important; padding: 0 !important; }
+ul.nt-tombe > li { margin: 0.5em 0; padding: 0.45em 0.9em; border-left: 3px solid #EFBAD3; background: #fff; border-radius: 0 8px 8px 0; line-height: 1.6; }
+
+/* --- Voies du supérieur --- */
+.nt-voies { display: inline-flex; flex-wrap: wrap; gap: 0.35em; }
+.nt-voie { display: inline-block; padding: 0.05em 0.7em; border-radius: 999px; font-size: 0.72em; font-weight: 800; letter-spacing: 0.03em; color: #fff; background: var(--v, #0F6E84); white-space: nowrap; }
+.nt-voie-prepa { --v: #1F4E8F; } .nt-voie-but { --v: #B45309; } .nt-voie-licence { --v: #047857; } .nt-voie-sante { --v: #BE185D; }
+
+/* --- Exercice « remettre dans l'ordre » (bac.js) --- */
+.nt-ordre ol { list-style: none !important; margin: 0.5em 0 !important; padding: 0 !important; }
+.nt-ordre ol > li {
+  position: relative; margin: 0.45em 0; padding: 0.55em 1em 0.55em 2.9em; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; line-height: 1.55; overflow-x: auto; overflow-y: hidden;
+}
+.nt-ordre ol > li::before { content: ""; position: absolute; left: 0.8em; top: 0.72em; width: 1.35em; height: 1.35em; border: 1.5px dashed #94A3B8; border-radius: 50%; }
+.nt-ordre-pioche > li { cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.15s; }
+.nt-ordre-pioche > li:hover, .nt-ordre-pioche > li:focus-visible { border-color: var(--blue); background: var(--blue-bg) !important; outline: none; }
+.nt-ordre-pioche > li.indice { border-color: #F59E0B; background: #FFFBEB; }
+.nt-ordre-pioche > li.non { border-color: #F43F5E; background: #FFF1F2; animation: nt-non 0.35s; }
+.nt-ordre-copie { counter-reset: ntord; }
+.nt-ordre-copie > li { counter-increment: ntord; border-color: #86EFAC !important; background: #F0FDF4 !important; }
+.nt-ordre-copie > li::before { content: counter(ntord) !important; display: grid; place-items: center; border: 0 !important; font-size: 0.85em; font-weight: 800; color: #fff; background: #16A34A; }
+.nt-ordre li mjx-container, .nt-copie li mjx-container { pointer-events: none; }
+@keyframes nt-non { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* --- Exercice « trouver les erreurs dans la copie » (bac.js) --- */
+.nt-copie ol { list-style: none !important; margin: 0.6em 0 !important; padding: 0.7em 0 0.7em 0 !important; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(90deg, transparent 2.6em, #FCA5A5 2.6em, #FCA5A5 calc(2.6em + 1.5px), transparent calc(2.6em + 1.5px)), #FFFEFA; }
+.nt-copie ol > li { margin: 0; padding: 0.4em 1em 0.4em 3.5em; line-height: 1.65; border-bottom: 1px solid #E3ECF6; overflow-x: auto; overflow-y: hidden; }
+.nt-copie ol > li:last-child { border-bottom: 0; }
+.nt-copie.actif ol > li { cursor: pointer; } .nt-copie.actif ol > li:hover, .nt-copie.actif ol > li:focus-visible { background: #EFF6FF; outline: none; }
+.nt-copie ol > li.juste { background: #F0FDF4; }
+.nt-copie ol > li.faute { background: #FFF1F2; }
+.nt-copie ol > li.faute > .nt-copie-l { text-decoration: line-through; text-decoration-color: #E11D48; text-decoration-thickness: 2px; }
+.nt-copie-x { display: block; margin-top: 0.25em; color: #9F1239; font-weight: 500; }
+.nt-copie-x[hidden], .nt-idx tr[hidden] { display: none !important; }
+.nt-copie-x::before { content: "✎ "; }
+@media (prefers-reduced-motion: reduce) { .nt-ordre-pioche > li.non { animation: none; } }
+
+/* --- Réglages des animations de tspe-labs.js --- */
+.nt-lab canvas.tl { height: var(--h, 340px); }
+.nt-lab canvas.tl-drag { cursor: grab; touch-action: none; }
+
+/* --- Bouton « agrandir » et mode projection (cours.js) ---
+   Dans une présentation, l'adresse d'une page de cours suivie de ?anim=lab-xxx n'affiche que cette animation. */
+.nt-agr { position: absolute; top: 0.75em; right: 0.9em; z-index: 3; display: grid; place-items: center; width: 2.1em; height: 2.1em; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--slate); cursor: pointer; font-size: 0.85em; }
+.nt-agr:hover { color: var(--blue); border-color: var(--blue); }
+.nt-agr:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.nt-lab.v2:has(> .nt-agr) > .nt-tag { margin-right: 3.6em !important; }   /* place pour le bouton « agrandir » (pages de seconde et première) */
+html.nt-plein-actif, html.nt-plein-actif body { overflow: hidden !important; }
+.nt-lab.nt-plein { position: fixed !important; inset: 0 auto auto 0; z-index: 100000; margin: 0 !important; border: 0; border-radius: 0; box-shadow: none; overflow: auto; box-sizing: border-box; }
+.nt-plein-fond { position: fixed; inset: 0; z-index: 99999; background: #fff; }
+.nt-lab.nt-plein > .nt-note { display: none; }
+html.nt-proj .nt-agr, html.nt-proj #sidebar, html.nt-proj #top-bar { display: none !important; }
+html.nt-proj .nt-lab.nt-plein > .nt-tag:first-child { display: none !important; }
+html.nt-proj .nt-lab.nt-plein { opacity: 0; transition: opacity .2s; }
+html.nt-proj.nt-pret .nt-lab.nt-plein { opacity: 1; }
+@media print { .nt-agr { display: none; } }

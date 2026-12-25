@@ -1,0 +1,278 @@
+# Sujets officiels de l'épreuve écrite de spécialité physique-chimie (bac général).
+# Utilisé par les raccourcis « sujet », « bac-bilan » et « index-sujets » : ajouter un sujet ici suffit
+# pour qu'il apparaisse dans les pages des chapitres concernés et dans la page « Réussir l'écrit ».
+#   code   : code imprimé en bas du sujet          url : adresse officielle (éduscol ou education.gouv.fr)
+#   ex     : exercices ; n (numéro), t (titre), p (points), ch (chapitres mobilisés, noms des pages de cours)
+- code: "26-PYCJ1ME1"
+  an: 2026
+  centre: "Métropole"
+  jour: 1
+  url: "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-physique-chimie-517604.pdf"
+  ex:
+    - { n: "1", t: "Étude d'un lave-linge", p: "11", ch: [fluide, metphys, rc, thermo] }
+    - { n: "2", t: "L'odeur de jasmin", p: "4", ch: [molecules, synthese, cinetique, python] }
+    - { n: "3", t: "Coloration de la laine", p: "5", ch: [cinetique, synthese, metphys, titrages, incertitudes] }
+- code: "26-PYCJ2ME1"
+  an: 2026
+  centre: "Métropole"
+  jour: 2
+  url: "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-physique-chimie-jour-2-517823.pdf"
+  ex:
+    - { n: "1", t: "Le kéfir de fruit", p: "9", ch: [titrages, cinetique, metphys, synthese, python] }
+    - { n: "2", t: "La yaourtière", p: "5,5", ch: [thermo] }
+    - { n: "3", t: "Le satellite TESS", p: "5,5", ch: [gravitation] }
+- code: "26-PYCJ1AG1"
+  an: 2026
+  centre: "Antilles-Guyane"
+  jour: 1
+  url: "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-physique-chimie-517724.pdf"
+  ex:
+    - { n: "1", t: "Les 200 ans de la pastille de Vichy", p: "9", ch: [acide, ka, titrages, metphys, synthese, incertitudes] }
+    - { n: "2", t: "Le césium 137 et l'essai Trinity", p: "5", ch: [nucleaire, python] }
+    - { n: "3", t: "L'astéroïde 2024 PT5", p: "6", ch: [gravitation, lunette] }
+- code: "26-PYCJ2AG1"
+  an: 2026
+  centre: "Antilles-Guyane"
+  jour: 2
+  url: "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-physique-chimie-jour-2-517934.pdf"
+  ex:
+    - { n: "1", t: "Sécurité incendie", p: "11", ch: [son, thermo, fluide, champuni] }
+    - { n: "2", t: "Le paracétamol", p: "5", ch: [molecules, titrages, incertitudes, cinetique] }
+    - { n: "3", t: "Traitement de l'eau d'une piscine", p: "4", ch: [cinetique, acide, ka, electrolyse] }
+- code: "26-PYCJ1AN1"
+  an: 2026
+  centre: "Amérique du Nord"
+  jour: 1
+  url: "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-physique-chimie-jour-1-517049.pdf"
+  ex:
+    - { n: "1", t: "Valorisation du dioxyde de carbone dans les cimenteries", p: "9", ch: [molecules, ka, cinetique, dilution, titrages, electrolyse] }
+    - { n: "2", t: "L'effet photoélectrique et ses applications", p: "6", ch: [photons] }
+    - { n: "3", t: "La Wemba-mania", p: "5", ch: [champuni] }
+- code: "26-PYCJ1G11"
+  an: 2026
+  centre: "Centres étrangers"
+  jour: 1
+  url: "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-physique-chimie-jour-1-517253.pdf"
+  ex:
+    - { n: "1", t: "Une harpe électrique au service des abeilles", p: "11", ch: [diffint, photons, rc, incertitudes] }
+    - { n: "2", t: "La dépollution par les plantes pour extraire du nickel", p: "5", ch: [piles, electrolyse] }
+    - { n: "3", t: "Analyse d'un comprimé", p: "4", ch: [molecules, metphys, dilution, titrages] }
+- code: "26-PYCJ2G11"
+  an: 2026
+  centre: "Centres étrangers"
+  jour: 2
+  url: "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-physique-chimie-jour-2-517382.pdf"
+  ex:
+    - { n: "1", t: "Le cyclotron Arronax", p: "11", ch: [champuni, nucleaire, photons] }
+    - { n: "2", t: "L'acide azélaïque dans les cosmétiques", p: "5", ch: [molecules, ka, titrages] }
+    - { n: "3", t: "Une synthèse non totale, l'estérification", p: "4", ch: [synthese, equilibre] }
+- code: "26-PYCJ1JA1"
+  an: 2026
+  centre: "Asie"
+  jour: 1
+  url: "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-physique-chimie-jour-1-517427.pdf"
+  ex:
+    - { n: "1", t: "Acidité des sols", p: "9", ch: [molecules, acide, ka] }
+    - { n: "2", t: "Satellites de communication", p: "6", ch: [gravitation] }
+    - { n: "3", t: "Sécurité acoustique", p: "5", ch: [son] }
+- code: "26-PYCJ2JA1"
+  an: 2026
+  centre: "Asie"
+  jour: 2
+  url: "https://www.education.gouv.fr/sites/default/files/document/baccalaureat-general-2026-physique-chimie-jour-2-517424.pdf"
+  ex:
+    - { n: "1", t: "Jeu d'évasion", p: "11", ch: [champuni, rc, diffint] }
+    - { n: "2", t: "Datation", p: "4", ch: [nucleaire] }
+    - { n: "3", t: "Phytoremédiation", p: "5", ch: [titrages, piles] }
+- code: "25-PYCJ1ME1"
+  an: 2025
+  centre: "Métropole"
+  jour: 1
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj1me1v1pdf-112653.pdf"
+  ex:
+    - { n: "1", t: "Un emballage intelligent au rayon poissonnerie", p: "9", ch: [synthese, metphys, ka, titrages, dilution, cinetique, incertitudes] }
+    - { n: "2", t: "Datation d'une roche", p: "6", ch: [nucleaire] }
+    - { n: "3", t: "Viscosimètre à chute de bille", p: "5", ch: [newton, fluide, incertitudes] }
+- code: "25-PYCJ2ME1"
+  an: 2025
+  centre: "Métropole"
+  jour: 2
+  url: "https://www.education.gouv.fr/sites/default/files/2025-06/baccalaur-at-g-n-ral-2025-physique-chimie-440994.pdf"
+  ex:
+    - { n: "1", t: "Mesure de l'épaisseur d'un film alimentaire", p: "11", ch: [rc, diffint, incertitudes] }
+    - { n: "2", t: "Eau de Quinton", p: "4", ch: [dilution, titrages, python, incertitudes] }
+    - { n: "3", t: "Un parfum de rose", p: "5", ch: [molecules, metphys, synthese, cinetique, titrages] }
+- code: "25-PYCJ1AN1"
+  an: 2025
+  centre: "Amérique du Nord"
+  jour: 1
+  url: "https://www.education.gouv.fr/sites/default/files/2025-05/baccalaur-at-g-n-ral-2025---physique-chimie-440316.pdf"
+  ex:
+    - { n: "1", t: "Étude d'un vernis à ongles", p: "9", ch: [molecules, cinetique, synthese, metphys, dilution] }
+    - { n: "2", t: "Physique et raccordements routiers", p: "5", ch: [mouvement, newton, python] }
+    - { n: "3", t: "Traitement des eaux d'un bassin d'orage", p: "6", ch: [fluide] }
+- code: "25-PYCJ2AN1"
+  an: 2025
+  centre: "Amérique du Nord"
+  jour: 2
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2an1-a20pdf-124892.pdf"
+  ex:
+    - { n: "1", t: "Le Schweppes : un bon antipaludique ?", ch: [ka, metphys, dilution, titrages] }
+    - { n: "2", t: "Combustible MOX", ch: [nucleaire] }
+    - { n: "3", t: "Mostiglass, le vitrage moustiquaire", ch: [diffint, fluide, incertitudes] }
+- code: "25-PYCJ1G11"
+  an: 2025
+  centre: "Centres étrangers"
+  jour: 1
+  url: "https://www.education.gouv.fr/sites/default/files/2025-06/baccalaur-at-g-n-ral-2025-physique-chimie-440718.pdf"
+  ex:
+    - { n: "1", t: "Autour du géranium rosat", p: "9", ch: [molecules, metphys, dilution, titrages, cinetique, synthese] }
+    - { n: "2", t: "Radar pédagogique équipé d'un panneau solaire", p: "6", ch: [photons, doppler, mouvement] }
+    - { n: "3", t: "La face cachée de la Lune", p: "5", ch: [gravitation, nucleaire] }
+- code: "25-PYCJ2G11"
+  an: 2025
+  centre: "Centres étrangers"
+  jour: 2
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2g11-a24pdf-125042.pdf"
+  ex:
+    - { n: "1", t: "Fabrication et aromatisation d'un yaourt", ch: [cinetique, titrages, molecules, metphys, synthese] }
+    - { n: "2", t: "Le trombone de Koenig", p: "5", ch: [diffint, python] }
+    - { n: "3", t: "La viscosité du glycérol", ch: [newton, fluide, incertitudes] }
+- code: "25-PYCJ1JA1"
+  an: 2025
+  centre: "Asie"
+  jour: 1
+  url: "https://www.education.gouv.fr/sites/default/files/2025-06/baccalaur-at-g-n-ral-2025-physique-chimie-440796.pdf"
+  ex:
+    - { n: "1", t: "Installation sanitaire", p: "11", ch: [thermo, fluide] }
+    - { n: "2", t: "Pollution ammoniacale", p: "5", ch: [acide, ka, titrages, dilution] }
+    - { n: "3", t: "Arôme de poire", p: "4", ch: [molecules, metphys, synthese, equilibre] }
+- code: "25-PYCJ1NC1"
+  an: 2025
+  centre: "Nouvelle-Calédonie"
+  jour: 1
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj1nc1-sujetv1-123719.pdf"
+  ex:
+    - { n: "1", t: "De l'aspirine pour favoriser l'écoulement sanguin", p: "9", ch: [molecules, acide, ka, titrages, cinetique, synthese, python] }
+    - { n: "2", t: "Des écoulements sanguins", p: "5", ch: [fluide] }
+    - { n: "3", t: "Métis, un satellite en sursis ?", p: "6", ch: [gravitation] }
+- code: "25-PYCJ2NC1"
+  an: 2025
+  centre: "Nouvelle-Calédonie"
+  jour: 2
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/25-pycj2nc1-sujetv1-123716.pdf"
+  ex:
+    - { n: "1", t: "Synthèse d'un édulcorant : l'aspartame", p: "9", ch: [acide, ka, titrages, equilibre, cinetique, synthese] }
+    - { n: "2", t: "La physique s'invite sur un terrain de rugby", p: "6", ch: [champuni, python] }
+    - { n: "3", t: "Installation d'un panneau routier", p: "5", ch: [photons, doppler] }
+- code: "24-PYCJ1ME1"
+  an: 2024
+  centre: "Métropole"
+  jour: 1
+  url: "https://www.education.gouv.fr/sites/default/files/document/Baccalaur%C3%A9at%20g%C3%A9n%C3%A9ral%202024%20-%20Physique-Chimie-402279.pdf"
+  ex:
+    - { n: "1", t: "Vers le bleu de thymol", p: "9", ch: [molecules, synthese, ka, metphys, incertitudes] }
+    - { n: "2", t: "Observation d'un avion en vol", p: "5", ch: [lunette, doppler] }
+    - { n: "3", t: "Accéléromètre d'un mobile multifonction", p: "6", ch: [champuni, newton] }
+- code: "24-PYCJ2ME1"
+  an: 2024
+  centre: "Métropole"
+  jour: 2
+  url: "https://www.education.gouv.fr/sites/default/files/document/Baccalaur%C3%A9at%20g%C3%A9n%C3%A9ral%202024%20-%20Physique-Chimie-402390.pdf"
+  ex:
+    - { n: "1", t: "Autour du basket-ball", p: "11", ch: [champuni, son, python] }
+    - { n: "2", t: "Un champignon parfumé", p: "4", ch: [molecules, synthese] }
+    - { n: "3", t: "Batterie lithium-soufre", p: "5", ch: [piles] }
+- code: "24-PYCJ1AN1"
+  an: 2024
+  centre: "Amérique du Nord"
+  jour: 1
+  url: "https://www.education.gouv.fr/sites/default/files/document/Baccalaur%C3%A9at%20g%C3%A9n%C3%A9ral%202024%20-%20Physique-chimie%20%20Jour%201%20-%20Am%C3%A9rique%20du%20Nord-401736.pdf"
+  ex:
+    - { n: "1", t: "Observation d'un volcan par interférométrie radar", p: "11", ch: [gravitation, mouvement, diffint, python] }
+    - { n: "2", t: "Des batteries à flux redox organiques", p: "5", ch: [piles] }
+    - { n: "3", t: "Le gallate de propyle", p: "4", ch: [molecules, cinetique, synthese] }
+- code: "24-PYCJ2AN1"
+  an: 2024
+  centre: "Amérique du Nord"
+  jour: 2
+  url: "https://www.education.gouv.fr/sites/default/files/document/Baccalaur%C3%A9at%20g%C3%A9n%C3%A9ral%202024%20-%20Physique-Chimie%20%20Jour%202%20-%20Am%C3%A9rique%20du%20Nord-401739.pdf"
+  ex:
+    - { n: "1", t: "Points de règlement au tennis de table", p: "11", ch: [champuni, doppler, python] }
+    - { n: "2", t: "Une batterie comestible", p: "5", ch: [piles] }
+    - { n: "3", t: "Acidité totale du vin", p: "4", ch: [molecules, ka, titrages, incertitudes] }
+- code: "24-PYCJ1G11"
+  an: 2024
+  centre: "Centres étrangers"
+  jour: 1
+  url: "https://www.education.gouv.fr/sites/default/files/document/Baccalaur%C3%A9at%20g%C3%A9n%C3%A9ral%202024%20-%20Physique-chimie%20-%20Groupe%201%20-%20Jour%201-401931.pdf"
+  ex:
+    - { n: "1", t: "Certification d'un vin", p: "9", ch: [molecules, acide, ka, dilution, metphys, titrages] }
+    - { n: "2", t: "Utilisation d'un laser comme instrument de mesure", p: "6", ch: [diffint, incertitudes] }
+    - { n: "3", t: "L'homme canon", p: "5", ch: [champuni] }
+- code: "24-PYCG11BIS"
+  an: 2024
+  centre: "Centres étrangers (bis)"
+  jour: 0
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycg11bisv1pdf-106395.pdf"
+  ex:
+    - { n: "1", t: "L'arôme d'ananas", p: "9", ch: [molecules, acide, metphys, synthese, titrages, cinetique] }
+    - { n: "2", t: "Sécurité acoustique", p: "5", ch: [son] }
+    - { n: "3", t: "Détermination de la valeur du champ de pesanteur à la surface de la Lune", ch: [champuni, gravitation] }
+- code: "24-PYCJ1JA1"
+  an: 2024
+  centre: "Asie"
+  jour: 1
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj1ja1v1pdf-106725.pdf"
+  ex:
+    - { n: "1", t: "Ne jamais mélanger eau de Javel et acide", p: "9", ch: [ka, piles, titrages, dilution, cinetique] }
+    - { n: "2", t: "Observation distante", p: "6", ch: [lunette] }
+    - { n: "3", t: "Au bonheur des hippocampes", p: "5", ch: [thermo] }
+- code: "24-PYCJ1PO1"
+  an: 2024
+  centre: "Polynésie"
+  jour: 1
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/24-pycj1po1v1pdf-106518.pdf"
+  ex:
+    - { n: "1", t: "Coloration capillaire", p: "9", ch: [dilution, titrages, ka, molecules, metphys, cinetique, python] }
+    - { n: "2", t: "La protonthérapie sauve la vue", p: "5", ch: [champuni, mouvement] }
+    - { n: "3", t: "Une jeune astronome", p: "6", ch: [lunette] }
+- code: "23-PYCJ1NC1"
+  an: 2023
+  centre: "Nouvelle-Calédonie"
+  jour: 1
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/23-pycj1nc1-sujetpdf-105252.pdf"
+  ex:
+    - { n: "1", t: "Un polymère biodégradable, le PLA", p: "9", ch: [molecules, titrages, incertitudes, metphys, cinetique] }
+    - { n: "2", t: "L'observation de Saturne", p: "5", ch: [lunette, diffint] }
+    - { n: "3", t: "Capteur d'arrosage capacitif", p: "6", ch: [rc, python] }
+- code: "22-PYCJ1ME3"
+  an: 2022
+  centre: "Métropole"
+  jour: 1
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/22-pycj1me3pdf-97053.pdf"
+  ex:
+    - { n: "1", t: "L'acide méthanoïque", p: "10", ch: [titrages, ka, equilibre, synthese, metphys, python] }
+    - { n: "A", t: "Observer les anneaux de Saturne", p: "5", ch: [lunette] }
+    - { n: "B", t: "Vitesse de la Station spatiale internationale", p: "5", ch: [gravitation] }
+    - { n: "C", t: "Contrôle de la largeur d'un fil de suture", p: "5", ch: [diffint] }
+- code: "22-PYCJ2ME3"
+  an: 2022
+  centre: "Métropole"
+  jour: 2
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/22-pycj2me3pdf-97089.pdf"
+  ex:
+    - { n: "1", t: "Plongée sous-marine", p: "10", ch: [newton, fluide, metphys, thermo] }
+    - { n: "A", t: "Synthèse d'un conservateur", p: "5", ch: [molecules, ka, piles, synthese] }
+    - { n: "B", t: "Nettoyage des plaques de cuisson", p: "5", ch: [acide, ka, equilibre, titrages, cinetique] }
+    - { n: "C", t: "Étude de colorants dans une boisson", p: "5", ch: [metphys, dilution] }
+- code: "21-PYCJ1G11"
+  an: 2021
+  centre: "Centres étrangers"
+  jour: 1
+  url: "https://eduscol.education.gouv.fr/sites/default/files/document/21-pycj1g1pdf-91416.pdf"
+  ex:
+    - { n: "1", t: "Préparation d'une bière brune aromatisée", p: "10", ch: [molecules, synthese, cinetique, metphys, equilibre, titrages] }
+    - { n: "A", t: "Les supercondensateurs", p: "5", ch: [rc, incertitudes] }
+    - { n: "B", t: "Détermination de la masse de la Lune", p: "5", ch: [gravitation, champuni] }
+    - { n: "C", t: "La congélation de l'eau", p: "5", ch: [thermo] }

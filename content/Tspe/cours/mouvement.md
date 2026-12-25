@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -461,6 +463,68 @@ Pour l'obtenir, on calcule un taux de variation sur un petit intervalle, puis on
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "mouvement" >}}Rarement un exercice entier&nbsp;: la cinématique est surtout l'<b>outil</b> des exercices de mécanique (sport, satellites, routes). Le repère de Frenet et la lecture d'une chronophotographie, eux, tombent tels quels.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Tracer les vecteurs unitaires $\vec{u}_T$ et $\vec{u}_N$ du repère de Frenet au point M.&nbsp;» {{< sujet "25-PYCJ1AN1" "2" >}}</li>
+<li>«&nbsp;Justifier que le vecteur accélération s'exprime ainsi&nbsp;: $\vec{a} = \dfrac{v^2}{r}\,\vec{u}_N$.&nbsp;» Dire que $v$ est constante, donc $\dfrac{\mathrm{d}v}{\mathrm{d}t} = 0$&nbsp;: la composante tangentielle est nulle. {{< sujet "25-PYCJ1AN1" "2" >}}</li>
+<li>«&nbsp;Écrire les lignes de programme permettant de calculer les coordonnées $a_x$ et $a_y$.&nbsp;» {{< sujet "25-PYCJ1AN1" "2" >}}</li>
+<li>«&nbsp;Indiquer lequel des deux vecteurs représentés correspond au vecteur variation de vitesse.&nbsp;» C'est celui qui pointe vers l'intérieur de la trajectoire. {{< sujet "24-PYCJ1AN1" "1" >}}</li>
+<li>«&nbsp;Calculer les vitesses du chariot aux dates $t_7$ et $t_{11}$&nbsp;» à partir d'un enregistrement. {{< sujet "25-PYCJ1G11" "2" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Python&nbsp;: les trois lignes à savoir compléter" icone="fa-code" >}}
+<p>Les positions sont dans des listes <code>x</code>, <code>y</code>, relevées à intervalle régulier <code>dt</code>. Une dérivée devient un <b>taux de variation</b>, écrit dans une boucle&nbsp;:</p>
+<pre><code>vx.append((x[i+1] - x[i]) / dt)      # vitesse : variation de position / durée
+ax.append((vx[i+1] - vx[i]) / dt)    # accélération : variation de vitesse / durée
+a.append(sqrt(ax[i]**2 + ay[i]**2))  # norme</code></pre>
+<p>Deux points font perdre la question&nbsp;: oublier les parenthèses autour de la différence, et confondre <code>^</code> avec la puissance, qui s'écrit <code>**</code>. Il y a toujours une vitesse de moins que de positions, et une accélération de moins que de vitesses.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: une sortie d'autoroute bien dessinée" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "25-PYCJ1AN1" "2" >}} Un véhicule roule à la vitesse constante $v = \pu{15,0 m*s-1}$. Il quitte la ligne droite par un arc de <i>clothoïde</i>, puis suit un arc de cercle de rayon $r = \pu{75,0 m}$. Sur la clothoïde, un programme donne la norme de l'accélération&nbsp;:</p>
+<div class="nt-scroll"><table class="nt-t"><tbody><tr><th>$t$ (s)</th><td>1,50</td><td>3,00</td><td>4,50</td><td>6,00</td><td>7,50</td><td>9,00</td></tr><tr><th>$a$ ($\pu{m*s-2}$)</th><td>0,1587</td><td>0,3218</td><td>0,4824</td><td>0,6411</td><td>0,8070</td><td>0,9506</td></tr></tbody></table></div>
+<p>1. Vérifier que l'accélération augmente linéairement avec le temps. 2. Calculer l'accélération dans l'arc de cercle. 3. Que gagne-t-on à intercaler la clothoïde&nbsp;?</p>
+{{< indice >}}<p>«&nbsp;Linéairement&nbsp;»&nbsp;: quel quotient doit alors rester constant&nbsp;? Et dans le virage, la vitesse est constante, mais le vecteur vitesse&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. On calcule $\dfrac{a}{t}$ pour chaque colonne&nbsp;: 0,106&nbsp;; 0,107&nbsp;; 0,107&nbsp;; 0,107&nbsp;; 0,108&nbsp;; 0,106 $\pu{m*s-3}$. Le quotient est constant à 2 % près&nbsp;: $a$ est proportionnelle à $t$.</p>
+<p>2. Mouvement circulaire uniforme&nbsp;: $a = \dfrac{v^2}{r} = \dfrac{15{,}0^2}{75{,}0} = \pu{3,00 m*s-2}$, dirigée vers le centre du virage.</p>
+<p>3. Sans clothoïde, l'accélération passerait <b>brutalement</b> de 0 à $\pu{3 m*s-2}$ à l'entrée du virage&nbsp;: à-coup pour les passagers, coup de volant pour le conducteur. La clothoïde l'établit progressivement.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< copie-eleve titre="Quatre lignes, deux erreurs&nbsp;: une voiture dans un virage" enonce="Une voiture décrit un arc de cercle de rayon 50 m à la vitesse constante de 36 km·h⁻¹. Déterminer son accélération." >}}
+<li><span class="nt-copie-l">La vitesse est constante, donc l'accélération est nulle.</span>{{< faux >}}C'est la <b>norme</b> du vecteur vitesse qui est constante. Sa direction change, donc l'accélération n'est pas nulle.{{< /faux >}}</li>
+<li><span class="nt-copie-l">Dans le repère de Frenet, $\vec{a} = \dfrac{\mathrm{d}v}{\mathrm{d}t}\,\vec{u}_T + \dfrac{v^2}{R}\,\vec{u}_N$, et $\dfrac{\mathrm{d}v}{\mathrm{d}t} = 0$.</span></li>
+<li><span class="nt-copie-l">D'où $a = \dfrac{v^2}{R} = \dfrac{36^2}{50} = \pu{26 m*s-2}$.</span>{{< faux >}}La vitesse doit être en $\pu{m*s-1}$&nbsp;: $36/3{,}6 = 10$, donc $a = 10^2/50 = \pu{2,0 m*s-2}$. Un ordre de grandeur aurait alerté&nbsp;: 26, c'est presque trois fois $g$.{{< /faux >}}</li>
+<li><span class="nt-copie-l">Le vecteur accélération est dirigé vers le centre du virage.</span></li>
+{{< /copie-eleve >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Retrouver v²/R sans calcul&nbsp;: l'hodographe" voies="prepa licence" >}}
+<p>Ramenons tous les vecteurs vitesse à la même origine. La pointe du vecteur dessine une courbe, l'<b>hodographe</b>. Or l'accélération est la dérivée du vecteur vitesse, exactement comme la vitesse est la dérivée du vecteur position&nbsp;: <b>l'accélération est donc la vitesse de cette pointe</b>.</p>
+{{< anim id="lab-hodo" titre="Le vecteur vitesse, vu depuis un point fixe" h="330" >}}{{< /anim >}}
+<p>Pour un mouvement circulaire uniforme, la pointe parcourt un cercle de rayon $v$ pendant une période $T$&nbsp;: $a = \dfrac{2\pi v}{T}$. Et sur la trajectoire, $v = \dfrac{2\pi R}{T}$, soit $\dfrac{2\pi}{T} = \dfrac vR$. D'où $a = v\times\dfrac vR = \dfrac{v^2}{R}$.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Les coordonnées polaires, la langue de la mécanique du supérieur" voies="prepa licence but" icone="fa-compass-drafting" >}}
+<p>Pour un mouvement qui tourne, repérer M par $(x\,; y)$ est maladroit&nbsp;: mieux vaut sa distance $r$ à l'origine et l'angle $\theta$. On note $\dot\theta = \dfrac{\mathrm{d}\theta}{\mathrm{d}t}$ la <b>vitesse angulaire</b>, en $\pu{rad*s-1}$&nbsp;: le point au-dessus d'une lettre signifie «&nbsp;dérivée par rapport au temps&nbsp;».</p>
+<p>Sur un cercle de rayon $R$, un angle $\mathrm{d}\theta$ correspond à un arc $R\,\mathrm{d}\theta$, donc $v = R\,\dot\theta$, et l'accélération centripète s'écrit aussi $R\,\dot\theta^2$.</p>
+<ul><li>Un point de l'équateur&nbsp;: $\dot\theta = \dfrac{2\pi}{86\,164} = \pu{7,3E-5 rad*s-1}$, d'où $v = R_\mathrm{T}\,\dot\theta = \pu{465 m*s-1}$. À Paris, la distance à l'axe n'est plus que $R_\mathrm{T}\cos 49°$&nbsp;: $\pu{305 m*s-1}$.</li><li>Un tambour de lave-linge à 1 200 tours par minute ($\dot\theta = \pu{126 rad*s-1}$, $R = \pu{25 cm}$)&nbsp;: $R\,\dot\theta^2 \approx \pu{4,0E3 m*s-2}$, soit 400 fois $g$.</li></ul>
+{{< /tremplin >}}
+
+{{< tremplin titre="Ce que ce chapitre devient, selon les études" voies="prepa but licence sante" icone="fa-route" >}}
+<ul><li><b>Prépa scientifique, licence de physique</b>&nbsp;: cinématique en coordonnées polaires, cylindriques et sphériques dès les premières semaines&nbsp;; changements de référentiel ensuite (forces d'inertie, force de Coriolis).</li><li><b>BUT Génie mécanique, Mesures physiques, Génie civil</b>&nbsp;: accéléromètres et capteurs de mouvement, vibrations, conception de cames et de routes, où la dérivée de l'accélération (le <i>jerk</i>) est justement ce que lisse la clothoïde.</li><li><b>Santé</b>&nbsp;: analyse de la marche, centrifugation des échantillons sanguins (accélération $R\,\dot\theta^2$, exprimée en «&nbsp;$g$&nbsp;»).</li></ul>
+<p>À travailler d'ici là&nbsp;: dériver sans hésiter une somme, un produit et une fonction composée comme $\cos(\omega t)$, et projeter un vecteur sur deux axes.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

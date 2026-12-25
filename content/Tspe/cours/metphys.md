@@ -6,6 +6,8 @@ hidden = "true"
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <style>
 .nt-tr-ans { display: flex; align-items: center; justify-content: center; gap: 0.5em; flex-wrap: wrap; margin: 0.6em 0; }
@@ -559,6 +561,62 @@ Pourtant son nombre d'onde est bien dans l'infrarouge 🧐
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "metphys" >}}Lire un <b>spectre infrarouge</b> et exploiter une <b>droite d'étalonnage</b>&nbsp;: ces deux gestes apparaissent dans la plupart des exercices de chimie.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Attribuer chacun des deux spectres… Justifier.&nbsp;» {{< sujet "26-PYCJ2ME1" "1" >}} {{< sujet "25-PYCJ2ME1" "3" >}} {{< sujet "24-PYCG11BIS" "1" >}} {{< sujet "23-PYCJ1NC1" "1" >}} {{< sujet "22-PYCJ1ME3" "1" >}}</li>
+<li>«&nbsp;Déterminer la longueur d'onde pertinente pour les mesures d'absorbance.&nbsp;» Celle du <b>maximum d'absorption</b>&nbsp;: la mesure y est la plus sensible. {{< sujet "25-PYCJ1AN1" "1" >}} {{< sujet "24-PYCJ1G11" "1" >}}</li>
+<li>«&nbsp;Justifier que la courbe d'étalonnage vérifie la loi de Beer-Lambert.&nbsp;» Une droite <b>passant par l'origine</b>&nbsp;: $A$ est proportionnelle à $C$. {{< sujet "25-PYCJ1AN1" "1" >}} {{< sujet "24-PYCJ1G11" "1" >}} {{< sujet "22-PYCJ2ME3" "C" >}}</li>
+<li>«&nbsp;Montrer que la solution est de couleur jaune.&nbsp;» Elle absorbe vers 430 nm, dans le violet-bleu&nbsp;; elle apparaît de la couleur complémentaire. {{< sujet "25-PYCJ1ME1" "1" >}} {{< sujet "26-PYCJ1ME1" "3" >}} {{< sujet "24-PYCJ1PO1" "1" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Rédiger la lecture d'un spectre infrarouge" icone="fa-pen-to-square" >}}
+<p>Trois phrases suffisent, et les deux dernières font la différence&nbsp;:</p>
+<ol class="nt-steps">
+<li><p><b>Ce que l'on voit</b>, avec un nombre d'onde&nbsp;: «&nbsp;une bande large et forte vers 3 300 cm⁻¹&nbsp;».</p></li>
+<li><p><b>À quelle liaison</b> elle correspond, d'après la table&nbsp;: «&nbsp;O–H d'un alcool&nbsp;».</p></li>
+<li><p><b>Ce que l'on exclut</b>&nbsp;: «&nbsp;l'ester ne possède pas de liaison O–H, ce spectre ne peut pas être le sien&nbsp;».</p></li>
+</ol>
+<p>C'est l'<b>absence</b> d'une bande qui permet de trancher. Après une estérification, la disparition de la bande O–H large signe la pureté du produit. À l'inverse, les bandes C–H, présentes partout, ne prouvent rien.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: le pigment d'un vernis à ongles" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "25-PYCJ1AN1" "1" >}} On prépare une gamme à partir d'une solution mère d'ions $\ce{Fe^2+}$, $C_0 = \pu{3,58E-4 mol*L-1}$. La solution $S_5$ est obtenue avec 10,0 mL de solution mère, complétés à 50,0 mL. Un dosage montre ensuite que $m = \pu{0,0103 g}$ de vernis contient $\pu{0,80E-6 mol}$ de $\ce{Fe2O3}$ ($M = \pu{159,7 g*mol-1}$). Le pouvoir couvrant est optimal pour 5 % en masse.</p>
+<p>1. Calculer $C_5$. 2. Le vernis a-t-il un pouvoir couvrant optimal&nbsp;?</p>
+{{< indice >}}<p>Un pourcentage massique est un quotient de deux masses&nbsp;: laquelle manque&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. $C_5 = \dfrac{C_0V}{V_5} = \dfrac{3{,}58\times10^{-4}\times10{,}0}{50{,}0} = \pu{7,16E-5 mol*L-1}$.</p>
+<p>2. $m(\ce{Fe2O3}) = 0{,}80\times10^{-6}\times159{,}7 = \pu{1,3E-4 g}$, soit $\dfrac{1{,}3\times10^{-4}}{0{,}0103} = 1{,}2\ \%$ de la masse du vernis. C'est loin des 5 %&nbsp;: le pouvoir couvrant n'est pas optimal.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< copie-eleve titre="Une copie à corriger&nbsp;: loi de Kohlrausch" enonce="Calculer la conductivité d'une solution de chlorure de calcium CaCl₂ à C = 2,0 mmol·L⁻¹. λ(Ca²⁺) = 11,9 mS·m²·mol⁻¹&nbsp;; λ(Cl⁻) = 7,6 mS·m²·mol⁻¹." >}}
+<li><span class="nt-copie-l">$\ce{CaCl2(s) -> Ca^2+(aq) + 2 Cl-(aq)}$</span></li>
+<li><span class="nt-copie-l">Donc $\ce{[Ca^2+]} = \ce{[Cl-]} = C$.</span>{{< faux >}}Chaque $\ce{CaCl2}$ libère deux ions chlorure&nbsp;: $\ce{[Cl-]} = 2C$.{{< /faux >}}</li>
+<li><span class="nt-copie-l">$\pu{2,0 mmol*L-1} = \pu{2,0E-3 mol*m-3}$.</span>{{< faux >}}Un mètre cube contient mille litres&nbsp;: $\pu{2,0 mmol*L-1} = \pu{2,0 mol*m-3}$.{{< /faux >}}</li>
+<li><span class="nt-copie-l">$\sigma = \lambda(\ce{Ca^2+})\ce{[Ca^2+]} + \lambda(\ce{Cl-})\ce{[Cl-]} = 11{,}9\times2{,}0 + 7{,}6\times4{,}0 = \pu{54 mS*m-1}$.</span></li>
+{{< /copie-eleve >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Pourquoi Beer-Lambert&nbsp;? Une couche après l'autre" voies="prepa licence sante" >}}
+<p>Découpons la cuve en tranches fines. Chaque tranche absorbe la <b>même fraction</b> de la lumière qui lui arrive&nbsp;: si la première laisse passer 90 %, la deuxième laisse passer 90 % de ces 90 %. L'intensité décroît donc comme une exponentielle, exactement comme une population de noyaux radioactifs, l'épaisseur remplaçant le temps&nbsp;:</p>
+<p class="nt-big">$\dfrac{\mathrm{d}I}{\mathrm{d}x} = -\kappa\,C\,I\qquad\Rightarrow\qquad I = I_0\,\mathrm{e}^{-\kappa Cx}$</p>
+<p>Prendre le logarithme transforme cette exponentielle en proportionnalité&nbsp;: voilà pourquoi l'absorbance est définie par $A = \log\dfrac{I_0}{I}$. Et la limite de la loi s'éclaire&nbsp;: en solution concentrée, les molécules se gênent, et «&nbsp;la même fraction&nbsp;» n'est plus vraie. À $A = 3$, il ne reste qu'un millième de la lumière&nbsp;: l'appareil ne mesure plus que son propre bruit.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Pourquoi C=O vibre à 1 700 et O–H à 3 300&nbsp;: un ressort et deux masses" voies="prepa licence but" icone="fa-wave-square" >}}
+<p>Une liaison se comporte comme un ressort de raideur $k$ entre deux masses. Sa fréquence propre est $f = \dfrac{1}{2\pi}\sqrt{\dfrac{k}{\mu}}$, avec la masse réduite $\mu = \dfrac{m_1m_2}{m_1+m_2}$.</p>
+<ul><li><b>Atome léger, vibration rapide</b>&nbsp;: toutes les liaisons avec l'hydrogène (O–H, N–H, C–H) se trouvent au-dessus de 2 800 cm⁻¹.</li><li><b>Liaison raide, vibration rapide</b>&nbsp;: C≡C vers 2 200, C=C vers 1 650, C–C vers 1 000 cm⁻¹.</li></ul>
+<p>Une table de données n'est donc pas une liste arbitraire. Au-delà de l'infrarouge, l'enseignement supérieur ajoute la <b>RMN</b>, qui compte les atomes d'hydrogène et révèle leurs voisins (l'IRM médicale en est la version imagée), et la <b>spectrométrie de masse</b>.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

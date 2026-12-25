@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -277,6 +279,60 @@ draft = false
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "equilibre" >}}Peu d'exercices entiers, mais un raisonnement que l'on retrouve avec les acides, les piles et les estérifications&nbsp;: <b>comparer $Q_r$ et $K$</b>.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Exprimer puis calculer le quotient de réaction initial. En déduire le sens d'évolution spontanée.&nbsp;» {{< sujet "25-PYCJ1JA1" "3" >}}</li>
+<li>«&nbsp;Rappeler la définition du taux d'avancement. Montrer que $K = \dfrac{\tau^2}{(1-\tau)^2}$.&nbsp;» {{< sujet "26-PYCJ2G11" "3" >}}</li>
+<li>«&nbsp;Montrer que l'avancement à l'équilibre est solution de l'équation…&nbsp;» {{< sujet "21-PYCJ1G11" "1" >}}</li>
+<li>«&nbsp;Discuter si cette transformation est adaptée au titrage.&nbsp;» Un $K$ très grand donne une transformation totale. {{< sujet "21-PYCJ1G11" "1" >}}</li>
+<li>«&nbsp;Proposer deux modifications pour augmenter le rendement.&nbsp;» Réactif en excès, produit éliminé au fur et à mesure. {{< sujet "26-PYCJ2G11" "3" >}} {{< sujet "25-PYCJ1JA1" "3" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Conclure en une ligne" icone="fa-scale-balanced" >}}
+<div class="nt-scroll"><table class="nt-t"><thead><tr><th>Comparaison</th><th>Conclusion attendue</th></tr></thead><tbody><tr><td>$Q_{r,i} \lt K$</td><td>le système évolue spontanément dans le sens <b>direct</b></td></tr><tr><td>$Q_{r,i} \gt K$</td><td>le système évolue spontanément dans le sens <b>inverse</b></td></tr><tr><td>$Q_{r,i} = K$</td><td>le système est déjà à l'équilibre</td></tr></tbody></table></div>
+<p>Dans $Q_r$&nbsp;: les produits en haut, les nombres stœchiométriques en <b>exposant</b>, chaque concentration divisée par $c°$. Les solides et le solvant n'y figurent pas (leur activité vaut 1). S'il n'y a au départ aucun produit, $Q_{r,i} = 0$&nbsp;: la réaction a lieu dans le sens direct, sans aucun calcul.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: le rendement d'une estérification" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ2G11" "3" >}} On mélange 0,150 mol d'acide éthanoïque et 0,150 mol d'éthanol. $\ce{CH3COOH(l) + C2H5OH(l) <=> CH3COOC2H5(l) + H2O(l)}$, de constante $K = 4{,}0$. Masse molaire de l'ester&nbsp;: $\pu{88,0 g*mol-1}$.</p>
+<p>1. Montrer que $K = \dfrac{\tau^2}{(1-\tau)^2}$. 2. L'équation du second degré donne $\tau_1 = 0{,}67$ et $\tau_2 = 2{,}0$. Laquelle retenir&nbsp;? 3. Quelle masse d'ester obtient-on&nbsp;?</p>
+{{< indice >}}<p>Dressez le tableau d'avancement et écrivez chaque quantité finale en fonction de $n_0$ et de $\tau$, avec $x_f = \tau\,n_0$.</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. Mélange stœchiométrique&nbsp;: $x_\text{max} = n_0$ et $x_f = \tau n_0$. À l'équilibre, $n_\text{ester} = n_\text{eau} = \tau n_0$ et $n_\text{acide} = n_\text{alcool} = (1-\tau)\,n_0$. D'où $K = \dfrac{(\tau n_0)^2}{\left((1-\tau)n_0\right)^2} = \dfrac{\tau^2}{(1-\tau)^2}$.</p>
+<p>2. Un taux d'avancement est compris entre 0 et 1&nbsp;: $\tau = 0{,}67$.</p>
+<p>3. $m = \tau\,n_0\,M = 0{,}67\times0{,}150\times88{,}0 = \pu{8,8 g}$, au lieu de $\pu{13,2 g}$ si la transformation était totale.</p>
+<p class="nt-note">Plus rapide que l'équation du second degré&nbsp;: prendre la racine carrée des deux membres. $\dfrac{\tau}{1-\tau} = \sqrt K = 2$, donc $\tau = \dfrac23$. (L'énoncé écrit d'ailleurs $(K-1)\tau^2 + 2K\tau + K = 0$&nbsp;: il y a une erreur de signe, il faut lire $-2K\tau$.)</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< copie-eleve titre="Une copie à corriger&nbsp;: un précipité" enonce="Ag⁺(aq) + Cl⁻(aq) ⇌ AgCl(s), K = 5,6 × 10⁹. Au départ, [Ag⁺] = [Cl⁻] = 1,0 × 10⁻³ mol·L⁻¹." >}}
+<li><span class="nt-copie-l">$Q_{r,i} = \dfrac{\ce{[AgCl]}}{\ce{[Ag+]}\ce{[Cl-]}}$.</span>{{< faux >}}$\ce{AgCl}$ est un solide&nbsp;: son activité vaut 1. $Q_{r,i} = \dfrac{(c°)^2}{\ce{[Ag+]}\ce{[Cl-]}}$, un nombre sans unité.{{< /faux >}}</li>
+<li><span class="nt-copie-l">$Q_{r,i} = \dfrac{1}{(1{,}0\times10^{-3})^2} = 1{,}0\times10^6$.</span></li>
+<li><span class="nt-copie-l">$Q_{r,i}$ est très grand, donc la réaction a lieu dans le sens inverse.</span>{{< faux >}}«&nbsp;Grand&nbsp;» ne veut rien dire tout seul&nbsp;: $10^6 \lt 5{,}6\times10^9$. $Q_{r,i} \lt K$, le système évolue dans le sens <b>direct</b>, le précipité se forme.{{< /faux >}}</li>
+{{< /copie-eleve >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="De K au taux d'avancement&nbsp;: à partir de quand une réaction est-elle «&nbsp;totale&nbsp;»&nbsp;?" voies="prepa licence but" >}}
+<p>Prenons $\ce{A + B <=> C + D}$, avec un mélange stœchiométrique. On a vu que $\dfrac{\tau}{1-\tau} = \sqrt K$, soit $\tau = \dfrac{\sqrt K}{1+\sqrt K}$&nbsp;:</p>
+{{< anim id="lab-tauk" titre="La constante d'équilibre fixe la part transformée" h="320" >}}{{< /anim >}}
+<p>Voilà d'où vient la règle «&nbsp;$K \gt 10^4$, transformation quasi totale&nbsp;»&nbsp;: elle correspond à $\tau \gt 99\ \%$. Elle dépend de l'équation&nbsp;: avec d'autres nombres stœchiométriques, la frontière bouge. $K$ caractérise la <b>réaction</b>, $\tau$ caractérise l'<b>expérience</b>.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="D'où sort la constante d'équilibre&nbsp;?" voies="prepa licence" icone="fa-mountain-sun" >}}
+<p>Un système mécanique évolue vers le minimum de son énergie potentielle. Un système chimique, à température et pression fixées, évolue vers le minimum d'une autre grandeur, l'<b>enthalpie libre</b> $G$. Elle arbitre entre deux tendances&nbsp;: libérer de l'énergie, et se mélanger (le désordre).</p>
+<p>Avec 100 % de produits, il manquerait la part de «&nbsp;mélange&nbsp;»&nbsp;: même une réaction très favorable garde un minimum de réactifs. Le calcul donne la pente de $G$ en fonction de l'avancement&nbsp;:</p>
+<p class="nt-big">$\Delta_rG = RT\ln\dfrac{Q_r}{K}$</p>
+<p>Négative si $Q_r \lt K$ (le système «&nbsp;descend&nbsp;» dans le sens direct), nulle à l'équilibre, positive sinon. Le critère d'évolution du cours n'est rien d'autre que la <b>pente d'une vallée</b>.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

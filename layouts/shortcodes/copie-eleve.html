@@ -1,0 +1,11 @@
+{{- /* Exercice « trouver les erreurs » (js/bac.js). Une ligne fausse contient {{< faux >}}explication{{< /faux >}}.
+   {{< copie-eleve titre="…" enonce="…" >}}<li><span class="nt-copie-l">…</span></li>{{< /copie-eleve >}} */ -}}
+<div class="nt-lab nt-copie">
+<p class="nt-tag"><i class="fa-solid fa-pen-to-square"></i>Corriger une copie</p>
+<p class="nt-lab-title">{{ .Get "titre" | safeHTML }}</p>
+{{ with .Get "enonce" }}<p>{{ . | safeHTML }}</p>{{ end }}
+<ol>
+{{ .Inner | safeHTML }}
+</ol>
+<p class="nt-msg" aria-live="polite"></p>
+</div>

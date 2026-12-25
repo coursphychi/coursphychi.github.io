@@ -1,0 +1,9 @@
+{{- /* Repliable « Vers le supérieur ». voies : prepa, but, licence, sante (séparées par des espaces).
+   {{< tremplin titre="…" voies="prepa sante" >}} … {{< /tremplin >}} */ -}}
+{{- $noms := dict "prepa" "Prépa" "but" "BUT" "licence" "Licence" "sante" "Santé" -}}
+<details class="nt-d nt-sup"{{ with .Get "ouvert" }} open{{ end }}>
+<summary><span class="nt-tag"><i class="fa-solid {{ .Get "icone" | default "fa-stairs" }}"></i>Après le bac</span><span class="nt-sum">{{ .Get "titre" | safeHTML }}</span><span class="nt-voies">{{ range split (.Get "voies") " " }}<span class="nt-voie nt-voie-{{ . }}">{{ index $noms . }}</span>{{ end }}</span></summary>
+<div class="nt-d-body">
+{{ .Inner | safeHTML }}
+</div>
+</details>

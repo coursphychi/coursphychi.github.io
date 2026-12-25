@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -161,6 +163,32 @@ draft = false
 </div>
 </details>
 
+<!-- corps:debut -->
+## Chute dans un fluide&nbsp;: la vitesse limite {.nt-h2}
+
+<p class="nt-lead">Une goutte de pluie, une bille dans l'huile, un parachutiste&nbsp;: tous finissent par tomber à vitesse <b>constante</b>. C'est la deuxième loi de Newton qui le prévoit, dès que l'on tient compte du fluide.</p>
+
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
+<p>Trois forces s'exercent sur un objet qui tombe dans un fluide&nbsp;:</p>
+<ul class="nt-facts">
+<li>son poids $\vec{P} = m\vec{g}$, constant&nbsp;;</li>
+<li>la poussée d'Archimède $\vec{\Pi} = -\rho_\text{fluide}\,V\,\vec{g}$, constante, vers le haut&nbsp;;</li>
+<li>le frottement $\vec{f}$, opposé à la vitesse, <b>d'autant plus grand que l'objet va vite</b> (à petite vitesse, $\vec{f} = -k\,\vec{v}$).</li>
+</ul>
+<p>Au départ, l'objet accélère. Le frottement grandit, donc l'accélération diminue. Quand les trois forces se compensent, l'accélération est nulle&nbsp;: la vitesse garde sa <span class="imp nt-hole">valeur limite</span>.</p>
+</div>
+
+{{< anim id="lab-visco" titre="Une bille dans un liquide visqueux" h="340" >}}Le frottement suit la loi de Stokes, $f = 6\pi\eta r v$. Relâchez une bille plus grosse, ou changez de liquide, et comparez la vitesse limite et le temps caractéristique.{{< /anim >}}
+
+<div class="nt-b nt-demo-box">
+<p class="nt-tag"><i class="fa-solid fa-pen-nib"></i>Vitesse limite, sans équation différentielle</p>
+<p>À la vitesse limite, $\vec{a} = \vec{0}$, donc $\vec{P} + \vec{\Pi} + \vec{f} = \vec{0}$. En projection sur un axe vertical vers le bas&nbsp;:</p>
+<p class="nt-center">$mg - \rho_\text{fluide}Vg - k\,v_\text{lim} = 0 \quad\Longrightarrow\quad v_\text{lim} = \dfrac{(m - \rho_\text{fluide}V)\,g}{k}$</p>
+<p>Avant d'atteindre cette vitesse, on a $m\dfrac{\mathrm{d}v}{\mathrm{d}t} = (m - \rho_\text{fluide}V)\,g - k\,v$, soit $\dfrac{\mathrm{d}v}{\mathrm{d}t} + \dfrac v\tau = \dfrac{v_\text{lim}}{\tau}$ avec $\tau = \dfrac mk$&nbsp;: la même équation que pour la charge d'un condensateur, et la même solution, $v(t) = v_\text{lim}\left(1 - \mathrm{e}^{-t/\tau}\right)$.</p>
+</div>
+<!-- corps:fin -->
+
 ## Troisième loi de Newton ou principe des actions réciproques {.nt-h2}
 
 <div class="nt-b nt-prop">
@@ -219,6 +247,72 @@ draft = false
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "newton" >}}La deuxième loi elle-même est partout&nbsp;: champ uniforme, gravitation, fluides. Ce compteur ne retient que les exercices où les forces sont le cœur du problème, dont <b>la chute d'une bille dans un fluide visqueux, tombée deux fois en 2025</b>.{{< /bac-bilan >}}
+
+{{< bac titre="Rédiger une deuxième loi de Newton&nbsp;: les cinq lignes attendues" icone="fa-pen-to-square" >}}
+<ol class="nt-steps">
+<li><p><b>Système</b>&nbsp;: {la bille}, assimilée à son centre de masse, de masse constante $m$.</p></li>
+<li><p><b>Référentiel</b>&nbsp;: terrestre, supposé galiléen.</p></li>
+<li><p><b>Bilan des forces</b>&nbsp;: chacune avec son expression <b>vectorielle</b>, et un schéma.</p></li>
+<li><p><b>Loi</b>&nbsp;: $\sum\vec{F}_\mathrm{ext} = m\vec{a}$, écrite avec les flèches, avant tout calcul.</p></li>
+<li><p><b>Projection</b> sur un axe dont on a indiqué le sens. C'est ici seulement qu'apparaissent les signes.</p></li>
+</ol>
+<p>Le mot «&nbsp;équilibre&nbsp;» dans un énoncé, ou «&nbsp;vitesse constante en ligne droite&nbsp;», signifie $\vec{a} = \vec{0}$&nbsp;: la somme vectorielle des forces est nulle, et le schéma doit le montrer (flèches qui se compensent).</p>
+{{< /bac >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Représenter sur un schéma, sans calcul et en justifiant, l'ensemble des forces lorsque la vitesse limite est atteinte.&nbsp;» {{< sujet "25-PYCJ1ME1" "3" >}}</li>
+<li>«&nbsp;Indiquer, en justifiant, le numéro du schéma qui représente correctement ces trois forces.&nbsp;» Leur somme doit avoir la direction et le sens de $\vec{a}$. {{< sujet "25-PYCJ1AN1" "2" >}}</li>
+<li>«&nbsp;Expliquer les conséquences de cette inspiration sur le mouvement du plongeur initialement immobile.&nbsp;» Volume plus grand, poussée d'Archimède plus grande, somme des forces vers le haut, donc accélération vers le haut. {{< sujet "22-PYCJ2ME3" "1" >}}</li>
+<li>«&nbsp;Déterminer l'unité de la constante $k$ à l'aide d'une analyse dimensionnelle.&nbsp;» On isole $k$ dans la formule, puis on remplace chaque grandeur par son unité, avec $\pu{1 N} = \pu{1 kg*m*s-2}$. {{< sujet "25-PYCJ2G11" "3" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: mesurer la viscosité d'une huile avec une bille" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "25-PYCJ1ME1" "3" >}} Une bille d'acier (rayon $r = \pu{0,993 mm}$, masse volumique $\rho_b = \pu{1,06E3 kg*m-3}$) tombe dans une huile ($\rho_h = \pu{8,31E2 kg*m-3}$). L'huile exerce la force de frottement $\vec{f} = -\alpha\,\eta\,\vec{v}$, avec $\alpha = \pu{1,92E-2 m}$. La vitesse limite mesurée vaut $\pu{5,37 mm*s-1}$. Référence&nbsp;: $\eta_\mathrm{réf} = \pu{0,093 N*m-2*s}$&nbsp;; incertitude-type $u(\eta) = \pu{0,003 N*m-2*s}$.</p>
+<p>Déterminer la viscosité $\eta$ de l'huile, puis dire si elle est en accord avec la référence.</p>
+{{< indice >}}<p>À la vitesse limite, que vaut l'accélération&nbsp;? Écrivez alors une relation entre les trois forces, projetée sur un axe vertical vers le bas.</p>{{< /indice >}}
+{{< corrige >}}
+<p>À la vitesse limite, le mouvement est rectiligne uniforme&nbsp;: $\vec{P} + \vec{\Pi} + \vec{f} = \vec{0}$. Sur un axe vertical vers le bas, avec $V_b = \frac43\pi r^3 = \pu{4,10E-9 m3}$&nbsp;:</p>
+<p>$\rho_b V_b\,g - \rho_h V_b\,g - \alpha\,\eta\,v_\mathrm{lim} = 0 \quad\Rightarrow\quad \eta = \dfrac{(\rho_b - \rho_h)\,V_b\,g}{\alpha\,v_\mathrm{lim}}$</p>
+<p>$\eta = \dfrac{(1060-831)\times 4{,}10\times10^{-9}\times 9{,}81}{1{,}92\times10^{-2}\times 5{,}37\times10^{-3}} = \pu{0,089 N*m-2*s}$.</p>
+<p>$z = \dfrac{|0{,}089 - 0{,}093|}{0{,}003} \approx 1{,}3 \lt 2$&nbsp;: la mesure est compatible avec la valeur de référence.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="Établir l'équation différentielle de la chute dans un fluide" consigne="Une bille est lâchée sans vitesse dans l'huile&nbsp;; l'axe (Oz) est vertical, orienté vers le bas. Remettez la rédaction dans l'ordre." >}}
+<li>Système&nbsp;: {bille}, dans le référentiel terrestre supposé galiléen.</li>
+<li>Bilan des forces&nbsp;: le poids $\vec{P} = m\vec{g}$, la poussée d'Archimède $\vec{\Pi} = -\rho_h V\vec{g}$, les frottements $\vec{f} = -k\,\vec{v}$.</li>
+<li>Deuxième loi de Newton&nbsp;: $m\vec{a} = \vec{P} + \vec{\Pi} + \vec{f}$.</li>
+<li>Projection sur (Oz)&nbsp;: $m\,a_z = mg - \rho_h V g - k\,v$.</li>
+<li>Or $a_z = \dfrac{\mathrm{d}v}{\mathrm{d}t}$, donc $m\dfrac{\mathrm{d}v}{\mathrm{d}t} + k\,v = (m - \rho_h V)\,g$.</li>
+<li>On divise par $m$&nbsp;: $\dfrac{\mathrm{d}v}{\mathrm{d}t} + \dfrac{v}{\tau} = \left(1 - \dfrac{\rho_h V}{m}\right)g$, avec $\tau = \dfrac mk$.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Chute avec frottements en v²&nbsp;: la vitesse d'un parachutiste" voies="prepa licence but" >}}
+<p>Pour une bille minuscule dans l'huile, le frottement est proportionnel à $v$&nbsp;: le fluide «&nbsp;colle&nbsp;» et glisse en couches. Pour une balle, une voiture ou un parachutiste dans l'air, il est proportionnel à $v^2$&nbsp;: $f = \frac12\,\rho\,C_x\,S\,v^2$.</p>
+<p>On retrouve ce carré avec un seul argument&nbsp;: pendant $\mathrm{d}t$, l'objet balaie un volume d'air $S\,v\,\mathrm{d}t$, de masse $\rho S v\,\mathrm{d}t$, auquel il communique une vitesse de l'ordre de $v$. La quantité de mouvement cédée par seconde, c'est-à-dire la force, est donc de l'ordre de $\rho\,S\,v\times v$.</p>
+<p>L'équation $m\dfrac{\mathrm{d}v}{\mathrm{d}t} = mg - kv^2$ n'est plus linéaire. Mais la vitesse limite, elle, s'obtient toujours en écrivant que les forces se compensent&nbsp;: $v_\mathrm{lim} = \sqrt{mg/k}$. Avec $m = \pu{80 kg}$, $C_xS = \pu{0,7 m2}$ et $\rho = \pu{1,2 kg*m-3}$, on trouve $\pu{43 m*s-1}$, soit 155 km·h⁻¹ parachute fermé.</p>
+<p>Le sujet {{< sujet "24-PYCJ1ME1" "3" >}} y conduit pas à pas, à partir de l'accéléromètre d'un smartphone que l'on laisse tomber.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Le nombre de Reynolds&nbsp;: v ou v²&nbsp;?" voies="prepa licence sante" icone="fa-water" >}}
+<p>Quel frottement choisir&nbsp;? On compare les deux forces en présence. La force d'inertie du fluide est de l'ordre de $\rho L^2 v^2$, la force visqueuse de l'ordre de $\eta L v$. Leur quotient est un nombre sans dimension, le <b>nombre de Reynolds</b>&nbsp;: $Re = \dfrac{\rho\,v\,L}{\eta}$.</p>
+<div class="nt-scroll"><table class="nt-t"><thead><tr><th>Situation</th><th>$Re$</th><th>Régime</th></tr></thead><tbody><tr><td>bactérie qui nage</td><td>$10^{-5}$</td><td>visqueux&nbsp;: elle s'arrête dès qu'elle cesse de nager</td></tr><tr><td>bille du viscosimètre</td><td>0,1</td><td>visqueux, $f \propto v$</td></tr><tr><td>globule rouge dans un capillaire</td><td>$10^{-3}$</td><td>visqueux</td></tr><tr><td>balle de tennis</td><td>$10^5$</td><td>inertiel, $f \propto v^2$</td></tr></tbody></table></div>
+<p class="nt-note">Une lecture célèbre et drôle&nbsp;: <i>Life at Low Reynolds Number</i>, d'Edward Purcell (1977).</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Ce que ce chapitre devient, selon les études" voies="prepa but licence sante" icone="fa-route" >}}
+<ul><li><b>Prépa, licence</b>&nbsp;: la deuxième loi sous sa forme générale $\sum\vec{F} = \dfrac{\mathrm{d}\vec{p}}{\mathrm{d}t}$, puis son équivalent pour les rotations, le théorème du moment cinétique. L'oscillateur (masse et ressort) sera le deuxième grand problème type, après la chute.</li><li><b>BUT et écoles d'ingénieurs</b>&nbsp;: statique des structures (équilibre des forces <b>et</b> des moments), dimensionnement.</li><li><b>Santé</b>&nbsp;: biomécanique des articulations. Tenir une masse de 5 kg avant-bras à l'horizontale demande au biceps une force de plusieurs centaines de newtons, car il s'attache tout près du coude.</li></ul>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

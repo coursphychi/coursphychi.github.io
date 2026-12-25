@@ -1,0 +1,11 @@
+{{- /* Exercice « remettre la rédaction dans l'ordre » (js/bac.js). Les lignes sont écrites dans le BON ordre, le script les mélange.
+   {{< ordre titre="Établir l'équation différentielle" consigne="…" >}}<li>…</li><li>…</li>{{< /ordre >}} */ -}}
+<div class="nt-lab nt-ordre">
+<p class="nt-tag"><i class="fa-solid fa-list-ol"></i>Rédiger</p>
+<p class="nt-lab-title">{{ .Get "titre" | safeHTML }}</p>
+{{ with .Get "consigne" }}<p>{{ . | safeHTML }}</p>{{ end }}
+<ol>
+{{ .Inner | safeHTML }}
+</ol>
+<p class="nt-msg" aria-live="polite"></p>
+</div>

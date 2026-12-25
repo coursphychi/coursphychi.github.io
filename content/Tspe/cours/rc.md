@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <style>
 .nt-ql-q { font-size: 1.05em; text-align: center; margin: 0.5em 0 0.7em !important; min-height: 1.6em; }
@@ -211,6 +213,29 @@ draft = false
 
 
 
+<!-- corps:debut -->
+### Les capteurs capacitifs {.nt-h3}
+
+<div class="nt-b nt-prop">
+<p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir</p>
+<p>La capacité d'un condensateur dépend de sa <span class="imp nt-hole">géométrie</span> et de l'<span class="imp nt-hole">isolant</span> placé entre ses armatures. Pour un condensateur plan de surface $S$ et d'épaisseur $e$&nbsp;:</p>
+<p class="nt-center">$C = \dfrac{\varepsilon_0\,\varepsilon_r\,S}{e}$</p>
+<p>avec $\varepsilon_0 = \pu{8,85E-12 F*m-1}$ et $\varepsilon_r$ la permittivité relative de l'isolant (1 pour l'air, 2 à 4 pour un plastique, 80 pour l'eau). Cette expression est donnée dans les énoncés.</p>
+<p>Tout ce qui modifie $S$, $e$ ou $\varepsilon_r$ peut donc être <b>mesuré</b>, en suivant le temps caractéristique $\tau = RC$.</p>
+</div>
+
+{{< anim id="lab-capteur" titre="Mesurer une épaisseur avec un condensateur" h="340" >}}Pour l'eau, les armatures sont protégées par un vernis isolant.{{< /anim >}}
+
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Trois grandeurs, trois familles de capteurs</p>
+<ul>
+<li><b>La distance $e$ varie</b>&nbsp;: microphone (une armature est une membrane qui vibre), accéléromètre de téléphone (une armature mobile retenue par de minuscules ressorts), épaisseur d'une feuille.</li>
+<li><b>L'isolant change</b>&nbsp;: humidité du sol, niveau d'une cuve (l'eau remplace l'air entre les armatures).</li>
+<li><b>Une nouvelle surface apparaît</b>&nbsp;: écran tactile. Votre doigt, conducteur, joue le rôle d'une armature supplémentaire et modifie localement la capacité. Avec un gant isolant épais, rien ne se passe.</li>
+</ul>
+</div>
+<!-- corps:fin -->
+
 ## Le circuit RC série {.nt-h2}
 
 <div class="nt-schemas">
@@ -403,6 +428,73 @@ $$u_C(t) = A\,\mathrm{e}^{-t/RC} + E$$</p></li>
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "rc" >}}Le modèle est toujours le même, le contexte change&nbsp;: <b>capteur d'humidité, film alimentaire, clôture électrique, temporisation</b>. La mise en équation et la lecture de τ sont quasi systématiques.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Établir l'équation différentielle vérifiée par la tension $u_C$.&nbsp;» {{< sujet "26-PYCJ1ME1" "1" >}} {{< sujet "26-PYCJ1G11" "1" >}} {{< sujet "26-PYCJ2JA1" "1" >}} {{< sujet "25-PYCJ2ME1" "1" >}} {{< sujet "23-PYCJ1NC1" "3" >}} {{< sujet "21-PYCJ1G11" "A" >}}</li>
+<li>«&nbsp;Déterminer l'expression de la constante A.&nbsp;» On utilise la condition initiale, ou la valeur finale. {{< sujet "25-PYCJ2ME1" "1" >}} {{< sujet "26-PYCJ1ME1" "1" >}} {{< sujet "26-PYCJ1G11" "1" >}}</li>
+<li>«&nbsp;Déterminer la constante de temps τ en expliquant la méthode graphique.&nbsp;» {{< sujet "26-PYCJ1G11" "1" >}} {{< sujet "26-PYCJ2JA1" "1" >}} {{< sujet "25-PYCJ2ME1" "1" >}}</li>
+<li>«&nbsp;Montrer que $t_\text{seuil} = \tau\ln 3$.&nbsp;» Une tension seuil est donnée&nbsp;: on isole l'exponentielle, puis on applique $\ln$. {{< sujet "26-PYCJ1ME1" "1" >}}</li>
+<li>«&nbsp;Justifier que, dans l'eau, la capacité du capteur est plus grande.&nbsp;» {{< sujet "23-PYCJ1NC1" "3" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Vérifier qu'une fonction est solution&nbsp;: la rédaction qui rapporte" icone="fa-pen-to-square" >}}
+<p>«&nbsp;Vérifier que… est solution&nbsp;» n'est pas «&nbsp;résoudre&nbsp;». On calcule séparément le membre de gauche, et on montre qu'il est égal au membre de droite. Avec $u_C = E\left(1 - \mathrm{e}^{-t/\tau}\right)$&nbsp;:</p>
+<ol class="nt-steps">
+<li><p>On dérive&nbsp;: $\dfrac{\mathrm{d}u_C}{\mathrm{d}t} = \dfrac{E}{\tau}\,\mathrm{e}^{-t/\tau}$.</p></li>
+<li><p>On remplace&nbsp;: $\dfrac{\mathrm{d}u_C}{\mathrm{d}t} + \dfrac{u_C}{\tau} = \dfrac E\tau\,\mathrm{e}^{-t/\tau} + \dfrac E\tau - \dfrac E\tau\,\mathrm{e}^{-t/\tau} = \dfrac E\tau$.</p></li>
+<li><p>On conclut&nbsp;: l'équation est vérifiée. On ajoute que $u_C(0) = 0$&nbsp;: la condition initiale l'est aussi.</p></li>
+</ol>
+<p>Pièges fréquents&nbsp;: oublier le signe en dérivant $\mathrm{e}^{-t/\tau}$&nbsp;; laisser R en kΩ ou C en µF dans $\tau = RC$&nbsp;; lire 63 % <b>de la tension finale</b>, et non de la plus grande graduation.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: mesurer l'épaisseur d'un film alimentaire" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "25-PYCJ2ME1" "1" >}} Une couche de film alimentaire est serrée entre deux feuilles d'aluminium de $\pu{21 cm}\times\pu{28 cm}$&nbsp;: c'est un condensateur, de capacité $C = \dfrac{\varepsilon_0\,\varepsilon_r\,S}{e}$. L'étude de sa charge donne $C = \pu{69,8 nF}$.</p>
+<p>Données&nbsp;: $\varepsilon_0 = \pu{8,85E-12 F*m-1}$&nbsp;; $\varepsilon_r = 2{,}3$&nbsp;; épaisseur annoncée $\pu{7,6 µm}$&nbsp;; $u(e) = \pu{1,0 µm}$.</p>
+<p>1. Calculer l'épaisseur $e$ déduite de cette mesure. 2. Est-elle compatible avec la valeur annoncée&nbsp;? 3. Proposer une explication.</p>
+{{< indice >}}<p>Isolez $e$, puis convertissez la surface en mètres carrés. Pour la question 3&nbsp;: le film est-il parfaitement plaqué contre l'aluminium&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. $e = \dfrac{\varepsilon_0\varepsilon_rS}{C} = \dfrac{8{,}85\times10^{-12}\times2{,}3\times0{,}21\times0{,}28}{69{,}8\times10^{-9}} = \pu{1,7E-5 m} = \pu{17 µm}$.</p>
+<p>2. $z = \dfrac{|17 - 7{,}6|}{1{,}0} \approx 9 \gt 2$&nbsp;: la mesure n'est pas compatible.</p>
+<p>3. Il reste de l'air entre le film et l'aluminium. Les armatures sont donc plus éloignées, et la capacité plus faible que prévu&nbsp;: on croit le film plus épais. La suite du sujet montre qu'une couche d'air de 4 µm suffit à expliquer l'écart.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="Établir l'équation différentielle de la charge" consigne="Un condensateur, initialement déchargé, est branché en série avec un conducteur ohmique et une source idéale de tension E." >}}
+<li>Loi des mailles&nbsp;: $E = u_R + u_C$.</li>
+<li>Loi d'Ohm&nbsp;: $u_R = R\,i$, donc $E = R\,i + u_C$.</li>
+<li>Or $i = \dfrac{\mathrm{d}q}{\mathrm{d}t}$ et $q = C\,u_C$, avec $C$ constante.</li>
+<li>Donc $i = C\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t}$.</li>
+<li>On remplace&nbsp;: $E = RC\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t} + u_C$.</li>
+<li>On divise par $RC$&nbsp;: $\dfrac{\mathrm{d}u_C}{\mathrm{d}t} + \dfrac{u_C}{\tau} = \dfrac E\tau$, avec $\tau = RC$.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Le circuit RC trie les fréquences" voies="but prepa licence" >}}
+<p>Appliquons au circuit RC une tension qui change sans cesse. Si elle varie lentement, le condensateur suit. Si elle varie vite, il n'a pas le temps de se charger, et la tension à ses bornes bouge à peine&nbsp;: le circuit est un <b>filtre passe-bas</b>.</p>
+{{< anim id="lab-filtre" titre="Un créneau à l'entrée, et à la sortie&nbsp;?" h="330" >}}Augmentez la fréquence, puis essayez de compenser en réduisant τ.{{< /anim >}}
+<p>La frontière est la <b>fréquence de coupure</b> $f_c = \dfrac{1}{2\pi RC}$. Prise aux bornes de $R$, la tension contient au contraire ce qui varie vite&nbsp;: filtre passe-haut. Les deux associés aiguillent les graves et les aigus vers les bons haut-parleurs.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="L'énergie d'un condensateur est l'aire d'un triangle" voies="prepa but sante" icone="fa-bolt" >}}
+<p>Amener une charge $\mathrm{d}q$ de plus sur l'armature, sous la tension $u$, coûte $u\,\mathrm{d}q$. Or $u = \dfrac qC$ augmente au fil de la charge&nbsp;: l'énergie totale est l'aire sous la droite $u(q)$, un <b>triangle</b> de base $q$ et de hauteur $u$&nbsp;:</p>
+<p class="nt-big">$\mathcal{E} = \dfrac12\,q\,u = \dfrac12\,C\,u^2$</p>
+<p>Un défibrillateur, $C = \pu{100 µF}$ chargé sous $\pu{2000 V}$&nbsp;: $\pu{200 J}$, délivrés en quelques millisecondes. C'est aussi l'expression que donne le sujet de la harpe à frelons {{< sujet "26-PYCJ1G11" "1" >}}.</p>
+<p>Surprise&nbsp;: le générateur, lui, a fourni $E\times q = CE^2$, le double. L'autre moitié est <b>toujours</b> dissipée dans la résistance, quelle que soit sa valeur.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="L'influx nerveux&nbsp;: un circuit RC vivant" voies="sante licence" icone="fa-brain" >}}
+<p>La membrane d'un neurone est une couche isolante de 5 nm entre deux solutions conductrices&nbsp;: un condensateur, d'environ $\pu{1 µF}$ par centimètre carré. Les canaux ioniques qui la traversent sont autant de résistances. Le temps caractéristique $\tau = R_mC_m$ vaut quelques millisecondes&nbsp;: il fixe la rapidité avec laquelle le neurone réagit.</p>
+<p>La gaine de <b>myéline</b> épaissit l'isolant. Or $C = \dfrac{\varepsilon S}{e}$&nbsp;: $e$ plus grand, capacité plus petite, membrane plus rapide à charger. L'influx passe d'environ $\pu{1 m*s-1}$ à $\pu{100 m*s-1}$. La sclérose en plaques, qui détruit cette gaine, le ralentit ou le bloque.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {
@@ -779,7 +871,7 @@ $$u_C(t) = A\,\mathrm{e}^{-t/RC} + E$$</p></li>
     /* faire pivoter la tangente : la demi-droite passe par le point de départ et par le pointeur */
     function viser(e) {
       if (rep || !cur) { return; }
-      var r = cv.getBoundingClientRect(), G = geo(), px = e.clientX - r.left, py = e.clientY - r.top;
+      var r = cv.getBoundingClientRect(), G = geo(), ech = cv.clientWidth / r.width, px = (e.clientX - r.left) * ech, py = (e.clientY - r.top) * ech;
       var tt = (px - G.L) / (G.R - G.L) * G.tm, uu = (G.B - py) / (G.B - G.T0) * G.um, ui0 = cur.ch ? 0 : cur.E;
       if (tt <= G.tm * 0.01) { return; }
       pente = (uu - ui0) / tt; draw();

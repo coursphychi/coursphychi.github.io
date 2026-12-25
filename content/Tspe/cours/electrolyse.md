@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -193,6 +195,48 @@ draft = false
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "electrolyse" >}}Le chapitre le plus court, mais présent en 2026 dans <b>la production de dihydrogène, la purification du nickel et la désinfection des piscines</b>. Le calcul est toujours $Q = I\,\Delta t = n_e\mathcal{F}$.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Indiquer s'il s'agit d'une oxydation ou d'une réduction.&nbsp;» {{< sujet "26-PYCJ1G11" "2" >}}</li>
+<li>«&nbsp;Indiquer sur le schéma le sens de déplacement des électrons, le sens du courant, le dépôt de nickel, la polarité du générateur.&nbsp;» {{< sujet "26-PYCJ1G11" "2" >}} {{< sujet "26-PYCJ2AG1" "3" >}}</li>
+<li>«&nbsp;Déterminer la durée de l'électrolyse. La commenter, et proposer une solution pour la réduire.&nbsp;» {{< sujet "26-PYCJ1G11" "2" >}} {{< sujet "26-PYCJ2AG1" "3" >}}</li>
+<li>«&nbsp;Déterminer la durée nécessaire à la production de 37 500 tonnes de dihydrogène.&nbsp;» {{< sujet "26-PYCJ1AN1" "1" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: purifier du nickel végétal" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ1G11" "2" >}} Certaines plantes accumulent le nickel du sol. On dissout leurs cendres, puis on dépose le métal par électrolyse&nbsp;: $\ce{Ni^2+(aq) + 2 e- -> Ni(s)}$, sous une intensité $I = \pu{2,0 A}$. $M(\ce{Ni}) = \pu{58,7 g*mol-1}$&nbsp;; $\mathcal{F} = \pu{96500 C*mol-1}$.</p>
+<p>Déterminer la durée nécessaire pour purifier $\pu{1,3E2 g}$ de nickel, et proposer un moyen de la réduire.</p>
+{{< indice >}}<p>Remontez la chaîne&nbsp;: masse, quantité de nickel, quantité d'électrons, charge, durée.</p>{{< /indice >}}
+{{< corrige >}}
+<p>$n(\ce{Ni}) = \dfrac{1{,}3\times10^2}{58{,}7} = \pu{2,2 mol}$. Deux électrons par ion&nbsp;: $n_e = 2\,n(\ce{Ni}) = \pu{4,4 mol}$.</p>
+<p>$Q = n_e\,\mathcal{F} = \pu{4,3E5 C}$, d'où $\Delta t = \dfrac QI = \pu{2,1E5 s}$, soit 59 h, environ deux jours et demi.</p>
+<p>C'est long. La durée est inversement proportionnelle à l'intensité&nbsp;: on peut augmenter $I$, ou faire fonctionner plusieurs cuves en parallèle.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="De l'intensité à la masse déposée" consigne="On dépose du cuivre (Cu²⁺ + 2 e⁻ → Cu) pendant une durée Δt, sous une intensité I constante." >}}
+<li>Charge électrique qui a traversé le circuit&nbsp;: $Q = I\,\Delta t$.</li>
+<li>Cette charge est portée par des électrons&nbsp;: $Q = n_e\,\mathcal{F}$, donc $n_e = \dfrac{I\,\Delta t}{\mathcal F}$.</li>
+<li>D'après la demi-équation, un atome de cuivre demande deux électrons&nbsp;: $n(\ce{Cu}) = \dfrac{n_e}{2}$.</li>
+<li>Masse déposée&nbsp;: $m = n(\ce{Cu})\,M(\ce{Cu})$.</li>
+<li>Finalement $m = \dfrac{I\,\Delta t\,M(\ce{Cu})}{2\mathcal F}$.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Pourquoi il faut plus que 1,23 V pour électrolyser l'eau" voies="but prepa licence" >}}
+<p>La pile à hydrogène fournit au mieux $\pu{1,23 V}$&nbsp;: l'électrolyse inverse en demande donc au moins autant. En pratique, un électrolyseur fonctionne vers $\pu{1,8 V}$. La différence se perd à deux endroits&nbsp;:</p>
+<ul><li>dans la <b>résistance</b> de l'électrolyte (effet Joule, $RI$)&nbsp;;</li><li>dans les <b>surtensions</b> aux électrodes&nbsp;: les réactions y sont lentes, surtout celle du dioxygène, et il faut «&nbsp;pousser&nbsp;» pour les accélérer. Le platine sert à cela, comme catalyseur.</li></ul>
+<p>Rendement&nbsp;: $\dfrac{1{,}23}{1{,}8} \approx 68\ \%$. Le retour par une pile à hydrogène perd encore la moitié. L'aller-retour ne restitue donc qu'environ un tiers de l'électricité, contre 90 % pour une batterie. L'hydrogène se justifie quand la batterie ne convient pas&nbsp;: acier, engrais, transport lourd, stockage de longue durée.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

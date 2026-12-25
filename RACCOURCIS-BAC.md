@@ -1,0 +1,59 @@
+# Raccourcis « Bac », « Après le bac » et animations
+
+Tous ces raccourcis s'écrivent dans une page de `content/Tspe/cours/`. Les pages doivent charger `/js/bac.js` et `/js/tspe-labs.js` (déjà fait).
+
+## Ajouter un sujet de bac
+
+Tout est dans `data/sujets_bac.yaml`. Ajouter une entrée suffit : le sujet apparaît dans les chapitres concernés, dans les fréquences et dans l'index de la page « Réussir l'écrit du bac ».
+
+```yaml
+- code: "26-PYCJ1ME1"        # code imprimé en bas du sujet
+  an: 2026
+  centre: "Métropole"
+  jour: 1
+  url: "https://…"
+  ex:
+    - { n: "1", t: "Étude d'un lave-linge", p: "11", ch: [fluide, metphys, rc, thermo] }
+```
+
+`ch` contient les noms des pages de cours (`rc` pour `rc.md`), plus `python`.
+
+## Cadres repliables
+
+| Raccourci | Effet |
+|---|---|
+| `{{< bac titre="Questions types" >}} … {{< /bac >}}` | cadre « Au bac » |
+| `{{< indice >}} … {{< /indice >}}` | coup de pouce |
+| `{{< corrige >}} … {{< /corrige >}}` | corrigé rédigé |
+| `{{< tremplin titre="…" voies="prepa but licence sante" >}} … {{< /tremplin >}}` | cadre « Après le bac », avec les filières concernées |
+| `{{< sujet "26-PYCJ1ME1" "1" >}}` | lien vers le sujet officiel, exercice 1 |
+| `{{< bac-bilan "rc" >}} commentaire {{< /bac-bilan >}}` | nombre de sujets du chapitre et liste des exercices |
+
+## Exercices de rédaction
+
+```
+{{< ordre titre="Établir l'équation différentielle" consigne="Remettez les lignes dans l'ordre." >}}
+<li>première ligne</li><li>deuxième ligne</li>
+{{< /ordre >}}
+```
+
+Les lignes s'écrivent dans le **bon** ordre, la page les mélange.
+
+```
+{{< copie-eleve titre="…" enonce="…" >}}
+<li><span class="nt-copie-l">ligne juste</span></li>
+<li><span class="nt-copie-l">ligne fausse</span>{{< faux >}}pourquoi, et ce qu'il fallait écrire{{< /faux >}}</li>
+{{< /copie-eleve >}}
+```
+
+## Animations
+
+- `{{< anim id="lab-capteur" titre="…" h="340" >}} légende {{< /anim >}}` place une animation de `static/js/tspe-labs.js`.
+- Chaque animation a un bouton « agrandir » (Échap pour revenir).
+- `https://coursphychi.github.io/tspe/cours/rc/?anim=lab-capteur` affiche cette animation seule, à la taille de la fenêtre.
+
+Dans le site des présentations, le raccourci suivant place n'importe quelle animation du cours dans une diapositive. La question (facultative) s'affiche d'abord ; la touche → dévoile l'animation.
+
+```
+{{< anim-cours page="rc" anim="lab-capteur" q="On rapproche les armatures. La capacité augmente-t-elle&nbsp;?" >}}
+```

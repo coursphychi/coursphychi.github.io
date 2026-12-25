@@ -1,0 +1,8 @@
+{{- /* Animation de js/tspe-labs.js. {{< anim id="lab-capteur" titre="…" h="340" >}} légende (facultative) {{< /anim >}} */ -}}
+<div class="nt-lab" id="{{ .Get "id" }}" data-tl="{{ .Get "id" }}" style="--h: {{ .Get "h" | default "340" }}px">
+<p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Animation interactive</p>
+<p class="nt-lab-title">{{ .Get "titre" | safeHTML }}</p>
+<div class="tl-corps"></div>
+<p class="nt-msg" aria-live="polite"></p>
+{{ with .Inner }}<p class="nt-note">{{ . | safeHTML }}</p>{{ end }}
+</div>

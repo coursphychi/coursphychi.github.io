@@ -6,6 +6,8 @@ hidden = true
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -340,6 +342,68 @@ C'est presque toujours le cas en pratique&nbsp;: une voiture roule à moins d'un
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
 
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "doppler" >}}Un exercice entier est rare, une partie d'exercice fréquente&nbsp;: <b>smash, radar pédagogique, avion à l'atterrissage</b>. On demande d'abord le signe du décalage, puis une vitesse.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Nommer et décrire le principe physique sur lequel repose le fonctionnement du radar.&nbsp;» Le mot (effet Doppler) <b>et</b> la phrase&nbsp;: la fréquence reçue diffère de la fréquence émise quand émetteur et récepteur sont en mouvement relatif. {{< sujet "25-PYCJ2NC1" "3" >}} {{< sujet "24-PYCJ1ME1" "2" >}}</li>
+<li>«&nbsp;Déterminer le signe du décalage Doppler lorsque la balle s'approche du cinémomètre.&nbsp;» {{< sujet "24-PYCJ2AN1" "1" >}}</li>
+<li>«&nbsp;Parmi les propositions A, B, C et D, choisir la proposition correcte. Expliquer pourquoi les autres sont à écarter.&nbsp;» {{< sujet "24-PYCJ1ME1" "2" >}}</li>
+<li>«&nbsp;Déterminer la vitesse du smash&nbsp;», «&nbsp;de l'avion&nbsp;», «&nbsp;du chariot&nbsp;»&nbsp;: isoler $v$, calculer, <b>convertir</b>, commenter.</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Écarter une formule fausse en dix secondes" icone="fa-filter" >}}
+<p>Quand plusieurs expressions sont proposées, inutile de tout redémontrer. Trois tests suffisent&nbsp;:</p>
+<ul>
+<li><b>Les unités</b>&nbsp;: $f_A = \dfrac{c}{c-v}$ n'a pas d'unité, ce ne peut pas être une fréquence.</li>
+<li><b>Le sens</b>&nbsp;: si la source approche, $f_A \gt f_0$&nbsp;; il faut donc un dénominateur <b>plus petit</b> que $c$, soit $c - v$.</li>
+<li><b>Le cas $v = 0$</b>&nbsp;: la formule doit redonner $f_0$.</li>
+</ul>
+<p>Ces trois tests servent partout&nbsp;: pour une portée, une période, un temps caractéristique.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: la vitesse d'un avion à l'oreille" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "24-PYCJ1ME1" "2" >}} Un observateur immobile enregistre le son d'un avion qui passe au-dessus de lui. Fréquence reçue à l'approche&nbsp;: $f_A = \pu{2,2 kHz}$&nbsp;; à l'éloignement&nbsp;: $f_E = \pu{1,5 kHz}$. La fréquence émise $f_0$ n'est pas connue. $c = \pu{345 m*s-1}$. Déterminer la vitesse de l'avion.</p>
+{{< indice >}}<p>Deux équations, deux inconnues ($f_0$ et $v$). Quelle opération fait disparaître $f_0$ d'un coup&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>$f_A = f_0\,\dfrac{c}{c-v}$ et $f_E = f_0\,\dfrac{c}{c+v}$. En divisant membre à membre, $f_0$ et $c$ au numérateur s'éliminent&nbsp;:</p>
+<p>$\dfrac{f_A}{f_E} = \dfrac{c+v}{c-v}\ \Rightarrow\ f_A(c - v) = f_E(c + v)\ \Rightarrow\ v = c\,\dfrac{f_A - f_E}{f_A + f_E}$</p>
+<p>$v = 345\times\dfrac{2{,}2-1{,}5}{2{,}2+1{,}5} = \pu{65 m*s-1}$, soit 235 km·h⁻¹&nbsp;: un ordre de grandeur réaliste pour un avion de ligne qui atterrit.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="Établir la formule du décalage Doppler" consigne="Un émetteur se rapproche d'un récepteur fixe à la vitesse v. Il émet un signal de période T&nbsp;; l'onde se propage à la célérité c." >}}
+<li>À $t = 0$, l'émetteur est à la distance $d$ du récepteur et émet une crête, reçue à la date $t_1 = \dfrac dc$.</li>
+<li>Une période plus tard, à $t = T$, l'émetteur s'est rapproché de $vT$&nbsp;: il est à la distance $d - vT$.</li>
+<li>La crête suivante est donc reçue à la date $t_2 = T + \dfrac{d - vT}{c}$.</li>
+<li>La période reçue est la durée entre les deux réceptions&nbsp;: $T' = t_2 - t_1 = T\left(1 - \dfrac vc\right)$.</li>
+<li>Comme $f' = \dfrac{1}{T'}$, on obtient $f' = f\,\dfrac{c}{c - v}$.</li>
+<li>Le décalage vaut $\Delta f = f' - f = f\,\dfrac{v}{c - v}$, positif&nbsp;: le son est plus aigu.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Le cosinus qui manque&nbsp;: mesurer la vitesse du sang" voies="sante but licence" >}}
+<p>Si l'émetteur ne vient pas droit sur vous, seule compte la vitesse à laquelle la distance diminue, c'est-à-dire la projection $v\cos\theta$ de la vitesse sur la ligne de visée. Avec l'aller-retour de l'écho, et $v \ll c$&nbsp;:</p>
+<p class="nt-big">$\Delta f \approx \dfrac{2\,f\,v\cos\theta}{c}$</p>
+<p>Sonde à $\pu{5,0 MHz}$, angle de 60°, sang à $\pu{0,50 m*s-1}$, $c = \pu{1540 m*s-1}$&nbsp;: $\Delta f = \pu{1,6 kHz}$, un son bien audible. À 90°, plus rien&nbsp;: le médecin <b>incline</b> toujours la sonde. Et il se méfie des angles proches de 90°, où une petite erreur sur $\theta$ change beaucoup $\cos\theta$.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Quand l'émetteur rattrape ses ondes" voies="prepa licence" icone="fa-jet-fighter" >}}
+<p>La formule $f' = f\,\dfrac{c}{c-v}$ s'emballe quand $v$ tend vers $c$. Physiquement, toutes les crêtes s'empilent devant l'avion. Au-delà, elles forment un <b>cône de Mach</b>&nbsp;: le <i>bang</i> est le passage de ce cône sur l'auditeur, pas l'instant où l'avion «&nbsp;franchit le mur&nbsp;».</p>
+<p>En $\Delta t$, l'avion parcourt $v\,\Delta t$ et le son $c\,\Delta t$&nbsp;: le demi-angle du cône vérifie $\sin\alpha = \dfrac cv$. Même construction pour le sillage d'un canard, ou pour la lueur bleue Tcherenkov des piscines de réacteurs, émise par des électrons plus rapides que la lumière <b>dans l'eau</b>.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Doppler et relativité" voies="prepa licence" icone="fa-clock" >}}
+<p>Pour la lumière, aucun milieu ne sert de référence&nbsp;: seule la vitesse <b>relative</b> peut compter. Or la formule du son distingue émetteur mobile et récepteur mobile. Einstein lève la contradiction en admettant que l'horloge de l'émetteur, vue du récepteur, bat plus lentement. On obtient $f' = f\sqrt{\dfrac{1+v/c}{1-v/c}}$ à l'approche.</p>
+<p>Avec $\sqrt{1+x} \approx 1 + \dfrac x2$, on retrouve $f' \approx f\left(1 + \dfrac vc\right)$ aux petites vitesses. Ce <b>développement limité</b> est l'outil mathématique le plus utilisé de la première année de physique.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
+
 <script>
 (function () {
   'use strict';
@@ -629,7 +693,7 @@ C'est presque toujours le cas en pratique&nbsp;: une voiture roule à moins d'un
       requestAnimationFrame(step);
     }
     cv.addEventListener('click', function (e) {
-      var rc = cv.getBoundingClientRect(), mx = e.clientX - rc.left, my = e.clientY - rc.top;
+      var rc = cv.getBoundingClientRect(), ech = cv.clientWidth / rc.width, mx = (e.clientX - rc.left) * ech, my = (e.clientY - rc.top) * ech;
       var a = scale(), k = Math.min(S.w, S.h / 0.62) * 0.47, o = GAL[obs], best = obs, bd = 1e9;
       GAL.forEach(function (g, j) {
         var X = S.w / 2 + (g.x - o.x) * a * k, Y = S.h / 2 + (g.y - o.y) * a * k, d = Math.hypot(X - mx, Y - my);

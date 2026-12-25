@@ -6,6 +6,8 @@ hidden = true
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -416,6 +418,58 @@ hidden = true
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "son" >}}Des questions courtes et rentables, souvent adossées à un autre thème&nbsp;: <b>sirènes, canon anti-grêle, sifflet d'arbitre</b>. Tout se joue sur deux passages, de $I$ à $L$ et de $L$ à $I$.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Montrer que l'ouvrier perçoit un niveau d'intensité sonore total de 86 dB.&nbsp;» Deux sources différentes&nbsp;: on additionne les <b>intensités</b>. {{< sujet "26-PYCJ1JA1" "3" >}}</li>
+<li>«&nbsp;Déterminer la valeur de l'atténuation par absorption entre les points M et N.&nbsp;» {{< sujet "26-PYCJ2AG1" "1" >}}</li>
+<li>«&nbsp;On admettra que $L_2 = L_1 - 20\log\dfrac{d_2}{d_1}$.&nbsp;» La relation est donnée, il faut savoir l'utiliser dans les deux sens. {{< sujet "24-PYCG11BIS" "2" >}} {{< sujet "26-PYCJ2AG1" "1" >}}</li>
+<li>«&nbsp;Déterminer si le joueur remplaçant doit porter des protections auditives.&nbsp;» Un calcul, puis une phrase qui compare au seuil donné. {{< sujet "24-PYCJ2ME1" "1" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Additionner deux sons de niveaux différents" icone="fa-plus" >}}
+{{< anim id="lab-niveaux" titre="80 dB et 83 dB ne font pas 163 dB" h="340" >}}{{< /anim >}}
+<p>La méthode, toujours la même&nbsp;: $L_1$ et $L_2$ $\rightarrow$ $I_1$ et $I_2$ (avec $I = I_0\times10^{L/10}$) $\rightarrow$ $I = I_1 + I_2$ $\rightarrow$ $L = 10\log\dfrac{I}{I_0}$.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: le bruit d'un atelier" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ1JA1" "3" >}} Un ouvrier travaille près d'une machine&nbsp;: l'intensité sonore reçue vaut $I_1 = \pu{3,0E-4 W*m-2}$. À côté, l'outillage d'un collègue produit seul un niveau $L_2 = \pu{80 dB}$. La protection est obligatoire à partir de 85 dB. Doit-il se protéger&nbsp;?</p>
+{{< indice >}}<p>On ne peut additionner que des grandeurs qui s'additionnent&nbsp;: laquelle, $I$ ou $L$&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>Machine seule&nbsp;: $L_1 = 10\log\dfrac{3{,}0\times10^{-4}}{1{,}0\times10^{-12}} = \pu{85 dB}$.</p>
+<p>Outillage&nbsp;: $I_2 = I_0\times10^{L_2/10} = 1{,}0\times10^{-12}\times10^{8{,}0} = \pu{1,0E-4 W*m-2}$.</p>
+<p>Ensemble&nbsp;: $I = I_1 + I_2 = \pu{4,0E-4 W*m-2}$, donc $L = 10\log\left(4{,}0\times10^{8}\right) = \pu{86 dB}$.</p>
+<p>$\pu{86 dB} \gt \pu{85 dB}$&nbsp;: la protection est obligatoire. Remarquez que l'outillage, pourtant bruyant, n'a ajouté qu'un décibel.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< copie-eleve titre="Une copie à corriger&nbsp;: s'éloigner d'un haut-parleur" enonce="À 2,0 m d'un haut-parleur, L₁ = 90 dB. Quel est le niveau à 8,0 m&nbsp;?" >}}
+<li><span class="nt-copie-l">La distance est multipliée par 4, donc l'intensité est divisée par 4.</span>{{< faux >}}L'intensité varie comme $1/d^2$&nbsp;: elle est divisée par $4^2 = 16$.{{< /faux >}}</li>
+<li><span class="nt-copie-l">Le niveau est donc lui aussi divisé, et vaut quelques décibels.</span>{{< faux >}}Diviser une intensité, c'est <b>soustraire</b> des décibels&nbsp;: $10\log 16 = \pu{12 dB}$ en moins.{{< /faux >}}</li>
+<li><span class="nt-copie-l">On peut vérifier avec la règle «&nbsp;6 dB de moins à chaque doublement de la distance&nbsp;».</span></li>
+<li><span class="nt-copie-l">$L_2 = 90 - 12 = \pu{78 dB}$.</span></li>
+{{< /copie-eleve >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Voir avec des sons&nbsp;: l'impédance et l'échographie" voies="sante licence but" >}}
+<p>Au passage d'un milieu à un autre, une partie du son est réfléchie. Ce qui compte n'est pas la densité seule, ni la célérité seule, mais leur produit, l'<b>impédance acoustique</b> $Z = \rho\,c$. La fraction d'intensité réfléchie vaut</p>
+<p class="nt-big">$R = \left(\dfrac{Z_1 - Z_2}{Z_1 + Z_2}\right)^2$</p>
+<div class="nt-scroll"><table class="nt-t"><thead><tr><th>Interface</th><th>$Z_1$ et $Z_2$ ($\pu{E6 kg*m-2*s-1}$)</th><th>Réfléchi</th></tr></thead><tbody><tr><td>graisse / muscle</td><td>1,38 et 1,70</td><td>1 %</td></tr><tr><td>muscle / os</td><td>1,70 et 7,8</td><td>41 %</td></tr><tr><td>air / peau</td><td>0,0004 et 1,7</td><td>99,9 %</td></tr></tbody></table></div>
+<p>Tout s'explique&nbsp;: le gel de l'échographe chasse l'air, sans quoi rien n'entrerait&nbsp;; l'os fait une ombre derrière lui&nbsp;; et 1 % d'écho suffit à dessiner un organe. La durée d'un aller-retour donne la profondeur, à raison de 13 µs par centimètre.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Le décibel, bien au-delà du son" voies="but prepa" icone="fa-tower-broadcast" >}}
+<p>Un décibel exprime un <b>rapport</b> de puissances&nbsp;: $G_\text{dB} = 10\log\dfrac{P_2}{P_1}$. On l'emploie pour un amplificateur, une fibre optique, une antenne ou un filtre électrique. Quand on compare des amplitudes (tension, pression), dont la puissance dépend du carré, le 10 devient un 20&nbsp;: $20\log\dfrac{U_2}{U_1}$.</p>
+<p>L'intérêt&nbsp;: des éléments mis bout à bout multiplient les puissances, donc <b>additionnent</b> leurs décibels. Une fibre perd 0,2 dB par kilomètre&nbsp;: après 100 km, −20 dB, il reste 1 % de la lumière. Un amplificateur de +20 dB, et l'on repart.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

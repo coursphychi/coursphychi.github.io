@@ -1,0 +1,11 @@
+{{- /* Tous les exercices de data/sujets_bac.yaml, avec un filtre par chapitre (js/bac.js). {{< index-sujets >}} */ -}}
+{{- $chs := partial "bac-chapitres.html" . -}}{{- $noms := dict }}{{ range $chs }}{{ $noms = merge $noms (dict .c .n) }}{{ end -}}
+<div class="nt-idx">
+<div class="nt-idx-f" role="group" aria-label="Filtrer par chapitre"><button type="button" data-ch="">Tous</button>{{ range $chs }}<button type="button" data-ch="{{ .c }}">{{ .n }}</button>{{ end }}</div>
+<p class="nt-msg" aria-live="polite"></p>
+<table class="nt-sujets">
+{{- range $s := hugo.Data.sujets_bac }}{{ range .ex }}
+<tr data-ch="{{ delimit .ch " " }}"><td><a class="nt-sujet" href="{{ $s.url | safeURL }}" target="_blank" rel="noopener">{{ $s.centre }} {{ $s.an }}{{ if $s.jour }}, jour {{ $s.jour }}{{ end }}</a></td><td><b>Ex. {{ .n }}</b> · {{ .t }}{{ with .p }} <span class="nt-note">({{ . }} points)</span>{{ end }}<span class="nt-idx-ch">{{ range $i, $c := .ch }}{{ if $i }} · {{ end }}<a href="/tspe/{{ if ne $c "python" }}cours/{{ end }}{{ $c }}/">{{ index $noms $c }}</a>{{ end }}</span></td></tr>
+{{- end }}{{ end }}
+</table>
+</div>

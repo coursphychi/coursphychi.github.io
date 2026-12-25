@@ -1,0 +1,4 @@
+{{- /* Coup de pouce (repliable), à l'intérieur d'un cadre « bac ». {{< indice >}} … {{< /indice >}} */ -}}
+<details class="nt-d nt-coup"><summary><span class="nt-tag"><i class="fa-solid fa-hand-holding-hand"></i>Coup de pouce</span><span class="nt-sum">{{ .Get 0 | default "Par où commencer&nbsp;?" | safeHTML }}</span></summary><div class="nt-d-body">
+{{ .Inner | safeHTML }}
+</div></details>

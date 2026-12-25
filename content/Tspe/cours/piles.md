@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -385,7 +387,7 @@ draft = false
 
 <div class="nt-b nt-ask">
 <p class="nt-tag"><i class="fa-solid fa-circle-question"></i>Conversion</p>
-<p>Monter que $\pu{1,0 mA.h}=\pu{3,6 C}$</p>
+<p>Montrer que $\pu{1,0 mA.h}=\pu{3,6 C}$</p>
 </div>
 
 <details class="nt-d nt-rep">
@@ -450,6 +452,66 @@ $\pu{1,0 mA*h} = \pu{1E-3 A}\times\pu{3600 s} = \pu{3,6 C}$
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "piles" >}}Souvent un exercice complet, autour d'une batterie d'actualité&nbsp;: <b>lithium-soufre, batterie à flux, batterie comestible</b>. Schéma d'abord, capacité et durée ensuite.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Écrire les équations des réactions électrochimiques aux électrodes, en tenant compte de la polarité.&nbsp;» {{< sujet "24-PYCJ2ME1" "3" >}} {{< sujet "24-PYCJ1AN1" "2" >}} {{< sujet "24-PYCJ2AN1" "2" >}}</li>
+<li>«&nbsp;Indiquer sur le schéma&nbsp;: le sens du courant, celui des électrons, celui des ions dans l'électrolyte.&nbsp;» {{< sujet "24-PYCJ2ME1" "3" >}} {{< sujet "24-PYCJ2AN1" "2" >}} {{< sujet "24-PYCJ1AN1" "2" >}}</li>
+<li>«&nbsp;Justifier que le lithium se comporte comme un réducteur.&nbsp;» Il <b>cède</b> un électron&nbsp;: $\ce{Li -> Li+ + e-}$. {{< sujet "24-PYCJ2ME1" "3" >}}</li>
+<li>«&nbsp;Déterminer la charge délivrée, puis la durée d'utilisation.&nbsp;» {{< sujet "24-PYCJ2ME1" "3" >}} {{< sujet "24-PYCJ2AN1" "2" >}}</li>
+<li>«&nbsp;Indiquer le rôle joué par le film d'algue Nori.&nbsp;» Même réponse que pour un pont salin&nbsp;: assurer la neutralité électrique et fermer le circuit, sans mélanger les réactifs. {{< sujet "24-PYCJ2AN1" "2" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Dérouler un schéma de pile sans hésiter" icone="fa-diagram-project" >}}
+<p>Une seule information suffit (la polarité, une demi-équation, un sens de courant)&nbsp;: tout le reste s'en déduit, dans cet ordre.</p>
+<ol class="nt-steps">
+<li><p>Les électrons sortent de la borne <b>−</b> et rejoignent la borne + par le circuit extérieur.</p></li>
+<li><p>Le courant va dans le sens opposé, du + vers le −, à l'extérieur de la pile.</p></li>
+<li><p>À la borne −, des électrons sont <b>libérés</b>&nbsp;: oxydation, c'est l'<b>anode</b>.</p></li>
+<li><p>À la borne +, des électrons sont <b>captés</b>&nbsp;: réduction, c'est la <b>cathode</b>.</p></li>
+<li><p>Dans l'électrolyte, les <b>cations</b> vont vers la <b>cathode</b> et les <b>anions</b> vers l'<b>anode</b>. Jamais d'électrons libres dans une solution.</p></li>
+</ol>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: une batterie que l'on peut avaler" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "24-PYCJ2AN1" "2" >}} Une pile comestible débite $\pu{48 µA}$ pendant 12 minutes. L'une de ses électrodes contient $\pu{0,60 mg}$ de quercétine ($M = \pu{302,24 g*mol-1}$), du couple $\ce{C15H10O7}/\ce{C15H12O7}$. $\mathcal{F} = \pu{96500 C*mol-1}$.</p>
+<p>Quel pourcentage de la quercétine a été consommé pendant cette durée&nbsp;?</p>
+{{< indice >}}<p>Commencez par équilibrer la demi-équation du couple&nbsp;: combien d'électrons par molécule de quercétine&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>Charge délivrée&nbsp;: $Q = I\,\Delta t = 48\times10^{-6}\times12\times60 = \pu{3,5E-2 C}$.</p>
+<p>Électrons échangés&nbsp;: $n_e = \dfrac{Q}{\mathcal F} = \dfrac{3{,}5\times10^{-2}}{96\,500} = \pu{3,6E-7 mol}$.</p>
+<p>Demi-équation&nbsp;: $\ce{C15H10O7 + 2 H+ + 2 e- -> C15H12O7}$. Il faut 2 électrons par molécule, donc $n_\text{consommé} = \dfrac{n_e}{2} = \pu{1,8E-7 mol}$.</p>
+<p>Au départ&nbsp;: $n_0 = \dfrac{0{,}60\times10^{-3}}{302{,}24} = \pu{2,0E-6 mol}$. Proportion consommée&nbsp;: $\dfrac{1{,}8\times10^{-7}}{2{,}0\times10^{-6}} = 9\ \%$. La pile est loin d'être déchargée.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< copie-eleve titre="Une copie à corriger&nbsp;: capacité d'une pile au zinc" enonce="Une pile contient 6,54 g de zinc (M = 65,4 g·mol⁻¹), réactif limitant. Demi-équation&nbsp;: Zn → Zn²⁺ + 2 e⁻. Elle débite 0,20 A. Durée de fonctionnement&nbsp;?" >}}
+<li><span class="nt-copie-l">$n(\ce{Zn}) = \dfrac{6{,}54}{65{,}4} = \pu{0,100 mol}$.</span></li>
+<li><span class="nt-copie-l">$n_e = \dfrac{n(\ce{Zn})}{2} = \pu{0,050 mol}$.</span>{{< faux >}}Chaque atome de zinc libère <b>deux</b> électrons&nbsp;: $n_e = 2\,n(\ce{Zn}) = \pu{0,200 mol}$.{{< /faux >}}</li>
+<li><span class="nt-copie-l">$Q = n_e\,\mathcal{F}$ et $Q = I\,\Delta t$.</span></li>
+<li><span class="nt-copie-l">$\Delta t = \dfrac{0{,}200\times96\,500}{0{,}20} = 96\,500$ heures.</span>{{< faux >}}Avec des coulombs et des ampères, la durée est en <b>secondes</b>&nbsp;: $\pu{9,65E4 s}$, soit 27 h.{{< /faux >}}</li>
+{{< /copie-eleve >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Prévoir la tension d'une pile&nbsp;: les potentiels standard" voies="prepa licence but" >}}
+<p>À chaque couple, on attribue un <b>potentiel standard</b> $E°$, en volts, d'autant plus grand que l'oxydant est fort. La référence, 0 V, est le couple $\ce{H+}/\ce{H2}$.</p>
+<div class="nt-scroll"><table class="nt-t"><thead><tr><th>Couple</th><th>$\ce{Li+/Li}$</th><th>$\ce{Zn^2+/Zn}$</th><th>$\ce{Fe^2+/Fe}$</th><th>$\ce{H+/H2}$</th><th>$\ce{Cu^2+/Cu}$</th><th>$\ce{O2/H2O}$</th></tr></thead><tbody><tr><th>$E°$ (V)</th><td>−3,04</td><td>−0,76</td><td>−0,44</td><td>0,00</td><td>+0,34</td><td>+1,23</td></tr></tbody></table></div>
+<p>L'oxydant du couple le plus haut réagit spontanément avec le réducteur du couple le plus bas, et la tension à vide est la <b>différence</b>&nbsp;: pile Daniell, $0{,}34 - (-0{,}76) = \pu{1,10 V}$. Le lithium, tout en bas de l'échelle, donne les tensions les plus élevées&nbsp;; il est aussi le plus léger des métaux&nbsp;: la recette des batteries modernes.</p>
+<p>Quand les concentrations changent, la <b>relation de Nernst</b> ajoute un terme $\dfrac{0{,}059}{n}\log(\ldots)$ à 25 °C. À l'équilibre, la tension s'annule&nbsp;: une pile «&nbsp;à plat&nbsp;» est simplement un système chimique arrivé à $Q_r = K$.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Des piles dans nos cellules" voies="sante licence" icone="fa-heart-pulse" >}}
+<p>La relation de Nernst vaut pour toute membrane qui sépare deux solutions de concentrations différentes. Dans un neurone, l'ion potassium est trente fois plus concentré à l'intérieur qu'à l'extérieur&nbsp;: $61\times\log\dfrac{1}{30} \approx \pu{-90 mV}$ à 37 °C. C'est, à peu de chose près, le <b>potentiel de repos</b> de la cellule.</p>
+<p>La respiration, elle, est une oxydoréduction dont les électrons passent du glucose au dioxygène par une cascade de petites marches, le long de la membrane des mitochondries, chacune récupérant un peu d'énergie. La combustion directe, elle, brûlerait tout d'un coup.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

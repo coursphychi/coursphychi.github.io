@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <style>
 .nt-ql-q { font-size: 1.05em; text-align: center; margin: 0.5em 0 0.7em !important; min-height: 1.6em; }
@@ -413,6 +415,65 @@ draft = false
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "photons" >}}Deux blocs indépendants&nbsp;: <b>l'effet photoélectrique</b> (définition, seuil, bilan d'énergie) et <b>le rendement d'un panneau solaire</b>, souvent placé dans un exercice d'électricité.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Décrire l'effet photoélectrique.&nbsp;» Émission d'électrons par un matériau éclairé, à condition que la fréquence du rayonnement dépasse une fréquence seuil. {{< sujet "26-PYCJ1AN1" "2" >}} {{< sujet "26-PYCJ1G11" "1" >}} {{< sujet "25-PYCJ2NC1" "3" >}}</li>
+<li>«&nbsp;Calculer la fréquence seuil. En déduire la longueur d'onde et préciser le domaine.&nbsp;» {{< sujet "26-PYCJ1AN1" "2" >}} {{< sujet "25-PYCJ2NC1" "3" >}}</li>
+<li>«&nbsp;Identifier le paramètre de la radiation qui a une influence sur la vitesse des électrons.&nbsp;» La fréquence, pas l'intensité lumineuse. {{< sujet "26-PYCJ1AN1" "2" >}}</li>
+<li>«&nbsp;Calculer la valeur du rendement du panneau photovoltaïque. Conclure.&nbsp;» {{< sujet "26-PYCJ1AN1" "2" >}} {{< sujet "26-PYCJ1G11" "1" >}} {{< sujet "25-PYCJ1G11" "2" >}} {{< sujet "25-PYCJ2NC1" "3" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Les pièges qui coûtent des points" icone="fa-triangle-exclamation" >}}
+<ul>
+<li><b>Les électronvolts.</b> $h$ est en joules-secondes&nbsp;: convertir $W_\text{ext}$ en joules avant tout calcul. $\pu{1 eV} = \pu{1,60E-19 J}$.</li>
+<li><b>Le sens du seuil.</b> L'effet se produit pour $\nu \gt \nu_\text{seuil}$, donc pour $\lambda \lt \lambda_\text{seuil}$. L'inégalité se retourne.</li>
+<li><b>Le rendement.</b> La puissance reçue est $E\times S$&nbsp;: ne pas oublier la surface. La puissance utile est lue au <b>maximum</b> de la courbe $P(U)$, pas à la tension la plus grande.</li>
+<li><b>Énergie ou puissance.</b> Un éclairement en $\pu{kWh*m-2}$ par jour est déjà une énergie&nbsp;: on ne la multiplie pas par une durée.</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: arracher un électron au zinc" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ1AN1" "2" >}} Travail d'extraction du zinc&nbsp;: $\pu{4,3 eV}$. On éclaire une plaque avec un rayonnement de longueur d'onde $\lambda = \pu{250 nm}$. $h = \pu{6,63E-34 J*s}$&nbsp;; $m_e = \pu{9,11E-31 kg}$.</p>
+<p>1. L'effet photoélectrique se produit-il&nbsp;? 2. Quelle est la vitesse des électrons émis&nbsp;?</p>
+{{< indice >}}<p>Comparez l'énergie d'un photon au travail d'extraction, dans la même unité. Où part la différence&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. $W_\text{ext} = 4{,}3\times1{,}60\times10^{-19} = \pu{6,9E-19 J}$. Un photon transporte $E = \dfrac{hc}{\lambda} = \dfrac{6{,}63\times10^{-34}\times3{,}00\times10^{8}}{250\times10^{-9}} = \pu{8,0E-19 J}$. Comme $E \gt W_\text{ext}$, l'effet se produit.</p>
+<p>2. Bilan d'énergie&nbsp;: $E = W_\text{ext} + \frac12m_ev^2$, donc $v = \sqrt{\dfrac{2(E - W_\text{ext})}{m_e}} = \pu{4,9E5 m*s-1}$. (Gardez les valeurs non arrondies dans la calculatrice&nbsp;: la différence $E - W_\text{ext}$ est petite, elle amplifie les erreurs d'arrondi.)</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< copie-eleve titre="Une copie à corriger&nbsp;: le césium et la lumière rouge" enonce="Travail d'extraction du césium&nbsp;: 2,1 eV. On l'éclaire avec une lampe rouge (λ = 650 nm), sans résultat. Que faire&nbsp;?" >}}
+<li><span class="nt-copie-l">Un photon rouge a pour énergie $E = \dfrac{hc}{\lambda} = \pu{3,1E-19 J} = \pu{1,9 eV}$.</span></li>
+<li><span class="nt-copie-l">$1{,}9 \lt 2{,}1$&nbsp;: aucun électron n'est arraché.</span></li>
+<li><span class="nt-copie-l">Avec une lampe rouge plus puissante, l'énergie reçue sera suffisante.</span>{{< faux >}}Une lampe plus puissante envoie <b>plus</b> de photons, pas des photons plus énergétiques. Un électron n'en absorbe qu'un seul&nbsp;: rien ne se passe.{{< /faux >}}</li>
+<li><span class="nt-copie-l">Il faut une lumière de longueur d'onde plus grande.</span>{{< faux >}}Plus <b>petite</b>&nbsp;: $E = hc/\lambda$. Le seuil est à $\lambda = \pu{590 nm}$&nbsp;; une lampe jaune, verte ou bleue convient.{{< /faux >}}</li>
+{{< /copie-eleve >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Et si la matière aussi était une onde&nbsp;?" voies="prepa licence" >}}
+<p>Un photon, sans masse, transporte tout de même une quantité de mouvement $p = \dfrac{E}{c} = \dfrac{h}{\lambda}$. En 1923, Louis de Broglie lit cette relation à l'envers&nbsp;: si une onde a une quantité de mouvement, une particule de quantité de mouvement $p = mv$ a une longueur d'onde $\lambda = \dfrac hp$.</p>
+<ul><li>Un électron accéléré sous 100 V&nbsp;: $\lambda = \pu{0,12 nm}$, la taille d'un atome. Il est donc diffracté par un cristal, et c'est ce qu'observent Davisson et Germer en 1927.</li><li>Une balle de tennis au service&nbsp;: $\pu{2E-34 m}$. Aucune ouverture n'est assez petite pour le voir.</li></ul>
+<p>Application directe&nbsp;: le microscope électronique voit bien plus fin que le microscope optique, puisque sa «&nbsp;lumière&nbsp;» a une longueur d'onde des milliers de fois plus courte.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Pourquoi l'atome a des niveaux d'énergie" voies="prepa licence" icone="fa-guitar" >}}
+<p>Une corde de guitare ne vibre qu'à certaines fréquences, parce que ses deux bouts sont fixes&nbsp;: seules y tiennent des ondes de longueur $\dfrac{2L}{n}$. Enfermons un électron, onde lui aussi, dans une boîte de longueur $L$&nbsp;: $\lambda_n = \dfrac{2L}{n}$, donc $p_n = \dfrac{h}{\lambda_n} = \dfrac{nh}{2L}$ et</p>
+<p class="nt-big">$E_n = \dfrac{p_n^2}{2m} = \dfrac{n^2h^2}{8mL^2}$</p>
+<p>L'énergie est <b>quantifiée</b>, et la cause en est le confinement. Plus la boîte est petite, plus les niveaux sont écartés&nbsp;: c'est ainsi que l'on règle la couleur des <i>boîtes quantiques</i> des écrans, en changeant seulement leur taille (prix Nobel de chimie 2023).</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Diodes, capteurs, imagerie&nbsp;: les semi-conducteurs" voies="but licence sante" icone="fa-microchip" >}}
+<p>En BUT Mesures physiques ou Génie électrique, la caractéristique $I(U)$ de la cellule photovoltaïque devient un outil de travail&nbsp;: on cherche en continu le point de puissance maximale (commande MPPT des onduleurs). Le même matériau, utilisé dans l'autre sens, donne une diode électroluminescente, dont la couleur est fixée par le gap&nbsp;: $\lambda \approx \dfrac{hc}{E_g}$, soit, avec $E_g$ en électronvolts, $\lambda\,(\text{nm}) \approx \dfrac{1240}{E_g}$. Une relation à connaître par cœur dans tout laboratoire d'optique.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

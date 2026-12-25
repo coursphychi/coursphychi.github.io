@@ -1,0 +1,7 @@
+{{- /* Lien vers un sujet officiel, d'après data/sujets_bac.yaml. {{< sujet "25-PYCJ2ME1" "1" >}} : code du sujet, numéro de l'exercice (facultatif) */ -}}
+{{- $c := .Get 0 -}}{{- $n := .Get 1 -}}{{- $s := false -}}
+{{- range hugo.Data.sujets_bac }}{{ if eq .code $c }}{{ $s = . }}{{ end }}{{ end -}}
+{{- if not $s }}{{ errorf "sujet : code %s inconnu dans data/sujets_bac.yaml (%s)" $c .Position }}{{ else -}}
+{{- $t := "" }}{{ range $s.ex }}{{ if eq (string .n) $n }}{{ $t = .t }}{{ end }}{{ end -}}
+<a class="nt-sujet" href="{{ $s.url | safeURL }}" target="_blank" rel="noopener"{{ with $t }} title="{{ . }}"{{ end }}>{{ $s.centre }} {{ $s.an }}{{ if $s.jour }}, jour {{ $s.jour }}{{ end }}{{ with $n }} · ex. {{ . }}{{ end }}</a>
+{{- end -}}

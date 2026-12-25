@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -466,6 +468,64 @@ Son acide conjugué est l'ion ammonium.</li>
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "ka" >}}Le chapitre de chimie le plus sollicité après les titrages. <b>Le diagramme de prédominance est presque toujours demandé</b>, et de plus en plus souvent pour une espèce à deux ou trois p$K_\mathrm{A}$.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Représenter le diagramme de prédominance&nbsp;»&nbsp;: d'un couple {{< sujet "24-PYCJ1JA1" "1" >}} {{< sujet "24-PYCJ1PO1" "1" >}} {{< sujet "25-PYCJ1JA1" "2" >}} {{< sujet "26-PYCJ1AN1" "1" >}} ou d'une espèce à plusieurs acidités {{< sujet "26-PYCJ1AG1" "1" >}} {{< sujet "26-PYCJ2G11" "2" >}} {{< sujet "25-PYCJ2AN1" "1" >}} {{< sujet "25-PYCJ2NC1" "1" >}} {{< sujet "24-PYCJ1G11" "1" >}} {{< sujet "24-PYCJ2AN1" "3" >}}.</li>
+<li>«&nbsp;Donner l'expression de la constante d'acidité $K_\mathrm{A}$.&nbsp;» Avec les concentrations <b>à l'équilibre</b> et $c°$. {{< sujet "26-PYCJ1JA1" "1" >}} {{< sujet "26-PYCJ2AG1" "3" >}} {{< sujet "25-PYCJ1ME1" "1" >}} {{< sujet "24-PYCJ1ME1" "1" >}}</li>
+<li>«&nbsp;En déduire la relation $\mathrm{pH} = \mathrm{p}K_\mathrm{A} + \log\dfrac{\ce{[A-]}}{\ce{[AH]}}$.&nbsp;» {{< sujet "26-PYCJ1JA1" "1" >}} {{< sujet "25-PYCJ1ME1" "1" >}}</li>
+<li>«&nbsp;Calculer le taux d'avancement final et conclure sur la force de la base.&nbsp;» {{< sujet "26-PYCJ1AN1" "1" >}} {{< sujet "25-PYCJ2NC1" "1" >}} {{< sujet "22-PYCJ2ME3" "B" >}}</li>
+<li>«&nbsp;Choisir, en justifiant, un indicateur coloré. Préciser le changement de couleur.&nbsp;» {{< sujet "26-PYCJ1AG1" "1" >}} {{< sujet "24-PYCJ1ME1" "1" >}} {{< sujet "24-PYCJ2AN1" "3" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Les diacides&nbsp;: trois formes, deux frontières" icone="fa-layer-group" >}}
+{{< anim id="lab-diacide" titre="Du diagramme de distribution au diagramme de prédominance" h="420" >}}Faites glisser le trait vertical, ou utilisez le curseur.{{< /anim >}}
+<ul>
+<li>Au plus <b>acide</b>, à gauche, la forme qui a gardé tous ses protons&nbsp;; à droite, celle qui les a tous perdus.</li>
+<li>La forme du milieu est <b>amphotère</b>&nbsp;: base du premier couple, acide du second.</li>
+<li>Lire un p$K_\mathrm{A}$ sur un diagramme de distribution&nbsp;: c'est le pH du <b>croisement</b> de deux courbes. En ce point, $\ce{[A-]} = \ce{[AH]}$, le logarithme est nul, et $\mathrm{pH} = \mathrm{p}K_\mathrm{A}$. Cette justification est exigée.</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: l'éthanolamine, une base faible&nbsp;?" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ1AN1" "1" >}} Une solution d'éthanolamine $\ce{C2H7NO}$, de concentration apportée $C = \pu{3,3 mol*L-1}$, a un pH de 11. $\mathrm{p}K_\mathrm{A}(\ce{C2H8NO+}/\ce{C2H7NO}) = 9{,}5$. L'équation de la réaction avec l'eau est $\ce{C2H7NO(aq) + H2O(l) <=> C2H8NO+(aq) + HO-(aq)}$.</p>
+<p>1. Quelle est l'espèce prédominante&nbsp;? 2. Calculer le taux d'avancement final $\tau$ et commenter.</p>
+{{< indice >}}<p>L'équation produit des ions $\ce{HO-}$, le pH donne $\ce{[H3O+]}$. Quel est le pont entre les deux&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>1. $\mathrm{pH} = 11 \gt \mathrm{p}K_\mathrm{A} = 9{,}5$&nbsp;: la forme basique $\ce{C2H7NO}$ prédomine.</p>
+<p>2. Par litre de solution, $x_\mathrm{f} = \ce{[HO-]}\,V$ et $x_\mathrm{max} = C\,V$. Donc $\tau = \dfrac{\ce{[HO-]}}{C} = \dfrac{K_\mathrm{e}\,c°}{C\times10^{-\mathrm{pH}}} = \dfrac{1{,}0\times10^{-14}}{3{,}3\times10^{-11}} = 3{,}0\times10^{-4}$.</p>
+<p>Seule une molécule sur 3 000 environ a réagi&nbsp;: $\tau \ll 1$, l'éthanolamine est une base <b>faible</b> dans l'eau. Les deux réponses sont cohérentes&nbsp;: la forme basique est restée très majoritaire.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="De la constante d'acidité à la relation avec le pH" consigne="On étudie un couple AH/A⁻ dans l'eau." >}}
+<li>$\ce{AH + H2O <=> A- + H3O+}$, de constante $K_\mathrm{A} = \dfrac{\ce{[A-]}\ce{[H3O+]}}{\ce{[AH]}\,c°}$.</li>
+<li>On applique $-\log$ aux deux membres&nbsp;: $-\log K_\mathrm{A} = -\log\left(\dfrac{\ce{[H3O+]}}{c°}\times\dfrac{\ce{[A-]}}{\ce{[AH]}}\right)$.</li>
+<li>Le logarithme d'un produit est une somme&nbsp;: $-\log K_\mathrm{A} = -\log\dfrac{\ce{[H3O+]}}{c°} - \log\dfrac{\ce{[A-]}}{\ce{[AH]}}$.</li>
+<li>On reconnaît $\mathrm{p}K_\mathrm{A} = \mathrm{pH} - \log\dfrac{\ce{[A-]}}{\ce{[AH]}}$.</li>
+<li>D'où $\mathrm{pH} = \mathrm{p}K_\mathrm{A} + \log\dfrac{\ce{[A-]}}{\ce{[AH]}}$.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Le pH du sang&nbsp;: un tampon qui respire" voies="sante licence" >}}
+<p>Le tampon principal du sang est le couple $\ce{CO2,H2O}/\ce{HCO3-}$, de p$K_\mathrm{A}$ 6,1 à 37 °C. À $\mathrm{pH} = 7{,}4$, le rapport $\dfrac{\ce{[HCO3-]}}{\ce{[CO2]}}$ vaut $10^{7{,}4-6{,}1} = 20$. Un chimiste jugerait ce tampon mal placé, si loin de son p$K_\mathrm{A}$. Son secret est d'être <b>ouvert</b>&nbsp;: les poumons règlent $\ce{[CO2]}$ en quelques secondes, les reins règlent $\ce{[HCO3-]}$ en quelques jours.</p>
+<ul><li>Hyperventilation&nbsp;: $\ce{CO2}$ s'échappe, le rapport augmente, le pH monte. C'est une <b>alcalose respiratoire</b>.</li><li>Effort intense, diabète&nbsp;: des acides consomment $\ce{HCO3-}$, le pH baisse. C'est une <b>acidose métabolique</b>, et l'on respire plus vite pour compenser.</li></ul>
+<p>La relation du cours porte en médecine le nom de <b>Henderson-Hasselbalch</b>. Elle est au programme de toutes les premières années de santé.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Calculer un pH sans équation du second degré" voies="prepa licence but" icone="fa-calculator" >}}
+<p>Un acide faible peu dissocié&nbsp;: si $\ce{[AH]} \approx C$ et $\ce{[A-]} = \ce{[H3O+]} = h$, la constante d'acidité devient $K_\mathrm{A} \approx \dfrac{h^2}{C\,c°}$, d'où</p>
+<p class="nt-big">$\mathrm{pH} \approx \dfrac12\left(\mathrm{p}K_\mathrm{A} - \log\dfrac{C}{c°}\right)$</p>
+<p>Acide éthanoïque à $\pu{0,10 mol*L-1}$&nbsp;: $\frac12(4{,}8+1) = 2{,}9$. On vérifie ensuite l'hypothèse&nbsp;: $h = \pu{1,3E-3 mol*L-1}$, soit 1,3 % de $C$. Elle est justifiée. Toute la chimie des solutions fonctionne ainsi&nbsp;: <b>supposer, simplifier, calculer, vérifier</b>.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

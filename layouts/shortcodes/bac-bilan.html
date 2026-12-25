@@ -1,0 +1,20 @@
+{{- /* Combien de sujets mobilisent ce chapitre, et lesquels. {{< bac-bilan "rc" >}} commentaire {{< /bac-bilan >}} ; données : data/sujets_bac.yaml */ -}}
+{{- $ch := .Get 0 -}}{{- $tous := hugo.Data.sujets_bac -}}{{- $nb := 0 -}}
+{{- range $tous }}{{ $ok := false }}{{ range .ex }}{{ if in .ch $ch }}{{ $ok = true }}{{ end }}{{ end }}{{ if $ok }}{{ $nb = add $nb 1 }}{{ end }}{{ end -}}
+<div class="nt-bilanbac">
+<div class="nt-bilanbac-n">{{ $nb }} <small>sujets sur {{ len $tous }}</small></div>
+<div><p>{{ .Inner | safeHTML }}</p>
+<div class="nt-bilanbac-pts" aria-hidden="true">{{ range $tous }}{{ $ok := false }}{{ range .ex }}{{ if in .ch $ch }}{{ $ok = true }}{{ end }}{{ end }}<i{{ if $ok }} class="oui"{{ end }} title="{{ .centre }} {{ .an }}"></i>{{ end }}</div>
+</div>
+</div>
+<details class="nt-d nt-bac">
+<summary><span class="nt-tag"><i class="fa-solid fa-folder-open"></i>Sujets</span><span class="nt-sum">Les exercices où ce chapitre intervient, avec les énoncés officiels</span></summary>
+<div class="nt-d-body">
+<table class="nt-sujets">
+{{- range $s := $tous }}{{ range .ex }}{{ if in .ch $ch }}
+<tr><td><a class="nt-sujet" href="{{ $s.url | safeURL }}" target="_blank" rel="noopener">{{ $s.centre }} {{ $s.an }}{{ if $s.jour }}, jour {{ $s.jour }}{{ end }}</a></td><td><b>Ex. {{ .n }}</b> · {{ .t }}{{ with .p }} <span class="nt-note">({{ . }} points)</span>{{ end }}</td></tr>
+{{- end }}{{ end }}{{ end }}
+</table>
+<p class="nt-note">Sujets de 2021 à 2026 publiés par le ministère et relus pour cette page&nbsp;: la liste n'est pas exhaustive.</p>
+</div>
+</details>

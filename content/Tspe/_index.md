@@ -20,7 +20,8 @@ page_css = "css/niveau-accueil.css"
 <h1>Spécialité physique-chimie</h1>
 <p class="niv-sub">Quatre thèmes du programme, l'épreuve écrite et le Grand Oral.</p>
 <ul class="niv-res">
-<li><a href="https://eduscol.education.fr/document/22669/download"><i class="fas fa-file-pdf"></i> Programme officiel</a></li>
+<li><a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe249annexe1158929pdf-82269.pdf"><i class="fas fa-file-pdf"></i> Programme officiel</a></li>
+<li><a href="./cours/ecrit/"><i class="fas fa-pen-nib"></i> Réussir l'écrit</a></li>
 <li><a href="https://www.education.gouv.fr/reussir-au-lycee/baccalaureat-comment-se-passe-le-grand-oral-100028"><i class="fas fa-microphone"></i> Grand Oral</a></li>
 <li><a href="/grillego.pdf"><i class="fas fa-table-list"></i> Grille de notation GO</a></li>
 <li><a href="/verbesdaction.pdf"><i class="fas fa-list-check"></i> Verbes d'action au bac</a></li>
@@ -95,6 +96,7 @@ page_css = "css/niveau-accueil.css"
 </section>
 <p class="niv-tools-title">Outils transversaux</p>
 <ul class="niv-tools">
+<li><a href="./cours/ecrit/"><span class="ico">📝</span><span><b>Réussir l'écrit du bac</b><span class="d">Méthode, sujets officiels classés par chapitre</span></span></a></li>
 <li><a href="./incertitudestspe/"><span class="ico">🤔</span><span><b>Incertitudes</b><span class="d">Chiffres significatifs et incertitudes de mesure</span></span></a></li>
 <li><a href="./python/"><span class="ico">🐍</span><span><b>Python</b><span class="d">Capacités numériques du programme</span></span></a></li>
 <li><a href="./experience/"><span class="ico">🧪</span><span><b>Capacités expérimentales</b><span class="d">Les gestes et TP au programme, chapitre par chapitre</span></span></a></li>

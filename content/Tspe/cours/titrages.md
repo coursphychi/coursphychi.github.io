@@ -5,6 +5,8 @@ draft = false
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -427,6 +429,64 @@ d'où&nbsp;:
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "titrages" >}}<b>Le thème numéro un de l'épreuve.</b> Définition de l'équivalence, relation entre quantités de matière, lecture du volume équivalent&nbsp;: ces trois étapes reviennent presque mot pour mot.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Définir l'équivalence d'un titrage.&nbsp;» État du système où les réactifs ont été introduits dans les <b>proportions stœchiométriques</b> de la réaction support. {{< sujet "26-PYCJ1AN1" "1" >}} {{< sujet "26-PYCJ1G11" "3" >}} {{< sujet "26-PYCJ2JA1" "3" >}} {{< sujet "25-PYCJ1ME1" "1" >}} {{< sujet "25-PYCJ1G11" "1" >}} {{< sujet "25-PYCJ2NC1" "1" >}}</li>
+<li>«&nbsp;Sélectionner la ou les qualités que doit posséder la réaction support&nbsp;: lente, rapide, unique, multiple, totale, non totale.&nbsp;» {{< sujet "25-PYCJ1G11" "1" >}} {{< sujet "25-PYCJ2AN1" "1" >}}</li>
+<li>«&nbsp;Schématiser et légender le montage.&nbsp;» Burette avec la solution <b>titrante</b>, bécher avec la solution <b>titrée</b>, sonde, agitateur. {{< sujet "26-PYCJ2ME1" "1" >}} {{< sujet "26-PYCJ2G11" "2" >}} {{< sujet "25-PYCJ1G11" "1" >}} {{< sujet "23-PYCJ1NC1" "1" >}}</li>
+<li>«&nbsp;À l'aide des conductivités ioniques molaires, justifier l'évolution de la pente.&nbsp;» {{< sujet "26-PYCJ2AG1" "2" >}} {{< sujet "26-PYCJ2ME1" "1" >}} {{< sujet "25-PYCJ2ME1" "2" >}} {{< sujet "25-PYCJ1JA1" "2" >}} {{< sujet "21-PYCJ1G11" "1" >}}</li>
+<li>«&nbsp;Déterminer $V_E$ en expliquant la méthode employée.&nbsp;» Nommer la méthode (tangentes parallèles, maximum de la dérivée, intersection des deux droites) et la <b>tracer</b> sur l'annexe.</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Justifier la pente d'un titrage conductimétrique&nbsp;: le modèle de réponse" icone="fa-chart-line" >}}
+<p>Quatre phrases, avant <b>puis</b> après l'équivalence. Exemple&nbsp;: des ions chlorure titrés par du nitrate d'argent ($\ce{Ag+ + Cl- -> AgCl(s)}$).</p>
+<ol class="nt-steps">
+<li><p><b>Qui disparaît, qui arrive&nbsp;?</b> Avant l'équivalence, les ions $\ce{Cl-}$ sont consommés et remplacés, un pour un, par des ions $\ce{NO3-}$, spectateurs.</p></li>
+<li><p><b>Comparer les conductivités.</b> $\lambda(\ce{Cl-})$ est légèrement supérieure à $\lambda(\ce{NO3-})$&nbsp;: la conductivité diminue légèrement.</p></li>
+<li><p><b>Après l'équivalence</b>, plus aucune réaction&nbsp;: $\ce{Ag+}$ et $\ce{NO3-}$ s'accumulent.</p></li>
+<li><p><b>Conclure</b>&nbsp;: la conductivité augmente. La rupture de pente repère l'équivalence.</p></li>
+</ol>
+<p>Ne pas oublier de mentionner la dilution négligée, et de citer aussi les ions qui ne varient pas.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: combien de paracétamol dans le sachet&nbsp;?" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ2AG1" "2" >}} On titre le paracétamol d'un sachet «&nbsp;500 mg&nbsp;» ($M = \pu{151 g*mol-1}$) par de la soude, $C = \pu{0,250 mol*L-1}$. La réaction support est $\ce{C8H9NO2 + HO- -> C8H8NO2- + H2O}$. On trouve $n = \pu{3,43E-3 mol}$. Données&nbsp;: $u(C) = \pu{0,010 mol*L-1}$, $u(V_E) = \pu{0,29 mL}$ et $u(m) = m\sqrt{\left(\dfrac{u(C)}{C}\right)^2 + \left(\dfrac{u(V_E)}{V_E}\right)^2}$.</p>
+<p>Écrire le résultat de la mesure de la masse, puis discuter l'indication du sachet.</p>
+{{< indice >}}<p>$V_E$ n'est pas rappelé ici&nbsp;: retrouvez-le à partir de $n$ et de $C$. Pour le nombre de chiffres, commencez toujours par l'incertitude.</p>{{< /indice >}}
+{{< corrige >}}
+<p>$m = nM = 3{,}43\times10^{-3}\times151 = \pu{0,518 g} = \pu{518 mg}$, et $V_E = \dfrac nC = \pu{13,7 mL}$.</p>
+<p>$u(m) = 518\times\sqrt{\left(\dfrac{0{,}010}{0{,}250}\right)^2 + \left(\dfrac{0{,}29}{13{,}7}\right)^2} = \pu{23 mg}$.</p>
+<p>Avec deux chiffres significatifs pour l'incertitude&nbsp;: $m = \pu{518 mg}$, $u(m) = \pu{23 mg}$. Avec un seul&nbsp;: $m = \pu{5,2E2 mg}$, $u(m) = \pu{2E1 mg}$.</p>
+<p>$z = \dfrac{|518-500|}{23} = 0{,}8 \lt 2$&nbsp;: la mesure est compatible avec les 500 mg annoncés.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< copie-eleve titre="Une copie à corriger&nbsp;: titrage du diiode" enonce="On titre V₁ = 20,0 mL de diiode par des ions thiosulfate à C₂ = 0,10 mol·L⁻¹. V<sub>E</sub> = 8,0 mL. Équation&nbsp;: I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻." >}}
+<li><span class="nt-copie-l">À l'équivalence, les réactifs ont été introduits dans les proportions stœchiométriques.</span></li>
+<li><span class="nt-copie-l">Donc $n(\ce{I2}) = 2\,n_E(\ce{S2O3^2-})$.</span>{{< faux >}}C'est l'inverse&nbsp;: $\dfrac{n(\ce{I2})}{1} = \dfrac{n_E(\ce{S2O3^2-})}{2}$. Chaque quantité est <b>divisée</b> par son nombre stœchiométrique.{{< /faux >}}</li>
+<li><span class="nt-copie-l">$n_E(\ce{S2O3^2-}) = C_2V_E = 0{,}10\times8{,}0\times10^{-3} = \pu{8,0E-4 mol}$.</span></li>
+<li><span class="nt-copie-l">La concentration en diiode est $C_1 = \dfrac{n(\ce{I2})}{V_E}$.</span>{{< faux >}}Le diiode se trouvait dans la prise d'essai&nbsp;: on divise par $V_1 = \pu{20,0 mL}$. Résultat&nbsp;: $C_1 = \dfrac{4{,}0\times10^{-4}}{20{,}0\times10^{-3}} = \pu{2,0E-2 mol*L-1}$.{{< /faux >}}</li>
+{{< /copie-eleve >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Lire un pKA sur une courbe&nbsp;: la demi-équivalence" voies="prepa licence sante but" >}}
+<p>Un acide faible AH est titré par la soude. À <b>la moitié</b> du volume équivalent, la moitié de l'acide a été transformée&nbsp;: $\ce{[A-]} = \ce{[AH]}$, le logarithme s'annule, et $\mathrm{pH} = \mathrm{p}K_\mathrm{A}$. Une seule courbe donne donc à la fois la concentration ($V_E$) et la nature de l'acide (son p$K_\mathrm{A}$).</p>
+<p>En ce point, la courbe est presque plate&nbsp;: le mélange est un <b>tampon</b>, à son maximum d'efficacité. Le biologiste qui prépare un tampon à pH 7,4 choisit un acide de p$K_\mathrm{A}$ voisin et s'arrête à mi-chemin de l'équivalence. Le sujet {{< sujet "25-PYCJ1ME1" "1" >}} identifie ainsi un indicateur coloré.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Pourquoi le saut de pH est-il si brutal&nbsp;?" voies="prepa but" icone="fa-arrow-trend-up" >}}
+<p>10 mL d'acide fort à $\pu{0,10 mol*L-1}$. À 99 % du volume équivalent, il reste 1 % des ions oxonium&nbsp;: environ $\pu{5E-4 mol*L-1}$ (le volume a doublé), soit pH 3,3. À 101 %, c'est la soude qui est en excès d'autant&nbsp;: pH 10,7. Entre les deux, 0,2 mL, à peine <b>quatre gouttes</b>, et 7 unités de pH.</p>
+<p>Le pH est un logarithme&nbsp;: il mesure le <b>nombre de chiffres</b> de la concentration. Passer de 1 % à 0,1 % puis à 0,01 % d'acide restant demande de moins en moins de soude, mais fait chaque fois gagner une unité. Diluez tout 100 fois&nbsp;: le saut se réduit à 3 unités, et l'indicateur coloré devient bien plus difficile à choisir.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {

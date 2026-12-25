@@ -1,0 +1,8 @@
+{{- /* Repliable « Bac ». {{< bac titre="Les questions qui reviennent" icone="fa-list-check" etiquette="Au bac" >}} HTML et formules {{< /bac >}} */ -}}
+{{- $t := or (.Get "titre") (.Get 0) -}}
+<details class="nt-d nt-bac"{{ with .Get "ouvert" }} open{{ end }}>
+<summary><span class="nt-tag"><i class="fa-solid {{ .Get "icone" | default "fa-graduation-cap" }}"></i>{{ .Get "etiquette" | default "Au bac" }}</span><span class="nt-sum">{{ $t | safeHTML }}</span></summary>
+<div class="nt-d-body">
+{{ .Inner | safeHTML }}
+</div>
+</details>

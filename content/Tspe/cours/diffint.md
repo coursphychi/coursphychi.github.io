@@ -6,6 +6,8 @@ hidden = true
 
 <link rel="stylesheet" href="/css/cours.css">
 <script src="/js/cours.js" defer></script>
+<script src="/js/bac.js" defer></script>
+<script src="/js/tspe-labs.js" defer></script>
 
 <div class="nt-quizbar">
 <button type="button" class="nt-btn nt-quiz-toggle" aria-pressed="false"><i class="fa-solid fa-eye-slash"></i>&nbsp; Mode révision</button>
@@ -524,6 +526,64 @@ hidden = true
 <div class="nt-read" aria-live="polite"><span>score&nbsp;: <b class="out-score">0 / 0</b></span></div>
 <div class="nt-btns"><button type="button" class="nt-btn nt-btn-main" data-act="next"><i class="fa-solid fa-forward-step"></i>&nbsp; Question suivante</button></div>
 </div>
+
+<!-- bac:debut -->
+## Cap sur le bac {.nt-h2}
+
+{{< bac-bilan "diffint" >}}Le laser mesure tout&nbsp;: <b>fil de suture, maille d'un voile, fil d'une harpe à frelons, film alimentaire</b>. La diffraction donne une dimension par $\theta = \lambda/a$, les interférences par $i = \lambda D/a$ ou par $\delta = k\lambda$.{{< /bac-bilan >}}
+
+{{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
+<ul class="nt-tombe">
+<li>«&nbsp;Exprimer l'angle $\theta$ en fonction de $L$ et $D$. Établir l'expression de $L$ en fonction de $\lambda$, $D$ et $a$.&nbsp;» {{< sujet "26-PYCJ1G11" "1" >}} {{< sujet "22-PYCJ1ME3" "C" >}} {{< sujet "24-PYCJ1G11" "2" >}} {{< sujet "25-PYCJ2AN1" "3" >}}</li>
+<li>«&nbsp;Justifier que les résultats expérimentaux sont compatibles avec $L = k\times\dfrac1a$.&nbsp;» La courbe $L = f(1/a)$ est une droite <b>qui passe par l'origine</b>. {{< sujet "26-PYCJ1G11" "1" >}} {{< sujet "22-PYCJ1ME3" "C" >}}</li>
+<li>«&nbsp;Justifier en quoi le trombone de Koenig vérifie les conditions d'observation d'interférences.&nbsp;» Une seule source, deux chemins&nbsp;: les deux ondes ont la même fréquence et un déphasage constant. {{< sujet "25-PYCJ2G11" "2" >}}</li>
+<li>«&nbsp;Rappeler la relation entre $\delta$ et $\lambda$ dans le cas d'interférences constructives.&nbsp;» $\delta = k\lambda$, avec $k$ entier. {{< sujet "25-PYCJ2G11" "2" >}} {{< sujet "25-PYCJ2ME1" "1" >}} {{< sujet "24-PYCJ1AN1" "1" >}}</li>
+<li>«&nbsp;Déterminer la valeur de l'écartement des fentes à régler.&nbsp;» {{< sujet "26-PYCJ2JA1" "1" >}}</li>
+</ul>
+{{< /bac >}}
+
+{{< bac titre="Diffraction ou interférences&nbsp;? Lire une figure en trois secondes" icone="fa-eye" >}}
+<ul>
+<li><b>Une tache centrale deux fois plus large que les autres</b>, qui s'éteignent vite&nbsp;: diffraction. On mesure la largeur $L$ de la tache centrale, entre deux extinctions.</li>
+<li><b>Des franges régulières, toutes de même largeur</b>&nbsp;: interférences. On mesure <b>plusieurs interfranges à la fois</b> (10 si possible) et on divise&nbsp;: l'incertitude est divisée d'autant.</li>
+<li><b>Des franges fines à l'intérieur de grandes taches</b>&nbsp;: les deux à la fois. Les franges donnent la distance entre les fentes, l'enveloppe donne la largeur de chacune.</li>
+</ul>
+<p>Attention au facteur 2&nbsp;: $\theta$ est mesuré depuis le <b>centre</b> de la tache, donc $\tan\theta = \dfrac{L/2}{D}$ et $L = \dfrac{2\lambda D}{a}$.</p>
+{{< /bac >}}
+
+{{< bac titre="Extrait de sujet&nbsp;: le fil d'une harpe à frelons" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ1G11" "1" >}} On étalonne un montage avec des fils de diamètres connus. La modélisation donne $L = \dfrac{k}{a}$ avec $k = \pu{3,85E-6 m2}$ et $u(k) = \pu{0,05E-6 m2}$. Pour le fil à contrôler, $L = \pu{8,0 mm}$ et $u(L) = \pu{0,5 mm}$. La bobine annonce $a_\text{réf} = \pu{0,45 mm}$. Vérifier.</p>
+<p>Donnée&nbsp;: $u(a) = a\,\sqrt{\left(\dfrac{u(k)}{k}\right)^2 + \left(\dfrac{u(L)}{L}\right)^2}$.</p>
+{{< indice >}}<p>Trois étapes&nbsp;: la valeur, son incertitude, puis le quotient $z$. Laquelle des deux mesures pèse le plus dans l'incertitude&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>$a = \dfrac kL = \dfrac{3{,}85\times10^{-6}}{8{,}0\times10^{-3}} = \pu{4,8E-4 m} = \pu{0,48 mm}$.</p>
+<p>$u(a) = 0{,}48\times\sqrt{0{,}013^2 + 0{,}063^2} = \pu{0,03 mm}$. Presque tout vient de la mesure de $L$.</p>
+<p>$z = \dfrac{|0{,}48-0{,}45|}{0{,}03} = 1 \lt 2$&nbsp;: la valeur est compatible avec l'indication de la bobine. Le fil convient, puisqu'il ne dépasse pas l'ordre de grandeur demandé, 0,5 mm.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
+{{< ordre titre="Établir l'expression de l'interfrange" consigne="L'expression δ = ax/D de la différence de marche est donnée, dans l'air." >}}
+<li>Au centre d'une frange brillante, les interférences sont constructives&nbsp;: $\delta = k\lambda$, avec $k$ entier.</li>
+<li>Or $\delta = \dfrac{a\,x}{D}$, donc $\dfrac{a\,x_k}{D} = k\lambda$.</li>
+<li>La frange d'ordre $k$ est à l'abscisse $x_k = \dfrac{k\lambda D}{a}$.</li>
+<li>L'interfrange est la distance entre deux franges brillantes consécutives&nbsp;: $i = x_{k+1} - x_k$.</li>
+<li>$i = \dfrac{(k+1)\lambda D}{a} - \dfrac{k\lambda D}{a}$</li>
+<li>$i = \dfrac{\lambda D}{a}$, indépendant de $k$&nbsp;: les franges sont régulièrement espacées.</li>
+{{< /ordre >}}
+
+## Tremplins pour le supérieur {.nt-h2}
+
+{{< tremplin titre="Additionner des ondes avec des flèches qui tournent" voies="prepa licence" >}}
+<p>Une grandeur qui oscille, $A\cos(\omega t + \varphi)$, est l'ombre sur un axe d'une <b>flèche</b> de longueur $A$ qui tourne. Deux ondes de même fréquence, ce sont deux flèches qui tournent ensemble en gardant leur angle $\varphi$. Pour additionner les ondes, on met les flèches bout à bout. Feynman explique toute l'optique ainsi, pour le grand public, dans <i>QED: The Strange Theory of Light and Matter</i>.</p>
+<p>Deux flèches de longueur $A$&nbsp;: l'amplitude totale va de 0 (opposées) à $2A$ (alignées). L'intensité lumineuse, proportionnelle au carré, va de 0 à <b>quatre</b> fois celle d'une seule source, et vaut $I = 2I_1(1 + \cos\varphi)$, avec $\varphi = \dfrac{2\pi\delta}{\lambda}$. En moyenne sur les franges&nbsp;: $2I_1$. L'énergie n'est ni créée ni perdue, elle est redistribuée.</p>
+<p>Avec un grand nombre $N$ de fentes régulières (un <b>réseau</b>), les flèches se referment presque partout en un polygone, sauf dans les directions où elles sont toutes alignées&nbsp;: on obtient des pics très fins, dont la position dépend de $\lambda$. C'est le cœur d'un spectromètre.</p>
+{{< /tremplin >}}
+
+{{< tremplin titre="Voir des atomes&nbsp;: la loi de Bragg" voies="licence sante prepa but" icone="fa-dna" >}}
+<p>Dans un cristal, des plans d'atomes parallèles, distants de $d$, réfléchissent chacun un peu les rayons X. Entre deux plans voisins, la différence de marche vaut $2d\sin\theta$&nbsp;: il y a un pic si $2d\sin\theta = k\lambda$.</p>
+<p>C'est la même condition que pour les trous d'Young ou le trombone de Koenig, mais elle donne accès à des distances de $\pu{0,1 nm}$. On lui doit la structure du sel de cuisine (1913), de l'ADN (1953) et de la plupart des protéines connues, dont celles que visent les médicaments.</p>
+{{< /tremplin >}}
+<!-- bac:fin -->
 
 <script>
 (function () {
