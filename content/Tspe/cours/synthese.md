@@ -463,13 +463,18 @@ details.nt-etape-d > summary .nt-tag { color: var(--c); }
 
 {{< bac titre="Extrait de sujet&nbsp;: l'arôme du champignon matsutake" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "24-PYCJ2ME1" "2" >}} On fait réagir $\pu{8,3 g}$ de chlorure de cinnamoyle ($M = \pu{166,6 g*mol-1}$) avec $\pu{4,0 mL}$ de méthanol ($M = \pu{32,0 g*mol-1}$, $\rho = \pu{0,792 g*mL-1}$). Il se forme du cinnamate de méthyle ($M = \pu{162,2 g*mol-1}$) et du chlorure d'hydrogène, mole à mole. On récupère $\pu{6,2 g}$ de solide pur.</p>
-<p>1. De quelle catégorie de réaction s'agit-il&nbsp;? 2. Calculer le rendement et proposer une explication.</p>
+<ol class="nt-q">
+<li><p>De quelle catégorie de réaction s'agit-il&nbsp;?</p></li>
+<li><p>Calculer le rendement et proposer une explication.</p></li>
+</ol>
 {{< indice >}}<p>Le rendement se calcule par rapport au réactif <b>limitant</b>&nbsp;: il faut donc deux quantités de matière avant de conclure.</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. Un atome de chlore est remplacé par un groupe $\ce{-OCH3}$&nbsp;: c'est une <b>substitution</b>.</p>
-<p>2. $n(\text{chlorure}) = \dfrac{8{,}3}{166{,}6} = \pu{5,0E-2 mol}$&nbsp;; $n(\text{méthanol}) = \dfrac{0{,}792\times4{,}0}{32{,}0} = \pu{9,9E-2 mol}$. Le chlorure de cinnamoyle est limitant.</p>
+<ol class="nt-q">
+<li><p>Un atome de chlore est remplacé par un groupe $\ce{-OCH3}$&nbsp;: c'est une <b>substitution</b>.</p></li>
+<li><p>$n(\text{chlorure}) = \dfrac{8{,}3}{166{,}6} = \pu{5,0E-2 mol}$&nbsp;; $n(\text{méthanol}) = \dfrac{0{,}792\times4{,}0}{32{,}0} = \pu{9,9E-2 mol}$. Le chlorure de cinnamoyle est limitant.</p>
 <p>Masse maximale d'ester&nbsp;: $5{,}0\times10^{-2}\times162{,}2 = \pu{8,1 g}$. Rendement&nbsp;: $\eta = \dfrac{6{,}2}{8{,}1} = 77\ \%$.</p>
-<p>La transformation est totale&nbsp;: les 23 % manquants ont été perdus lors du lavage, du séchage, de la filtration ou des transferts. On fait tout de même bien mieux qu'avec l'acide cinnamique (40 %).</p>
+<p>La transformation est totale&nbsp;: les 23 % manquants ont été perdus lors du lavage, du séchage, de la filtration ou des transferts. On fait tout de même bien mieux qu'avec l'acide cinnamique (40 %).</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

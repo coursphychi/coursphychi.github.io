@@ -495,12 +495,17 @@ Son acide conjugué est l'ion ammonium.</li>
 
 {{< bac titre="Extrait de sujet&nbsp;: l'éthanolamine, une base faible&nbsp;?" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "26-PYCJ1AN1" "1" >}} Une solution d'éthanolamine $\ce{C2H7NO}$, de concentration apportée $C = \pu{3,3 mol*L-1}$, a un pH de 11. $\mathrm{p}K_\mathrm{A}(\ce{C2H8NO+}/\ce{C2H7NO}) = 9{,}5$. L'équation de la réaction avec l'eau est $\ce{C2H7NO(aq) + H2O(l) <=> C2H8NO+(aq) + HO-(aq)}$.</p>
-<p>1. Quelle est l'espèce prédominante&nbsp;? 2. Calculer le taux d'avancement final $\tau$ et commenter.</p>
+<ol class="nt-q">
+<li><p>Quelle est l'espèce prédominante&nbsp;?</p></li>
+<li><p>Calculer le taux d'avancement final $\tau$ et commenter.</p></li>
+</ol>
 {{< indice >}}<p>L'équation produit des ions $\ce{HO-}$, le pH donne $\ce{[H3O+]}$. Quel est le pont entre les deux&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. $\mathrm{pH} = 11 \gt \mathrm{p}K_\mathrm{A} = 9{,}5$&nbsp;: la forme basique $\ce{C2H7NO}$ prédomine.</p>
-<p>2. Par litre de solution, $x_\mathrm{f} = \ce{[HO-]}\,V$ et $x_\mathrm{max} = C\,V$. Donc $\tau = \dfrac{\ce{[HO-]}}{C} = \dfrac{K_\mathrm{e}\,c°}{C\times10^{-\mathrm{pH}}} = \dfrac{1{,}0\times10^{-14}}{3{,}3\times10^{-11}} = 3{,}0\times10^{-4}$.</p>
-<p>Seule une molécule sur 3 000 environ a réagi&nbsp;: $\tau \ll 1$, l'éthanolamine est une base <b>faible</b> dans l'eau. Les deux réponses sont cohérentes&nbsp;: la forme basique est restée très majoritaire.</p>
+<ol class="nt-q">
+<li><p>$\mathrm{pH} = 11 \gt \mathrm{p}K_\mathrm{A} = 9{,}5$&nbsp;: la forme basique $\ce{C2H7NO}$ prédomine.</p></li>
+<li><p>Par litre de solution, $x_\mathrm{f} = \ce{[HO-]}\,V$ et $x_\mathrm{max} = C\,V$. Donc $\tau = \dfrac{\ce{[HO-]}}{C} = \dfrac{K_\mathrm{e}\,c°}{C\times10^{-\mathrm{pH}}} = \dfrac{1{,}0\times10^{-14}}{3{,}3\times10^{-11}} = 3{,}0\times10^{-4}$.</p>
+<p>Seule une molécule sur 3 000 environ a réagi&nbsp;: $\tau \ll 1$, l'éthanolamine est une base <b>faible</b> dans l'eau. Les deux réponses sont cohérentes&nbsp;: la forme basique est restée très majoritaire.</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

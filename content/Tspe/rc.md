@@ -38,7 +38,7 @@ td, th {
 
 {{< documents >}}
 {{< categorie "TP" >}}
-{{< doc lien="/tp-rc.pdf" titre="Mesure de l'épaisseur d'une feuille A4" >}}
+{{< doc lien="/tp-RC.pdf" titre="Mesure de l'épaisseur d'une feuille A4" >}}
 {{< /categorie >}}
 {{< categorie "Exercices" >}}
 {{< doc lien="/act-vigneron.pdf" titre="La physique au service du vigneron" note="partie 1" >}}

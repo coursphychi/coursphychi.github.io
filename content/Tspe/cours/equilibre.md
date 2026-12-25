@@ -302,13 +302,19 @@ draft = false
 
 {{< bac titre="Extrait de sujet&nbsp;: le rendement d'une estérification" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "26-PYCJ2G11" "3" >}} On mélange 0,150 mol d'acide éthanoïque et 0,150 mol d'éthanol. $\ce{CH3COOH(l) + C2H5OH(l) <=> CH3COOC2H5(l) + H2O(l)}$, de constante $K = 4{,}0$. Masse molaire de l'ester&nbsp;: $\pu{88,0 g*mol-1}$.</p>
-<p>1. Montrer que $K = \dfrac{\tau^2}{(1-\tau)^2}$. 2. L'équation du second degré donne $\tau_1 = 0{,}67$ et $\tau_2 = 2{,}0$. Laquelle retenir&nbsp;? 3. Quelle masse d'ester obtient-on&nbsp;?</p>
+<ol class="nt-q">
+<li><p>Montrer que $K = \dfrac{\tau^2}{(1-\tau)^2}$.</p></li>
+<li><p>L'équation du second degré donne $\tau_1 = 0{,}67$ et $\tau_2 = 2{,}0$. Laquelle retenir&nbsp;?</p></li>
+<li><p>Quelle masse d'ester obtient-on&nbsp;?</p></li>
+</ol>
 {{< indice >}}<p>Dressez le tableau d'avancement et écrivez chaque quantité finale en fonction de $n_0$ et de $\tau$, avec $x_f = \tau\,n_0$.</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. Mélange stœchiométrique&nbsp;: $x_\text{max} = n_0$ et $x_f = \tau n_0$. À l'équilibre, $n_\text{ester} = n_\text{eau} = \tau n_0$ et $n_\text{acide} = n_\text{alcool} = (1-\tau)\,n_0$. D'où $K = \dfrac{(\tau n_0)^2}{\left((1-\tau)n_0\right)^2} = \dfrac{\tau^2}{(1-\tau)^2}$.</p>
-<p>2. Un taux d'avancement est compris entre 0 et 1&nbsp;: $\tau = 0{,}67$.</p>
-<p>3. $m = \tau\,n_0\,M = 0{,}67\times0{,}150\times88{,}0 = \pu{8,8 g}$, au lieu de $\pu{13,2 g}$ si la transformation était totale.</p>
-<p class="nt-note">Plus rapide que l'équation du second degré&nbsp;: prendre la racine carrée des deux membres. $\dfrac{\tau}{1-\tau} = \sqrt K = 2$, donc $\tau = \dfrac23$. (L'énoncé écrit d'ailleurs $(K-1)\tau^2 + 2K\tau + K = 0$&nbsp;: il y a une erreur de signe, il faut lire $-2K\tau$.)</p>
+<ol class="nt-q">
+<li><p>Mélange stœchiométrique&nbsp;: $x_\text{max} = n_0$ et $x_f = \tau n_0$. À l'équilibre, $n_\text{ester} = n_\text{eau} = \tau n_0$ et $n_\text{acide} = n_\text{alcool} = (1-\tau)\,n_0$. D'où $K = \dfrac{(\tau n_0)^2}{\left((1-\tau)n_0\right)^2} = \dfrac{\tau^2}{(1-\tau)^2}$.</p></li>
+<li><p>Un taux d'avancement est compris entre 0 et 1&nbsp;: $\tau = 0{,}67$.</p></li>
+<li><p>$m = \tau\,n_0\,M = 0{,}67\times0{,}150\times88{,}0 = \pu{8,8 g}$, au lieu de $\pu{13,2 g}$ si la transformation était totale.</p>
+<p class="nt-note">Plus rapide que l'équation du second degré&nbsp;: prendre la racine carrée des deux membres. $\dfrac{\tau}{1-\tau} = \sqrt K = 2$, donc $\tau = \dfrac23$. (L'énoncé écrit d'ailleurs $(K-1)\tau^2 + 2K\tau + K = 0$&nbsp;: il y a une erreur de signe, il faut lire $-2K\tau$.)</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

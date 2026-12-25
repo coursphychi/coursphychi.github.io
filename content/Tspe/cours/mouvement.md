@@ -490,12 +490,18 @@ a.append(sqrt(ax[i]**2 + ay[i]**2))  # norme</code></pre>
 {{< bac titre="Extrait de sujet&nbsp;: une sortie d'autoroute bien dessinée" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "25-PYCJ1AN1" "2" >}} Un véhicule roule à la vitesse constante $v = \pu{15,0 m*s-1}$. Il quitte la ligne droite par un arc de <i>clothoïde</i>, puis suit un arc de cercle de rayon $r = \pu{75,0 m}$. Sur la clothoïde, un programme donne la norme de l'accélération&nbsp;:</p>
 <div class="nt-scroll"><table class="nt-t"><tbody><tr><th>$t$ (s)</th><td>1,50</td><td>3,00</td><td>4,50</td><td>6,00</td><td>7,50</td><td>9,00</td></tr><tr><th>$a$ ($\pu{m*s-2}$)</th><td>0,1587</td><td>0,3218</td><td>0,4824</td><td>0,6411</td><td>0,8070</td><td>0,9506</td></tr></tbody></table></div>
-<p>1. Vérifier que l'accélération augmente linéairement avec le temps. 2. Calculer l'accélération dans l'arc de cercle. 3. Que gagne-t-on à intercaler la clothoïde&nbsp;?</p>
+<ol class="nt-q">
+<li><p>Vérifier que l'accélération augmente linéairement avec le temps.</p></li>
+<li><p>Calculer l'accélération dans l'arc de cercle.</p></li>
+<li><p>Que gagne-t-on à intercaler la clothoïde&nbsp;?</p></li>
+</ol>
 {{< indice >}}<p>«&nbsp;Linéairement&nbsp;»&nbsp;: quel quotient doit alors rester constant&nbsp;? Et dans le virage, la vitesse est constante, mais le vecteur vitesse&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. On calcule $\dfrac{a}{t}$ pour chaque colonne&nbsp;: 0,106&nbsp;; 0,107&nbsp;; 0,107&nbsp;; 0,107&nbsp;; 0,108&nbsp;; 0,106 $\pu{m*s-3}$. Le quotient est constant à 2 % près&nbsp;: $a$ est proportionnelle à $t$.</p>
-<p>2. Mouvement circulaire uniforme&nbsp;: $a = \dfrac{v^2}{r} = \dfrac{15{,}0^2}{75{,}0} = \pu{3,00 m*s-2}$, dirigée vers le centre du virage.</p>
-<p>3. Sans clothoïde, l'accélération passerait <b>brutalement</b> de 0 à $\pu{3 m*s-2}$ à l'entrée du virage&nbsp;: à-coup pour les passagers, coup de volant pour le conducteur. La clothoïde l'établit progressivement.</p>
+<ol class="nt-q">
+<li><p>On calcule $\dfrac{a}{t}$ pour chaque colonne&nbsp;: 0,106&nbsp;; 0,107&nbsp;; 0,107&nbsp;; 0,107&nbsp;; 0,108&nbsp;; 0,106 $\pu{m*s-3}$. Le quotient est constant à 2 % près&nbsp;: $a$ est proportionnelle à $t$.</p></li>
+<li><p>Mouvement circulaire uniforme&nbsp;: $a = \dfrac{v^2}{r} = \dfrac{15{,}0^2}{75{,}0} = \pu{3,00 m*s-2}$, dirigée vers le centre du virage.</p></li>
+<li><p>Sans clothoïde, l'accélération passerait <b>brutalement</b> de 0 à $\pu{3 m*s-2}$ à l'entrée du virage&nbsp;: à-coup pour les passagers, coup de volant pour le conducteur. La clothoïde l'établit progressivement.</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

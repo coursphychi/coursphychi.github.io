@@ -589,11 +589,16 @@ Pourtant son nombre d'onde est bien dans l'infrarouge 🧐
 
 {{< bac titre="Extrait de sujet&nbsp;: le pigment d'un vernis à ongles" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "25-PYCJ1AN1" "1" >}} On prépare une gamme à partir d'une solution mère d'ions $\ce{Fe^2+}$, $C_0 = \pu{3,58E-4 mol*L-1}$. La solution $S_5$ est obtenue avec 10,0 mL de solution mère, complétés à 50,0 mL. Un dosage montre ensuite que $m = \pu{0,0103 g}$ de vernis contient $\pu{0,80E-6 mol}$ de $\ce{Fe2O3}$ ($M = \pu{159,7 g*mol-1}$). Le pouvoir couvrant est optimal pour 5 % en masse.</p>
-<p>1. Calculer $C_5$. 2. Le vernis a-t-il un pouvoir couvrant optimal&nbsp;?</p>
+<ol class="nt-q">
+<li><p>Calculer $C_5$.</p></li>
+<li><p>Le vernis a-t-il un pouvoir couvrant optimal&nbsp;?</p></li>
+</ol>
 {{< indice >}}<p>Un pourcentage massique est un quotient de deux masses&nbsp;: laquelle manque&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>1. $C_5 = \dfrac{C_0V}{V_5} = \dfrac{3{,}58\times10^{-4}\times10{,}0}{50{,}0} = \pu{7,16E-5 mol*L-1}$.</p>
-<p>2. $m(\ce{Fe2O3}) = 0{,}80\times10^{-6}\times159{,}7 = \pu{1,3E-4 g}$, soit $\dfrac{1{,}3\times10^{-4}}{0{,}0103} = 1{,}2\ \%$ de la masse du vernis. C'est loin des 5 %&nbsp;: le pouvoir couvrant n'est pas optimal.</p>
+<ol class="nt-q">
+<li><p>$C_5 = \dfrac{C_0V}{V_5} = \dfrac{3{,}58\times10^{-4}\times10{,}0}{50{,}0} = \pu{7,16E-5 mol*L-1}$.</p></li>
+<li><p>$m(\ce{Fe2O3}) = 0{,}80\times10^{-6}\times159{,}7 = \pu{1,3E-4 g}$, soit $\dfrac{1{,}3\times10^{-4}}{0{,}0103} = 1{,}2\ \%$ de la masse du vernis. C'est loin des 5 %&nbsp;: le pouvoir couvrant n'est pas optimal.</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 

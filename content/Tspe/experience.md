@@ -267,7 +267,7 @@ d'acquisition, l'effet de la géométrie d'un condensateur sur la valeur de sa c
 Déterminer le temps caractéristique d'un dipôle RC à l’aide d’un microcontrôleur, d’une carte d’acquisition ou d’un oscilloscope.
 </td>
 <td>
-<a href="/tp-rc.pdf" target="_blank">
+<a href="/tp-RC.pdf" target="_blank">
 🔌
 </a>
 </td>

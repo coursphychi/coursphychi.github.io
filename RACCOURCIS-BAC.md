@@ -57,3 +57,13 @@ Dans le site des présentations, le raccourci suivant place n'importe quelle ani
 ```
 {{< anim-cours page="rc" anim="lab-capteur" q="On rapproche les armatures. La capacité augmente-t-elle&nbsp;?" >}}
 ```
+
+## Pages « Réussir les ECE » et « Réussir le Grand oral »
+
+Leurs outils sont dans `static/js/oral-ece.js` :
+
+- questions du jury : tableau `JURY` (page de cours, thème, question, réponse) ;
+- « quel matériel pour quel usage ? » : tableau `MAT` (besoin, quatre choix dont le **premier** est le bon, explication) ;
+- chronomètre : attribut `data-phases` dans la page, une liste `["étape", secondes, "conseil"]`.
+
+Questions numérotées d'un exercice : `<ol class="nt-q"><li><p>…</p></li></ol>`.
