@@ -493,6 +493,15 @@ Son acide conjugué est l'ion ammonium.</li>
 </ul>
 {{< /bac >}}
 
+{{< bac titre="Extrait de sujet&nbsp;: du pH d'une chaux au pH d'un sol" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "26-PYCJ1JA1" "1" >}} Une solution d'hydroxyde de calcium a pour concentration en ions hydroxyde $\ce{[HO-]} = \pu{3,38E-2 mol*L-1}$. Donnée&nbsp;: $K_\mathrm{e} = 1{,}0\times10^{-14}$. Calculer son pH.</p>
+{{< indice >}}<p>Le pH ne parle que de $\ce{H3O+}$. Quelle relation lie toujours $\ce{[H3O+]}$ et $\ce{[HO-]}$ dans l'eau&nbsp;?</p>{{< /indice >}}
+{{< corrige >}}
+<p>Le produit ionique de l'eau donne $\ce{[H3O+]} = \dfrac{K_\mathrm{e}\,(c°)^2}{\ce{[HO-]}} = \dfrac{1{,}0\times10^{-14}}{3{,}38\times10^{-2}} = \pu{3,0E-13 mol*L-1}$.</p>
+<p>$\mathrm{pH} = -\log(3{,}0\times10^{-13}) = 12{,}5$. La solution est bien basique ($\mathrm{pH} \gt 7$), ce qui convient pour relever le pH d'un sol trop acide.</p>
+{{< /corrige >}}
+{{< /bac >}}
+
 {{< bac titre="Extrait de sujet&nbsp;: l'éthanolamine, une base faible&nbsp;?" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "26-PYCJ1AN1" "1" >}} Une solution d'éthanolamine $\ce{C2H7NO}$, de concentration apportée $C = \pu{3,3 mol*L-1}$, a un pH de 11. $\mathrm{p}K_\mathrm{A}(\ce{C2H8NO+}/\ce{C2H7NO}) = 9{,}5$. L'équation de la réaction avec l'eau est $\ce{C2H7NO(aq) + H2O(l) <=> C2H8NO+(aq) + HO-(aq)}$.</p>
 <ol class="nt-q">

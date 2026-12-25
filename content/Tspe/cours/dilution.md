@@ -303,7 +303,8 @@ draft = false
 
 {{< bac titre="Extrait de sujet&nbsp;: une dilution impossible en une seule fois" icone="fa-pen-nib" etiquette="S'entraîner" >}}
 <p>{{< sujet "25-PYCJ1ME1" "1" >}} On veut 200,0 mL d'acide chlorhydrique de pH = 2,0. La solution commerciale a un titre massique de 37 % et une densité de 1,18 ($M(\ce{HCl}) = \pu{36,5 g*mol-1}$). On dispose de pipettes jaugées de 1,0 mL à 50,0 mL. Montrer qu'une seule dilution ne suffit pas, puis proposer une solution.</p>
-{{< indice >}}<p>Raisonnez sur un litre de solution commerciale&nbsp;: quelle est sa masse&nbsp;? Quelle masse de $\ce{HCl}$ contient-il&nbsp;?</p>{{< /indice >}}
+<p>Données&nbsp;: une densité de 1,18 signifie qu'un litre de solution pèse $\pu{1,18 kg}$&nbsp;; un titre massique de 37 %, que 100 g de solution contiennent 37 g de $\ce{HCl}$ (voir <a href="../titrages/">Titrages</a>). La concentration d'un acide chlorhydrique est $C = c°\times10^{-\mathrm{pH}}$ (voir <a href="../acide/">Acide/Base</a>).</p>
+{{< indice >}}<p>Raisonnez sur un litre de solution commerciale&nbsp;: quelle masse de $\ce{HCl}$ contient-il&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
 <p>Un litre pèse $\pu{1180 g}$, dont 37 % de $\ce{HCl}$, soit $\pu{437 g}$&nbsp;: $C_0 = \dfrac{437}{36{,}5} = \pu{12 mol*L-1}$.</p>
 <p>La solution voulue a pour concentration $10^{-2{,}0} = \pu{1,0E-2 mol*L-1}$. Volume à prélever&nbsp;: $V = \dfrac{1{,}0\times10^{-2}\times200{,}0}{12} = \pu{0,17 mL}$, plus petit que la plus petite pipette disponible.</p>

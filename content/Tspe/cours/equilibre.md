@@ -301,7 +301,7 @@ draft = false
 {{< /bac >}}
 
 {{< bac titre="Extrait de sujet&nbsp;: le rendement d'une estérification" icone="fa-pen-nib" etiquette="S'entraîner" >}}
-<p>{{< sujet "26-PYCJ2G11" "3" >}} On mélange 0,150 mol d'acide éthanoïque et 0,150 mol d'éthanol. $\ce{CH3COOH(l) + C2H5OH(l) <=> CH3COOC2H5(l) + H2O(l)}$, de constante $K = 4{,}0$. Masse molaire de l'ester&nbsp;: $\pu{88,0 g*mol-1}$.</p>
+<p>{{< sujet "26-PYCJ2G11" "3" >}} On mélange 0,150 mol d'acide éthanoïque et 0,150 mol d'éthanol. $\ce{CH3COOH(l) + C2H5OH(l) <=> CH3COOC2H5(l) + H2O(l)}$, de constante $K = 4{,}0$. Le produit organique, l'éthanoate d'éthyle, appartient à la famille des esters&nbsp;; sa masse molaire est $\pu{88,0 g*mol-1}$.</p>
 <ol class="nt-q">
 <li><p>Montrer que $K = \dfrac{\tau^2}{(1-\tau)^2}$.</p></li>
 <li><p>L'équation du second degré donne $\tau_1 = 0{,}67$ et $\tau_2 = 2{,}0$. Laquelle retenir&nbsp;?</p></li>

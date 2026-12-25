@@ -582,9 +582,9 @@ Pourtant son nombre d'onde est bien dans l'infrarouge 🧐
 <ol class="nt-steps">
 <li><p><b>Ce que l'on voit</b>, avec un nombre d'onde&nbsp;: «&nbsp;une bande large et forte vers 3 300 cm⁻¹&nbsp;».</p></li>
 <li><p><b>À quelle liaison</b> elle correspond, d'après la table&nbsp;: «&nbsp;O–H d'un alcool&nbsp;».</p></li>
-<li><p><b>Ce que l'on exclut</b>&nbsp;: «&nbsp;l'ester ne possède pas de liaison O–H, ce spectre ne peut pas être le sien&nbsp;».</p></li>
+<li><p><b>Ce que l'on exclut</b>&nbsp;: «&nbsp;la cétone ne possède pas de liaison O–H, ce spectre ne peut pas être le sien&nbsp;».</p></li>
 </ol>
-<p>C'est l'<b>absence</b> d'une bande qui permet de trancher. Après une estérification, la disparition de la bande O–H large signe la pureté du produit. À l'inverse, les bandes C–H, présentes partout, ne prouvent rien.</p>
+<p>C'est l'<b>absence</b> d'une bande qui permet de trancher. Quand on oxyde un alcool en cétone, la disparition de la bande O–H large montre qu'il ne reste plus d'alcool. À l'inverse, les bandes C–H, présentes partout, ne prouvent rien.</p>
 {{< /bac >}}
 
 {{< bac titre="Extrait de sujet&nbsp;: le pigment d'un vernis à ongles" icone="fa-pen-nib" etiquette="S'entraîner" >}}

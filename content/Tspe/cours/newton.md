@@ -173,7 +173,7 @@ draft = false
 <p>Trois forces s'exercent sur un objet qui tombe dans un fluide&nbsp;:</p>
 <ul class="nt-facts">
 <li>son poids $\vec{P} = m\vec{g}$, constant&nbsp;;</li>
-<li>la poussée d'Archimède $\vec{\Pi} = -\rho_\text{fluide}\,V\,\vec{g}$, constante, vers le haut&nbsp;;</li>
+<li>la poussée d'Archimède $\vec{\Pi} = -\rho_\text{fluide}\,V\,\vec{g}$, exercée par le fluide, constante, vers le haut (son origine est expliquée dans <a href="../fluide/">Écoulement d'un fluide</a>)&nbsp;;</li>
 <li>le frottement $\vec{f}$, opposé à la vitesse, <b>d'autant plus grand que l'objet va vite</b> (à petite vitesse, $\vec{f} = -k\,\vec{v}$).</li>
 </ul>
 <p>Au départ, l'objet accélère. Le frottement grandit, donc l'accélération diminue. Quand les trois forces se compensent, l'accélération est nulle&nbsp;: la vitesse garde sa <span class="imp nt-hole">valeur limite</span>.</p>
@@ -185,7 +185,7 @@ draft = false
 <p class="nt-tag"><i class="fa-solid fa-pen-nib"></i>Vitesse limite, sans équation différentielle</p>
 <p>À la vitesse limite, $\vec{a} = \vec{0}$, donc $\vec{P} + \vec{\Pi} + \vec{f} = \vec{0}$. En projection sur un axe vertical vers le bas&nbsp;:</p>
 <p class="nt-center">$mg - \rho_\text{fluide}Vg - k\,v_\text{lim} = 0 \quad\Longrightarrow\quad v_\text{lim} = \dfrac{(m - \rho_\text{fluide}V)\,g}{k}$</p>
-<p>Avant d'atteindre cette vitesse, on a $m\dfrac{\mathrm{d}v}{\mathrm{d}t} = (m - \rho_\text{fluide}V)\,g - k\,v$, soit $\dfrac{\mathrm{d}v}{\mathrm{d}t} + \dfrac v\tau = \dfrac{v_\text{lim}}{\tau}$ avec $\tau = \dfrac mk$&nbsp;: la même équation que pour la charge d'un condensateur, et la même solution, $v(t) = v_\text{lim}\left(1 - \mathrm{e}^{-t/\tau}\right)$.</p>
+<p>Avant d'atteindre cette vitesse, on a $m\dfrac{\mathrm{d}v}{\mathrm{d}t} = (m - \rho_\text{fluide}V)\,g - k\,v$, soit $\dfrac{\mathrm{d}v}{\mathrm{d}t} + \dfrac v\tau = \dfrac{v_\text{lim}}{\tau}$ avec $\tau = \dfrac mk$&nbsp;: sa solution est $v(t) = v_\text{lim}\left(1 - \mathrm{e}^{-t/\tau}\right)$. La même équation reviendra pour la température d'un corps qui refroidit et pour la charge d'un condensateur.</p>
 </div>
 <!-- corps:fin -->
 
@@ -274,7 +274,7 @@ draft = false
 {{< /bac >}}
 
 {{< bac titre="Extrait de sujet&nbsp;: mesurer la viscosité d'une huile avec une bille" icone="fa-pen-nib" etiquette="S'entraîner" >}}
-<p>{{< sujet "25-PYCJ1ME1" "3" >}} Une bille d'acier (rayon $r = \pu{0,993 mm}$, masse volumique $\rho_b = \pu{1,06E3 kg*m-3}$) tombe dans une huile ($\rho_h = \pu{8,31E2 kg*m-3}$). L'huile exerce la force de frottement $\vec{f} = -\alpha\,\eta\,\vec{v}$, avec $\alpha = \pu{1,92E-2 m}$. La vitesse limite mesurée vaut $\pu{5,37 mm*s-1}$. Référence&nbsp;: $\eta_\mathrm{réf} = \pu{0,093 N*m-2*s}$&nbsp;; incertitude-type $u(\eta) = \pu{0,003 N*m-2*s}$.</p>
+<p>{{< sujet "25-PYCJ1ME1" "3" >}} Une bille d'acier (rayon $r = \pu{0,993 mm}$, masse volumique $\rho_b = \pu{1,06E3 kg*m-3}$) tombe dans une huile ($\rho_h = \pu{8,31E2 kg*m-3}$). L'huile exerce la force de frottement $\vec{f} = -\alpha\,\eta\,\vec{v}$, avec $\alpha = \pu{1,92E-2 m}$, et la poussée d'Archimède, verticale, vers le haut, de valeur $\Pi = \rho_h V_b\,g$, où $V_b$ est le volume de la bille. La vitesse limite mesurée vaut $\pu{5,37 mm*s-1}$. Référence&nbsp;: $\eta_\mathrm{réf} = \pu{0,093 N*m-2*s}$&nbsp;; incertitude-type $u(\eta) = \pu{0,003 N*m-2*s}$.</p>
 <p>Déterminer la viscosité $\eta$ de l'huile, puis dire si elle est en accord avec la référence.</p>
 {{< indice >}}<p>À la vitesse limite, que vaut l'accélération&nbsp;? Écrivez alors une relation entre les trois forces, projetée sur un axe vertical vers le bas.</p>{{< /indice >}}
 {{< corrige >}}

@@ -201,7 +201,7 @@ d'où&nbsp;:
 </div>
 </div>
 <p class="nt-msg" aria-live="polite"></p>
-<p class="nt-note">Le point prend la couleur de l'indicateur dans la solution. Courbes calculées à partir des données d'acidité réelles des espèces.</p>
+<p class="nt-note">Le point prend la couleur de l'indicateur dans la solution. Courbes calculées à partir des données d'acidité réelles des espèces. Un acide <b>fort</b> réagit totalement avec l'eau, un acide <b>faible</b> seulement en partie&nbsp;: voir <a href="../ka/">Force des acides et des bases</a>.</p>
 </div>
 
 <div class="nt-b nt-prop">
@@ -478,7 +478,7 @@ d'où&nbsp;:
 ## Tremplins pour le supérieur {.nt-h2}
 
 {{< tremplin titre="Lire un pKA sur une courbe&nbsp;: la demi-équivalence" voies="prepa licence sante but" >}}
-<p>Un acide faible AH est titré par la soude. À <b>la moitié</b> du volume équivalent, la moitié de l'acide a été transformée&nbsp;: $\ce{[A-]} = \ce{[AH]}$, le logarithme s'annule, et $\mathrm{pH} = \mathrm{p}K_\mathrm{A}$. Une seule courbe donne donc à la fois la concentration ($V_E$) et la nature de l'acide (son p$K_\mathrm{A}$).</p>
+<p>Le p$K_\mathrm{A}$ mesure la force d'un acide&nbsp;: il est défini dans <a href="../ka/">Force des acides et des bases</a>. Un acide faible AH est titré par la soude. À <b>la moitié</b> du volume équivalent, la moitié de l'acide a été transformée&nbsp;: $\ce{[A-]} = \ce{[AH]}$, et la relation $\mathrm{pH} = \mathrm{p}K_\mathrm{A} + \log\dfrac{\ce{[A-]}}{\ce{[AH]}}$ devient $\mathrm{pH} = \mathrm{p}K_\mathrm{A}$. Une seule courbe donne donc à la fois la concentration ($V_E$) et la nature de l'acide (son p$K_\mathrm{A}$).</p>
 <p>En ce point, la courbe est presque plate&nbsp;: le mélange est un <b>tampon</b>, à son maximum d'efficacité. Le biologiste qui prépare un tampon à pH 7,4 choisit un acide de p$K_\mathrm{A}$ voisin et s'arrête à mi-chemin de l'équivalence. Le sujet {{< sujet "25-PYCJ1ME1" "1" >}} identifie ainsi un indicateur coloré.</p>
 {{< /tremplin >}}
 

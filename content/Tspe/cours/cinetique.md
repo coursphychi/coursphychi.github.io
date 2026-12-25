@@ -536,7 +536,7 @@ draft = false
 <li><b>$t_{1/2}$ n'est pas la moitié de la durée de la réaction.</b> C'est la date où l'avancement atteint la moitié de sa valeur <b>finale</b>. Lire d'abord $x_f$, puis $x_f/2$.</li>
 <li><b>La tangente se lit sur deux points éloignés de la droite tracée</b>, pas sur la courbe.</li>
 <li><b>Vitesse de disparition&nbsp;: le signe −.</b> $v_\mathrm{disp} = -\dfrac{\mathrm{d}\ce{[A]}}{\mathrm{d}t}$ est positive.</li>
-<li><b>Le catalyseur ne change pas l'état final</b>&nbsp;: ni le rendement, ni la constante d'équilibre.</li>
+<li><b>Le catalyseur ne change pas l'état final</b>&nbsp;: on obtient autant de produit, mais plus vite.</li>
 <li><b>Verser dans l'eau glacée</b> est une <b>trempe</b>&nbsp;: on refroidit et on dilue, deux facteurs cinétiques à la fois, pour bloquer la réaction avant le dosage. {{< sujet "26-PYCJ1ME1" "2" >}}</li>
 </ul>
 {{< /bac >}}

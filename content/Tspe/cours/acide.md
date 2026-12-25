@@ -492,7 +492,7 @@ $$
 <!-- bac:debut -->
 ## Cap sur le bac {.nt-h2}
 
-{{< bac-bilan "acide" >}}Ces notions ouvrent les exercices de chimie&nbsp;: <b>définition de Brønsted, couples, équation avec l'eau, caractère amphotère</b>. Des points rapides, avant les calculs de titrage ou de p$K_\mathrm{A}$.{{< /bac-bilan >}}
+{{< bac-bilan "acide" >}}Ces notions ouvrent les exercices de chimie&nbsp;: <b>définition de Brønsted, couples, équation avec l'eau, caractère amphotère</b>. Des points rapides, sur lesquels s'appuient ensuite les titrages et la force des acides.{{< /bac-bilan >}}
 
 {{< bac titre="Les formulations qui reviennent" icone="fa-list-check" >}}
 <ul class="nt-tombe">
@@ -506,7 +506,7 @@ $$
 
 {{< bac titre="Les pièges qui coûtent des points" icone="fa-triangle-exclamation" >}}
 <ul>
-<li><b>Flèche ou double flèche&nbsp;?</b> Avec l'eau, un acide faible donne $\ce{<=>}$. Une réaction de titrage, totale, s'écrit avec $\ce{->}$.</li>
+<li><b>Flèche ou double flèche&nbsp;?</b> On écrit $\ce{->}$ si la transformation est totale, $\ce{<=>}$ si elle ne l'est pas. L'énoncé le précise&nbsp;; le chapitre <a href="../ka/">Force des acides et des bases</a> apprendra à le prévoir.</li>
 <li><b>Les charges.</b> Compter la charge totale de chaque côté&nbsp;: c'est la vérification la plus rapide.</li>
 <li><b>Pas de $\ce{H+}$ seul</b> dans l'équation d'une réaction acide-base&nbsp;: il passe d'une espèce à l'autre.</li>
 <li><b>Le logarithme ne prend pas d'unité</b>&nbsp;: $\mathrm{pH} = -\log\left(\dfrac{\ce{[H3O+]}}{c°}\right)$, avec $c° = \pu{1 mol*L-1}$. Oublier $c°$ dans une démonstration est sanctionné.</li>
@@ -514,12 +514,24 @@ $$
 </ul>
 {{< /bac >}}
 
-{{< bac titre="Extrait de sujet&nbsp;: du pH d'une chaux au pH d'un sol" icone="fa-pen-nib" etiquette="S'entraîner" >}}
-<p>{{< sujet "26-PYCJ1JA1" "1" >}} Une solution d'hydroxyde de calcium a pour concentration en ions hydroxyde $\ce{[HO-]} = \pu{3,38E-2 mol*L-1}$. Donnée&nbsp;: $K_\mathrm{e} = 1{,}0\times10^{-14}$. Calculer son pH.</p>
-{{< indice >}}<p>Le pH ne parle que de $\ce{H3O+}$. Quelle relation lie toujours $\ce{[H3O+]}$ et $\ce{[HO-]}$ dans l'eau&nbsp;?</p>{{< /indice >}}
+{{< bac titre="Extrait de sujet&nbsp;: neutraliser l'acide après une synthèse" icone="fa-pen-nib" etiquette="S'entraîner" >}}
+<p>{{< sujet "24-PYCJ2ME1" "2" >}} À la fin d'une synthèse, le mélange contient au plus $n = \pu{5,0E-2 mol}$ de chlorure d'hydrogène $\ce{HCl}$, qui réagit totalement avec l'eau en formant des ions $\ce{H3O+}$ et $\ce{Cl-}$. On l'élimine avec une solution d'hydrogénocarbonate de sodium ($\ce{Na+} + \ce{HCO3-}$) de concentration $C = \pu{0,50 mol*L-1}$. On observe une effervescence.</p>
+<p>Données&nbsp;: couples $\ce{H3O+}/\ce{H2O}$ et $\ce{CO2,H2O}/\ce{HCO3-}$.</p>
+<ol class="nt-q">
+<li><p>Écrire l'équation de la réaction entre les ions $\ce{H3O+}$ et $\ce{HCO3-}$.</p></li>
+<li><p>Expliquer l'effervescence.</p></li>
+<li><p>Quel volume de solution faut-il au minimum pour faire disparaître tous les ions $\ce{H3O+}$&nbsp;?</p></li>
+</ol>
+{{< indice >}}<p>Qui cède un ion $\ce{H+}$, qui le capte&nbsp;? L'équation dit ensuite combien d'ions $\ce{HCO3-}$ il faut pour un ion $\ce{H3O+}$.</p>{{< /indice >}}
 {{< corrige >}}
-<p>Le produit ionique de l'eau donne $\ce{[H3O+]} = \dfrac{K_\mathrm{e}\,(c°)^2}{\ce{[HO-]}} = \dfrac{1{,}0\times10^{-14}}{3{,}38\times10^{-2}} = \pu{3,0E-13 mol*L-1}$.</p>
-<p>$\mathrm{pH} = -\log(3{,}0\times10^{-13}) = 12{,}5$. La solution est bien basique ($\mathrm{pH} \gt 7$), ce qui convient pour relever le pH d'un sol trop acide.</p>
+<ol class="nt-q">
+<li><p>L'acide $\ce{H3O+}$ cède un ion $\ce{H+}$ à la base $\ce{HCO3-}$&nbsp;:</p>
+<p class="nt-center">$\ce{H3O+ + HCO3- -> CO2,H2O + H2O}$</p></li>
+<li><p>$\ce{CO2,H2O}$ est du dioxyde de carbone dissous. Il est peu soluble dans l'eau&nbsp;: une grande partie s'échappe sous forme de bulles.</p></li>
+<li><p>Chaque molécule de $\ce{HCl}$ a donné un ion $\ce{H3O+}$, et chaque ion $\ce{H3O+}$ consomme un ion $\ce{HCO3-}$. Il en faut donc $\pu{5,0E-2 mol}$&nbsp;:</p>
+<p class="nt-center">$V = \dfrac nC = \dfrac{5{,}0\times10^{-2}}{0{,}50} = \pu{0,10 L}$, soit 100 mL.</p>
+<p>En pratique, on verse jusqu'à ce que les bulles cessent&nbsp;: c'est le signe qu'il ne reste plus d'acide.</p></li>
+</ol>
 {{< /corrige >}}
 {{< /bac >}}
 
@@ -535,7 +547,7 @@ $$
 {{< tremplin titre="Pourquoi l'acide éthanoïque cède-t-il son proton, et pas l'éthanol&nbsp;?" voies="prepa licence sante" >}}
 <p>Les deux molécules possèdent un groupe $\ce{-OH}$. Pourtant, l'acide est plus fort que l'alcool d'un facteur $10^{11}$. Il faut regarder ce qui <b>reste</b> après le départ du proton.</p>
 <ul><li>Dans l'ion éthanolate $\ce{CH3CH2O-}$, la charge négative est concentrée sur un seul atome d'oxygène.</li><li>Dans l'ion éthanoate, elle est <b>partagée</b> entre deux oxygènes&nbsp;: on peut écrire deux schémas de Lewis équivalents, et la réalité est une moyenne des deux. C'est la <b>mésomérie</b>. Une charge étalée est plus stable, donc l'ion se forme plus volontiers.</li></ul>
-<p>Avec trois atomes de chlore voisins, qui attirent les électrons, la charge s'étale encore plus&nbsp;: l'acide trichloroéthanoïque a un p$K_\mathrm{A}$ de 0,7, contre 4,8. C'est l'<b>effet inductif</b>. Ces deux idées, mésomérie et effet inductif, expliquent l'essentiel de la chimie organique de première année.</p>
+<p>Avec trois atomes de chlore voisins, qui attirent les électrons, la charge s'étale encore plus&nbsp;: l'acide trichloroéthanoïque a un p$K_\mathrm{A}$ de 0,7, contre 4,8 (plus ce nombre est petit, plus l'acide est fort&nbsp;: voir <a href="../ka/">Force des acides et des bases</a>). C'est l'<b>effet inductif</b>. Ces deux idées, mésomérie et effet inductif, expliquent l'essentiel de la chimie organique de première année.</p>
 {{< /tremplin >}}
 
 {{< tremplin titre="Une définition plus large encore&nbsp;: les acides de Lewis" voies="prepa licence" icone="fa-puzzle-piece" >}}
