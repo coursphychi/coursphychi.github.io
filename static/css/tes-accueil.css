@@ -4,7 +4,7 @@
 :root:has(.tes) {
   --encre: #14213d; --mut: #4d5b72;
   --MAIN-TEXT-color: #14213d; --MAIN-TITLES-TEXT-color: #14213d; --MAIN-LINK-color: #14213d; --MAIN-LINK-HOVER-color: #a50f15; --MAIN-ANCHOR-color: #14213d;
-  --MENU-HOME-LINK-color: #14213d; --MENU-HOME-LINK-HOVERED-color: #14213d; --MENU-HEADER-BG-color: #f2c14e; --MENU-HEADER-BORDER-color: #14213d;
+  --MENU-HOME-LINK-color: #fff; --MENU-HOME-LINK-HOVERED-color: #f2c14e; --MENU-HEADER-BG-color: #f2c14e; --MENU-HEADER-BORDER-color: #14213d;
   --MENU-SEARCH-BG-color: #fff; --MENU-SEARCH-BOX-color: #14213d; --MENU-SEARCH-BOX-ICONS-color: #14213d;
   --MENU-SECTIONS-BG-color: #14213d; --MENU-SECTIONS-ACTIVE-BG-color: #1e2f54; --MENU-SECTIONS-LINK-color: #d5deec; --MENU-SECTIONS-LINK-HOVER-color: #fff;
   --MENU-SECTION-ACTIVE-CATEGORY-color: #14213d; --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #fff; --MENU-SECTION-HR-color: rgba(255, 255, 255, .16); --MENU-VISITED-color: #f2c14e;
