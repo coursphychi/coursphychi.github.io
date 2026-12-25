@@ -1,8 +1,8 @@
 /* sim-moteur.js — moteur asynchrone (fiche-induction, S3).
    Unités : φ0 = BNS = 1, L = 1, Ω' = 1. r = R/(LΩ').  δ = β - α, angle de n vers B.  L di/dt + R i = φ0 δ' sin δ ;  Γ = φ0 i sin δ
    Moteur chargé : la vitesse suit le couple moyen (rotor de grande inertie). */
-(function () {
-  'use strict'; if (!window.Sim) return;
+window.Sim && Sim.page('moteur', function () {
+  'use strict';
   var S = { etape: 0, W: .5, r: .25, C: .06, ref: 'sol', a: 0, b: .9, i: 0 }, PI = Math.PI, VITE = 1.7, J = 1.8, hist = [], t = 0;
   var cam = { lacet: .35, tangage: .42, min: .05, max: 1.45 };
   function couple(W) { var w = 1 - W; return .5 * S.r * w / (S.r * S.r + w * w); }
@@ -97,4 +97,4 @@
     Sim.droit(g, 'courant', R.x0, 9, Sim.OCRE, 'g', 14); Sim.droit(g, 'couple', R.x0 + 64, 9, Sim.VERT, 'g', 14);
   }
   sim.maj();
-})();
+});

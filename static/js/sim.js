@@ -1,9 +1,9 @@
-/* sim.js — socle des simulations des colles (pages sim-*.md) : commandes, vues en perspective, outils de tracé.
+/* sim.js — socle des simulations des colles (pages sim-*.md, cavite.md) et des animations des méthodes (anim-*.js, dans les fiches) : commandes, vues en perspective, outils de tracé.
    Sim(o) construit la page dans <div id="sim"> et l'anime.
      o.etat       objet des paramètres ; les commandes le modifient, etat.joue vaut faux en pause
      o.etapes     libellés des grandes étapes (etat.etape = 0, 1, …)
      o.reglages   { type: 'curseur', cle, nom, min, max, pas, dit(S) } | { type: 'choix', cle, nom, options: [[valeur, libellé]] }
-                  { type: 'bascule', cle, nom } | { type: 'boutons', nom, boutons: [[libellé, action]] } ; si(S) : visible ou non
+                  { type: 'bascule', cle, nom } | { type: 'boutons', cle, nom, boutons: [[libellé, action]] } ; si(S) : visible ou non
      o.graphes    [{ titre, aria, tire(x, y) }]  titre : texte ou fonction ; tire : le graphe se manipule à la souris, coordonnées en pixels ; libre(S) : pas de manipulation à cette étape
      o.camera     { lacet, tangage, min, max, limite } : la vue principale tourne ; sinon o.tire(x, y)
      o.avance(dt) fait évoluer l'état ; o.dessine(scene, graphes) trace ; o.dit() rend { badge, couleur, phrase }
@@ -14,24 +14,39 @@
 
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html !== undefined) e.innerHTML = html; return e; }
 
+  /* Sim.page(nom, fabrique) : la fabrique est lancée une fois pour la page de la simulation (<div id="sim">) et une fois par vue réduite
+     <div class="cv cv-mini" data-sim="nom" data-etape="0" data-cles="cle1,cle2" data-graphe="0" data-etat='{"cle": valeur}'><a href="…">…</a></div>
+     data-etape : une étape, ou plusieurs séparées par des virgules ; data-cles, data-graphe : commandes et graphes gardés, tous par défaut. Les animations des méthodes (anim-*.js) n'existent que sous cette forme. */
+  var hote = null, faite = null;
+  Sim.page = function (nom, fabrique) {
+    var p = document.getElementById('sim'); if (p) { hote = { el: p }; fabrique(); }
+    document.querySelectorAll('[data-sim="' + nom + '"]').forEach(function (e) {
+      var io = new IntersectionObserver(function (x) {
+        if (!x[0].isIntersecting) return; io.disconnect(); var d = e.dataset, et = (d.etape || '0').split(',').map(Number), init = JSON.parse(d.etat || '{}');
+        hote = { el: e, mini: { etapes: et, cles: d.cles && d.cles.split(','), graphes: d.graphe && d.graphe.split(',').map(Number) } }; faite = null; fabrique(); if (!faite) return;
+        faite.regle('etape', et[0]); for (var k in init) faite.regle(k, init[k]);
+      }, { rootMargin: '500px' }); io.observe(e);
+    });
+  };
+
   function Sim(o) {
-    var racine = document.getElementById('sim'); if (!racine) return null;
+    if (!hote) return null; var racine = hote.el, mini = hote.mini, visible = !mini;
     var S = o.etat, sim = { S: S }, vues = [], maj;
     if (S.joue === undefined) S.joue = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (o.etapes) {
+    if (o.etapes && (!mini || mini.etapes.length > 1)) {
       var et = el('div', { 'class': 'cv-etapes', role: 'group', 'aria-label': 'Étapes' });
-      o.etapes.forEach(function (t, i) { var b = el('button', { type: 'button' }, '<b>' + (i + 1) + '</b>' + t); b.onclick = function () { regle('etape', i); }; b._v = function () { b.setAttribute('aria-pressed', S.etape === i); }; vues.push(b._v); et.appendChild(b); });
+      o.etapes.forEach(function (t, i) { if (mini && mini.etapes.indexOf(i) < 0) return; var b = el('button', { type: 'button' }, '<b>' + (i + 1) + '</b>' + t); b.onclick = function () { regle('etape', i); }; b._v = function () { b.setAttribute('aria-pressed', S.etape === i); }; vues.push(b._v); et.appendChild(b); });
       racine.appendChild(et);
     }
-    var corps = el('div', { 'class': o.cote ? 'cv-cote' : '' }), gauche = el('div'); racine.appendChild(corps); corps.appendChild(gauche);
+    var corps = el('div', { 'class': mini ? 'cv-duo' : o.cote ? 'cv-cote' : '' }), gauche = mini ? racine : el('div'), lien = mini && racine.querySelector('a'); racine.appendChild(corps); if (!mini) corps.appendChild(gauche);
     var scene = el('canvas', { 'class': 'cv-grand', role: 'img', 'aria-label': o.aria || '' }), etat = el('p', { 'class': 'cv-etat' }), badge = el('span', { 'class': 'cv-badge' }), phrase = el('span', { 'aria-live': 'polite' });
-    gauche.appendChild(scene); etat.appendChild(badge); etat.appendChild(phrase); gauche.appendChild(etat);
+    (mini ? corps : gauche).appendChild(scene); etat.appendChild(badge); etat.appendChild(phrase); gauche.appendChild(etat);
     if (!o.camera && !o.tire) scene.style.cursor = 'default';
 
     var zone = el('div', { 'class': 'cv-reglages' }); gauche.appendChild(zone);
     (o.reglages || []).forEach(function (r) {
-      var b, i;
+      if (mini && mini.cles && mini.cles.indexOf(r.cle) < 0) return; var b, i;
       if (r.type === 'curseur') {
         b = el('label', {}, '<span><span>' + r.nom + '</span><output></output></span>'); i = el('input', { type: 'range', min: r.min, max: r.max, step: r.pas }); b.appendChild(i);
         i.addEventListener('input', function () { regle(r.cle, +i.value); });
@@ -45,23 +60,25 @@
       if (r.si) vues.push(function () { b.hidden = !r.si(S); });
       zone.appendChild(b);
     });
-    var bp = el('div', { 'class': 'cv-choix' }), pause = el('button', { type: 'button' }); pause.onclick = function () { S.joue = !S.joue; maj(); }; bp.appendChild(pause); zone.appendChild(bp);
+    var bp = el('div', { 'class': 'cv-choix' }), pause = el('button', { type: 'button' }); pause.onclick = function () { S.joue = !S.joue; maj(); }; bp.appendChild(pause); zone.appendChild(bp); if (lien) zone.appendChild(lien);
     vues.push(function () { pause.textContent = S.joue ? 'pause' : 'lecture'; });
 
-    var gr = el('div', { 'class': 'cv-graphes' }), toiles = (o.graphes || []).map(function (d) {
+    var gr = el('div', { 'class': 'cv-graphes' }), toiles = (o.graphes || []).map(function (d, i) {
+      if (mini && mini.graphes && mini.graphes.indexOf(i) < 0) return document.createElement('canvas');      /* graphe non montré : tracé hors page */
       var f = el('figure'), c = el('canvas', { 'class': 'cv-petit' + (d.tire ? ' cv-tire' : ''), role: 'img', 'aria-label': d.aria || '' }); if (d.tire && d.curseur) c.style.cursor = d.curseur;
       var ti = el('figcaption'), lu; vues.push(function () { var t = typeof d.titre === 'function' ? d.titre(S) : d.titre; if (t !== lu) ti.innerHTML = lu = t; if (d.tire && d.libre) c.style.cursor = d.libre(S) ? 'default' : d.curseur || ''; }); f.appendChild(ti); f.appendChild(c); gr.appendChild(f);
       if (d.tire) glisse(c, function (e) { tireSur(c, e, d.tire); }, function (e) { tireSur(c, e, d.tire); });
       return c;
     });
-    (o.cote ? corps : racine).appendChild(gr);
-    if (o.note) racine.appendChild(el('p', { 'class': 'cv-note' }, o.note));
+    if (!mini || toiles.some(function (c) { return c.parentNode; })) (o.cote || mini ? corps : racine).appendChild(gr);
+    if (o.note && !mini) racine.appendChild(el('p', { 'class': 'cv-note' }, o.note));
 
     function tireSur(c, e, f) { var r = c.getBoundingClientRect(); f(e.clientX - r.left, e.clientY - r.top); maj(); }
     function regle(cle, v) { var a = S[cle]; if (a === v) return; S[cle] = v; if (o.change) o.change(cle, a); maj(); }
     maj = sim.maj = function () {
       vues.forEach(function (f) { f(); }); dire(); dessine();
     };
+    sim.regle = regle; sim.montre = function () { vues.forEach(function (f) { f(); }); };      /* montre : curseurs à jour quand l'état évolue seul */
     var dernier = '';
     function dire() {
       var d = o.dit(), cle = d.badge + d.couleur + d.phrase; if (cle === dernier) return; dernier = cle;
@@ -77,10 +94,11 @@
     } else if (o.tire) glisse(scene, function (e) { tireSur(scene, e, o.tire); }, function (e) { tireSur(scene, e, o.tire); });
 
     var avant = 0;
-    function boucle(t) { var dt = Math.min(.05, (t - avant) / 1000); avant = t; if (S.joue && !document.hidden) { o.avance(dt); dire(); dessine(); } requestAnimationFrame(boucle); }
+    function boucle(t) { var dt = Math.min(.05, (t - avant) / 1000); avant = t; if (S.joue && visible && !document.hidden) { o.avance(dt); dire(); dessine(); } requestAnimationFrame(boucle); }
+    if (mini) new IntersectionObserver(function (x) { visible = x[x.length - 1].isIntersecting; }, { rootMargin: '60px' }).observe(racine);
     new ResizeObserver(dessine).observe(racine);
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('italic 15px "Averia Serif Libre"'), document.fonts.load('700 15px "Averia Serif Libre"')]).then(dessine, dessine);
-    maj(); requestAnimationFrame(boucle);
+    maj(); requestAnimationFrame(boucle); faite = sim;
     return sim;
   }
 
@@ -89,7 +107,7 @@
     cv.addEventListener('pointermove', function (e) { if (actif) bouge(e); }); ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { actif = false; }); });
   }
   function prepare(cv) {
-    var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2);
+    var w = cv.clientWidth || 320, h = cv.clientHeight || 240, d = Math.min(window.devicePixelRatio || 1, 2);
     if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
     var g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = g.lineCap = 'round';
     return { g: g, w: w, h: h };

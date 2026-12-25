@@ -1,7 +1,7 @@
 /* sim-echantillonnage.js — échantillonnage et repliement (fiche-signal, S3).  Temps en ms, fréquences en kHz.
    cos 2πft est la hauteur d'un point qui tourne à f ; échantillonné tous les 1/fe, il ne se distingue pas d'un point tournant à f - n fe. */
-(function () {
-  'use strict'; if (!window.Sim) return;
+window.Sim && Sim.page('echantillonnage', function () {
+  'use strict';
   var PI = Math.PI, W = 4, LX = 2.6, FM = 2.5, H = .6, PLI = 2.85, S = { etape: 0, f: 1.7, fe: 2, son: 'non', pli: true, filtre: false }, tc = 0, phi = 0;
   var P0 = [-.42, .34], P1 = [-.42, .42], cam = { lacet: P0[0], tangage: P0[1], min: 0, max: 1.3, limite: 1.2, foc: 12 };
   function app(f) { return f - Math.round(f / S.fe) * S.fe; }
@@ -92,4 +92,4 @@
     var a = Math.abs(app(S.f)), x = R.X(S.f), y = R.Y(a); Sim.trait(g, [[x, R.y0], [x, y]], Sim.OCRE, 1.4, [4, 3]); Sim.trait(g, [[x, y], [R.x0, y]], Sim.ROSE, 1.4, [4, 3]); Sim.rond(g, x, y, 7, Sim.ROSE);
   }
   sim.maj();
-})();
+});

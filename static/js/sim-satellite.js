@@ -1,7 +1,7 @@
 /* sim-satellite.js — satellite freiné (fiche-mecasup, S11).  Unités : GM = 1, rayon initial = 1, vitesse initiale = 1, masse = 1.
    Étape 0 : orbite circulaire à chaque instant, dr/dt = -2fr/v.  Étape 1 : impulsions, trajectoire intégrée (Verlet). */
-(function () {
-  'use strict'; if (!window.Sim) return;
+window.Sim && Sim.page('satellite', function () {
+  'use strict';
   var PI = Math.PI, RT = .5, S = { etape: 0, f: .008, dv: 8 }, cam = { lacet: 0, tangage: .85, min: .2, max: 1.55, foc: 12 };
   var r, th, rep, t, x, y, vx, vy, trace, hist, fin, ext = 1.16, tours, der, dernier;
   function depart() { r = 1; th = -.9; rep = -.9; t = 0; x = Math.cos(th); y = Math.sin(th); vx = -y; vy = x; trace = []; hist = []; fin = 0; tours = 0; dernier = ''; note(); }
@@ -20,8 +20,8 @@
     reglages: [
       { type: 'curseur', cle: 'f', nom: 'Frottement <i>f</i>', min: 0, max: .015, pas: .001, dit: function () { return Sim.nb(S.f * 100, 1) + ' % du poids'; }, si: function () { return S.etape === 0; } },
       { type: 'curseur', cle: 'dv', nom: 'Changement de vitesse', min: 1, max: 12, pas: 1, dit: function () { return S.dv + ' %'; }, si: function () { return S.etape === 1; } },
-      { type: 'boutons', nom: '', boutons: [['freiner', function () { pousse(-1); }], ['accélérer', function () { pousse(1); }]], si: function () { return S.etape === 1; } },
-      { type: 'boutons', nom: '', boutons: [['recommencer', depart]] }
+      { type: 'boutons', cle: 'pousse', nom: '', boutons: [['freiner', function () { pousse(-1); }], ['accélérer', function () { pousse(1); }]], si: function () { return S.etape === 1; } },
+      { type: 'boutons', cle: 'debut', nom: '', boutons: [['recommencer', depart]] }
     ],
     graphes: [{ titre: 'Énergies au cours du temps', aria: 'Énergies cinétique, potentielle et mécanique' }, { titre: 'Vitesse selon la distance au centre', aria: 'Vitesse en fonction du rayon' }],
     note: 'Le frottement est très exagéré : pour la Station spatiale internationale, il ne vaut qu’un dix-millionième du poids, et elle descend d’environ 0,2 km par jour.',
@@ -82,4 +82,4 @@
     Sim.droit(g, 'orbites circulaires : v = √(GM/r)', R.x1, R.Y(1.45), Sim.GRIS, 'd', 14); Sim.rond(g, R.X(1), R.Y(1), 5, '#FCFCFA', Sim.GRIS, 2); Sim.rond(g, R.X(e.r), R.Y(e.v), 7, Sim.ROSE);
   }
   sim.maj();
-})();
+});

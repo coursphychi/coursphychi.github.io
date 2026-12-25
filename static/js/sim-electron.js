@@ -1,8 +1,8 @@
 /* sim-electron.js — électron face à un puits ou une barrière |x| < a (fiche-quantique, S10 et S11).
    Longueurs en nm, énergies en eV.  φ'' = -(E - V)/K φ, K = ħ²/2m.  Dans la zone centrale, q² = (E - V)/K peut être négatif :
    on n'utilise que cos(qx) et sin(qx)/q, réels dans les deux cas. */
-(function () {
-  'use strict'; if (!window.Sim) return;
+window.Sim && Sim.page('electron', function () {
+  'use strict';
   var K = .0381, PI = Math.PI, EM = 32, S = { etape: 0, type: 'puits', E: 4, V: 8.7, a: .1, onde: 'tot' }, th = 0, tp = 0, pq = null;
   var cam = { lacet: -.32, tangage: .42, min: -.2, max: 1.3, limite: 1.2, foc: 12 };
   function U() { return S.type === 'puits' ? -S.V : S.V; }
@@ -105,4 +105,4 @@
     Sim.trait(g, [[R.X(Math.sqrt(S.E)), R.y0], [R.X(Math.sqrt(S.E)), R.Y(T(S.E))]], 'rgba(225,29,72,.5)', 1.2, [3, 4]); Sim.rond(g, R.X(Math.sqrt(S.E)), R.Y(T(S.E)), 7, Sim.ROSE);
   }
   sim.maj();
-})();
+});

@@ -2,15 +2,12 @@
    Longueurs en cm, fréquences en GHz.
    E = Re[F(z) e^{iφ}] sin(nπx/a) u_y, avec F = incidente e^{-gz} + réfléchie -e^{g(z-2L)}, où g = ik (propagation) ou g = κ (sous la coupure).
    B = rot(A u_y) avec A = Re[iF e^{iφ}] sin(nπx/a) / ω : les lignes de B sont les lignes de niveau de E pris un quart de période plus tard. */
-(function () {
+window.Sim && Sim.page('cavite', function () {
   'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var racine = $('cavite'); if (!racine) return;
-
   var C = 29.9792458, L = 30, FMIN = 1, FMAX = 6.5, H = 5.4, NZ = 96, NX = 15;
-  var ENCRE = '#26314D', GRIS = '#6B7690', ROSE = '#E11D48', BLEU = '#2A6BC4', OCRE = '#B86E0C', VIOLET = '#7350B5', VERT = '#2F7D4A';
-  var POLICE = '"Averia Serif Libre", Georgia, serif';
-  var S = { etape: 0, n: 1, a: 8, f: 3, onde: 'tot', B: true, joue: !matchMedia('(prefers-reduced-motion: reduce)').matches, phi: 0.6, lacet: -0.36, tangage: 0.5 };
+  var ENCRE = Sim.ENCRE, GRIS = Sim.GRIS, ROSE = Sim.ROSE, BLEU = Sim.BLEU, OCRE = Sim.OCRE, VIOLET = Sim.VIOLET, VERT = Sim.VERT;
+  var texte = Sim.texte, droit = Sim.droit, trait = Sim.trait, pointe = Sim.pointe, fleche = Sim.fleche, poly = Sim.poly;
+  var S = { etape: 0, n: 1, a: 8, f: 3, onde: 'tot', B: true, phi: 0.6 }, cam = { lacet: -0.36, tangage: 0.5, min: .12, max: 1.35, limite: .85 };
 
   /* ------------------------------------------------------------ physique */
   function coupure(n) { return n * C / (2 * S.a); }
@@ -32,40 +29,6 @@
   function ondeVue() { return S.etape === 0 ? 'inc' : S.etape === 2 ? 'tot' : S.onde; }
   function val(c, phi) { return c[0] * Math.cos(phi) - c[1] * Math.sin(phi); }
 
-  /* ------------------------------------------------------------ dessin : outils */
-  function prepare(cv) {
-    var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2);
-    if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-    var g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = g.lineCap = 'round';
-    return { g: g, w: w, h: h };
-  }
-  /* texte avec italique et indice : [_] marque l'indice, ex. « f_c » */
-  function texte(g, s, x, y, couleur, ancre, taille, gras) {
-    taille = taille || 15; var m = s.split('_'), st = (gras ? '700 ' : '');
-    g.font = 'italic ' + st + taille + 'px ' + POLICE; var w = g.measureText(m[0]).width, w2 = 0;
-    if (m[1]) { g.font = 'italic ' + st + taille * .72 + 'px ' + POLICE; w2 = g.measureText(m[1]).width; }
-    x -= ancre === 'c' ? (w + w2) / 2 : ancre === 'd' ? w + w2 : 0;
-    g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = couleur; g.lineWidth = 4; g.strokeStyle = 'rgba(252,252,250,.85)';
-    if (m[1]) { g.strokeText(m[1], x + w, y + taille * .28); g.fillText(m[1], x + w, y + taille * .28); }
-    g.font = 'italic ' + st + taille + 'px ' + POLICE; g.strokeText(m[0], x, y); g.fillText(m[0], x, y);
-  }
-  function droit(g, s, x, y, couleur, ancre, taille) {
-    g.font = (taille || 14) + 'px ' + POLICE; g.textAlign = ancre === 'c' ? 'center' : ancre === 'd' ? 'right' : 'left'; g.textBaseline = 'middle';
-    g.lineWidth = 4; g.strokeStyle = 'rgba(252,252,250,.85)'; g.strokeText(s, x, y); g.fillStyle = couleur; g.fillText(s, x, y);
-  }
-  function trait(g, pts, couleur, ep, tirets) {
-    g.beginPath(); pts.forEach(function (p, i) { i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); });
-    g.setLineDash(tirets || []); g.strokeStyle = couleur; g.lineWidth = ep; g.stroke(); g.setLineDash([]);
-  }
-  function pointe(g, x, y, dx, dy, t, couleur) {
-    var n = Math.hypot(dx, dy); if (n < 1e-6) return; dx /= n; dy /= n;
-    g.beginPath(); g.moveTo(x + dx * t * .5, y + dy * t * .5); g.lineTo(x - dx * t * .5 - dy * t * .42, y - dy * t * .5 + dx * t * .42); g.lineTo(x - dx * t * .5 + dy * t * .42, y - dy * t * .5 - dx * t * .42); g.closePath(); g.fillStyle = couleur; g.fill();
-  }
-  function fleche(g, a, b, couleur, ep, t) { trait(g, [a, b], couleur, ep); pointe(g, b[0], b[1], b[0] - a[0], b[1] - a[1], t, couleur); }
-  function poly(g, pts, fond, bord, ep) {
-    g.beginPath(); pts.forEach(function (p, i) { i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.closePath();
-    if (fond) { g.fillStyle = fond; g.fill(); } if (bord) { g.strokeStyle = bord; g.lineWidth = ep || 1; g.stroke(); }
-  }
   /* teinte du champ : rose pour E > 0, bleu-vert pour E < 0, gris si la fréquence est interdite */
   function teinte(v, gris, ombre, al) {
     var t = Math.min(1, Math.abs(v)), c = gris ? [120, 128, 146] : v > 0 ? [225, 29, 72] : [20, 133, 140], p = [238, 241, 246], m = Math.pow(t, .8) * .86;
@@ -74,9 +37,9 @@
   }
 
   /* ------------------------------------------------------------ vue en perspective : z vers la droite, y vers le haut, x vers le fond */
-  function scene(o) {
-    var P = prepare($('cv-3d')), g = P.g, a = S.a, n = S.n, onde = ondeVue();
-    var cy = Math.cos(S.lacet), sy = Math.sin(S.lacet), ct = Math.cos(S.tangage), st = Math.sin(S.tangage);
+  function scene(P, o) {
+    var g = P.g, a = S.a, n = S.n, onde = ondeVue();
+    var cy = Math.cos(cam.lacet), sy = Math.sin(cam.lacet), ct = Math.cos(cam.tangage), st = Math.sin(cam.tangage);
     var ech = 1, foc = 95, ox = 0, oy = 0;
     function proj(x, y, z) {
       var X = z - L / 2, D = x - a / 2, X1 = cy * X + sy * D, D1 = -sy * X + cy * D, Y1 = ct * y + st * D1, prof = ct * D1 - st * y, s = foc / (foc + prof) * ech;
@@ -165,8 +128,8 @@
   }
 
   /* ------------------------------------------------------------ champ le long de z */
-  function axe(o) {
-    var P = prepare($('cv-axe')), g = P.g, x0 = 26, x1 = P.w - 30, my = P.h / 2 + 2, ech = (P.h / 2 - 30) / (S.etape ? 2 : 1.25), X = function (z) { return x0 + (x1 - x0) * z / L; }, N = 240, j;
+  function axe(P, o) {
+    var g = P.g, x0 = 26, x1 = P.w - 30, my = P.h / 2 + 2, ech = (P.h / 2 - 30) / (S.etape ? 2 : 1.25), X = function (z) { return x0 + (x1 - x0) * z / L; }, N = 240, j;
     function courbe(onde) { var p = []; for (j = 0; j <= N; j++) p.push([X(L * j / N), my - ech * val(F(o, L * j / N, onde), S.phi)]); return p; }
     function mur(x, sens) { g.fillStyle = 'rgba(120,140,178,.28)'; g.fillRect(sens > 0 ? x : x - 11, 16, 11, P.h - 32); trait(g, [[x, 16], [x, P.h - 16]], ENCRE, 1.8); }
     var tot = S.etape ? 'tot' : 'inc', h = [], b = [];
@@ -188,8 +151,8 @@
 
   /* ------------------------------------------------------------ f(k) */
   var KM = 2 * Math.PI * FMAX / C, D = {};
-  function dispersion(o) {
-    var P = prepare($('cv-disp')), g = P.g, x0 = 46, x1 = P.w - 22, y0 = P.h - 30, y1 = 20, X = function (k) { return x0 + (x1 - x0) * k / KM; }, Y = function (f) { return y0 - (y0 - y1) * f / FMAX; }, k, p, n;
+  function dispersion(P, o) {
+    var g = P.g, x0 = 46, x1 = P.w - 22, y0 = P.h - 30, y1 = 20, X = function (k) { return x0 + (x1 - x0) * k / KM; }, Y = function (f) { return y0 - (y0 - y1) * f / FMAX; }, k, p, n;
     D = { y0: y0, y1: y1 };
     if (Y(o.fc) > y1) { g.fillStyle = 'rgba(107,118,144,.10)'; g.fillRect(x0, Math.max(y1, Y(o.fc)), x1 - x0, y0 - Math.max(y1, Y(o.fc))); }
     fleche(g, [x0, y0], [x1 + 14, y0], ENCRE, 1.2, 8); fleche(g, [x0, y0], [x0, y1 - 12], ENCRE, 1.2, 8); texte(g, 'k', x1 + 10, y0 + 15, ENCRE, 'c', 16); texte(g, 'f', x0 - 14, y1 - 8, ENCRE, 'c', 16);
@@ -205,64 +168,48 @@
   }
 
   /* ------------------------------------------------------------ textes et réglages */
-  function nb(x, d) { return x.toFixed(d).replace('.', ','); }
-  function dit(o) {
-    var n = S.n, b, t, c = BLEU, plusieurs = n > 1;
+    function dit() {
+    var o = etat(), n = S.n, b, t, c = BLEU, plusieurs = n > 1;
     if (S.etape === 2 && o.permis) { b = 'n = ' + n + ', p = ' + o.p; c = VERT; t = (o.p > 1 ? o.p + ' demi-longueurs d’onde tiennent' : 'Une demi-longueur d’onde tient') + ' exactement entre z = 0 et z = L : le champ s’annule sur les quatre parois.'; }
     else if (!o.prop) { c = '#C44A38'; t = S.etape === 2 ? 'Sous la coupure, le champ ne peut pas s’annuler à la fois en z = 0 et en z = L.' : (plusieurs ? n + ' demi-longueurs d’onde ne tiennent plus' : 'Une demi-longueur d’onde ne tient plus') + ' entre les deux plans : le champ oscille sur place et s’éteint le long de z.'; }
     else if (S.etape === 2) { b = 'Fréquence interdite'; c = '#C44A38'; t = 'La somme s’annule en z = L, mais pas en z = 0 où le métal l’impose aussi.'; }
     else if (S.etape === 1) { b = 'Stationnaire'; t = 'En z = L, l’onde réfléchie compense l’onde incidente à chaque instant. Dans la somme, les nœuds et les ventres restent en place.'; if (S.onde !== 'tot') { b = 'Progressive'; t = S.onde === 'inc' ? 'L’onde incidente seule avance vers la paroi : elle n’y est pas nulle.' : 'L’onde réfléchie seule repart vers les z décroissants, avec le même profil entre les plans.'; } }
     else { b = 'Progressive'; t = 'Le champ reste nul sur les deux plans : le profil en x est figé et l’ensemble glisse le long de z.'; }
-    if (!o.prop) $('cv-badge').innerHTML = '<i>f</i> &lt; <i>f</i><sub>c</sub>'; else $('cv-badge').textContent = b;
-    $('cv-badge').style.setProperty('--etat', c); if ($('cv-phrase').textContent !== t) $('cv-phrase').textContent = t;
-    $('cv-fo').textContent = nb(S.f, 2) + ' GHz'; $('cv-ao').textContent = nb(S.a, 1) + ' cm'; $('cv-f').value = S.f; $('cv-a').value = S.a;
-    $('cv-ondes').hidden = S.etape !== 1; $('cv-modes').hidden = S.etape !== 2;
-    presse('[data-etape]', 'etape', S.etape); presse('[data-n]', 'n', n); presse('[data-onde]', 'onde', S.onde);
-    $('cv-B').setAttribute('aria-pressed', S.B); $('cv-pause').textContent = S.joue ? 'pause' : 'lecture';
-    if (S.etape === 2) { racine.querySelector('[data-mode="1"]').disabled = voisin(1) === null; racine.querySelector('[data-mode="-1"]').disabled = voisin(-1) === null; }
+    return { badge: o.prop ? b : '<i>f</i> &lt; <i>f</i><sub>c</sub>', couleur: c, phrase: t.replace(/\b([zx]) = (0|L)/g, '<i>$1</i> = $2').replace(/= L/g, '= <i>L</i>').replace(/en x est/, 'en <i>x</i> est').replace(/(long de|les) z\b/g, '$1 <i>z</i>') };
   }
-  function presse(sel, cle, v) { racine.querySelectorAll(sel).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[cle] === String(v)); }); }
   function voisin(sens) {
     var r = null, p, f; for (p = 1; p < 40; p++) { f = mode(p); if (f < FMIN || f > FMAX) continue; if (sens > 0 && f > S.f + 1e-6) return f; if (sens < 0 && f < S.f - 1e-6) r = f; } return r;
   }
   function regleF(f) {       /* dans la cavité, la fréquence s'accroche aux valeurs permises toutes proches */
     S.f = Math.max(FMIN, Math.min(FMAX, f)); if (S.etape === 2) for (var p = 1; p < 40; p++) if (mode(p) <= FMAX && Math.abs(mode(p) - S.f) < .025) S.f = mode(p);
   }
-  function change(fait) {    /* a ou n change : un mode permis le reste */
-    var o = etat(), p = S.etape === 2 && o.permis ? o.p : 0; fait(); if (p) { while (p > 1 && mode(p) > FMAX) p--; if (mode(p) <= FMAX) S.f = mode(p); } maj();
-  }
-  function maj() { dit(etat()); dessine(); }
-  function dessine() { var o = etat(); scene(o); axe(o); dispersion(o); }
+  function saute(sens) { var f = voisin(sens); if (f !== null) S.f = f; }
 
-  $('cv-f').addEventListener('input', function () { regleF(+this.value); maj(); });
-  $('cv-a').addEventListener('input', function () { var v = +this.value; change(function () { S.a = v; }); });
-  racine.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
-    if (d.etape) { S.etape = +d.etape; S.onde = 'tot'; maj(); }
-    else if (d.n) change(function () { S.n = +d.n; });
-    else if (d.onde) { S.onde = d.onde; maj(); }
-    else if (d.mode) { var f = voisin(+d.mode); if (f !== null) S.f = f; maj(); }
-    else if (b.id === 'cv-B') { S.B = !S.B; maj(); }
-    else if (b.id === 'cv-pause') { S.joue = !S.joue; maj(); }
+  var sim = Sim({
+    etat: S, camera: cam, aria: 'Champ électrique entre les plans, en perspective',
+    etapes: ['Deux plans', 'Paroi en <i>z</i> = <i>L</i>', 'Paroi aussi en <i>z</i> = 0'],
+    reglages: [
+      { type: 'curseur', cle: 'f', nom: 'Fréquence <i>f</i>', min: FMIN, max: FMAX, pas: .01, dit: function () { return Sim.nb(S.f, 2) + ' GHz'; } },
+      { type: 'curseur', cle: 'a', nom: 'Écartement <i>a</i>', min: 3, max: 12, pas: .1, dit: function () { return Sim.nb(S.a, 1) + ' cm'; } },
+      { type: 'choix', cle: 'n', nom: 'Indice <i>n</i>', options: [[1, '1'], [2, '2'], [3, '3']] },
+      { type: 'choix', cle: 'onde', nom: 'Onde', options: [['inc', 'incidente'], ['ref', 'réfléchie'], ['tot', 'somme']], si: function () { return S.etape === 1; } },
+      { type: 'boutons', cle: 'modes', nom: 'Fréquence permise', boutons: [['précédente', function () { saute(-1); }], ['suivante', function () { saute(1); }]], si: function () { return S.etape === 2; } },
+      { type: 'bascule', cle: 'B', nom: 'lignes de <i>B</i>' }
+    ],
+    graphes: [
+      { titre: 'Champ le long de <i>z</i>, sur un ventre du profil en <i>x</i>', aria: 'Champ électrique en fonction de z' },
+      { titre: 'Relation de dispersion : glisser le point', aria: 'Fréquence en fonction de k pour n = 1, 2 et 3', tire: function (x, y) { regleF((D.y0 - y) / (D.y0 - D.y1) * FMAX); } }
+    ],
+    note: '<i>L</i> = 30 cm. Le temps est ralenti dix milliards de fois. La vue se tourne à la souris ou au doigt.',
+    change: function (cle, ancien) {
+      if (cle === 'etape') S.onde = 'tot'; if (cle === 'f') regleF(S.f);
+      if ((cle === 'a' || cle === 'n') && S.etape === 2) {      /* un mode permis le reste */
+        var v = S[cle], o, p; S[cle] = ancien; o = etat(); p = o.permis ? o.p : 0; S[cle] = v; if (p) { while (p > 1 && mode(p) > FMAX) p--; if (mode(p) <= FMAX) S.f = mode(p); }
+      }
+    },
+    avance: function (dt) { S.phi = (S.phi + 2 * Math.PI * .1 * S.f * dt) % (2 * Math.PI); },
+    dit: dit,
+    dessine: function (P, G) { var o = etat(); scene(P, o); axe(G[0], o); dispersion(G[1], o); }
   });
-  function glisse(cv, debut, bouge) {
-    var actif = false; cv.addEventListener('pointerdown', function (e) { actif = true; cv.setPointerCapture(e.pointerId); debut(e); });
-    cv.addEventListener('pointermove', function (e) { if (actif) bouge(e); }); ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { actif = false; }); });
-  }
-  var der;
-  glisse($('cv-3d'), function (e) { der = [e.clientX, e.clientY]; }, function (e) {
-    S.lacet = Math.max(-.85, Math.min(.85, S.lacet - (e.clientX - der[0]) * .006)); S.tangage = Math.max(.12, Math.min(1.35, S.tangage + (e.clientY - der[1]) * .006)); der = [e.clientX, e.clientY]; dessine();
-  });
-  function versF(e) { var r = $('cv-disp').getBoundingClientRect(); regleF((D.y0 - (e.clientY - r.top)) / (D.y0 - D.y1) * FMAX); maj(); }
-  glisse($('cv-disp'), versF, versF);
-
-  var avant = 0;
-  function boucle(t) {
-    var dt = Math.min(.05, (t - avant) / 1000); avant = t;
-    if (S.joue && !document.hidden) { S.phi = (S.phi + 2 * Math.PI * .1 * S.f * dt) % (2 * Math.PI); dessine(); }
-    requestAnimationFrame(boucle);
-  }
-  new ResizeObserver(dessine).observe(racine);
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('italic 15px "Averia Serif Libre"'), document.fonts.load('700 15px "Averia Serif Libre"')]).then(dessine, dessine);
-  maj(); requestAnimationFrame(boucle);
-})();
+  sim.maj();
+});
