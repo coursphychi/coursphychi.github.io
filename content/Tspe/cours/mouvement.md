@@ -308,7 +308,7 @@ Pour l'obtenir, on calcule un taux de variation sur un petit intervalle, puis on
 
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
-<p>Si le vecteur vitesse est constant, le mouvement est dit <span class="imp">rectiligne <span class="nt-hole">uniforme</span></span>.</p>
+<p>Si le vecteur vitesse est constant, le mouvement est dit <span class="imp">rectiligne <span class="nt-hole">uniforme</span></span>. Le <b>repos</b> en est un cas particulier, celui d'un vecteur vitesse nul dans le référentiel choisi.</p>
 <p>Que vaut alors le vecteur accélération&nbsp;? $\vec{a}=\dfrac{\mathrm{d}\vec{v}}{\mathrm{d}t}=\vec{0}$</p>
 </div>
 
@@ -1159,7 +1159,7 @@ a.append(sqrt(ax[i]**2 + ay[i]**2))  # norme</code></pre>
         pill(c, gr.n, 14, y0 + 7, gr.d, gr.c);
         if (k === 2) { for (var s2 = 0; s2 <= TM; s2++) { txt(c, s2 + ' s', GX(s2), y0 + ph + 15, col('--slate'), '10px system-ui, sans-serif'); } }
       });
-      msg.textContent = q.a === 0 ? (q.v0 === 0 ? 'Le mobile est immobile.' : 'Mouvement rectiligne uniforme : v(t) est constante, x(t) est une fonction affine du temps et a(t) est nulle.')
+      msg.textContent = q.a === 0 ? (q.v0 === 0 ? 'Le mobile est au repos : cas particulier de mouvement rectiligne uniforme, avec une vitesse nulle.' : 'Mouvement rectiligne uniforme : v(t) est constante, x(t) est une fonction affine du temps et a(t) est nulle.')
         : 'Mouvement rectiligne uniformément ' + (q.v0 * q.a < 0 ? 'varié : ' : 'accéléré : ') + 'a(t) est constante, v(t) est une fonction affine du temps et x(t) une parabole.' + (q.v0 * q.a < 0 ? ' Ici le mobile freine, s\u2019arrête (v = 0, sommet de la parabole) puis repart en sens inverse.' : '');
     }
     function step(ts) {

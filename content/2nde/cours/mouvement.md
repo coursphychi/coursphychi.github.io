@@ -401,6 +401,7 @@ details.nt-d pre code { background: none; color: inherit; padding: 0; }
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définitions</p>
 <p>Si la <span class="imp nt-hole">vitesse $v$ est constante</span> le long de la trajectoire, le mouvement est dit <span class="imp nt-hole">uniforme</span>. Sinon, il est <span class="imp nt-hole">accéléré</span> (la vitesse augmente) ou <span class="imp nt-hole">ralenti</span> (la vitesse diminue).</p>
 <p>Si le mouvement est <span class="imp">rectiligne</span>, le vecteur vitesse garde toujours la même direction, celle de la droite trajectoire. S'il est en plus <span class="imp">uniforme</span>, le <span class="imp nt-hole">vecteur vitesse est constant</span>&nbsp;: même direction, même sens et même norme à tout instant.</p>
+<p>Le <span class="imp nt-hole">repos</span> est un cas particulier de mouvement rectiligne uniforme, celui où le vecteur vitesse est nul. Il dépend du référentiel&nbsp;: une personne assise dans un train qui roule est au repos par rapport au wagon, mais pas par rapport au sol.</p>
 </div>
 
 <div class="nt-lab" id="lab-chrono">

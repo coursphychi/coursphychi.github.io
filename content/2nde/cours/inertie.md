@@ -135,7 +135,7 @@ details.nt-d pre { overflow-x: auto; margin: 0.6em 0 !important; padding: 0.7em 
 <details class="nt-d nt-rep">
 <summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Réponse</span><span class="nt-sum">Il garde sa vitesse</span></summary>
 <div class="nt-d-body">
-<p>Dans le référentiel de la station, un objet lâché sans vitesse reste <b>immobile</b>, et un objet lancé se déplace en <b>ligne droite</b>, avec des positions également espacées sur la chronophotographie&nbsp;: son mouvement est <b>rectiligne uniforme</b>. Son vecteur vitesse reste le même&nbsp;: même direction, même sens, même norme. Il ne changerait que si quelque chose agissait sur l'objet, par exemple s'il venait heurter une paroi.</p>
+<p>Dans le référentiel de la station, un objet lâché sans vitesse reste <b>immobile</b>, et un objet lancé se déplace en <b>ligne droite</b>, avec des positions également espacées sur la chronophotographie&nbsp;: son mouvement est <b>rectiligne uniforme</b>. Son vecteur vitesse reste le même&nbsp;: même direction, même sens, même norme. Il ne changerait que si quelque chose agissait sur l'objet, par exemple s'il venait heurter une paroi. L'objet immobile n'est qu'un cas particulier&nbsp;: son vecteur vitesse, nul, reste lui aussi constant.</p>
 </div>
 </details>
 
@@ -143,7 +143,8 @@ details.nt-d pre { overflow-x: auto; margin: 0.6em 0 !important; padding: 0.7em 
 
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir&nbsp;: le principe d'inertie</p>
-<p>Tout système persévère dans son état de <span class="imp nt-hole">repos</span> ou de <span class="imp nt-hole">mouvement rectiligne uniforme</span>, à moins qu'il ne soit contraint, par des <span class="imp nt-hole">actions</span> s'exerçant sur lui, à changer cet état.</p>
+<p>Tout système persévère dans son <span class="imp nt-hole">mouvement rectiligne uniforme</span>, à moins qu'il ne soit contraint, par des <span class="imp nt-hole">actions</span> s'exerçant sur lui, à en changer.</p>
+<p>Le <span class="imp nt-hole">repos</span> en est un cas particulier, celui d'un vecteur vitesse nul. Il dépend du référentiel&nbsp;: dans un train qui roule en ligne droite à vitesse constante, une personne assise est au repos par rapport au wagon, et en mouvement rectiligne uniforme par rapport au sol.</p>
 </div>
 
 <p>C'est une <b>équivalence</b> (une propriété «&nbsp;si et seulement si&nbsp;»), qu'on peut réexprimer ainsi&nbsp;:</p>
@@ -361,7 +362,7 @@ La réaction du support compense donc le poids, et la force de propulsion compen
 
 ## Le principe d'inertie dans la vie de tous les jours {.nt-h2}
 
-<p>Pas besoin de vivre dans l'ISS pour observer les effets du principe d'inertie. L'exemple le plus simple&nbsp;: un objet au repos a tendance à rester au repos si rien ne le met en mouvement.</p>
+<p>Pas besoin de vivre dans l'ISS pour observer les effets du principe d'inertie. L'exemple le plus simple est celui d'une vitesse nulle&nbsp;: un objet au repos y reste tant que rien ne le met en mouvement.</p>
 
 <p>Sur Terre, deux obstacles empêchent cependant d'observer les beaux mouvements rectilignes uniformes de la station&nbsp;:</p>
 <ul class="nt-facts">
@@ -451,7 +452,7 @@ La réaction du support compense donc le poids, et la force de propulsion compen
 
 <div class="nt-b nt-ex">
 <p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>Exemples</p>
-<p>Un livre posé sur une table est soumis à deux forces : la force de la Terre sur le livre (poids) et la force de la table sur le livre (réaction du support). Ces deux forces se compensent d'après le principe d'inertie.
+<p>Un livre posé sur une table est soumis à deux forces : la force de la Terre sur le livre (poids) et la force de la table sur le livre (réaction du support). Le livre est au repos, cas particulier de mouvement rectiligne uniforme&nbsp;: d'après le principe d'inertie, ces deux forces se compensent.
 
 La force du livre sur la Terre, réciproque à celle de la Terre sur le livre, n'agit pas sur le livre (elle agit sur la Terre) et ne participe donc pas au bilan des forces sur le livre.</p>
 </div>
@@ -1091,7 +1092,7 @@ plt.show()
       ['Un ascenseur monte à vitesse constante. Que peut-on en conclure&nbsp;?', [C, N, 'Le câble tire plus fort que le poids.'], 'Vecteur vitesse constant&nbsp;: la traction du câble compense exactement le poids.'],
       ['Un cycliste freine en ligne droite. Que peut-on en conclure&nbsp;?', [N, C, 'On ne peut rien conclure.'], 'Sa vitesse diminue&nbsp;: au moins une action n\u2019est pas compensée.'],
       ['La Lune tourne autour de la Terre sur une orbite presque circulaire, à vitesse presque constante. Que peut-on en conclure&nbsp;?', [N, C, 'Aucune action ne s\u2019exerce sur elle.'], 'Son vecteur vitesse change de direction en permanence&nbsp;: une action n\u2019est pas compensée, l\u2019attraction de la Terre.'],
-      ['Les actions qui s\u2019exercent sur un ballon immobile se compensent. Que va-t-il se passer&nbsp;?', ['Il reste immobile.', 'Il se met à rouler.', 'On ne peut rien prévoir.'], 'Principe d\u2019inertie&nbsp;: il persévère dans son état de repos.'],
+      ['Les actions qui s\u2019exercent sur un ballon immobile se compensent. Que va-t-il se passer&nbsp;?', ['Il reste immobile.', 'Il se met à rouler.', 'On ne peut rien prévoir.'], 'Principe d\u2019inertie&nbsp;: son vecteur vitesse, nul au départ, reste constant.'],
       ['Une sonde spatiale file à $\\pu{17 km*s-1}$, loin de toute étoile et de toute planète, moteurs coupés. Que va-t-il se passer&nbsp;?', ['Elle continue en ligne droite à $\\pu{17 km*s-1}$.', 'Elle ralentit peu à peu jusqu\u2019à s\u2019arrêter.', 'Elle se met à tourner.'], 'Rien n\u2019agit sur elle (ou presque)&nbsp;: son vecteur vitesse reste constant, sans qu\u2019il faille de moteur pour cela.']
     ], 6);
   })();
@@ -2007,7 +2008,7 @@ plt.show()
   (function () {
     var root = document.getElementById('quiz-final'); if (!root) { return; }
     Quiz(root, [
-      ['Le principe d\u2019inertie affirme qu\u2019un système sur lequel les actions se compensent…', ['est immobile ou en mouvement rectiligne uniforme', 'est forcément immobile', 'ralentit peu à peu'], 'Il persévère dans son état&nbsp;: repos, ou mouvement rectiligne uniforme.'],
+      ['Le principe d\u2019inertie affirme qu\u2019un système sur lequel les actions se compensent…', ['est en mouvement rectiligne uniforme', 'est forcément immobile', 'ralentit peu à peu'], 'Son vecteur vitesse reste constant. S\u2019il est nul, le système est au repos&nbsp;: ce n\u2019est qu\u2019un cas particulier.'],
       ['Le vecteur vitesse d\u2019une voiture change de direction, à vitesse constante. Alors…', ['au moins une action non compensée s\u2019exerce sur elle', 'les actions se compensent', 'aucune action ne s\u2019exerce sur elle'], 'Contraposée du principe d\u2019inertie&nbsp;: vecteur vitesse non constant, donc action non compensée.'],
       ['Dans un DOI, l\u2019action de la Terre sur un système est représentée par…', ['une double flèche hachurée (action à distance)', 'une double flèche pleine (action de contact)', 'aucune flèche'], 'La Terre agit à distance, sans contact.'],
       ['Quel est le poids d\u2019un objet de 2&nbsp;kg sur Terre ($g = \\pu{9,8 N*kg-1}$)&nbsp;?', ['19,6 N', '2 N', '0,2 N'], '$P = m \\times g = 2 \\times 9{,}8 = \\pu{19,6 N}$.'],

@@ -218,7 +218,8 @@ draft = false
 
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Principe d'inertie (première loi de Newton)</p>
-<p>Dans le référentiel terrestre, à l'échelle d'une expérience courante&nbsp;: si la somme des forces qui s'exercent sur un système est <span class="imp nt-hole">nulle</span>, il est au repos ou en mouvement <span class="imp nt-hole">rectiligne uniforme</span>, et réciproquement.</p>
+<p>Dans le référentiel terrestre, à l'échelle d'une expérience courante&nbsp;: si la somme des forces qui s'exercent sur un système est <span class="imp nt-hole">nulle</span>, il est en mouvement <span class="imp nt-hole">rectiligne uniforme</span>, et réciproquement.</p>
+<p>Le <b>repos</b> en est un cas particulier, celui d'une vitesse nulle. Il dépend du référentiel&nbsp;: dans un train qui roule en ligne droite à vitesse constante, une personne assise est au repos par rapport au wagon, et en mouvement rectiligne uniforme par rapport au sol.</p>
 </div>
 
 <div class="nt-f">

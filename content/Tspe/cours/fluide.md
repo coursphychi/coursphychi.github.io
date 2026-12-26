@@ -136,7 +136,7 @@ draft = false
 <li>le poids du système&nbsp;: $(m_\mathrm{eau}+m_\mathrm{crist})\,\vec{g}$&nbsp;;</li>
 <li>la réaction du plateau de la balance&nbsp;: $\vec{N}$.</li>
 </ul>
-<p>Le système est immobile&nbsp;: d'après la 1<sup>re</sup> loi de Newton, la somme des forces est nulle.</p>
+<p>Le système est au repos, cas particulier de mouvement rectiligne uniforme&nbsp;: d'après la 1<sup>re</sup> loi de Newton, la somme des forces est nulle.</p>
 <p class="nt-center">$(m_\mathrm{eau}+m_\mathrm{crist})\,\vec{g} + \vec{N} = \vec{0}$</p>
 <p class="nt-center">$\vec{N} = -(m_\mathrm{eau}+m_\mathrm{crist})\,\vec{g} \qquad\text{donc}\qquad \dfrac{\|\vec{N}\|}{g} = m_\mathrm{eau}+m_\mathrm{crist}$</p>
 <p>La balance affiche bien la masse du système. Comme on a taré, elle indique zéro pour cette valeur $m_\mathrm{eau}+m_\mathrm{crist}$.</p>
@@ -162,7 +162,7 @@ draft = false
 <li>la réaction du plateau&nbsp;: $\vec{N}$.</li>
 </ul>
 <p class="nt-note">La poussée d'Archimède n'apparaît pas&nbsp;: c'est une force exercée par l'eau sur la tour, deux parties du système. C'est une force <b>intérieure</b>.</p>
-<p>Le système est immobile&nbsp;: d'après la 1<sup>re</sup> loi de Newton,</p>
+<p>Le système est au repos, cas particulier de mouvement rectiligne uniforme&nbsp;: d'après la 1<sup>re</sup> loi de Newton,</p>
 <p class="nt-center">$(m_\mathrm{tour}+m_\mathrm{eau}+m_\mathrm{crist})\,\vec{g}+\vec{T}+\vec{N}=\vec{0}$</p>
 <p>On développe le poids, puis on remplace $m_\mathrm{tour}\,\vec{g}$ grâce au résultat précédent&nbsp;:</p>
 <p class="nt-center">${\color{#CA8A04} m_\mathrm{tour}\,\vec{g}}+m_\mathrm{eau}\,\vec{g}+m_\mathrm{crist}\,\vec{g}+\vec{T}+\vec{N}=\vec{0}$</p>

@@ -54,7 +54,8 @@ draft = false
 
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>Première loi de Newton</p>
-<p>Il existe une famille de référentiels, appelés <span class="imp">référentiels galiléens</span>, tels que tout point matériel <span class="imp nt-hole">pseudo-isolé</span> (qui est soumis à des forces externes dont la somme est nulle) est soit <span class="imp nt-hole">au repos</span>, soit animé d'un <span class="imp nt-hole">mouvement rectiligne uniforme</span> par rapport à l'un de ces référentiels.</p>
+<p>Il existe une famille de référentiels, appelés <span class="imp">référentiels galiléens</span>, tels que tout point matériel <span class="imp nt-hole">pseudo-isolé</span> (qui est soumis à des forces externes dont la somme est nulle) est animé d'un <span class="imp nt-hole">mouvement rectiligne uniforme</span> par rapport à chacun de ces référentiels.</p>
+<p>Le <span class="imp nt-hole">repos</span> en est un cas particulier&nbsp;: au repos dans l'un de ces référentiels, le point est en mouvement rectiligne uniforme dans ceux qui se déplacent par rapport au premier.</p>
 <p class="nt-note">On parle aussi de référentiels inertiels.</p>
 </div>
 
@@ -658,12 +659,12 @@ draft = false
     [
     "D'après le principe d'inertie, dans un référentiel galiléen, un système pseudo-isolé est…",
     [
-    "immobile ou en mouvement rectiligne uniforme",
+    "en mouvement rectiligne uniforme",
     "forcément immobile",
     "en mouvement circulaire uniforme",
     "en mouvement accéléré"
     ],
-    "Et réciproquement."
+    "Et réciproquement. Le repos en est un cas particulier, qui dépend du référentiel choisi."
     ],
     [
     "Un système est pseudo-isolé lorsque…",
