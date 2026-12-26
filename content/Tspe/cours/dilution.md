@@ -128,26 +128,36 @@ draft = false
 </ul>
 </div>
 
+<p><b>Tester la poire avant de s'en servir.</b> Une valve peut être abîmée&nbsp;: mieux vaut le savoir avant d'avoir du liquide dans la pipette.</p>
+
+{{< poire-test >}}
+
+<div class="nt-cle"><i class="fa-solid fa-hands"></i><div><b>Qui tient quoi&nbsp;?</b> La main forte (la droite pour un droitier) reste sur la poire. La main faible tient le récipient&nbsp;: d'abord le bécher, puis la fiole. Rien ne reste posé sur la paillasse.</div></div>
+
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: utiliser une propipette à trois valves</p>
 <p class="nt-proto-legend"><span><span class="nt-must">surligné</span>&nbsp;: à écrire sur une copie</span><span class="nt-ece">gestes utiles en TP</span></p>
 <ol class="nt-steps">
 <li><p><span class="nt-must">Adapter la propipette sur le haut de la pipette</span>, sans forcer&nbsp;: la pipette ne doit être enfoncée que d'environ 1&nbsp;cm.</p>
-<p class="nt-ece">Critère pratique&nbsp;: enfoncer juste assez pour que la pipette tienne seule et que le raccord soit étanche, et jamais au-delà de l'embranchement du tube latéral E. Tenir la pipette près de son extrémité et l'engager en la tournant légèrement&nbsp;: une pipette forcée peut casser et blesser la main.</p></li>
+<p class="nt-ece">Critère pratique&nbsp;: enfoncer juste assez pour que la pipette tienne seule et que le raccord soit étanche, et jamais au-delà de l'embranchement du tube latéral E. Tenir la pipette près de son extrémité et l'engager en la tournant légèrement&nbsp;: une pipette forcée peut casser et blesser la main. Les deux mains restent proches l'une de l'autre&nbsp;: tenue par le bas, la pipette fait levier.</p></li>
 <li><p><span class="nt-must">Chasser l'air de la poire</span>&nbsp;: appuyer sur A et presser la poire en même temps, puis relâcher A avant de relâcher la poire.</p>
 <p class="nt-ece">Si l'on relâche la poire avant A, l'air rentre et il faut recommencer. Bien faite, cette étape laisse la poire aplatie. Si elle se regonfle seule, elle fuit&nbsp;: en changer.</p></li>
 <li><p><span class="nt-must">Plonger la pointe de la pipette dans la solution et appuyer sur S</span>&nbsp;: le liquide monte. S'arrêter un peu au-dessus du trait de jauge.</p>
-<p class="nt-ece">Appuyer progressivement&nbsp;: le liquide monte vite. Le bécher est dans la main faible, penché à 45°, et la pipette reste verticale. Garder la pointe bien immergée, sinon de l'air est aspiré et des bulles se forment.</p></li>
+<p class="nt-ece">Pencher le bécher à 45°, la pipette verticale, la pointe au fond du liquide. Monter le tout jusqu'à ce que le haut de la pipette soit au niveau des yeux. Appuyer progressivement&nbsp;: le liquide monte vite, un ou deux centimètres au-dessus du trait suffisent. Si la pointe sort du liquide, elle aspire de l'air, et la solution peut remonter d'un coup dans la poire.</p></li>
 <li><p><span class="nt-must">Sortir la pipette du liquide et appuyer doucement sur E</span> pour faire descendre le liquide jusqu'à ce que le bas du ménisque affleure le trait de jauge.</p>
-<p class="nt-ece">Lever l'ensemble pour amener le trait à hauteur des yeux, pointe contre la paroi du bécher. Si l'extérieur de la pipette est mouillé, l'essuyer avec un papier.</p></li>
+<p class="nt-ece">Appuyer la pointe contre la paroi penchée du bécher, le trait toujours au niveau des yeux. Si l'extérieur de la pipette est mouillé, l'essuyer avec un papier.</p></li>
 <li><p><span class="nt-must">Vider la pipette dans le récipient voulu en appuyant sur E</span>.</p>
-<p class="nt-ece">Le récipient est dans la main faible, la pointe juste dans l'ouverture, coincée par un doigt contre le haut de la paroi. Ne pas souffler la dernière goutte. Pour une pipette à deux traits, lever le tout pour avoir le second trait à hauteur des yeux, et s'y arrêter.</p></li>
+<p class="nt-ece">Échanger le bécher contre la fiole, un peu penchée, la pipette restant verticale. Placer la pointe juste dans l'ouverture du col, sans jamais l'enfoncer&nbsp;: un doigt de la main qui tient la fiole la coince contre le haut de la paroi. Laisser couler le long du verre.</p>
+<p class="nt-ece"><b>Un trait</b>&nbsp;: tout laisser couler, attendre quelques secondes, pointe contre la paroi, sans souffler la dernière goutte.</p>
+<p class="nt-ece"><b>Deux traits</b>&nbsp;: lever ensemble la fiole et la pipette pour avoir le second trait au niveau des yeux, et s'arrêter quand le bas du ménisque l'atteint. Le reste va au bécher poubelle.</p></li>
 </ol>
 </div>
 
 {{< pipette-col >}}
 
-Tous les gestes, main par main&nbsp;: <a href="../ece/#pipeter-à-la-poire">pipeter à la poire</a>.
+Les gestes réels, filmés par l'École normale supérieure&nbsp;:
+
+{{< youtube-plus id="yWHZWalGDls" ratio="4x3" width="460" shadow=true rounded=true >}}
 
 <div class="nt-b nt-warn">
 <p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
@@ -180,9 +190,21 @@ Tous les gestes, main par main&nbsp;: <a href="../ece/#pipeter-à-la-poire">pipe
 <li><p><span class="nt-must">Remplir la fiole aux trois quarts environ avec de l'eau distillée, la boucher et agiter</span> pour homogénéiser.</p>
 <p class="nt-ece">Agiter en retournant la fiole plusieurs fois, en tenant le bouchon. Agiter avant d'atteindre le trait de jauge permet d'homogénéiser plus facilement, et de laisser le volume se stabiliser.</p></li>
 <li><p><span class="nt-must">Compléter avec de l'eau distillée jusqu'au trait de jauge</span>, <span class="nt-must">puis boucher et agiter de nouveau</span>.</p>
-<p class="nt-ece">Terminer goutte à goutte, de préférence avec une pipette en plastique, fiole posée et accroupi devant elle (<a href="../ece/#finir-une-fiole-jaugée">voir le geste</a>)&nbsp;: le bas du ménisque doit être tangent au trait de jauge, l'œil à la hauteur du trait. Si l'on dépasse le trait, il faut tout recommencer.</p></li>
+<p class="nt-ece">Terminer goutte à goutte, de préférence avec une pipette en plastique, fiole posée et accroupi devant elle&nbsp;: le bas du ménisque doit être tangent au trait de jauge, l'œil à la hauteur du trait. Si l'on dépasse le trait, il faut tout recommencer.</p></li>
 </ol>
 </div>
+
+### Ajuster au trait {.nt-h3}
+
+Le jet de la pissette est difficile à doser, et une goutte de trop oblige à tout recommencer. La fin se fait donc à la pipette en plastique&nbsp;:
+
+{{< fiole-finir >}}
+
+Toute la dilution, filmée par l'École normale supérieure&nbsp;:
+
+{{< youtube-plus id="RvvL3Z7PSXQ" ratio="4x3" width="460" shadow=true rounded=true >}}
+
+Pour ne pas confondre solution mère et solutions filles&nbsp;: <a href="../ece/#tenir-sa-paillasse">tenir sa paillasse</a>.
 
 <p class="nt-center"><a href="https://www.edumedia.com/fr/media/659-solution-concentration?auth=d8aa1c8b7e725a7b825d68207d1cbe03/75935" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i>&nbsp; Voir le protocole animé sur eduMedia</a></p>
 

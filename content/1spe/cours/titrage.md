@@ -149,6 +149,8 @@ draft = false
 </ol>
 </div>
 
+<div class="nt-cle"><i class="fa-solid fa-hand-point-right"></i><div><b>La pipette jaugée et sa poire</b>&nbsp;: comment les tenir, où placer le trait, un ou deux traits, en schémas et en vidéo. <a href="../../../tspe/cours/dilution/#utiliser-une-propipette">Utiliser une propipette</a>.</div></div>
+
 {{< burette-bande >}}
 
 <div class="nt-lab" id="lab-burette">

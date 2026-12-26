@@ -310,6 +310,8 @@ draft = false
 </ol>
 </div>
 
+<div class="nt-cle"><i class="fa-solid fa-hand-point-right"></i><div><b>Pour préparer la gamme</b>&nbsp;: <a href="../../../tspe/cours/dilution/#utiliser-une-propipette">prélever à la pipette jaugée</a>, puis <a href="../../../tspe/cours/dilution/#ajuster-au-trait">compléter la fiole jusqu'au trait</a>.</div></div>
+
 Le réglage de l'appareil, en vidéo&nbsp;:
 
 {{< youtube-plus id="aTcJy2S1eCs" ratio="16x9" width="500" shadow=true rounded=true >}}
