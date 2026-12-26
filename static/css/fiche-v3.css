@@ -214,6 +214,10 @@
 .v3 details.v3-sol ul.v3-solq { list-style: none; margin: 0 !important; padding: .2em .9em .7em !important; }
 .v3 ul.v3-solq > li { position: relative; margin: .35em 0 !important; padding-left: 2.7em; line-height: 1.75 !important; font-size: .94em; overflow-x: auto; overflow-y: hidden; }
 .v3 ul.v3-solq > li.v3-qn { padding-left: 2.7em; }
+/* schéma dans une correction (« gfx:… » dans SOL) ; .v3-duo : deux schémas à comparer, l'un sous l'autre sur téléphone */
+.v3 .v3-solfig.v3-gfx { max-width: 660px; margin: .5em 0 .3em -2.7em; }   /* reprend la marge des étiquettes Q1, Q2… */
+.v3 .v3-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: .6em .8em; }
+.v3 .v3-duo .fm-gfx { width: 100%; margin: 0 auto; }
 .v3 ul.v3-solq > li.v3-qn::before { content: "›"; position: absolute; left: 1.1em; color: var(--brown); font-weight: 800; }
 .v3 .v3-ql { position: absolute; left: 0; top: .2em; min-width: 2.2em; text-align: center; font-size: .74em; font-weight: 800; color: #fff; background: var(--brown); border-radius: 6px; padding: .05em .3em; line-height: 1.6; }
 
