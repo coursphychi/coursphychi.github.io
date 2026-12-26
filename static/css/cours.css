@@ -762,7 +762,7 @@ ul.oe-liste > li::before { content: ""; position: absolute; left: 0.2em; top: 0.
 /* page ECE : planches dessinées (.bd) et astuces (.oe-ast) */
 .bd { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1em 1.2em; max-width: 680px; margin: 1.1em auto 1.6em; }
 .bd.nn { grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); max-width: none; }
-.bd figure { margin: 0; } .bd svg { display: block; width: 100%; height: auto; margin: 0; border: 3px solid #1E293B; border-radius: 10px; }
+.bd figure { margin: 0; } .bd svg { display: block; box-sizing: border-box; width: 100%; height: auto; margin: 0; border: 1px solid #C9D5E3; border-radius: 14px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07); }
 .bd figcaption { margin-top: 0.45em; font-size: 0.95em; line-height: 1.4; text-align: left; color: var(--ink); } .bd figcaption b { font-weight: 500; }
 .bd-cote { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0.4em 1.5em; align-items: center; } .bd-cote .bd { margin: 0.6em 0; }
 @media (max-width: 760px) { .bd-cote { grid-template-columns: minmax(0, 1fr); } }
