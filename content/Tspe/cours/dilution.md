@@ -181,7 +181,7 @@ Les gestes réels, filmés par l'École normale supérieure&nbsp;:
 
 ## Le protocole {.nt-h2}
 
-<img class="nt-fig-prot" src="/protdilution.png" alt="Les cinq étapes d'une dilution : 1. prélever la solution mère à la pipette jaugée munie d'une propipette ; 2. verser le contenu de la pipette dans la fiole jaugée ; 3. boucher et agiter ; 4. compléter à l'eau distillée jusqu'au trait de jauge, le bas du ménisque à hauteur des yeux ; 5. reboucher et retourner plusieurs fois" style="max-width:100%;">
+<img class="nt-fig-prot" src="/protdilution.png" alt="Les cinq étapes d'une dilution : 1. prélever la solution mère à la pipette jaugée munie d'une propipette ; 2. verser le contenu de la pipette, tenue verticale, dans la fiole jaugée un peu penchée ; 3. boucher et agiter ; 4. compléter à l'eau distillée jusqu'au trait de jauge, le bas du ménisque à hauteur des yeux ; 5. reboucher et retourner plusieurs fois" style="max-width:100%;">
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: préparer une solution par dilution</p>
@@ -190,7 +190,7 @@ Les gestes réels, filmés par l'École normale supérieure&nbsp;:
 <li><p><span class="nt-must">Prélever le volume $V_\text{mère}$ de solution mère avec une pipette jaugée munie d'une propipette</span>&nbsp;: <span class="nt-must">le bas du ménisque doit affleurer le trait de jauge</span>.</p>
 <p class="nt-ece">Verser d'abord un peu de solution mère dans un bécher propre et sec&nbsp;: on ne pipette jamais directement dans le flacon, pour ne pas le polluer. Rincer la pipette avec un peu de solution mère (on la jette ensuite). Aspirer au-dessus du trait de jauge, puis ajuster en laissant s'écouler goutte à goutte, le trait à hauteur des yeux. Essuyer l'extérieur de la pipette avant de la vider.</p></li>
 <li><p><span class="nt-must">Verser le contenu de la pipette dans une fiole jaugée de volume $V_\text{fille}$</span>.</p>
-<p class="nt-ece">La fiole a été rincée à l'eau distillée (elle peut donc contenir un peu d'eau). Laisser la pipette s'écouler librement, pointe contre la paroi intérieure du col, et ne jamais souffler la dernière goutte&nbsp;: la pipette est étalonnée pour la garder. <b>Si la pipette est à deux traits</b>, ne verser que jusqu'au second trait, en arrêtant l'écoulement quand le bas du ménisque affleure ce trait, placé à hauteur des yeux.</p></li>
+<p class="nt-ece">La fiole a été rincée à l'eau distillée (elle peut donc contenir un peu d'eau). Pipette verticale, fiole un peu penchée&nbsp;: laisser s'écouler librement, pointe contre la paroi intérieure du col, et ne jamais souffler la dernière goutte&nbsp;: la pipette est étalonnée pour la garder. <b>Si la pipette est à deux traits</b>, ne verser que jusqu'au second trait, en arrêtant l'écoulement quand le bas du ménisque affleure ce trait, placé à hauteur des yeux.</p></li>
 <li><p><span class="nt-must">Remplir la fiole aux trois quarts environ avec de l'eau distillée, la boucher et agiter</span> pour homogénéiser.</p>
 <p class="nt-ece">Agiter en retournant la fiole plusieurs fois, en tenant le bouchon. Agiter avant d'atteindre le trait de jauge permet d'homogénéiser plus facilement, et de laisser le volume se stabiliser.</p></li>
 <li><p><span class="nt-must">Compléter avec de l'eau distillée jusqu'au trait de jauge</span>.</p>
