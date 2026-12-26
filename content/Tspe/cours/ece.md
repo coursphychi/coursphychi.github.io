@@ -324,6 +324,7 @@ Tout sur les calculs d'incertitude&nbsp;: <a href="/tspe/cours/incertitudes/">la
 <p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Des réflexes, sans qu'on vous le demande</p>
 <ul>
 <li><b>Chimie</b>&nbsp;: blouse en coton boutonnée et lunettes de protection, à chaque séance&nbsp;; cheveux attachés, chaussures fermées, lentilles de contact déconseillées. Lire les pictogrammes, puis mettre des gants si la manipulation le demande. Jeter dans le bidon indiqué, pas dans l'évier.</li>
+<li><b>Déjà des lunettes de vue&nbsp;?</b> Mettre les lunettes de protection par-dessus&nbsp;: elles protègent aussi sur les côtés, par où une goutte peut passer.</li>
 <li><b>Laser</b>&nbsp;: jamais à hauteur des yeux, même assis. Pas de montre ni de bague dans le faisceau.</li>
 <li><b>Électricité</b>&nbsp;: tension nulle avant de toucher au montage. Un condensateur polarisé a un sens.</li>
 <li><b>Chaleur</b>&nbsp;: un verre chaud ressemble à un verre froid. Le signaler en le posant.</li>
@@ -354,7 +355,7 @@ Tout sur les calculs d'incertitude&nbsp;: <a href="/tspe/cours/incertitudes/">la
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-flag-checkered"></i>Le jour même</p>
 <ul class="oe-liste">
-<li>Convocation, pièce d'identité, <b>blouse en coton</b>, lunettes de protection, cheveux attachés, chaussures fermées.</li>
+<li>Convocation, pièce d'identité, <b>blouse en coton</b>, cheveux attachés, chaussures fermées. Les lunettes de protection sont fournies par le lycée.</li>
 <li>Stylos, crayon, règle, calculatrice avec le mode examen.</li>
 <li>Regarder le matériel posé devant soi&nbsp;: il indique déjà une partie du protocole.</li>
 </ul>
