@@ -756,6 +756,8 @@ ul.oe-liste > li::before { content: ""; position: absolute; left: 0.2em; top: 0.
 #body-inner ul.oe-vid { list-style: none; margin: 1em 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16em, 100%), 1fr)); gap: 0.6em; }
 #body-inner ul.oe-vid li { margin: 0; padding: 0; } #body-inner ul.oe-vid li::before, #body-inner ul.oe-vid li::marker { content: none; }
 #body-inner ul.oe-vid a { box-sizing: border-box; display: flex !important; align-items: center; gap: 0.7em; height: 100%; padding: 0.6em 0.85em; border: 1px solid #D7E3F2; border-radius: 12px; background: #F8FBFF; color: var(--navy) !important; font-weight: 500; line-height: 1.3; }
+#body #body-inner ul.oe-vid a::after { display: none !important; }
+#body #body-inner ul.oe-vid a, #body #body-inner ul.oe-vid a *, #body #body-inner ul.oe-vid a:hover * { background-image: none !important; text-decoration: none !important; }
 #body-inner ul.oe-vid a:hover { border-color: #2A6BC4; background: #EEF5FE; } .oe-vid i { width: 1.4em; text-align: center; color: #2A6BC4; } .oe-vid span { flex: 1; } .oe-vid small { color: var(--slate); font-weight: 300; white-space: nowrap; }
 /* page ECE : planches dessinées (.bd) et astuces (.oe-ast) */
 .bd { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1em 1.2em; max-width: 680px; margin: 1.1em auto 1.6em; }
