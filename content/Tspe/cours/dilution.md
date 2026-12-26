@@ -176,7 +176,7 @@ draft = false
 <li><p><span class="nt-must">Remplir la fiole aux trois quarts environ avec de l'eau distillée, la boucher et agiter</span> pour homogénéiser.</p>
 <p class="nt-ece">Agiter en retournant la fiole plusieurs fois, en tenant le bouchon. Agiter avant d'atteindre le trait de jauge permet d'homogénéiser plus facilement, et de laisser le volume se stabiliser.</p></li>
 <li><p><span class="nt-must">Compléter avec de l'eau distillée jusqu'au trait de jauge</span>, <span class="nt-must">puis boucher et agiter de nouveau</span>.</p>
-<p class="nt-ece">Terminer goutte à goutte, à la pissette ou à la pipette Pasteur&nbsp;: le bas du ménisque doit être tangent au trait de jauge, l'œil à la hauteur du trait. Si l'on dépasse le trait, il faut tout recommencer.</p></li>
+<p class="nt-ece">Terminer goutte à goutte, de préférence avec une pipette en plastique, fiole posée et accroupi devant elle (<a href="../ece/#finir-une-fiole-jaugée">voir le geste</a>)&nbsp;: le bas du ménisque doit être tangent au trait de jauge, l'œil à la hauteur du trait. Si l'on dépasse le trait, il faut tout recommencer.</p></li>
 </ol>
 </div>
 
