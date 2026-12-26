@@ -79,9 +79,14 @@ page_css = "css/colles.css"
 </div>
 </div>
 <div class="cl-th t-quant" style="--n:1">
-<h3>Quantique et statistique</h3>
+<h3>Physique quantique</h3>
 <div class="cl-fiches">
 <a class="cl-fiche" href="./fiche-quantique/"><span class="cl-tache"><img class="inline" src="/colles/croquis/quantique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Mécanique quantique</span><span class="cl-d">Fonction d’onde, puits et marches de potentiel, effet tunnel, superposition</span></span></a>
+</div>
+</div>
+<div class="cl-th t-quant" style="--n:1">
+<h3>Physique statistique</h3>
+<div class="cl-fiches">
 <a class="cl-fiche" href="./fiche-statistique/"><span class="cl-tache"><img class="inline" src="/colles/croquis/statistique.svg" alt="" width="120" height="120"></span><span><span class="cl-t">Physique statistique</span><span class="cl-d">Facteur de Boltzmann, systèmes à deux niveaux, équipartition, capacités thermiques</span></span></a>
 </div>
 </div>
