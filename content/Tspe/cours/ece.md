@@ -210,15 +210,33 @@ Quatre béchers de liquide incolore se ressemblent tous. On les repère **au mom
 
 ### Pipeter à la poire {.nt-h3}
 
+**1. Tester la poire**, avant d'avoir du liquide dans la pipette&nbsp;:
+
+{{< poire-test >}}
+
+**2. L'enfiler sur la pipette**, une fois vidée de son air&nbsp;:
+
+{{< poire-enfiler >}}
+
+**3. Prélever.** Rien ne reste posé sur la paillasse&nbsp;:
+
 <ul class="nt-facts">
-<li><b>Tester la poire</b>&nbsp;: une fois vidée de son air, elle doit rester plate.</li>
-<li><b>Rien ne reste posé</b>&nbsp;: la main forte tient la poire, la main faible tient le bécher, penché à 45°, puis la fiole.</li>
-<li><b>Le trait au niveau des yeux</b>&nbsp;: c'est la pipette qui monte.</li>
-<li><b>La pointe juste dans l'ouverture</b> de la fiole, coincée par un doigt contre le haut de la paroi. Enfoncée, la pipette peut casser.</li>
-<li><b>Un ou deux traits&nbsp;?</b> Avec deux traits, on s'arrête au second, lui aussi au niveau des yeux.</li>
+<li>la <b>main forte</b> tient la poire, la <b>main faible</b> tient le bécher, penché à <b>45°</b>. La pipette reste verticale, la pointe au fond&nbsp;;</li>
+<li>on monte le tout pour avoir le trait <b>au niveau des yeux</b>&nbsp;: c'est la pipette qui monte&nbsp;;</li>
+<li><b>S</b> pour dépasser un peu le trait, puis <b>E</b>, pointe contre la paroi du bécher, pour y redescendre.</li>
 </ul>
 
-<div class="nt-cle"><i class="fa-solid fa-hand-point-right"></i><div>La poire et ses trois valves, son test, les gestes main par main, en schémas et en vidéo&nbsp;: <a href="../dilution/#utiliser-une-propipette">utiliser une propipette</a>.</div></div>
+**4. Verser.** La fiole remplace le bécher dans la main faible. Un doigt de cette main coince la pointe contre le haut de la paroi&nbsp;:
+
+{{< pipette-col >}}
+
+Avec **deux traits**, un cas fréquent, on lève ensemble la fiole et la pipette pour avoir le second trait au niveau des yeux.
+
+Les gestes réels, filmés par l'École normale supérieure&nbsp;:
+
+{{< youtube-plus id="yWHZWalGDls" ratio="4x3" width="460" shadow=true rounded=true >}}
+
+<div class="nt-cle"><i class="fa-solid fa-hand-point-right"></i><div>La poire et ses trois valves, le protocole détaillé et la dilution complète&nbsp;: <a href="../dilution/#utiliser-une-propipette">la page Dilution</a>.</div></div>
 
 ### Finir une fiole jaugée {.nt-h3}
 

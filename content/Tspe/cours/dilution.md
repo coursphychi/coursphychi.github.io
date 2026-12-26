@@ -132,6 +132,10 @@ draft = false
 
 {{< poire-test >}}
 
+<p><b>L'enfiler sur la pipette</b>, les deux mains tout près l'une de l'autre.</p>
+
+{{< poire-enfiler >}}
+
 <div class="nt-cle"><i class="fa-solid fa-hands"></i><div><b>Qui tient quoi&nbsp;?</b> La main forte (la droite pour un droitier) reste sur la poire. La main faible tient le récipient&nbsp;: d'abord le bécher, puis la fiole. Rien ne reste posé sur la paillasse.</div></div>
 
 <div class="nt-b nt-proto">
