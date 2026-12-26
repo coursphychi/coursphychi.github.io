@@ -102,7 +102,7 @@ draft = false
 <label class="nt-ctrl">$k_2$ (sens indirect)&nbsp;: <b class="out-k2"></b><input type="range" data-p="k2" min="0.1" max="2" step="0.05" value="0.3"></label>
 <label class="nt-ctrl">Date $t$&nbsp;: <b class="out-t"></b><input type="range" data-p="t" min="0" max="10" step="0.1" value="1"></label>
 </div>
-<div class="nt-read" aria-live="polite"><span>$Q_r = \ce{[B]}/\ce{[A]}$ = <b class="out-q"></b></span><span>valeur finale $k_1/k_2$ = <b class="out-k"></b></span></div>
+<div class="nt-read" data-notion="qr" aria-live="polite"><span>$Q_r = \ce{[B]}/\ce{[A]}$ = <b class="out-q"></b></span><span>valeur finale $k_1/k_2$ = <b class="out-k"></b></span></div>
 <p class="nt-note">Au début, seule la réaction directe a lieu. Puis la réaction indirecte s'accélère à mesure que B se forme&nbsp;: quand les deux vitesses sont égales, les concentrations ne varient plus. L'équilibre est atteint, mais les deux réactions continuent.</p>
 </div>
 

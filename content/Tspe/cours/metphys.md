@@ -852,7 +852,7 @@ Pourtant son nombre d'onde est bien dans l'infrarouge 🧐
       c.clearRect(0, 0, w, h);
       c.fillStyle = 'rgba(148,163,184,.12)'; c.fillRect(X(1500), Tp, X(400) - X(1500), B - Tp);
       c.fillStyle = col('--muted'); c.font = '11px system-ui, sans-serif'; c.textAlign = 'center';
-      c.fillText(w < 500 ? 'empreinte' : 'zone d\u2019empreinte digitale', (X(1500) + X(400)) / 2, B - 6);
+      if (!(window.SANS && window.SANS('empreinte'))) { c.fillText(w < 500 ? 'empreinte' : 'zone d\u2019empreinte digitale', (X(1500) + X(400)) / 2, B - 6); }
       c.strokeStyle = col('--ink'); c.lineWidth = 1; c.beginPath(); c.moveTo(L, Tp); c.lineTo(L, B); c.lineTo(Rr, B); c.stroke();
       c.fillStyle = col('--muted');
       (w < 500 ? [4000, 3000, 2000, 1000] : [4000, 3500, 3000, 2500, 2000, 1500, 1000, 500]).forEach(function (s) { c.fillText(s, X(s), B + 13); });   /* moins de graduations sur téléphone */

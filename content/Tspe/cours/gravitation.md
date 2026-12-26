@@ -127,7 +127,7 @@ draft = false
 </div>
 </div>
 <div class="nt-btns"><label class="nt-check"><input type="checkbox" data-p="log"> échelles logarithmiques</label></div>
-<div class="nt-read" aria-live="polite"><span>$k = T^2/a^3$ = <b class="out-k"></b></span><span>masse <span class="out-nom"></span> déduite&nbsp;: <b class="out-m"></b></span></div>
+<div class="nt-read" aria-live="polite"><span>$k = T^2/a^3$ = <b class="out-k"></b></span><span data-notion="masse">masse <span class="out-nom"></span> déduite&nbsp;: <b class="out-m"></b></span></div>
 <p class="nt-note">Données réelles. Les points s'alignent sur une droite passant par l'origine&nbsp;: $T^2$ est proportionnel à $a^3$. Comme on le démontre plus bas, $k = \dfrac{4\pi^2}{GM}$&nbsp;: mesurer $k$ permet de «&nbsp;peser&nbsp;» l'astre central. En échelles logarithmiques, les points très éloignés deviennent lisibles.</p>
 </div>
 

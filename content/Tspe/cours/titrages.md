@@ -192,7 +192,7 @@ d'où&nbsp;:
 </div>
 </div>
 <div class="nt-btns">
-<label class="nt-check"><input type="checkbox" data-p="deriv"> Méthode de la dérivée</label>
+<label class="nt-check" data-notion="derivee"><input type="checkbox" data-p="deriv"> Méthode de la dérivée</label>
 </div>
 <div class="nt-ctrl">Indicateur coloré&nbsp;:
 <div class="nt-seg" role="radiogroup">

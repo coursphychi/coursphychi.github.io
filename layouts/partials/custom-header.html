@@ -1,3 +1,5 @@
+{{- /* animation posée sur le fond d'une présentation (?anim=…&scene=sombre) : à charger avant tout dessin */ -}}
+<script>if (/[?&]scene=/.test(location.search)) { document.write('<script src="{{ "js/scene.js" | relURL }}"><\/script>'); }</script>
 <!-- Partial intended to be overwritten to add custom headers, like CSS or any other info
 <style type="text/css">
     /* Custom css */

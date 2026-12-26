@@ -276,10 +276,10 @@ draft = false
 </div>
 </div>
 <div class="nt-btns">
-<label class="nt-check"><input type="checkbox" data-p="demi"> demi-vies successives</label>
+<label class="nt-check" data-notion="demivie"><input type="checkbox" data-p="demi"> demi-vies successives</label>
 <button type="button" class="nt-btn nt-btn-main" data-act="go"><i class="fa-solid fa-play"></i>&nbsp; Lancer</button>
 </div>
-<div class="nt-read" aria-live="polite"><span>noyaux restants&nbsp;: <b class="out-n"></b></span><span>moitié de $N_0$&nbsp;: <b class="out-th">—</b></span></div>
+<div class="nt-read" aria-live="polite"><span>noyaux restants&nbsp;: <b class="out-n"></b></span><span data-notion="demivie">moitié de $N_0$&nbsp;: <b class="out-th">—</b></span></div>
 <p class="nt-msg">Avec peu de noyaux, chaque simulation est différente et s'écarte nettement de l'exponentielle. Avec beaucoup de noyaux, le hasard se «&nbsp;moyenne&nbsp;» et la courbe colle à la loi $N_0\,\mathrm{e}^{-\lambda t}$&nbsp;: c'est une loi statistique.</p>
 </div>
 
@@ -779,14 +779,15 @@ print(f"t1/2 théorique : {log(2)/lbda:.2f} s")</code></pre>
       var need = (view[3] - view[2] + 1) * 34 + 44, wmax = cv.clientWidth - 64;
       if ((view[1] - view[0] + 1) * 34 > wmax) { need = (view[3] - view[2] + 1) * wmax / (view[1] - view[0] + 1) + 44; }
       goTo(view, Math.max(420, Math.min(1000, need)));
+      var sansT = !!window.SANS && window.SANS('demivie');   /* présentation : la demi-vie n'est pas encore définie */
       var parts = chain.map(function (q, i) {
         var s = '<b>' + nom(q[0], q[1]) + '</b>';
-        if (i + 1 < chain.length) { s += ' <span style="color:' + COLS[q[2]] + ';font-weight:700;">\u2014' + NOMS[q[2]].split(' ')[0] + ' (' + duree(q[3]) + ')\u2192</span> '; }
+        if (i + 1 < chain.length) { s += ' <span style="color:' + COLS[q[2]] + ';font-weight:700;">\u2014' + NOMS[q[2]].split(' ')[0] + (sansT ? '' : ' (' + duree(q[3]) + ')') + '\u2192</span> '; }
         return s;
       });
       var last = chain[chain.length - 1];
-      info.innerHTML = '<b>' + nom(r[0], r[1]) + '</b> (Z = ' + r[0] + ', N = ' + r[1] + ') : ' + (r[2] === 's' ? 'noyau stable.' : 'radioactif ' + NOMS[r[2]] + ', demi-vie ' + duree(r[3]) + '.') +
-        (chain.length > 1 ? '<br><span class="nt-note">Chaîne de désintégration (mode principal, avec les demi-vies)&nbsp;: ' + parts.join('') + (last[2] === 's' ? ' (stable)' : '') + '</span>' : '');
+      info.innerHTML = '<b>' + nom(r[0], r[1]) + '</b> (Z = ' + r[0] + ', N = ' + r[1] + ') : ' + (r[2] === 's' ? 'noyau stable.' : 'radioactif ' + NOMS[r[2]] + (sansT ? '.' : ', demi-vie ' + duree(r[3]) + '.')) +
+        (chain.length > 1 ? '<br><span class="nt-note">Chaîne de désintégration (mode principal' + (sansT ? '' : ', avec les demi-vies') + ')&nbsp;: ' + parts.join('') + (last[2] === 's' ? ' (stable)' : '') + '</span>' : '');
     }
     cv.addEventListener('click', function (e) {
       if (!G) { return; }
@@ -815,7 +816,7 @@ print(f"t1/2 théorique : {log(2)/lbda:.2f} s")</code></pre>
         c.fillStyle = alive[i] ? '#F59E0B' : '#E2E8F0'; c.beginPath(); c.arc(x + cs / 2, y + cs / 2, Math.max(1.2, cs * 0.38), 0, 2 * Math.PI); c.fill();
       }
       var g = SG.ctx, W = SG.w, H = SG.h; g.clearRect(0, 0, W, H);
-      var F = frame(g, W, H, { x0: 0, x1: TMAX, dx: 1, y0: 0, y1: N0, dy: N0 / 4, xl: 'temps (en demi-vies)', yl: 'noyaux restants N', L: 50 });
+      var F = frame(g, W, H, { x0: 0, x1: TMAX, dx: 1, y0: 0, y1: N0, dy: N0 / 4, xl: window.SANS && window.SANS('demivie') ? 'temps (unité arbitraire)' : 'temps (en demi-vies)', yl: 'noyaux restants N', L: 50 });
       if (cbD.checked) {
         g.strokeStyle = 'rgba(5,150,105,.6)'; g.setLineDash([4, 4]); g.lineWidth = 1.2;
         for (var k = 1; k <= 4; k++) { g.beginPath(); g.moveTo(F.L, F.Y(N0 / Math.pow(2, k))); g.lineTo(F.X(k), F.Y(N0 / Math.pow(2, k))); g.lineTo(F.X(k), F.B); g.stroke(); txt(g, 'N\u2080/' + Math.pow(2, k), F.X(k) + 4, F.Y(N0 / Math.pow(2, k)) - 5, '#059669', '600 11px system-ui, sans-serif', 'left'); }

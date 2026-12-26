@@ -656,6 +656,38 @@ html.nt-proj .nt-lab.nt-plein { opacity: 0; transition: opacity .2s; }
 html.nt-proj.nt-pret .nt-lab.nt-plein { opacity: 1; }
 @media print { .nt-agr { display: none; } }
 
+/* --- Mode « scène » : l'animation est posée sur le fond de la présentation, sans cadre (js/scene.js) --- */
+html.nt-scene { --sc1: #fff; --sc2: #E8EDF2; }
+html.nt-scene.nt-clair { --sc1: #12305A; --sc2: #334155; }
+html.nt-scene, html.nt-scene body, html.nt-scene .nt-plein-fond { background: transparent !important; }
+html.nt-scene body > * { visibility: hidden; }
+html.nt-scene .nt-lab.nt-plein { visibility: visible; display: flex; flex-flow: row wrap; align-items: center; justify-content: center; gap: 0.45em 1.4em; padding: 14px 34px 12px; background: transparent !important; box-shadow: none; overflow: hidden; color: var(--sc1); }
+html.nt-scene .nt-lab.nt-plein::before { display: none; }
+html.nt-scene .nt-plein > * { flex: 1 1 100%; min-width: 0; margin: 0 !important; }
+html.nt-scene .nt-plein > .nt-lab-title { text-align: center; color: var(--sc1); font-weight: 600; font-size: 1.22em; }
+html.nt-scene .nt-plein canvas { background: transparent !important; border-color: transparent; }
+html.nt-scene .nt-plein > canvas { margin: 0 auto !important; }
+html.nt-scene .nt-plein [data-sch] { height: var(--sch) !important; }
+html.nt-scene .nt-plein .nt-lab-pair { gap: 26px; }
+html.nt-scene .nt-plein .nt-lab-pair figcaption { font-size: 0.95em; margin-top: 0; }
+html.nt-scene .nt-plein > .nt-ctrls { gap: 0.2em 1.8em; }
+html.nt-scene .nt-plein .nt-ctrl { color: var(--sc2); font-size: 0.95em; line-height: 1.35; }
+html.nt-scene .nt-plein .nt-ctrl b { color: var(--sc1); }
+html.nt-scene .nt-plein .nt-ctrl input[type="range"] { margin-top: 0.1em; }
+html.nt-scene .nt-plein > .nt-btns, html.nt-scene .nt-plein > .nt-read, html.nt-scene .nt-plein > .nt-ctrl:not(:has(input[type="range"])) { flex: 0 1 auto; width: auto; }
+html.nt-scene .nt-plein .nt-read { color: var(--sc1); font-size: 1.12em; gap: 0.1em 1.4em; }
+html.nt-scene .nt-plein .nt-msg { color: var(--sc2); font-size: 0.95em; min-height: 0; line-height: 1.35; padding: 0 28px; }
+html.nt-scene .nt-plein .nt-ctrl .nt-seg { display: inline-flex; flex-wrap: wrap; margin: 0; vertical-align: middle; }
+html.nt-scene .nt-plein .nt-note { display: none; }
+html.nt-scene .nt-plein .nt-swatches .nt-note { display: block; color: var(--sc2); }
+html.nt-scene .nt-plein .tl-corps { display: contents; }
+html.nt-scene .nt-plein .tl-corps > * { flex: 1 1 100%; min-width: 0; margin: 0 !important; }
+html.nt-scene .nt-plein .tl-corps > .nt-seg, html.nt-scene .nt-plein .tl-corps > .nt-btns, html.nt-scene .nt-plein .tl-corps > .nt-read { flex: 0 1 auto; }
+html.nt-scene .nt-plein .tl-corps > .nt-msg, html.nt-scene .nt-plein > .nt-msg { flex: 1 1 100%; }
+html.nt-scene .nt-lab.nt-plein.nt-plein table :is(tr, tbody, td, th), html.nt-scene .nt-lab.nt-plein.nt-plein table.nt-t.nt-t :is(td, th) { background: transparent !important; color: var(--sc1); }
+html.nt-scene .nt-plein :is(.nt-svgbox, .nt-ldr-svg svg, .nt-qcard, .nt-mol-box) { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+html.nt-scene .nt-plein#lab-chocs canvas.box { border: 2px solid rgba(255, 255, 255, .4); }
+
 /* ==================================================================
    Pages « Réussir le Grand oral » et « Réussir les ECE » (js/oral-ece.js)
    ================================================================== */

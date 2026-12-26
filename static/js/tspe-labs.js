@@ -76,6 +76,8 @@
     taille(); tout();
   }
 
+  function sans(n) { return !!window.SANS && window.SANS(n); }                             /* notion pas encore vue dans la présentation : voir scene.js */
+
   /* ================= Condensateur plan : un capteur ================= */
   var ISO = { air: ['air', 1, '#F1F5F9'], film: ['plastique', 3, '#FDE68A'], papier: ['papier', 3.5, '#E7DCC8'], eau: ['eau', 80, '#BFDBFE'] };
   function capa(p) { return 8.85e-12 * ISO[p.iso][1] * p.S * 1e-4 / (p.e * 1e-6); }
@@ -108,7 +110,7 @@
     r: [{ k: 'f', v: 'gly', choix: [['huile', 'huile'], ['gly', 'glycérol']] }, { k: 'rho', v: 7800, choix: [[7800, 'bille d\u2019acier'], [2500, 'bille de verre']] },
       { k: 'r', nom: 'Rayon de la bille', min: 0.5, max: 2.5, pas: 0.1, v: 1.5, f: function (v) { return fx(v, 1) + ' mm'; } }],
     b: [{ nom: '<i class="fa-solid fa-arrow-down"></i>&nbsp; Relâcher la bille', fn: function () { return 0; } }],
-    sortie: function (p) { var q = visc(p); return ['vitesse limite&nbsp;: <b>' + sig(q.vl * 1e3, 2) + ' mm·s<sup>−1</sup></b>', 'temps caractéristique&nbsp;: <b>' + sig(q.tau * 1e3, 2) + ' ms</b>']; },
+    sortie: function (p) { var q = visc(p); return ['vitesse limite&nbsp;: <b>' + sig(q.vl * 1e3, 2) + ' mm·s<sup>−1</sup></b>'].concat(sans('tau') ? [] : ['temps caractéristique&nbsp;: <b>' + sig(q.tau * 1e3, 2) + ' ms</b>']); },
     msg: function () { return 'Le poids et la poussée d\u2019Archimède ne changent pas&nbsp;; le frottement, lui, grandit avec la vitesse… jusqu\u2019à ce que la somme des trois forces soit nulle.'; },
     dessin: function (c, w, h, p, t) {
       var q = visc(p), u = Math.min(t, 7), fr = 1 - Math.exp(-u), wt = Math.max(70, w * 0.13), xt = w * 0.17, f = FL[p.f], y0 = 40, H = h - 60;
@@ -120,8 +122,8 @@
       fleche(c, ox + 24, h * 0.5, ox + 24, h * 0.5 - q.A * ech, T, 4); txt(c, 'Π', ox + 6, h * 0.5 - q.A * ech - 2, T, 15, 'left', 1);
       var fv = (q.P - q.A) * fr; fleche(c, ox + 38, h * 0.5, ox + 38, h * 0.5 - fv * ech, R, 4); if (fr > 0.06) { txt(c, 'f', ox + 45, h * 0.5 - fv * ech + 6, R, 15, 'left', 1); }
       var res = (q.P - q.A) * (1 - fr); fleche(c, ox + 74, h * 0.5, ox + 74, h * 0.5 + res * ech, V, 5); txt(c, 'somme', ox + 74, h * 0.5 - 10, V, 12, 'center', 1); if (res * ech < 2) { txt(c, '= 0', ox + 74, h * 0.5 + 16, V, 13, 'center', 1); }
-      var x1 = ox + 142, tm = q.tau * 1e3, rp = repere(c, x1, 40, w - x1 - 24, h - 90, 0, 7, 0, 1.15, [0, 1, 2, 3, 4, 5, 6, 7].map(function (k) { return [k, k ? k + 'τ' : '0']; }), [[0, '0'], [0.63, '63 %'], [1, 'vlim']], 't', 'vitesse');
-      seg(c, rp.X(0), rp.Y(1), rp.X(7), rp.Y(1), G, 1.4, [6, 5]); seg(c, rp.X(0), rp.Y(0), rp.X(1.12), rp.Y(1.12), V, 1.6, [4, 4]); rp.courbe(function (s) { return 1 - Math.exp(-s); }, O, 3, null, 0, u); rond(c, rp.X(u), rp.Y(fr), 5, O, '#fff');
+      var x1 = ox + 142, tm = q.tau * 1e3, rp = repere(c, x1, 40, w - x1 - 24, h - 90, 0, 7, 0, 1.15, [0, 1, 2, 3, 4, 5, 6, 7].map(function (k) { return [k, sans('tau') ? sig(k * tm, 2).replace(/<[^>]*>/g, '') : k ? k + 'τ' : '0']; }), sans('tau') ? [[0, '0'], [1, 'vlim']] : [[0, '0'], [0.63, '63 %'], [1, 'vlim']], sans('tau') ? 't (ms)' : 't', 'vitesse');
+      seg(c, rp.X(0), rp.Y(1), rp.X(7), rp.Y(1), G, 1.4, [6, 5]); if (!sans('tau')) { seg(c, rp.X(0), rp.Y(0), rp.X(1.12), rp.Y(1.12), V, 1.6, [4, 4]); } rp.courbe(function (s) { return 1 - Math.exp(-s); }, O, 3, null, 0, u); rond(c, rp.X(u), rp.Y(fr), 5, O, '#fff');
       txt(c, 'ralenti ' + sig(1000 / tm, 1).replace(/<[^>]*>/g, '') + ' fois', rp.X(7), rp.Y(0.12), G, 12, 'right');
     }
   });
@@ -250,7 +252,7 @@
   /* ================= Circuit RC : filtre ================= */
   def('lab-filtre', {
     alt: 'Tension créneau appliquée au circuit RC et tension aux bornes du condensateur', r: [{ k: 'f', nom: 'Fréquence du signal', min: 1, max: 3.6, pas: 0.05, v: 1.7, f: function (v) { return sig(Math.pow(10, v), 2) + ' Hz'; } }, { k: 'ta', nom: 'Constante de temps τ', min: 0.2, max: 5, pas: 0.1, v: 1, f: function (v) { return fx(v, 1) + ' ms'; } }],
-    sortie: function (p) { var T = 1000 / Math.pow(10, p.f); return ['demi-période&nbsp;: <b>' + sig(T / 2 / p.ta, 2) + ' τ</b>', 'fréquence de coupure 1/(2πτ) = <b>' + sig(1000 / (2 * Math.PI * p.ta), 2) + ' Hz</b>']; },
+    sortie: function (p) { var T = 1000 / Math.pow(10, p.f); return ['demi-période&nbsp;: <b>' + sig(T / 2 / p.ta, 2) + ' τ</b>'].concat(sans('fc') ? [] : ['fréquence de coupure 1/(2πτ) = <b>' + sig(1000 / (2 * Math.PI * p.ta), 2) + ' Hz</b>']); },
     msg: function (p) { var r = 500 / Math.pow(10, p.f) / p.ta; return r > 5 ? 'Signal lent&nbsp;: le condensateur a le temps de se charger, la sortie suit l\u2019entrée.' : (r < 0.5 ? 'Signal rapide&nbsp;: le condensateur n\u2019a pas le temps de réagir. La sortie est presque continue&nbsp;: les hautes fréquences sont <b>filtrées</b>.' : 'Entre les deux&nbsp;: on reconnaît les morceaux d\u2019exponentielles de la charge et de la décharge.'); },
     dessin: function (c, w, h, p) {
       var T = 1000 / Math.pow(10, p.f), n = 3, x = Math.exp(-T / 2 / p.ta), hi = 1 / (1 + x), lo = x / (1 + x), rp = repere(c, 50, 34, w - 76, h - 82, 0, n * T, -0.05, 1.12, [0, 1, 2, 3].map(function (k) { return [k * T, k ? k + ' T' : '0']; }), [[0, '0'], [1, 'E']], 't', 'tensions');

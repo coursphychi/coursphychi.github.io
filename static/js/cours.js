@@ -71,6 +71,7 @@
     }
     function ajuster() {
       if (!actif) { return; }
+      if (window.SCENE) { echelle = window.SCENE.ajuster(actif); majDpr(); return; }   /* posée sur le fond d'une présentation : voir scene.js */
       var W = window.innerWidth, H = window.innerHeight, z = 1, w = Math.min(W, 940);
       actif.style.zoom = 1; actif.style.maxHeight = 'none';
       for (var i = 0; i < 4; i++) {
@@ -109,8 +110,10 @@
       document.documentElement.classList.add('nt-proj'); entrer(proj);
       setTimeout(function () { document.documentElement.classList.add('nt-pret'); }, 400);   /* on ne montre le dessin qu'une fois à l'échelle */
       /* les formules se composent après coup et changent la hauteur : on réajuste */
-      if (window.ResizeObserver) { var h0 = 0; new ResizeObserver(function () { var h = actif ? actif.scrollHeight : 0; if (Math.abs(h - h0) > 3) { h0 = h; clearTimeout(tr); tr = setTimeout(function () { ajuster(); signaler(); h0 = actif.scrollHeight; }, 150); } }).observe(proj); }
+      if (window.ResizeObserver) { var h0 = 0; new ResizeObserver(function () { var h = actif ? actif.scrollHeight : 0; if (Math.abs(h - h0) > 3) { h0 = h; if (window.SCENE && actif.offsetHeight * echelle <= window.innerHeight + 4) { return; }   /* tout tient : on ne bouge rien */
+          clearTimeout(tr); tr = setTimeout(function () { ajuster(); signaler(); h0 = actif.scrollHeight; }, 150); } }).observe(proj); }
       window.addEventListener('load', function () { setTimeout(function () { ajuster(); signaler(); }, 600); });
+      if (window.SCENE) { [1800, 4000].forEach(function (d) { setTimeout(function () { if (actif && actif.offsetHeight * echelle > window.innerHeight + 4) { ajuster(); signaler(); } }, d); }); }
       document.addEventListener('keydown', function (e) {
         var champ = /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || ''), nav = /^(PageDown|PageUp|Escape)$/.test(e.key), fl = /^(ArrowLeft|ArrowRight|ArrowUp|ArrowDown)$/.test(e.key);
         if (nav || (fl && !champ && !(e.target.classList && e.target.classList.contains('nt-drag')))) { e.preventDefault(); window.parent.postMessage({ type: 'cours-touche', key: e.key, code: e.keyCode }, '*'); }
