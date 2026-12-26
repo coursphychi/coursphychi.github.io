@@ -151,6 +151,20 @@
     window.addEventListener('load', feuilles);
   });
 
+  /* ---------------- téléphone : un balayage du doigt fait avancer la présentation ----------------
+     sauf s'il part d'un réglage (curseur, champ) ou d'un dessin que l'on manipule au doigt */
+  (function () {
+    var d = null;
+    function reserve(e) { var c = e.target.closest && e.target.closest('input:not([type="radio"]):not([type="checkbox"]), select, textarea, .nt-drag, .tl-drag, label.nt-ctrl'); return !!c; }
+    document.addEventListener('touchstart', function (e) { d = e.touches.length === 1 && !reserve(e) ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!d || e.touches.length !== 1) { d = null; return; }
+      var x = e.touches[0].clientX - d.x, y = e.touches[0].clientY - d.y, seuil = Math.min(window.innerWidth, window.innerHeight) * 0.07; if (e.cancelable) { e.preventDefault(); }
+      if (Math.max(Math.abs(x), Math.abs(y)) < seuil) { return; }
+      d = null; window.parent.postMessage({ type: 'cours-balayage', sens: Math.abs(x) > Math.abs(y) ? (x < 0 ? 'right' : 'left') : (y < 0 ? 'down' : 'up') }, '*');
+    }, { passive: false });
+  })();
+
   /* ---------------- mise en page : le dessin occupe toute la hauteur laissée libre ---------------- */
   var natures = new WeakMap();
   window.SCENE = {
