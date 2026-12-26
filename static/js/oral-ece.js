@@ -114,10 +114,12 @@
 
   /* ---------------- Lire une burette ---------------- */
   tous('.oe-burette', function (root) {
-    var zone = root.querySelector('.oe-zone'), msg = root.querySelector('.nt-msg'), V, haut, ok = 0, n = 0, fini;
+    var zone = root.querySelector('.oe-zone'), msg = root.querySelector('.nt-msg'), V, haut, ok = 0, n = 0, fini, bande = true;
+    var choix = el('div', 'nt-ctrl', '<div class="nt-seg" role="radiogroup" aria-label="Type de burette"><label><input type="radio" name="oe-bur" value="1" checked><span>avec bande bleue</span></label><label><input type="radio" name="oe-bur" value="0"><span>sans bande</span></label></div>');
     var fig = el('div', 'oe-fig'), rep = el('div', 'nt-btns'), inp = el('input'), bV = bouton('nt-btn-main', 'Vérifier'), bN = bouton('', '<i class="fa-solid fa-rotate-right"></i>&nbsp; Une autre');
     inp.type = 'text'; inp.inputMode = 'decimal'; inp.setAttribute('aria-label', 'Volume lu, en millilitres'); inp.placeholder = 'volume lu'; rep.className = 'nt-btns oe-rep'; rep.appendChild(inp); rep.appendChild(el('span', '', 'mL')); rep.appendChild(bV); rep.appendChild(bN);
-    zone.appendChild(fig); zone.appendChild(rep);
+    zone.appendChild(choix); zone.appendChild(fig); zone.appendChild(rep);
+    choix.addEventListener('change', function (e) { bande = e.target.value === '1'; neuf(); });
     function fr(x) { return x.toFixed(2).replace('.', ','); }
     function neuf() {
       fini = false; V = Math.round((1.3 + Math.random() * 21) * 20) / 20; haut = Math.floor(V) - 0.35; if (V - haut < 0.7) { haut -= 0.5; }
@@ -136,10 +138,14 @@
       s += '<path d="M76 ' + m(haut).toFixed(1) + 'L150 26M76 ' + m(h).toFixed(1) + 'L150 300" stroke="#2A6BC4" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/><rect x="46" y="' + m(haut).toFixed(1) + '" width="30" height="' + (2.3 * 9.2).toFixed(1) + '" rx="4" fill="#2A6BC4" fill-opacity=".1" stroke="#2A6BC4" stroke-width="1.3"/>';
       /* portion agrandie */
       s += '<rect x="150" y="10" width="196" height="306" rx="16" fill="#F7FAFD" filter="url(#oeO)"/><g clip-path="url(#oeC)"><rect x="' + X + '" y="0" width="' + W + '" height="330" fill="url(#oeV)"/>';
+      if (bande) {   /* image calculée par tracé de rayons (voir burette-bande.js) : le pincement est à 30,8 mm du haut, sur 64 mm */
+        s += '<image href="/burette/bande.webp" x="' + (c - 55) + '" y="' + (yv - 30.83 * 9.6).toFixed(1) + '" width="110" height="' + 64 * 9.6 + '" preserveAspectRatio="none"/>';
+      } else {
       s += '<path d="M' + X + ' ' + (yv - 11) + 'C' + (X + 12) + ' ' + (yv - 1) + ' ' + (c - 26) + ' ' + yv + ' ' + c + ' ' + yv + 'S' + (X + W - 12) + ' ' + (yv - 1) + ' ' + (X + W) + ' ' + (yv - 11) + 'V330H' + X + 'Z" fill="url(#oeL)" opacity=".82"/>';
       s += '<path d="M' + X + ' ' + (yv - 11) + 'C' + (X + 12) + ' ' + (yv - 1) + ' ' + (c - 26) + ' ' + yv + ' ' + c + ' ' + yv + 'S' + (X + W - 12) + ' ' + (yv - 1) + ' ' + (X + W) + ' ' + (yv - 11) + '" fill="none" stroke="#B0246B" stroke-width="1.6"/>';
       s += '<rect x="' + (X + W - 22) + '" y="0" width="9" height="330" fill="url(#oeR)"/>';
-      for (var k = Math.ceil((haut - 0.1) * 10); k <= Math.floor((h + 0.1) * 10); k++) { var v = k / 10, l = k % 10 === 0 ? 50 : k % 5 === 0 ? 36 : 24; s += '<path d="M' + (X + 3) + ' ' + y(v).toFixed(1) + 'h' + l + '" stroke="#1E293B" stroke-width="' + (k % 10 === 0 ? 1.7 : 1) + '" stroke-linecap="round"/>'; if (k % 10 === 0 && y(v) > 22 && y(v) < 300) { s += '<text class="oe-gr" x="' + (X + 59) + '" y="' + (y(v) + 6.5).toFixed(1) + '" font-size="18.5" font-weight="600" fill="#1E293B">' + v + '</text>'; } }
+      }
+      for (var k = Math.ceil((haut - 0.1) * 10); k <= Math.floor((h + 0.1) * 10); k++) { var v = k / 10, l = k % 10 === 0 ? 50 : k % 5 === 0 ? 36 : 24; s += '<path d="M' + (X + 3) + ' ' + y(v).toFixed(1) + 'h' + l + '" stroke="#1E293B" stroke-width="' + (k % 10 === 0 ? 1.7 : 1) + '" stroke-linecap="round"/>'; if (k % 10 === 0 && y(v) > 22 && y(v) < 300) { s += '<text class="oe-gr" x="' + (X + (bande ? 74 : 59)) + '" y="' + (y(v) + 6.5).toFixed(1) + '" font-size="18.5" font-weight="600" fill="#1E293B">' + v + '</text>'; } }
       s += '<path d="M' + X + ' 0V330M' + (X + W) + ' 0V330" stroke="#7C8DA3" stroke-width="1.8"/></g><rect x="150" y="10" width="196" height="306" rx="16" fill="none" stroke="#2A6BC4" stroke-width="1.4"/>';
       /* l'œil, à la hauteur du ménisque */
       s += '<g class="oe-oeil"><path d="M' + (X + W + 4) + ' ' + yv + 'H398" stroke="#D1345B" stroke-width="1.3" stroke-dasharray="5 5"/><path d="M402 ' + yv + 'Q423 ' + (yv - 21) + ' 446 ' + yv + 'Q423 ' + (yv + 21) + ' 402 ' + yv + 'Z" fill="#fff" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/><circle cx="419" cy="' + yv + '" r="8.4" fill="url(#oeI)"/><circle cx="417.5" cy="' + yv + '" r="3.7" fill="#0B1530"/><circle cx="420.5" cy="' + (yv - 2.8) + '" r="1.4" fill="#fff"/><path d="M404 ' + (yv - 13) + 'Q424 ' + (yv - 29) + ' 447 ' + (yv - 10) + '" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/></g>';
@@ -151,8 +157,8 @@
       var x = parseFloat(inp.value.replace(',', '.')); if (isNaN(x)) { msg.innerHTML = 'Écrivez un nombre, par exemple 12,40.'; return; }
       fig.querySelector('.oe-sol').setAttribute('visibility', 'visible');
       var e = Math.abs(x - V), bas = Math.ceil(V), mir = Math.abs(x - (bas + (bas - V))) < 0.051 || Math.abs(x - (Math.floor(V) + (Math.ceil(V) - V))) < 0.051;
-      if (e < 0.051) { if (!fini) { n++; ok++; } fini = true; msg.innerHTML = '✔ Oui&nbsp;: <b>' + fr(V) + ' mL</b>, lu au bas du ménisque, à une demi-graduation près. (' + ok + ' / ' + n + ')' + (/[.,]\d\d/.test(inp.value) ? '' : ' Écrivez toujours deux décimales&nbsp;: on distingue la demi-graduation.'); }
-      else { if (!fini) { n++; } fini = true; msg.innerHTML = '✘ ' + (Math.abs(V - Math.round(V)) > 0.06 && mir ? 'Attention au sens&nbsp;: sur une burette, le zéro est <b>en haut</b> et les valeurs augmentent vers le bas.' : e < 0.25 ? 'Presque&nbsp;: on lit au <b>bas</b> du ménisque, pas sur ses bords.' : 'Repérez le nombre juste au-dessus, puis comptez les dixièmes en descendant.') + ' On lisait <b>' + fr(V) + ' mL</b>.'; }
+      if (e < 0.051) { if (!fini) { n++; ok++; } fini = true; msg.innerHTML = '✔ Oui&nbsp;: <b>' + fr(V) + ' mL</b>, lu au ' + (bande ? 'contact des deux pointes' : 'bas du ménisque') + ', à une demi-graduation près. (' + ok + ' / ' + n + ')' + (/[.,]\d\d/.test(inp.value) ? '' : ' Écrivez toujours deux décimales&nbsp;: on distingue la demi-graduation.'); }
+      else { if (!fini) { n++; } fini = true; msg.innerHTML = '✘ ' + (Math.abs(V - Math.round(V)) > 0.06 && mir ? 'Attention au sens&nbsp;: sur une burette, le zéro est <b>en haut</b> et les valeurs augmentent vers le bas.' : e < 0.25 ? (bande ? 'Presque&nbsp;: on lit là où les deux pointes bleues <b>se touchent</b>.' : 'Presque&nbsp;: on lit au <b>bas</b> du ménisque, pas sur ses bords.') : 'Repérez le nombre juste au-dessus, puis comptez les dixièmes en descendant.') + ' On lisait <b>' + fr(V) + ' mL</b>.'; }
     }
     bV.addEventListener('click', verif); bN.addEventListener('click', neuf); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { verif(); } });
     neuf();

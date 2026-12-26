@@ -328,7 +328,7 @@ Pourtant son nombre d'onde est bien dans l'infrarouge 🧐
 
 <div class="nt-b nt-warn">
 <p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Une méthode rapide, mais pas la plus précise</p>
-<p>Préparer une gamme avec deux burettes graduées est rapide et économe en solution, mais ce n'est pas la méthode de dilution la plus précise&nbsp;: la lecture d'une burette graduée est moins précise qu'un volume délivré par une pipette jaugée et ajusté dans une fiole jaugée, surtout pour les petits volumes.</p>
+<p>Préparer une gamme avec deux burettes graduées est rapide et économe en solution, mais ce n'est pas la méthode de dilution la plus précise&nbsp;: la lecture d'une burette graduée est moins précise qu'un volume délivré par une pipette jaugée et ajusté dans une fiole jaugée, surtout pour les petits volumes. Où placer l'œil, et que faire d'une bande bleue&nbsp;? <a href="../titrages/#lire-burette">Lire une burette</a>.</p>
 <p>La méthode de référence, avec <b>pipette jaugée et fiole jaugée</b>, reste à <b>maîtriser</b>&nbsp;: elle est attendue aux épreuves écrites comme aux ECE. <a href="https://coursphychi.github.io/tspe/cours/dilution/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-right"></i>&nbsp; Le cours sur les dilutions</a></p>
 </div>
 
