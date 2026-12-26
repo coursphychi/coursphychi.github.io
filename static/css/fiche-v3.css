@@ -340,3 +340,12 @@
 
 /* formule hors ligne dans un énoncé : défile au lieu d élargir la page */
 .v3 .v3-eq { display: block; margin: .35em 0; text-align: center; overflow-x: auto; overflow-y: hidden; }
+/* auto:statistique */
+.v3 .v3-sfig img[src$="/st-s1.svg"] { width: 261px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/st-s2.svg"] { width: 147px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/st-s3.svg"] { width: 272px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/st-s4.svg"] { width: 288px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/st-s5.svg"] { width: 342px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/st-s6.svg"] { width: 346px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/st-s7.svg"] { width: 303px !important; max-height: none; }
+/* fin */
