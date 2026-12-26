@@ -1,0 +1,25 @@
+{{- /* Lire une burette, avec ou sans bande bleue au dos : méthode, animation (js/burette-bande.js) et sources. {{< burette-bande >}} */ -}}
+<div class="nt-b nt-prop" id="lire-burette">
+<p class="nt-tag"><i class="fa-solid fa-eye"></i>Lire une burette, avec ou sans bande bleue</p>
+<ul class="nt-facts">
+<li><b>Sans bande</b>&nbsp;: on lit au bas du ménisque.</li>
+<li><b>Avec une bande bleue au dos</b>&nbsp;: elle semble s'amincir en deux pointes. On lit là où elles <b>se touchent</b>. Ce point est plus net que le bas du ménisque.</li>
+<li><b>Dans les deux cas</b>, l'œil est à la hauteur du ménisque. Si les traits font le tour du tube, celui que l'on regarde doit alors apparaître comme une simple ligne droite.</li>
+<li>Garder le <b>même repère</b> pour le zéro et pour la lecture finale&nbsp;: le volume versé est une différence.</li>
+<li>Solution très foncée&nbsp;: ni la bande ni le bas du ménisque ne se voient. On lit au <b>haut</b> du ménisque, zéro compris.</li>
+</ul>
+</div>
+
+<div class="nt-lab bb-lab">
+<p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Animation interactive</p>
+<p class="nt-lab-title">Où placer l'œil&nbsp;?</p>
+<div class="nt-ctrl"><div class="nt-seg" role="radiogroup" aria-label="Déplacement de l'œil">
+<label><input type="radio" name="bb-sens" value="haut" checked><span>l'œil monte ou descend</span></label>
+<label><input type="radio" name="bb-sens" value="cote"><span>l'œil se décale sur le côté</span></label>
+</div></div>
+<div class="bb-z"></div>
+<label class="nt-ctrl">Position de l'œil&nbsp;: <b class="bb-d"></b><input type="range" min="-10" max="10" step="1" value="0" aria-label="Position de l'œil, en centimètres"></label>
+<p class="nt-msg" aria-live="polite"></p>
+<p class="nt-note">Images calculées en suivant la lumière à travers le verre et l'eau, pour un tube de 10&nbsp;mm de diamètre intérieur et un œil à 30&nbsp;cm. Sous la surface, le tube plein agit comme une loupe et élargit la bande&nbsp;; dans le ménisque, la surface courbe la rétrécit. Lecture au contact des deux pointes&nbsp;: <a href="https://culturesciences.chimie.ens.fr/thematiques/chimie-experimentale/techniques-d-analyse/utilisation-de-la-burette-graduee" target="_blank" rel="noopener">fiche de l'ENS</a>, <a href="https://www.brand.de/en/applications/volumetric-instruments/liquid-meniscus" target="_blank" rel="noopener">fabricant BRAND</a>.</p>
+</div>
+<script src="/js/burette-bande.js" defer></script>

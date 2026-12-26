@@ -145,9 +145,11 @@ draft = false
 <li><p>Prélever la prise d'essai à la pipette jaugée et la verser dans un erlenmeyer. Acidifier si la réaction support consomme des ions $\ce{H+}$. Lancer l'agitation.</p></li>
 <li><p>Premier titrage, <b>rapide</b>&nbsp;: verser millilitre par millilitre pour encadrer l'équivalence.</p></li>
 <li><p>Second titrage, <b>précis</b>&nbsp;: verser vite jusqu'à un ou deux millilitres avant, puis <b>goutte à goutte</b>, jusqu'au changement de couleur.</p></li>
-<li><p>Lire sur la burette le volume versé à l'équivalence, $\textcolor{#A31B63}{V_\text{E}}$.</p></li>
+<li><p>Lire sur la burette le volume versé à l'équivalence, $\textcolor{#A31B63}{V_\text{E}}$, l'œil à la hauteur du ménisque.</p></li>
 </ol>
 </div>
+
+{{< burette-bande >}}
 
 <div class="nt-lab" id="lab-burette">
 <p class="nt-tag"><i class="fa-solid fa-flask"></i>Animation</p>
