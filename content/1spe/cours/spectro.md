@@ -310,6 +310,18 @@ draft = false
 </ol>
 </div>
 
+Le réglage de l'appareil, en vidéo&nbsp;:
+
+{{< youtube-plus id="aTcJy2S1eCs" ratio="16x9" width="500" shadow=true rounded=true >}}
+
+### Placer la cuve {.nt-h3}
+
+La lumière doit traverser deux faces bien transparentes, toujours les mêmes, pour le blanc comme pour les mesures.
+
+{{< cuve-spectro >}}
+
+### S'entraîner {.nt-h3}
+
 <div class="nt-lab" id="lab-dosage">
 <p class="nt-tag"><i class="fa-solid fa-vial-circle-check"></i>Laboratoire virtuel</p>
 <p class="nt-lab-title">Doser le colorant bleu E133 d'une boisson</p>

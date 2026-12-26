@@ -38,6 +38,9 @@ td, th {
 {{< categorie "TP" >}}
 {{< doc lien="/tp-beer.pdf" titre="Concentration d'une espèce colorée" >}}
 {{< /categorie >}}
+{{< categorie "Vidéo" >}}
+{{< doc lien="https://youtu.be/aTcJy2S1eCs" titre="Utiliser le spectrophotomètre" note="tutoriel, 2 min 30" >}}
+{{< /categorie >}}
 {{< categorie "Activités" >}}
 {{< doc lien="/act-beer1.pdf" titre="La Bétadine" corrige="https://presentationssite.github.io/1spe/correc-beer/#/" >}}
 {{< doc lien="/act-beer2.pdf" titre="Tabagisme passif" note="qu. 4 à 7" >}}
