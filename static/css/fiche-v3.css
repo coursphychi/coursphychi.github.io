@@ -311,13 +311,6 @@
 .v3 .v3-sfig img[src$="/mi-s4.svg"] { width: 372px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/mi-s5.svg"] { width: 192px !important; max-height: none; }
 /* fin */
-/* auto:reseaux */
-.v3 .v3-sfig img[src$="/rz-s1.svg"] { width: 260px !important; max-height: none; }
-.v3 .v3-sfig img[src$="/rz-s2.svg"] { width: 560px !important; max-height: none; }
-.v3 .v3-sfig img[src$="/rz-s3.svg"] { width: 265px !important; max-height: none; }
-.v3 .v3-sfig img[src$="/rz-s4.svg"] { width: 424px !important; max-height: none; }
-.v3 .v3-sfig img[src$="/rz-s5.svg"] { width: 541px !important; max-height: none; }
-/* fin */
 /* auto:quantique */
 .v3 .v3-sfig img[src$="/qu-s1.svg"] { width: 353px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/qu-s2.svg"] { width: 341px !important; max-height: none; }
@@ -348,4 +341,62 @@
 .v3 .v3-sfig img[src$="/st-s5.svg"] { width: 342px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/st-s6.svg"] { width: 346px !important; max-height: none; }
 .v3 .v3-sfig img[src$="/st-s7.svg"] { width: 303px !important; max-height: none; }
+/* fin */
+/* auto:magnetostatique */
+.v3 .v3-sfig img[src$="/ms-s1.svg"] { width: 262px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ms-s2.svg"] { width: 155px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ms-s3.svg"] { width: 306px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ms-s4.svg"] { width: 233px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ms-s5.svg"] { width: 266px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ms-s6.svg"] { width: 346px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ms-s7.svg"] { width: 335px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/ms-s8.svg"] { width: 395px !important; max-height: none; }
+/* fin */
+/* auto:conduction */
+.v3 .v3-sfig img[src$="/cd-s1.svg"] { width: 291px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cd-s2.svg"] { width: 553px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cd-s3.svg"] { width: 227px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cd-s4.svg"] { width: 231px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cd-s5.svg"] { width: 296px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cd-s6.svg"] { width: 292px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cd-s7.svg"] { width: 302px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/cd-s8.svg"] { width: 357px !important; max-height: none; }
+/* fin */
+/* auto:reseaux */
+.v3 .v3-sfig img[src$="/rz-s1.svg"] { width: 260px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s2.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s3.svg"] { width: 265px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s4.svg"] { width: 424px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s5.svg"] { width: 541px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s6.svg"] { width: 378px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s7.svg"] { width: 350px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/rz-s8.svg"] { width: 276px !important; max-height: none; }
+/* fin */
+/* auto:ecoulements */
+.v3 .v3-sfig img[src$="/eco-s1.svg"] { width: 373px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/eco-s3.svg"] { width: 405px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/eco-s4.svg"] { width: 310px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/eco-s5.svg"] { width: 455px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/eco-s6.svg"] { width: 396px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/eco-s7.svg"] { width: 511px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/eco-s8.svg"] { width: 387px !important; max-height: none; }
+/* fin */
+/* auto:signal */
+.v3 .v3-sfig img[src$="/sig-s1.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sig-s2.svg"] { width: 485px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sig-s3.svg"] { width: 385px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sig-s4.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sig-s5.svg"] { width: 560px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sig-s6.svg"] { width: 428px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sig-s7.svg"] { width: 274px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sig-s8.svg"] { width: 464px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sig-s9.svg"] { width: 380px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/sig-s10.svg"] { width: 401px !important; max-height: none; }
+/* fin */
+/* auto:thermodynamique */
+.v3 .v3-sfig img[src$="/thm-s1.svg"] { width: 304px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/thm-s2.svg"] { width: 359px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/thm-s3.svg"] { width: 180px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/thm-s4.svg"] { width: 301px !important; max-height: none; }
+.v3 .v3-sfig img[src$="/thm-s5.svg"] { width: 319px !important; max-height: none; }
 /* fin */
