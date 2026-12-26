@@ -177,7 +177,7 @@ Les gestes réels, filmés par l'École normale supérieure&nbsp;:
 
 ## Le protocole {.nt-h2}
 
-<img class="nt-fig-prot" src="/protdilution.png" alt="Les quatre étapes d'une dilution : 1. prélever la solution mère à la pipette jaugée munie d'une propipette ; 2. verser le contenu de la pipette dans la fiole jaugée ; 3. boucher et agiter ; 4. compléter à la pissette jusqu'au trait de jauge, le bas du ménisque à hauteur des yeux" style="max-width:100%;">
+<img class="nt-fig-prot" src="/protdilution.png" alt="Les cinq étapes d'une dilution : 1. prélever la solution mère à la pipette jaugée munie d'une propipette ; 2. verser le contenu de la pipette dans la fiole jaugée ; 3. boucher et agiter ; 4. compléter à l'eau distillée jusqu'au trait de jauge, le bas du ménisque à hauteur des yeux ; 5. reboucher et retourner plusieurs fois" style="max-width:100%;">
 
 <div class="nt-b nt-proto">
 <p class="nt-tag"><i class="fa-solid fa-flask-vial"></i>Protocole&nbsp;: préparer une solution par dilution</p>
@@ -189,8 +189,10 @@ Les gestes réels, filmés par l'École normale supérieure&nbsp;:
 <p class="nt-ece">La fiole a été rincée à l'eau distillée (elle peut donc contenir un peu d'eau). Laisser la pipette s'écouler librement, pointe contre la paroi intérieure du col, et ne jamais souffler la dernière goutte&nbsp;: la pipette est étalonnée pour la garder. <b>Si la pipette est à deux traits</b>, ne verser que jusqu'au second trait, en arrêtant l'écoulement quand le bas du ménisque affleure ce trait, placé à hauteur des yeux.</p></li>
 <li><p><span class="nt-must">Remplir la fiole aux trois quarts environ avec de l'eau distillée, la boucher et agiter</span> pour homogénéiser.</p>
 <p class="nt-ece">Agiter en retournant la fiole plusieurs fois, en tenant le bouchon. Agiter avant d'atteindre le trait de jauge permet d'homogénéiser plus facilement, et de laisser le volume se stabiliser.</p></li>
-<li><p><span class="nt-must">Compléter avec de l'eau distillée jusqu'au trait de jauge</span>, <span class="nt-must">puis boucher et agiter de nouveau</span>.</p>
+<li><p><span class="nt-must">Compléter avec de l'eau distillée jusqu'au trait de jauge</span>.</p>
 <p class="nt-ece">Terminer goutte à goutte, de préférence avec une pipette en plastique, fiole posée et accroupi devant elle&nbsp;: le bas du ménisque doit être tangent au trait de jauge, l'œil à la hauteur du trait. Si l'on dépasse le trait, il faut tout recommencer.</p></li>
+<li><p><span class="nt-must">Reboucher et retourner la fiole plusieurs fois</span>, pour homogénéiser.</p>
+<p class="nt-ece">Tenir le bouchon avec la paume. L'eau ajoutée en dernier est restée dans le col&nbsp;: sans ce geste, la solution est trop diluée en haut et trop concentrée en bas.</p></li>
 </ol>
 </div>
 
