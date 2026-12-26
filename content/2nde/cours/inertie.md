@@ -147,6 +147,12 @@ details.nt-d pre { overflow-x: auto; margin: 0.6em 0 !important; padding: 0.7em 
 <p>Le <span class="imp nt-hole">repos</span> en est un cas particulier, celui d'un vecteur vitesse nul. Il dépend du référentiel&nbsp;: dans un train qui roule en ligne droite à vitesse constante, une personne assise est au repos par rapport au wagon, et en mouvement rectiligne uniforme par rapport au sol.</p>
 </div>
 
+<div class="nt-b nt-ex">
+<p class="nt-tag"><i class="fa-solid fa-landmark"></i>L'énoncé de Newton</p>
+<p><i>«&nbsp;Tout corps persévère dans l'état de repos ou de mouvement uniforme en ligne droite dans lequel il se trouve, à moins que quelque force n'agisse sur lui, et ne le contraigne à changer d'état.&nbsp;»</i></p>
+<p class="nt-note">Isaac Newton, <i>Principes mathématiques de la philosophie naturelle</i> (1687), traduction d'Émilie du Châtelet (1759).</p>
+</div>
+
 <p>C'est une <b>équivalence</b> (une propriété «&nbsp;si et seulement si&nbsp;»), qu'on peut réexprimer ainsi&nbsp;:</p>
 
 <div class="nt-b nt-prop">
