@@ -305,7 +305,7 @@ draft = false
 <div class="nt-lab" id="lab-modes">
 <p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Animation interactive</p>
 <p class="nt-lab-title">Trois façons de transférer de l'énergie</p>
-<div class="nt-ctrl">
+<div class="nt-ctrl" data-notion="modes">
 <div class="nt-seg" role="radiogroup">
 <label><input type="radio" name="tmode" value="cond" checked><span>conduction</span></label>
 <label><input type="radio" name="tmode" value="conv"><span>convection</span></label>
@@ -772,6 +772,7 @@ Où on a utilisé la loi de Newton, $\Phi=hS\left(T_\mathrm{ext}-T\right)$.</p><
 <p class="nt-note">Les largeurs des flèches sont proportionnelles aux flux (en $\pu{W*m-2}$). Actuellement, $\alpha$ vaut environ 0,80 et $A$ environ 0,30, ce qui donne une température moyenne de surface d'environ 16&nbsp;°C. Sans effet de serre, elle serait d'environ −18&nbsp;°C.</p>
 </div>
 
+{{< anim id="lab-influence" titre="Effet de serre et albédo&nbsp;: qui fait quoi&nbsp;?" h="350" >}}Modèle à une couche&nbsp;: $T = \left(\dfrac{2(1-A)\,\varphi_S}{\sigma(2-\alpha)}\right)^{1/4}$ avec $\varphi_S = \pu{340 W*m-2}$.{{< /anim >}}
 
 ## Testez-vous {.nt-h2}
 

@@ -226,6 +226,8 @@ hidden = true
 <p>Il n'y a pas d'interaction, chaque onde évoluant indépendamment l'une de l'autre, mais il y a <span class="imp nt-hole">superposition</span> des perturbations.</p>
 </div>
 
+{{< anim id="lab-croise" titre="Deux ondes se croisent" h="360" >}}Au moment du croisement, la corde peut monter plus haut que chaque onde seule, ou presque s'aplatir.{{< /anim >}}
+
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-list-check"></i>Conditions d'observation</p>
 <ul class="nt-facts">
@@ -306,6 +308,8 @@ hidden = true
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
 <p>L'entier $k$ est appelé <span class="imp nt-hole">ordre d'interférence</span>.</p>
 </div>
+
+{{< anim id="lab-chemins" titre="Deux chemins jusqu'au point M" h="420" >}}Faites glisser le point M. Le morceau orange est la différence de marche $\delta$&nbsp;: c'est elle, comparée à $\lambda$, qui décide de tout.{{< /anim >}}
 
 <div class="nt-lab" id="lab-sources">
 <p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Animation interactive</p>

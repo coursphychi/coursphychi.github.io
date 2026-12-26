@@ -319,6 +319,8 @@ hidden = true
 
 <p class="nt-cap">La même puissance traverse 1 carré à la distance $d$, 4 carrés à $2d$, 9 carrés à $3d$&nbsp;: chaque carré coloré reçoit 4 fois, puis 9 fois moins de puissance.</p>
 
+{{< anim id="lab-cone" titre="La même énergie sur une surface plus grande" h="340" >}}Chaque point porte la même part d'énergie. Leur nombre ne change pas&nbsp;: ils s'écartent.{{< /anim >}}
+
 <div class="nt-lab" id="lab-dist">
 <p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Animation interactive</p>
 <p class="nt-lab-title">Éloignez-vous de la source</p>

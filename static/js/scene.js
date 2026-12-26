@@ -61,11 +61,13 @@
      decor : objets et paysages aux couleurs d'origine, traits et textes transposés. */
   var MODES = {
     'lab-fente': { screen: 'tel' }, 'lab-young': { screen: 'tel' }, 'lab-formes': 'tel', 'lab-sources': 'tel', 'lab-spectre': 'photo', 'lab-exo': { orbit: 'tel', line: 'photo' },
-    'lab-separ': 'decor', 'lab-terre': 'tel', 'lab-tours': 'decor', 'lab-gal': 'decor', 'lab-tep': 'tel', 'lab-canon': 'tel', 'lab-circ': 'tel', 'lab-pe': 'decor'
+    'lab-separ': 'decor', 'lab-terre': 'tel', 'lab-tours': 'decor', 'lab-gal': 'decor', 'lab-tep': 'tel', 'lab-canon': 'tel', 'lab-circ': 'tel', 'lab-pe': 'decor',
+    'lab-modes': function (l) { return l.querySelector('[value="ray"]:checked') ? 'tel' : ''; }
   };
   function mode(c) {
     var e = etat(c), k = c.canvas; if (e.mode !== undefined) { return e.mode; } if (!k.isConnected) { return 'tel'; }
-    var l = k.closest('.nt-lab'), m = k.dataset.scene || (l && MODES[l.id]) || ''; if (typeof m === 'object') { var g = ''; Object.keys(m).forEach(function (n) { if (k.classList.contains(n)) { g = m[n]; } }); m = g; }
+    var l = k.closest('.nt-lab'), m = k.dataset.scene || (l && MODES[l.id]) || ''; if (typeof m === 'function') { m = m(l); e.dyn = true; }
+    if (typeof m === 'object') { var g = ''; Object.keys(m).forEach(function (n) { if (k.classList.contains(n)) { g = m[n]; } }); m = g; }
     return (e.mode = m);
   }
 
@@ -79,6 +81,7 @@
   var sv = P.save, rs = P.restore, fr = P.fillRect, cr = P.clearRect, ft = P.fillText, stx = P.strokeText;
   P.save = function () { var e = etat(this); e.pile.push([e.f, e.s]); return sv.call(this); };
   P.restore = function () { var e = etat(this), v = e.pile.pop(); if (v) { e.f = v[0]; e.s = v[1]; } return rs.call(this); };
+  P.clearRect = function () { var e = brut.get(this); if (e && e.dyn) { e.mode = undefined; } return cr.apply(this, arguments); };
   P.fillRect = function (x, y, w, h) {
     var c = this.canvas, m = this.getTransform(), e = etat(this);
     if (typeof e.f !== 'string' && e.f.__clair > 0.8 && !tel(this) && x * m.a + m.e <= 2 && y * m.d + m.f <= 2 && (x + w) * m.a + m.e >= c.width - 3 && (y + h) * m.d + m.f >= c.height * 0.5) { return; }

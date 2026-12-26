@@ -298,6 +298,8 @@ Pour l'obtenir, on calcule un taux de variation sur un petit intervalle, puis on
 </div>
 </details>
 
+{{< anim id="lab-espace" titre="Un mouvement dans l'espace" h="430" >}}Tournez la vue&nbsp;: la trajectoire ne change pas, seule sa projection sur l'écran change.{{< /anim >}}
+
 ## Mouvements rectilignes {.nt-h2}
 
 <div class="nt-b nt-def">
@@ -407,7 +409,7 @@ Pour l'obtenir, on calcule un taux de variation sur un petit intervalle, puis on
 <p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Animation interactive</p>
 <p class="nt-lab-title">Le repère de Frenet en mouvement</p>
 <canvas style="height:340px;" aria-label="Point en mouvement circulaire avec son repère de Frenet, son vecteur vitesse et son vecteur accélération"></canvas>
-<div class="nt-ctrl">Mouvement&nbsp;:
+<div class="nt-ctrl" data-notion="acc">Mouvement&nbsp;:
 <div class="nt-seg" role="radiogroup">
 <label><input type="radio" name="circ" value="unif" checked><span>uniforme</span></label>
 <label><input type="radio" name="circ" value="acc"><span>accéléré</span></label>
@@ -415,11 +417,11 @@ Pour l'obtenir, on calcule un taux de variation sur un petit intervalle, puis on
 </div>
 </div>
 <div class="nt-btns">
-<label class="nt-check"><input type="checkbox" data-p="comp" checked> Composantes $a_T$ et $a_N$</label>
+<label class="nt-check" data-notion="acc"><input type="checkbox" data-p="comp" checked> Composantes $a_T$ et $a_N$</label>
 <button type="button" class="nt-btn nt-btn-main" data-act="play"><i class="fa-solid fa-pause"></i>&nbsp; Pause</button>
 </div>
-<div class="nt-read" aria-live="polite"><span>$v$ = <b class="out-v"></b></span><span>$a_T$ = <b class="out-at"></b></span><span>$a_N = v^2/R$ = <b class="out-an"></b></span></div>
-<p class="nt-msg" aria-live="polite"></p>
+<div class="nt-read" data-notion="acc" aria-live="polite"><span>$v$ = <b class="out-v"></b></span><span>$a_T$ = <b class="out-at"></b></span><span>$a_N = v^2/R$ = <b class="out-an"></b></span></div>
+<p class="nt-msg" data-notion="acc" aria-live="polite"></p>
 </div>
 
 <div class="nt-b nt-demo-box">
@@ -1192,6 +1194,7 @@ a.append(sqrt(ax[i]**2 + ay[i]**2))  # norme</code></pre>
       var uT = [-Math.sin(theta), -Math.cos(theta)], uN = [-Math.cos(theta), Math.sin(theta)];   /* en coordonnées écran, sens trigonométrique */
       c.strokeStyle = 'rgba(30,41,59,.25)'; c.setLineDash([4, 4]); c.lineWidth = 1; c.beginPath(); c.moveTo(cx, cy); c.lineTo(mx, my); c.stroke(); c.setLineDash([]);
       var aT = AT[mode], aN = v * v / R, KV = 0.45 * k, KA = 0.24 * k;
+      if (!(window.SANS && window.SANS('acc'))) {   /* dans une présentation, le repère seul d'abord */
       arrow(c, mx, my, mx + uT[0] * v * KV, my + uT[1] * v * KV, CV, 3.2);
       /* étiquette au milieu du vecteur, décalée vers l'extérieur du cercle : elle suit le vecteur sans jamais le couvrir */
       var ro = [Math.cos(theta), -Math.sin(theta)];
@@ -1205,7 +1208,8 @@ a.append(sqrt(ax[i]**2 + ay[i]**2))  # norme</code></pre>
       }
       arrow(c, mx, my, axs, ays, CA, 3.2);
       vecLabel(c, 'a', axs + (axs - mx) * 0.12, ays + (ays - my) * 0.12 + 4, CA);
-      var U = 0.26 * k;
+      }
+      var U = (window.SANS && window.SANS('acc') ? 0.45 : 0.26) * k;
       arrow(c, mx, my, mx + uT[0] * U, my + uT[1] * U, col('--slate'), 1.6); arrow(c, mx, my, mx + uN[0] * U, my + uN[1] * U, col('--slate'), 1.6);
       /* étiquettes des vecteurs unitaires, décalées sur le côté pour ne pas chevaucher v et a */
       vecLabel(c, 'u\u209c', mx + uT[0] * U * 0.6 - uN[0] * 18, my + uT[1] * U * 0.6 - uN[1] * 18 + 6, col('--slate'));   /* vecteurs unitaires : notés avec leur flèche */

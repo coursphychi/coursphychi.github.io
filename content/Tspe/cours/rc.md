@@ -384,6 +384,8 @@ $$u_C(t) = A\,\mathrm{e}^{-t/RC} + E$$</p></li>
 <p>Au bout de $5\tau$, on approche le régime permanent ($E$ pour la charge, 0 pour la décharge) à mieux de 99&nbsp;%&nbsp;: c'est un critère de séparation entre <span class="imp nt-hole">régime transitoire</span> et <span class="imp nt-hole">régime permanent</span>.</p>
 </div>
 
+{{< anim id="lab-rctau" titre="L'influence de τ" h="340" >}}L'échelle des axes est fixe&nbsp;: on voit la courbe s'étirer quand $\tau$ augmente.{{< /anim >}}
+
 <div class="nt-lab" id="lab-tau">
 <p class="nt-tag"><i class="fa-solid fa-hand-pointer"></i>Entraînement</p>
 <p class="nt-lab-title">Lire la constante de temps sur une courbe</p>

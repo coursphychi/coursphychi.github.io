@@ -45,9 +45,10 @@
     var rs = el('div', 'nt-ctrls'), sg = [];
     (d.r || []).forEach(function (r) {
       p[r.k] = r.v;
+      if (r.cache) { return; }
       if (r.choix) {
         var bx = el('div', 'nt-seg'); bx.style.justifyContent = 'center'; bx.style.margin = '0.7em 0 0.2em';
-        r.choix.forEach(function (o) { var l = el('label'), i = el('input'); i.type = 'radio'; i.name = root.id + '-' + r.k; i.checked = o[0] === r.v; l.appendChild(i); l.appendChild(el('span', '', o[1])); bx.appendChild(l); i.addEventListener('change', function () { p[r.k] = o[0]; if (r.fn) { r.fn(p, o[0]); } t = d.remise ? 0 : t; tout(); }); maj.push(function () { i.checked = p[r.k] === o[0]; }); });
+        r.choix.forEach(function (o) { var l = el('label'), i = el('input'); i.type = 'radio'; i.name = root.id + '-' + r.k; i.value = o[0]; i.checked = o[0] === r.v; l.appendChild(i); l.appendChild(el('span', '', o[1])); bx.appendChild(l); i.addEventListener('change', function () { p[r.k] = o[0]; if (r.fn) { r.fn(p, o[0]); } t = d.remise ? 0 : t; tout(); }); maj.push(function () { i.checked = p[r.k] === o[0]; }); });
         sg.push(bx); return;
       }
       var L = el('label', 'nt-ctrl', r.nom + '&nbsp;: '), v = el('b'), i = el('input'); i.type = 'range'; i.min = r.min; i.max = r.max; i.step = r.pas; i.value = r.v; L.appendChild(v); L.appendChild(i); rs.appendChild(L);
@@ -77,6 +78,130 @@
   }
 
   function sans(n) { return !!window.SANS && window.SANS(n); }                             /* notion pas encore vue dans la présentation : voir scene.js */
+
+  /* ================= Superposition : deux ondes se croisent ================= */
+  def('lab-croise', {
+    anime: true, remise: true, alt: 'Deux perturbations avancent l\u2019une vers l\u2019autre sur une corde, se superposent, puis repartent inchangées',
+    r: [{ k: 's', v: 1, choix: [[1, 'même côté'], [-1, 'côtés opposés']] }, { k: 'a', nom: 'Amplitude de l\u2019onde 2', min: 0.3, max: 1, pas: 0.05, v: 0.7, f: function (v) { return fx(v, 2) + ' × onde 1'; } }],
+    msg: function () { return 'Au croisement, les amplitudes <b>s\u2019additionnent</b>. Ensuite, chaque onde continue comme si l\u2019autre n\u2019avait jamais existé.'; },
+    dessin: function (c, w, h, p, t) {
+      var u = (t % 8) / 8, x1 = -6 + 12 * u, x2 = 6 - 12 * u, X = function (x) { return w / 2 + x * (w - 110) / 12; }, k = h * 0.17;
+      var f1 = function (x) { return Math.exp(-(x - x1) * (x - x1) / 0.55); }, f2 = function (x) { return p.s * p.a * Math.exp(-(x - x2) * (x - x2) / 0.3); };
+      function ligne(f, y, col, l, d) { c.save(); c.strokeStyle = col; c.lineWidth = l; c.lineJoin = 'round'; if (d) { c.setLineDash(d); } c.beginPath(); for (var i = 0; i <= 300; i++) { var x = -6 + i * 0.04; if (i) { c.lineTo(X(x), y - f(x) * k); } else { c.moveTo(X(x), y - f(x) * k); } } c.stroke(); c.restore(); }
+      [[f1, 0.2, B, 'onde 1 seule', x1, 1], [f2, 0.43, R, 'onde 2 seule', x2, -1]].forEach(function (q) { ligne(q[0], h * q[1], q[2], 2.4); txt(c, q[3], 10, h * q[1] - 10, q[2], 13, 'left', 1); if (Math.abs(q[4]) < 5) { fleche(c, X(q[4]) + q[5] * 26, h * q[1] - 12, X(q[4]) + q[5] * 62, h * q[1] - 12, q[2], 2); } });
+      var y = h * 0.82; ligne(f1, y, B, 1.6, [5, 4]); ligne(f2, y, R, 1.6, [5, 4]); ligne(function (x) { return f1(x) + f2(x); }, y, V, 4); txt(c, 'sur la corde : la somme', 10, y + 24, V, 13, 'left', 1);
+    }
+  });
+
+  /* ================= Deux chemins jusqu'au point M ================= */
+  function chemins(p, w, h) {
+    var S1 = [w * 0.1, h * 0.17], S2 = [w * 0.1, h * 0.43], M = [p.mx * w, p.my * h], l = p.l * w / 900, d1 = Math.hypot(M[0] - S1[0], M[1] - S1[1]), d2 = Math.hypot(M[0] - S2[0], M[1] - S2[1]);
+    return { S1: S1, S2: S2, M: M, l: l, d1: d1, d2: d2, q: (d2 - d1) / l };
+  }
+  def('lab-chemins', {
+    anime: true, alt: 'Deux sources en phase, les ondes qu\u2019elles envoient vers le point M, et le signal reçu en M',
+    r: [{ k: 'mx', v: 0.56, cache: 1 }, { k: 'my', v: 0.56, cache: 1 }, { k: 'l', nom: 'Longueur d\u2019onde ' + I('λ'), min: 30, max: 90, pas: 1, v: 56, libre: 1, f: function (v) { return fx(v / 10, 1) + ' cm'; } }],
+    b: [{ nom: 'M sur la médiatrice', fn: function (p) { p.mx = 0.75; p.my = 0.3; } }],
+    glisser: function (p, x, y, w, h) { p.mx = Math.max(0.35, Math.min(0.97, x / w)); p.my = Math.max(0.05, Math.min(0.56, y / h)); },
+    sortie: function (p) { var g = chemins(p, 900, 420); return ['différence de marche ' + I('δ') + ' = ' + I('d') + '<sub>2</sub> − ' + I('d') + '<sub>1</sub> = <b>' + fx(g.q, 2) + ' ' + I('λ') + '</b>']; },
+    msg: function (p) { var q = Math.abs(chemins(p, 900, 420).q), r = Math.abs(q - Math.round(q)); return r < 0.09 ? '<b>Interférence constructive</b>&nbsp;: les deux ondes arrivent en phase, la différence de marche est un nombre entier de longueurs d\u2019onde.' : r > 0.41 ? '<b>Interférence destructive</b>&nbsp;: elles arrivent en opposition de phase, M reste immobile.' : 'Cas intermédiaire. Déplacez M pour que le morceau orange contienne un nombre entier, ou demi-entier, de longueurs d\u2019onde.'; },
+    dessin: function (c, w, h, p, t) {
+      var g = chemins(p, w, h), ref = chemins(p, 900, 420), T = 2, ph = 2 * Math.PI * t / T, fz = ref.q * 2 * Math.PI;
+      function onde(S, d, col, extra) {
+        var a = Math.atan2(g.M[1] - S[1], g.M[0] - S[0]), n = Math.round(d); c.save(); c.translate(S[0], S[1]); c.rotate(a);
+        seg(c, 0, 0, d, 0, GC, 1); if (extra > 1) { c.strokeStyle = O; c.globalAlpha = 0.45; c.lineWidth = 22; c.beginPath(); c.moveTo(d - extra, 0); c.lineTo(d, 0); c.stroke(); c.globalAlpha = 1; }
+        c.strokeStyle = col; c.lineWidth = 2.4; c.beginPath(); for (var i = 0; i <= n; i += 2) { var y = -9 * Math.cos(ph - 2 * Math.PI * i / g.l); if (i) { c.lineTo(i, y); } else { c.moveTo(i, y); } } c.stroke(); c.restore();
+      }
+      onde(g.S1, g.d1, B, g.d1 - g.d2); onde(g.S2, g.d2, R, g.d2 - g.d1);
+      [[g.S1, 'S₁', B], [g.S2, 'S₂', R]].forEach(function (q) { rond(c, q[0][0], q[0][1], 7, q[2]); txt(c, q[1], q[0][0] - 14, q[0][1] + 5, q[2], 16, 'right', 1); });
+      rond(c, g.M[0], g.M[1], 8, V, '#fff'); txt(c, 'M', g.M[0] + 14, g.M[1] + 6, V, 17, 'left', 1);
+      /* signaux reçus en M au cours du temps */
+      var y0 = h * 0.8, k = h * 0.072, xa = w * 0.1, xb = w * 0.97, f1 = 2 * Math.PI * g.d1 / g.l;
+      function sig2(f, col, l, d) { c.save(); c.strokeStyle = col; c.lineWidth = l; if (d) { c.setLineDash(d); } c.beginPath(); for (var x = xa; x <= xb; x += 2) { var s = ph - f1 - (xb - x) / (w * 0.12) * 2 * Math.PI, y = y0 - k * f(s); if (x > xa) { c.lineTo(x, y); } else { c.moveTo(x, y); } } c.stroke(); c.restore(); }
+      seg(c, xa, y0, xb, y0, GC, 1); sig2(Math.cos, B, 1.8, [6, 4]); sig2(function (s) { return Math.cos(s - fz); }, R, 1.8, [6, 4]); sig2(function (s) { return Math.cos(s) + Math.cos(s - fz); }, V, 3.6);
+      txt(c, 'reçu en M', xa - 8, y0 - 6, V, 13, 'right', 1); txt(c, '(somme)', xa - 8, y0 + 12, V, 12, 'right');
+    }
+  });
+
+  /* ================= L'énergie s'étale : loi en 1/d² ================= */
+  def('lab-cone', {
+    alt: 'Une source éclaire un carreau à la distance 1, quatre carreaux à la distance 2, neuf à la distance 3',
+    r: [{ k: 'd', nom: 'Distance à la source ' + I('d'), min: 1, max: 3, pas: 0.05, v: 1, f: function (v) { return fx(v, 2).replace(/,?0+$/, '') + ' × ' + I('d') + '<sub>0</sub>'; } }],
+    b: [1, 2, 3].map(function (n) { return { nom: I('d') + ' = ' + (n > 1 ? n + ' ' : '') + I('d') + '<sub>0</sub>', fn: function (p) { p.d = n; } }; }),
+    sortie: function (p) { if (p.d < 1.001) { return ['référence&nbsp;: une surface, une intensité ' + I('I') + '<sub>0</sub>']; } return ['surface traversée&nbsp;: <b>× ' + sig(p.d * p.d, 2) + '</b>', 'intensité sonore&nbsp;: <b>÷ ' + sig(p.d * p.d, 2) + '</b>', 'niveau sonore&nbsp;: <b>−' + sig(20 * Math.log10(p.d), 2) + ' dB</b>']; },
+    msg: function () { return 'La même énergie (les points) se répartit sur une surface deux fois plus haute <b>et</b> deux fois plus large&nbsp;: quatre fois plus grande.'; },
+    dessin: function (c, w, h, p) {
+      var s = Math.min(h * 0.225, w * 0.12), x0 = w * 0.08, y0 = h * 0.5, u = (w * 0.76) / 3, kx = 0.42, ky = 0.3;
+      var pt = function (d, a, b) { return [x0 + d * u + a * d * s * kx, y0 + b * d * s - a * d * s * ky]; };   /* a, b entre −½ et ½ */
+      var quad = function (d) { return [pt(d, -0.5, -0.5), pt(d, 0.5, -0.5), pt(d, 0.5, 0.5), pt(d, -0.5, 0.5)]; };
+      function trace(L, fond, col, l, dash) { c.save(); c.beginPath(); L.forEach(function (q, i) { if (i) { c.lineTo(q[0], q[1]); } else { c.moveTo(q[0], q[1]); } }); c.closePath(); if (fond) { c.fillStyle = fond; c.fill(); } c.strokeStyle = col; c.lineWidth = l; if (dash) { c.setLineDash(dash); } c.stroke(); c.restore(); }
+      quad(3).forEach(function (q) { seg(c, x0, y0, q[0], q[1], '#94A3B8', 1.2, [4, 5]); });
+      [1, 2, 3].forEach(function (d) { trace(quad(d), null, '#94A3B8', 1.4, [5, 5]); if (d < 3) { txt(c, (d > 1 ? d + ' ' : '') + 'd₀', pt(d, 0, 0.5)[0], h - 8, G, 15, 'center', 1); } else { txt(c, '3 d₀', pt(3, 0.5, 0.5)[0] + 26, h - 8, G, 15, 'center', 1); } });
+      trace(quad(p.d), 'rgba(42,107,196,.35)', B, 3);
+      var n = Math.round(p.d), i; if (Math.abs(p.d - n) < 0.03 && n > 1) { for (i = 1; i < n; i++) { var e = i / n - 0.5, a1 = pt(p.d, e, -0.5), a2 = pt(p.d, e, 0.5), b1 = pt(p.d, -0.5, e), b2 = pt(p.d, 0.5, e); seg(c, a1[0], a1[1], a2[0], a2[1], B, 2); seg(c, b1[0], b1[1], b2[0], b2[1], B, 2); } }
+      for (i = 0; i < 36; i++) { var q = pt(p.d, (i % 6 + 0.5) / 6 - 0.5, (Math.floor(i / 6) + 0.5) / 6 - 0.5); rond(c, q[0], q[1], 2.2 + 0.7 * p.d, O); }
+      rond(c, x0, y0, 12, R); txt(c, 'source', x0, y0 + 32, R, 14, 'center', 1);
+    }
+  });
+
+  /* ================= Circuit RC : influence de τ ================= */
+  def('lab-rctau', {
+    alt: 'Tension du condensateur au cours du temps, à échelle fixe, pour la charge ou la décharge',
+    r: [{ k: 'm', v: 'c', choix: [['c', 'charge'], ['d', 'décharge']] }, { k: 'ta', nom: 'Constante de temps ' + I('τ'), min: 0.5, max: 8, pas: 0.1, v: 2, f: function (v) { return fx(v, 1) + ' ms'; } }, { k: 'E', nom: 'Tension ' + I('E'), min: 2, max: 10, pas: 0.5, v: 8, f: function (v) { return fx(v, 1) + ' V'; } }],
+    sortie: function (p) { if (sans('p63')) { return [I('τ') + ' = <b>' + fx(p.ta, 1) + ' ms</b>']; } return ['à ' + I('t') + ' = ' + I('τ') + '&nbsp;: <b>' + (p.m === 'c' ? '63' : '37') + ' % de ' + I('E') + '</b>, soit <b>' + fx(p.E * (p.m === 'c' ? 0.632 : 0.368), 1) + ' V</b>', '5' + I('τ') + ' = <b>' + fx(5 * p.ta, 1) + ' ms</b>']; },
+    msg: function () { return 'Plus τ est grand, plus l\u2019évolution est lente. Changer ' + I('E') + ' change la hauteur, pas la durée.'; },
+    dessin: function (c, w, h, p) {
+      var ch = p.m === 'c', f = function (t) { return p.E * (ch ? 1 - Math.exp(-t / p.ta) : Math.exp(-t / p.ta)); }, fin = ch ? p.E : 0, gx = [], gy = [], i;
+      for (i = 0; i <= 40; i += 5) { gx.push([i, String(i)]); } for (i = 0; i <= 10; i += 2) { gy.push([i, String(i)]); }
+      var rp = repere(c, 50, 34, w - 84, h - 84, 0, 40, 0, 11, gx, gy, 't (ms)', 'uC (V)'), x5 = rp.X(Math.min(40, 5 * p.ta));
+      c.fillStyle = 'rgba(5,150,105,.14)'; c.fillRect(x5, rp.Y(11), rp.X(40) - x5, rp.Y(0) - rp.Y(11)); if (5 * p.ta < 31) { txt(c, 'régime permanent', (x5 + rp.X(40)) / 2, rp.Y(10.2), V, 13, 'center', 1); }
+      if (5 * p.ta > 8) { txt(c, 'régime transitoire', (rp.X(0) + x5) / 2, rp.Y(10.2), G, 13, 'center', 1); }
+      seg(c, rp.X(0), rp.Y(fin), rp.X(40), rp.Y(fin), G, 1.5, [6, 5]); seg(c, rp.X(0), rp.Y(p.E - fin), rp.X(p.ta), rp.Y(fin), P, 2.2, [6, 4]); rp.courbe(f, M, 3.6);
+      seg(c, rp.X(p.ta), rp.Y(fin), rp.X(p.ta), rp.Y(0), P, 1.6, [4, 4]); if (!sans('p63')) { seg(c, rp.X(0), rp.Y(f(p.ta)), rp.X(p.ta), rp.Y(f(p.ta)), O, 1.6, [4, 4]); rond(c, rp.X(p.ta), rp.Y(f(p.ta)), 5.5, O, '#fff'); }
+      txt(c, 'τ', rp.X(p.ta), rp.Y(0) - 8, P, 17, 'left', 1); if (!sans('p63')) { txt(c, ch ? '63 % de E' : '37 % de E', rp.X(p.ta) + 10, rp.Y(f(p.ta)) + (ch ? 18 : -8), O, 13, 'left', 1); }
+    }
+  });
+
+  /* ================= Température de surface : effet de serre et albédo ================= */
+  function tTerre(a, A) { return Math.pow(340.4 * 2 * (1 - A) / (5.67e-8 * (2 - a)), 0.25) - 273.15; }
+  def('lab-influence', {
+    alt: 'Température moyenne de surface en fonction de l\u2019absorption de l\u2019atmosphère ou de l\u2019albédo',
+    r: [{ k: 'x', v: 'a', choix: [['a', 'effet de serre ' + I('α')], ['A', 'albédo ' + I('A')]] }, { k: 'a', nom: 'Part de l\u2019infrarouge absorbée ' + I('α'), min: 0, max: 100, pas: 1, v: 80, f: function (v) { return v + ' %'; } }, { k: 'A', nom: 'Albédo ' + I('A'), min: 0, max: 90, pas: 1, v: 30, f: function (v) { return v + ' %'; } }],
+    b: [{ nom: 'Terre actuelle', fn: function (p) { p.a = 80; p.A = 30; } }],
+    sortie: function (p) { return ['température moyenne de surface&nbsp;: <b>' + fx(tTerre(p.a / 100, p.A / 100), 0) + ' °C</b>']; },
+    msg: function (p) { return p.x === 'a' ? 'Plus l\u2019atmosphère absorbe l\u2019infrarouge, plus la surface se réchauffe. Sans effet de serre, avec l\u2019albédo actuel, il ferait −18 °C.' : 'Plus la planète réfléchit la lumière, plus elle se refroidit&nbsp;: la glace qui fond, elle, fait baisser l\u2019albédo.'; },
+    dessin: function (c, w, h, p) {
+      var sa = p.x === 'a', f = function (x) { return sa ? tTerre(x / 100, p.A / 100) : tTerre(p.a / 100, x / 100); }, gx = [], gy = [], i, x = sa ? p.a : p.A, y = f(x);
+      for (i = 0; i <= 100; i += 10) { gx.push([i, i + ' %']); } for (i = -80; i <= 60; i += 20) { gy.push([i, String(i).replace('-', '−')]); }
+      var rp = repere(c, 58, 32, w - 96, h - 82, 0, 100, -100, 70, gx, gy, sa ? 'part de l\u2019infrarouge absorbée α' : 'albédo A', 'température (°C)');
+      seg(c, rp.X(0), rp.Y(0), rp.X(100), rp.Y(0), T, 1.6, [6, 5]); txt(c, 'l\u2019eau gèle', rp.X(100) - 4, rp.Y(0) + 17, T, 12.5, 'right', 1);
+      rp.courbe(f, R, 3.6, null, 0, sa ? 100 : 99.4); seg(c, rp.X(x), rp.Y(-100), rp.X(x), rp.Y(Math.max(-100, y)), O, 1.8, [5, 4]); seg(c, rp.X(0), rp.Y(Math.max(-100, y)), rp.X(x), rp.Y(Math.max(-100, y)), O, 1.8, [5, 4]);
+      if (y > -100) { rond(c, rp.X(x), rp.Y(y), 7, O, '#fff'); txt(c, fx(y, 0) + ' °C', rp.X(x) + (x > 85 ? -12 : 12), rp.Y(y) - 12, O, 17, x > 85 ? 'right' : 'left', 1); }
+    }
+  });
+
+  /* ================= Un mouvement dans l'espace ================= */
+  def('lab-espace', {
+    anime: true, alt: 'Une trajectoire dans l\u2019espace, le vecteur position et ses coordonnées, puis les vecteurs vitesse et accélération',
+    r: [{ k: 'q', v: 0, choix: [[0, 'position'], [1, '+ vitesse'], [2, '+ accélération']] }, { k: 'az', nom: 'Tourner la vue', min: -180, max: 180, pas: 1, v: 28, libre: 1, f: function (v) { return v + '°'; } }],
+    msg: function (p) { return ['Les coordonnées de M sont les valeurs lues sur les trois axes&nbsp;: une seule position, trois nombres.', 'Le vecteur vitesse est porté par la <b>tangente</b> à la trajectoire.', 'Le vecteur accélération pointe vers l\u2019<b>intérieur</b> du virage.'][p.q]; },
+    dessin: function (c, w, h, p, t) {
+      var W0 = 2 * Math.PI / 14, az = p.az * Math.PI / 180, el0 = 0.42, k = Math.min(h / 6.4, w / 12), cx = w * 0.5, cy = h * 0.68;
+      var r = function (s) { return [2.7 * Math.cos(W0 * s) + 0.5, 2.3 * Math.sin(W0 * s) + 0.4, 1.9 + 0.8 * Math.sin(2 * W0 * s + 0.6)]; };
+      var pr = function (q) { var X = q[0] * Math.cos(az) - q[1] * Math.sin(az), Y = q[0] * Math.sin(az) + q[1] * Math.cos(az); return [cx + k * Y, cy + k * (X * Math.sin(el0) - q[2] * Math.cos(el0))]; };
+      var L = function (a, b, col, l, d) { a = pr(a); b = pr(b); seg(c, a[0], a[1], b[0], b[1], col, l, d); }, F = function (a, b, col, l) { a = pr(a); b = pr(b); fleche(c, a[0], a[1], b[0], b[1], col, l); }, E = function (s, q, col, dx, dy, px) { q = pr(q); txt(c, s, q[0] + (dx || 0), q[1] + (dy || 0), col, px || 15, 'center', 1); };
+      var i; for (i = -4; i <= 4; i++) { L([i, -4, 0], [i, 4, 0], '#E8EDF4', 1); L([-4, i, 0], [4, i, 0], '#E8EDF4', 1); }
+      F([0, 0, 0], [4.4, 0, 0], N, 2); F([0, 0, 0], [0, 4.4, 0], N, 2); F([0, 0, 0], [0, 0, 3.9], N, 2); E('x', [4.7, 0, 0], N); E('y', [0, 4.7, 0], N, 0, 5); E('z', [0, 0, 4.1], N); E('O', [0, 0, 0], N, -13, 15);
+      c.save(); c.lineWidth = 2; c.beginPath(); for (i = 0; i <= 140; i++) { var z = r(i * 0.1), q = pr([z[0], z[1], 0]); if (i) { c.lineTo(q[0], q[1]); } else { c.moveTo(q[0], q[1]); } } c.strokeStyle = '#94A3B8'; c.setLineDash([4, 5]); c.stroke(); c.setLineDash([]); c.lineWidth = 3; c.strokeStyle = B; c.beginPath(); for (i = 0; i <= 140; i++) { q = pr(r(i * 0.1)); if (i) { c.lineTo(q[0], q[1]); } else { c.moveTo(q[0], q[1]); } } c.stroke(); c.restore();
+      var m = r(t), H = [m[0], m[1], 0], e = 0.01, m1 = r(t - e), m2 = r(t + e), v = [0, 1, 2].map(function (j) { return (m2[j] - m1[j]) / (2 * e); }), a = [0, 1, 2].map(function (j) { return (m2[j] - 2 * m[j] + m1[j]) / (e * e); });
+      L(m, H, G, 1.4, [4, 4]); L(H, [m[0], 0, 0], G, 1.4, [4, 4]); L(H, [0, m[1], 0], G, 1.4, [4, 4]); L([0, 0, 0], H, G, 1.2, [2, 4]); L(m, [0, 0, m[2]], G, 1.4, [4, 4]);
+      L([0, 0, 0], [m[0], 0, 0], R, 5); L([0, 0, 0], [0, m[1], 0], V, 5); L([0, 0, 0], [0, 0, m[2]], P, 5);
+      E('x(t)', [m[0], 0, 0], R, 0, 20, 14); E('y(t)', [0, m[1], 0], V, 0, 20, 14); E('z(t)', [0, 0, m[2]], P, -26, 4, 14);
+      F([0, 0, 0], m, N, 3); if (p.q > 0) { var kv = 1.35; F(m, [m[0] + v[0] * kv, m[1] + v[1] * kv, m[2] + v[2] * kv], O, 4); E('v', [m[0] + v[0] * kv, m[1] + v[1] * kv, m[2] + v[2] * kv], O, 12, -6, 17); }
+      if (p.q > 1) { var ka = 3.2; F(m, [m[0] + a[0] * ka, m[1] + a[1] * ka, m[2] + a[2] * ka], T, 4); E('a', [m[0] + a[0] * ka, m[1] + a[1] * ka, m[2] + a[2] * ka], T, 12, -4, 17); }
+      q = pr(m); rond(c, q[0], q[1], 7.5, B, '#fff'); txt(c, 'M', q[0] + 6, q[1] - 13, B, 17, 'left', 1);
+    }
+  });
 
   /* ================= Condensateur plan : un capteur ================= */
   var ISO = { air: ['air', 1, '#F1F5F9'], film: ['plastique', 3, '#FDE68A'], papier: ['papier', 3.5, '#E7DCC8'], eau: ['eau', 80, '#BFDBFE'] };
