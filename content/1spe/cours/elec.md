@@ -284,6 +284,11 @@ plt.show()
 <div class="nt-f-units"><span>$E$ en <b>J</b></span><span>$P$ en <b>W</b></span><span>$\Delta t$ en <b>s</b></span></div>
 </div>
 
+<div class="nt-b nt-warn">
+<p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Attention</p>
+<p>La même lettre $E$ désigne une énergie, en joules, ou la tension à vide d'une source, en volts. L'unité permet de les distinguer.</p>
+</div>
+
 <div class="nt-b nt-demo-box">
 <p class="nt-tag"><i class="fa-solid fa-eye"></i>Le kilowattheure</p>
 <p>C'est l'énergie transférée en une heure avec une puissance d'un kilowatt&nbsp;: $\pu{1 kW*h} = \pu{1E3 W} \times \pu{3600 s} = \pu{3,6E6 J}$.</p>

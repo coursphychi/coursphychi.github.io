@@ -269,6 +269,7 @@ draft = false
 <summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi cet ordre&nbsp;?</span></summary>
 <div class="nt-d-body">
 <p>L'eau apporte de l'hydrogène, les ions $\ce{H+}$ apportent des charges, et les électrons, qui n'apportent aucun élément, viennent en dernier.</p>
+<p>L'eau et les ions $\ce{H+}$ viennent de la solution, que l'on suppose <b>acide</b>. C'est pourquoi on acidifie souvent le milieu avant de verser du permanganate ou du dichromate.</p>
 <p>Si aucune espèce ne contient d'oxygène, il suffit de compter les charges&nbsp;: $\ce{Fe^3+ + e- = Fe^2+}$.</p>
 </div>
 </details>

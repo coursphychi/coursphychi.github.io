@@ -71,7 +71,7 @@ $M(\ce{C}) = \pu{6,02E23 mol-1} \times \pu{1,99E-23 g} = \pu{12,0 g*mol-1}$.</p>
 
 <div class="nt-b nt-ask">
 <p class="nt-tag"><i class="fa-solid fa-circle-question"></i>Question</p>
-<p>Une feuille de papier A4 pèse $\pu{5,0 g}$ et une rame contient 500 feuilles. Une pile de feuilles pèse $\pu{7,5 kg}$. Combien de <b>rames</b> contient-elle&nbsp;?</p>
+<p>Une feuille de papier A4 a une masse de $\pu{5,0 g}$ et une rame contient 500 feuilles. Une pile de feuilles a une masse de $\pu{7,5 kg}$. Combien de <b>rames</b> contient-elle&nbsp;?</p>
 </div>
 <details class="nt-d nt-rep">
 <summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Réponse</span><span class="nt-sum">Trois rames, et deux façons de le trouver</span></summary>
@@ -79,7 +79,7 @@ $M(\ce{C}) = \pu{6,02E23 mol-1} \times \pu{1,99E-23 g} = \pu{12,0 g*mol-1}$.</p>
 <p><b>En comptant les feuilles&nbsp;:</b><br>
 $\dfrac{\pu{7500 g}}{\pu{5,0 g}} = 1500$ feuilles, puis $\dfrac{1500}{500} = 3$ rames.</p>
 <p><b>En pesant une rame&nbsp;:</b><br>
-une rame pèse $500 \times \pu{5,0 g} = \pu{2500 g}$, donc $\dfrac{\pu{7500 g}}{\pu{2500 g}} = 3$ rames.</p>
+une rame a une masse de $500 \times \pu{5,0 g} = \pu{2500 g}$, donc $\dfrac{\pu{7500 g}}{\pu{2500 g}} = 3$ rames.</p>
 <p>La seconde méthode évite de passer par le nombre de feuilles. Une fois que l'on connaît la masse d'une rame, une seule division suffit.</p>
 </div>
 </details>
@@ -114,7 +114,7 @@ une rame pèse $500 \times \pu{5,0 g} = \pu{2500 g}$, donc $\dfrac{\pu{7500 g}}{
 <details class="nt-d nt-rep">
 <summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Réponse</span><span class="nt-sum">Un gramme par mole de nucléons, et une moyenne pour le chlore</span></summary>
 <div class="nt-d-body">
-<p>Ce n'est pas une coïncidence. Une mole de nucléons pèse environ un gramme&nbsp;: $\pu{6,02E23} \times \pu{1,67E-24 g} \approx \pu{1,0 g}$. Les électrons étant presque sans masse, une mole d'atomes de nombre de masse $A$ pèse environ $A$&nbsp;grammes.</p>
+<p>Ce n'est pas une coïncidence. Une mole de nucléons a une masse d'environ un gramme&nbsp;: $\pu{6,02E23} \times \pu{1,67E-24 g} \approx \pu{1,0 g}$. Les électrons étant presque sans masse, une mole d'atomes de nombre de masse $A$ a une masse d'environ $A$&nbsp;grammes.</p>
 <p>Le chlore naturel est un mélange de deux isotopes&nbsp;: 76&nbsp;% de $\ce{^{35}Cl}$ et 24&nbsp;% de $\ce{^{37}Cl}$. La masse d'une mole est une moyenne&nbsp;:<br>
 $0{,}76 \times 35 + 0{,}24 \times 37 \approx 35{,}5$.</p>
 </div>
@@ -236,13 +236,13 @@ $N = n \times N_\text{A} = \pu{3,31E-3 mol} \times \pu{6,02E23 mol-1} \approx \p
 
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-star"></i>À retenir&nbsp;: les conversions</p>
-<p>Un litre d'eau pèse un kilogramme. Toutes les autres écritures s'en déduisent&nbsp;:</p>
+<p>Un litre d'eau a une masse d'un kilogramme. Toutes les autres écritures s'en déduisent&nbsp;:</p>
 <p class="nt-center">$\rho_\text{eau} = \pu{1,0 kg*L-1} = \pu{1,0 g*mL-1} = \pu{1,0 g*cm-3} = \pu{1,0E3 kg*m-3}$</p>
 </div>
 
 <div class="nt-b nt-ex">
 <p class="nt-tag"><i class="fa-solid fa-lightbulb"></i>L'éthanol</p>
-<p>Sa densité est de 0,79&nbsp;: à volume égal, sa masse vaut 0,79 fois celle de l'eau. Un millilitre d'éthanol pèse donc $\pu{0,79 g}$. En $\pu{g*mL-1}$, la masse volumique a <b>la même valeur</b> que la densité.</p>
+<p>Sa densité est de 0,79&nbsp;: à volume égal, sa masse vaut 0,79 fois celle de l'eau. Un millilitre d'éthanol a donc une masse de $\pu{0,79 g}$. En $\pu{g*mL-1}$, la masse volumique a <b>la même valeur</b> que la densité.</p>
 </div>
 
 ### Du volume à la quantité de matière {.nt-h3}
@@ -367,7 +367,7 @@ $m = 92{,}0\,\% \times \pu{1000 g} = \pu{920 g}$, donc $n = \dfrac{\pu{920 g}}{\
 </div>
 <div class="nt-read" aria-live="polite"><span>volume d'une mole&nbsp;: <b class="out-Vm"></b></span><span>masse d'une mole&nbsp;: <b class="out-M"></b></span></div>
 <p class="nt-msg" aria-live="polite"></p>
-<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Le piston ne bouge pas quand on change de gaz.</b> Une mole de dioxyde de carbone pèse onze fois plus qu'une mole d'hélium, et occupe le même volume.</div></div>
+<div class="nt-cle"><i class="fa-solid fa-lightbulb"></i><div><b>Le piston ne bouge pas quand on change de gaz.</b> Une mole de dioxyde de carbone a une masse onze fois plus grande qu'une mole d'hélium, et occupe le même volume.</div></div>
 </div>
 
 <div class="nt-b nt-demo-box">
@@ -868,7 +868,7 @@ $\ce{[Cu^2+]} = C = \pu{2,4 mol*L-1}$ &nbsp; et &nbsp; $\ce{[Cl-]} = 2 \times C 
     var tab = $(root, '.pt-tab'), pre = $(root, '.pt-pre'), msg = $(root, '.nt-msg'), suiteA = [], titre = null, note = '', MAX = 60;
     var LIG = ['H,,,,,,,He', 'Li,Be,B,C,N,O,F,Ne', 'Na,Mg,Al,Si,P,S,Cl,Ar', '', 'K,Ca,Fe,Cu,Zn,Br,Ag,I'];
     var PRE = [
-      ['eau', 'H<sub>2</sub>O', 'H2 O1', 'Deux atomes sur trois sont des atomes d’hydrogène, mais ils ne pèsent que 11&nbsp;% de la masse.'],
+      ['eau', 'H<sub>2</sub>O', 'H2 O1', 'Deux atomes sur trois sont des atomes d’hydrogène, mais ils ne représentent que 11&nbsp;% de la masse.'],
       ['éthanol', 'C<sub>2</sub>H<sub>6</sub>O', 'C2 H6 O1', ''],
       ['glucose', 'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>', 'C6 H12 O6', 'L’oxygène fait plus de la moitié de la masse du glucose.'],
       ['ion sulfate', 'SO<sub>4</sub><sup>2−</sup>', 'S1 O4', 'Les deux électrons supplémentaires ne changent pas la masse&nbsp;: on additionne simplement les atomes.'],
@@ -952,7 +952,7 @@ $\ce{[Cu^2+]} = C = \pu{2,4 mol*L-1}$ &nbsp; et &nbsp; $\ce{[Cl-]} = 2 \times C 
     }
     function texte() {
       var d = D[cle], vm = d[2] / d[1]; $(root, '.out-V').textContent = inV.value + '\u00A0mL';
-      msg.innerHTML = 'Pour ' + d[0] + ', une mole pèse ' + fmt(d[2], 1) + '&nbsp;g et occupe ' + fmt(vm, 0) + '&nbsp;mL. ' + (cle === 'eau' ? 'Changez de liquide&nbsp;: le même volume ne contient plus le même nombre de moles.' : 'Les molécules ' + d[5] + ' sont plus lourdes que celles de l’eau&nbsp;: à volume égal, il y a moins de moles.');
+      msg.innerHTML = 'Pour ' + d[0] + ', une mole a une masse de ' + fmt(d[2], 1) + '&nbsp;g et occupe ' + fmt(vm, 0) + '&nbsp;mL. ' + (cle === 'eau' ? 'Changez de liquide&nbsp;: le même volume ne contient plus le même nombre de moles.' : 'Les molécules ' + d[5] + ' sont plus lourdes que celles de l’eau&nbsp;: à volume égal, il y a moins de moles.');
     }
     cnv = Canvas($(root, 'canvas'), function () { return 330; }, draw);
     choix(root, 'lq', function (v) { cle = v; texte(); draw(cnv); });

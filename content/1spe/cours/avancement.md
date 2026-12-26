@@ -91,7 +91,7 @@ draft = false
 
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-book-open"></i>Définition</p>
-<p>Un mélange initial est <span class="imp nt-hole">stœchiométrique</span> si tous les réactifs s'épuisent <span class="imp nt-hole">en même temps</span>. Ils sont introduits dans les <b>proportions stœchiométriques</b>, et ils sont tous limitants.</p>
+<p>Un mélange initial est <span class="imp nt-hole">stœchiométrique</span> si les réactifs sont introduits dans les <span class="imp nt-hole">proportions</span> de l'équation, dites <b>proportions stœchiométriques</b>. Si la transformation est totale, ils s'épuisent alors tous <span class="imp nt-hole">en même temps</span>&nbsp;: ils sont tous limitants.</p>
 </div>
 
 <div class="nt-f">
@@ -820,7 +820,7 @@ else: print("mélange stœchiométrique")</code></pre>
       ['À l\u2019état initial, l\u2019avancement vaut…', ['0', '1&nbsp;mol', 'la quantité du réactif limitant'], 'La réaction n\u2019a pas encore eu lieu, même si un produit est déjà présent.'],
       ['$\\ce{2 H2 + O2 -> 2 H2O}$<br>On mélange 1&nbsp;mol de $\\ce{H2}$ et 1&nbsp;mol de $\\ce{O2}$. Que reste-t-il&nbsp;?', ['0,5&nbsp;mol de $\\ce{O2}$', '0,5&nbsp;mol de $\\ce{H2}$', 'aucun réactif'], '$\\ce{H2}$ est limitant, avec $x_\\text{max} = \\pu{0,5 mol}$. Il reste $1 - 0{,}5 = \\pu{0,5 mol}$ de $\\ce{O2}$.'],
       ['Le réactif limitant est celui…', ['qui s\u2019épuise le premier', 'dont la masse est la plus petite', 'dont la quantité initiale est la plus petite'], 'Il faut tenir compte des coefficients&nbsp;: on compare les quotients $\\dfrac{n_\\text{i}}{a}$.'],
-      ['$\\ce{N2 + 3 H2 -> 2 NH3}$<br>Quel mélange est stœchiométrique&nbsp;?', ['2&nbsp;mol de $\\ce{N2}$ et 6&nbsp;mol de $\\ce{H2}$', '3&nbsp;mol de $\\ce{N2}$ et 1&nbsp;mol de $\\ce{H2}$', '2&nbsp;mol de $\\ce{N2}$ et 2&nbsp;mol de $\\ce{H2}$'], '$\\dfrac{2}{1} = \\dfrac{6}{3}$&nbsp;: les deux réactifs s\u2019épuisent en même temps.'],
+      ['$\\ce{N2 + 3 H2 -> 2 NH3}$<br>Quel mélange est stœchiométrique&nbsp;?', ['2&nbsp;mol de $\\ce{N2}$ et 6&nbsp;mol de $\\ce{H2}$', '3&nbsp;mol de $\\ce{N2}$ et 1&nbsp;mol de $\\ce{H2}$', '2&nbsp;mol de $\\ce{N2}$ et 2&nbsp;mol de $\\ce{H2}$'], '$\\dfrac{2}{1} = \\dfrac{6}{3}$&nbsp;: les quantités sont dans les proportions de l\u2019équation.'],
       ['Sur le graphe des quantités en fonction de $x$, la droite d\u2019un produit de coefficient 3 a pour coefficient directeur…', ['3', '−3', '1/3'], 'Il se forme 3&nbsp;mol de ce produit quand $x$ augmente de 1&nbsp;mol.'],
       ['Une transformation est totale si…', ['le réactif limitant a entièrement disparu', 'tous les réactifs ont disparu', 'la masse totale est conservée'], 'Le réactif en excès, lui, est encore présent. La masse se conserve dans toutes les transformations chimiques.'],
       ['À l\u2019état final, il reste de tous les réactifs. Alors…', ['$x_\\text{f} \\lt x_\\text{max}$', '$x_\\text{f} = x_\\text{max}$', '$x_\\text{f} \\gt x_\\text{max}$'], 'La transformation n\u2019est pas totale.'],

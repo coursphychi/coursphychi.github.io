@@ -266,7 +266,7 @@ draft = false
 <li><p><b>Calculer</b> la valeur, sans oublier le carré&nbsp;:</p>
 <div class="nt-scroll"><p class="nt-center sy-eq">$F = 8{,}99 \times 10^{9} \times \dfrac{(1{,}6 \times 10^{-19})^2}{(5{,}3 \times 10^{-11})^2} = \pu{8,2E-8 N}$</p></div></li>
 </ol>
-<p>C'est le poids d'une poussière de huit microgrammes&nbsp;; mais l'électron pèse $\pu{9,1E-31 kg}$.</p>
+<p>C'est le poids d'une poussière de huit microgrammes&nbsp;; mais l'électron a une masse de $\pu{9,1E-31 kg}$.</p>
 </div>
 
 <div class="nt-b nt-warn">

@@ -539,7 +539,7 @@ draft = false
 <details class="nt-d">
 <summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Pourquoi un tel succès&nbsp;?</span></summary>
 <div class="nt-d-body">
-<p>Les combustions fournissent environ les quatre cinquièmes de l'énergie utilisée dans le monde. Un plein d'essence de $\pu{40 kg}$ contient $\pu{1800 MJ}$. Une batterie de voiture électrique, qui pèse dix fois plus, n'en stocke qu'environ $\pu{200 MJ}$. L'écart se réduit toutefois à l'usage&nbsp;: un moteur à essence perd les deux tiers de cette énergie en chaleur, un moteur électrique presque rien.</p>
+<p>Les combustions fournissent environ les quatre cinquièmes de l'énergie utilisée dans le monde. Un plein d'essence de $\pu{40 kg}$ contient $\pu{1800 MJ}$. Une batterie de voiture électrique, dont la masse est dix fois plus grande, n'en stocke qu'environ $\pu{200 MJ}$. L'écart se réduit toutefois à l'usage&nbsp;: un moteur à essence perd les deux tiers de cette énergie en chaleur, un moteur électrique presque rien.</p>
 </div>
 </details>
 

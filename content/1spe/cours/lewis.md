@@ -181,7 +181,7 @@ draft = false
 <details class="nt-d">
 <summary><span class="nt-tag"><i class="fa-solid fa-comment-dots"></i>Explication</span><span class="nt-sum">Et les ions monoatomiques&nbsp;?</span></summary>
 <div class="nt-d-body">
-<p>Ils suivent la même règle. L'atome de chlore a 7 électrons de valence, et l'ion $\ce{Cl-}$ en a 8, soit quatre doublets. L'ion $\ce{Na+}$ a perdu l'unique électron de sa dernière couche&nbsp;: cette couche est vide, ce que montrent quatre lacunes.</p>
+<p>Ils suivent la même règle. L'atome de chlore a 7 électrons de valence, et l'ion $\ce{Cl-}$ en a 8, soit quatre doublets. L'ion $\ce{Na+}$ a perdu l'unique électron de sa dernière couche&nbsp;: cette couche est vide, ce que montrent quatre lacunes. Il est pourtant très stable&nbsp;: la couche du dessous est complète, et l'ion a les mêmes électrons que le néon.</p>
 </div>
 </details>
 

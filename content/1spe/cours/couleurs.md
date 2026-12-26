@@ -198,6 +198,14 @@ draft = false
 </div>
 </details>
 
+<details class="nt-d nt-plus">
+<summary><span class="nt-tag"><i class="fa-solid fa-rocket"></i>Pour aller plus loin</span><span class="nt-sum">En face du bleu&nbsp;: le jaune ou l'orange&nbsp;?</span></summary>
+<div class="nt-d-body">
+<p>Sur certains cercles chromatiques, le bleu fait face à l'orange, et le violet au jaune. Le mot «&nbsp;bleu&nbsp;» recouvre en effet toute une gamme. Le bleu des écrans, $(0, 0, 255)$, est proche du violet&nbsp;: il faut lui ajouter du rouge et du vert, donc du jaune, pour obtenir du blanc. Un bleu ciel, $(0, 128, 255)$, contient déjà du vert&nbsp;: il lui faut $(255, 128, 0)$, de l'orange.</p>
+<p>Dans un exercice, on se sert du cercle fourni par l'énoncé.</p>
+</div>
+</details>
+
 <div class="nt-lab" id="lab-ombres">
 <p class="nt-tag"><i class="fa-solid fa-masks-theater"></i>Animation</p>
 <p class="nt-lab-title">Trois lampes et un crayon</p>
