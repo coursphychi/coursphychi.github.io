@@ -444,10 +444,18 @@ hidden = true
 <p>{{< sujet "26-PYCJ1JA1" "3" >}} Un ouvrier travaille près d'une machine&nbsp;: l'intensité sonore reçue vaut $I_1 = \pu{3,0E-4 W*m-2}$. À côté, l'outillage d'un collègue produit seul un niveau $L_2 = \pu{80 dB}$. La protection est obligatoire à partir de 85 dB. Doit-il se protéger&nbsp;?</p>
 {{< indice >}}<p>On ne peut additionner que des grandeurs qui s'additionnent&nbsp;: laquelle, $I$ ou $L$&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>Machine seule&nbsp;: $L_1 = 10\log\dfrac{3{,}0\times10^{-4}}{1{,}0\times10^{-12}} = \pu{85 dB}$.</p>
-<p>Outillage&nbsp;: $I_2 = I_0\times10^{L_2/10} = 1{,}0\times10^{-12}\times10^{8{,}0} = \pu{1,0E-4 W*m-2}$.</p>
-<p>Ensemble&nbsp;: $I = I_1 + I_2 = \pu{4,0E-4 W*m-2}$, donc $L = 10\log\left(4{,}0\times10^{8}\right) = \pu{86 dB}$.</p>
-<p>$\pu{86 dB} \gt \pu{85 dB}$&nbsp;: la protection est obligatoire. Remarquez que l'outillage, pourtant bruyant, n'a ajouté qu'un décibel.</p>
+<div class="oe-page cp">
+<p>Les intensités sonores s'additionnent, mais pas les niveaux d'intensité sonore. On cherche donc d'abord l'intensité $I_2$ due à l'outillage.</p>
+<p>Par définition, $L_2 = 10\,\log\left(\dfrac{I_2}{I_0}\right)$, avec $I_0 = \pu{1,0E-12 W*m-2}$. On en déduit&nbsp;:</p>
+<p class="oe-calc">$I_2 = I_0\times10^{L_2/10} = 1{,}0\times10^{-12}\times10^{80/10} = \pu{1,0E-4 W*m-2}$</p>
+<p>L'intensité sonore totale reçue par l'ouvrier est&nbsp;:</p>
+<p class="oe-calc">$I = I_1 + I_2 = 3{,}0\times10^{-4} + 1{,}0\times10^{-4} = \pu{4,0E-4 W*m-2}$</p>
+<p>Le niveau d'intensité sonore correspondant est&nbsp;:</p>
+<p class="oe-calc">$L = 10\,\log\left(\dfrac{I}{I_0}\right) = 10\times\log\left(\dfrac{4{,}0\times10^{-4}}{1{,}0\times10^{-12}}\right)$</p>
+<p class="oe-calc"><span class="oe-res">$L = \pu{86 dB}$</span></p>
+<p>Ce niveau est supérieur au seuil de 85&nbsp;dB&nbsp;: l'ouvrier doit se protéger.</p>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> La machine seule donne déjà 85&nbsp;dB. L'outillage, pourtant bruyant, n'ajoute qu'un décibel&nbsp;: c'est la source la plus forte qui domine.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

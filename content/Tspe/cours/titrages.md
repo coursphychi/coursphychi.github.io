@@ -463,10 +463,23 @@ d'où&nbsp;:
 <p>Écrire le résultat de la mesure de la masse, puis discuter l'indication du sachet.</p>
 {{< indice >}}<p>$V_E$ n'est pas rappelé ici&nbsp;: retrouvez-le à partir de $n$ et de $C$. Pour le nombre de chiffres, commencez toujours par l'incertitude.</p>{{< /indice >}}
 {{< corrige >}}
-<p>$m = nM = 3{,}43\times10^{-3}\times151 = \pu{0,518 g} = \pu{518 mg}$, et $V_E = \dfrac nC = \pu{13,7 mL}$.</p>
-<p>$u(m) = 518\times\sqrt{\left(\dfrac{0{,}010}{0{,}250}\right)^2 + \left(\dfrac{0{,}29}{13{,}7}\right)^2} = \pu{23 mg}$.</p>
-<p>Avec deux chiffres significatifs pour l'incertitude&nbsp;: $m = \pu{518 mg}$, $u(m) = \pu{23 mg}$. Avec un seul&nbsp;: $m = \pu{5,2E2 mg}$, $u(m) = \pu{2E1 mg}$.</p>
-<p>$z = \dfrac{|518-500|}{23} = 0{,}8 \lt 2$&nbsp;: la mesure est compatible avec les 500 mg annoncés.</p>
+<div class="oe-page cp">
+<p>La masse de paracétamol contenue dans le sachet est&nbsp;:</p>
+<p class="oe-calc">$m = n\,M = 3{,}43\times10^{-3}\times151 = \pu{0,518 g} = \pu{518 mg}$</p>
+<p>Pour calculer l'incertitude, il faut connaître le volume équivalent $V_E$. À l'équivalence, les réactifs sont en proportions stœchiométriques, donc $n = C\,V_E$&nbsp;:</p>
+<p class="oe-calc">$V_E = \dfrac nC = \dfrac{3{,}43\times10^{-3}}{0{,}250} = \pu{1,37E-2 L} = \pu{13,7 mL}$</p>
+<p>L'incertitude-type sur la masse est&nbsp;:</p>
+<p class="oe-calc">$u(m) = m\,\sqrt{\left(\dfrac{u(C)}{C}\right)^2 + \left(\dfrac{u(V_E)}{V_E}\right)^2}$</p>
+<p class="oe-calc">$u(m) = 518\times\sqrt{\left(\dfrac{0{,}010}{0{,}250}\right)^2 + \left(\dfrac{0{,}29}{13{,}7}\right)^2}$</p>
+<p class="oe-calc">$u(m) = \pu{23 mg}$</p>
+<p>Le résultat de la mesure s'écrit donc&nbsp;:</p>
+<p class="oe-calc"><span class="oe-res">$m = \pu{518 mg}\quad$ avec $\quad u(m) = \pu{23 mg}$</span></p>
+<p>On compare cette masse à celle qu'indique le sachet, $m_\text{réf} = \pu{500 mg}$, en calculant l'écart normalisé&nbsp;:</p>
+<p class="oe-calc">$z = \dfrac{|m - m_\text{réf}|}{u(m)} = \dfrac{|518 - 500|}{23}$</p>
+<p class="oe-calc"><span class="oe-res">$z = 0{,}8$</span></p>
+<p>Cet écart est inférieur à 2&nbsp;: la mesure est compatible avec l'indication du sachet.</p>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> Avec un seul chiffre significatif pour l'incertitude, on écrirait $m = \pu{5,2E2 mg}$ et $u(m) = \pu{2E1 mg}$.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

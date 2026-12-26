@@ -342,11 +342,25 @@ draft = false
 </ol>
 {{< indice >}}<p>La pale et l'œil forment un triangle très allongé&nbsp;: que vaut l'angle en radians&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>$\tan\theta \approx \theta = \dfrac{44}{195\times10^3} = \pu{2,3E-4 rad} \lt \varepsilon$&nbsp;: on ne la distingue pas à l'œil nu.</p></li>
-<li><p>Il faut $\theta' = G\,\theta \gt \varepsilon$, soit $G \gt \dfrac{3{,}0\times10^{-4}}{2{,}3\times10^{-4}} = 1{,}3$.</p></li>
-<li><p>$G = \dfrac{f'_1}{f'_2}$, donc $f'_1 = G\,f'_2 = 4\times50 = \pu{200 mm}$. L'angle devient $\pu{9E-4 rad}$, trois fois $\varepsilon$&nbsp;: l'observation est confortable. (La question 3 a été ajoutée à l'énoncé.)</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> La pale est vue sous un angle $\theta$ tel que $\tan\theta = \dfrac dD$. Cet angle est petit, donc $\tan\theta \approx \theta$ en radians&nbsp;:</p>
+<p class="oe-calc">$\theta = \dfrac dD = \dfrac{44}{195\times10^3}$</p>
+<p class="oe-calc"><span class="oe-res">$\theta = \pu{2,3E-4 rad}$</span></p>
+<p>Cet angle est inférieur au pouvoir séparateur de l'œil, $\varepsilon = \pu{3,0E-4 rad}$. On ne distingue donc pas la pale à l'œil nu.</p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> À travers la lunette, la pale est vue sous l'angle $\theta' = G\,\theta$. Pour la distinguer, il faut que $\theta'$ soit au moins égal à $\varepsilon$. Le grossissement minimal est donc&nbsp;:</p>
+<p class="oe-calc">$G_\mathrm{min} = \dfrac{\varepsilon}{\theta} = \dfrac{3{,}0\times10^{-4}}{2{,}3\times10^{-4}}$</p>
+<p class="oe-calc"><span class="oe-res">$G_\mathrm{min} = 1{,}3$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q3.</b> Le grossissement d'une lunette afocale est $G = \dfrac{f'_1}{f'_2}$, où $f'_1$ est la distance focale de l'objectif et $f'_2$ celle de l'oculaire. On en déduit&nbsp;:</p>
+<p class="oe-calc">$f'_1 = G\,f'_2 = 4\times50$</p>
+<p class="oe-calc"><span class="oe-res">$f'_1 = \pu{200 mm}$</span></p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> Avec $G = 4$, l'angle devient $\pu{9E-4 rad}$, soit trois fois $\varepsilon$&nbsp;: l'observation est confortable. (La question 3 a été ajoutée à l'énoncé.)</p>
 {{< /corrige >}}
 {{< /bac >}}
 

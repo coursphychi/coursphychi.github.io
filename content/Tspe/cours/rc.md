@@ -466,11 +466,24 @@ $$u_C(t) = A\,\mathrm{e}^{-t/RC} + E$$</p></li>
 </ol>
 {{< indice >}}<p>Isolez $e$, puis convertissez la surface en mètres carrés. Pour la question 3&nbsp;: le film est-il parfaitement plaqué contre l'aluminium&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>$e = \dfrac{\varepsilon_0\varepsilon_rS}{C} = \dfrac{8{,}85\times10^{-12}\times2{,}3\times0{,}21\times0{,}28}{69{,}8\times10^{-9}} = \pu{1,7E-5 m} = \pu{17 µm}$.</p></li>
-<li><p>$z = \dfrac{|17 - 7{,}6|}{1{,}0} \approx 9 \gt 2$&nbsp;: la mesure n'est pas compatible.</p></li>
-<li><p>Il reste de l'air entre le film et l'aluminium. Les armatures sont donc plus éloignées, et la capacité plus faible que prévu&nbsp;: on croit le film plus épais. La suite du sujet montre qu'une couche d'air de 4 µm suffit à expliquer l'écart.</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> D'après l'expression de la capacité, $C = \dfrac{\varepsilon_0\,\varepsilon_r\,S}{e}$. L'épaisseur du film est donc&nbsp;:</p>
+<p class="oe-calc">$e = \dfrac{\varepsilon_0\,\varepsilon_r\,S}{C}$</p>
+<p class="oe-calc">$e = \dfrac{8{,}85\times10^{-12}\times2{,}3\times(0{,}21\times0{,}28)}{69{,}8\times10^{-9}} = \pu{1,7E-5 m}$</p>
+<p class="oe-calc"><span class="oe-res">$e = \pu{17 µm}$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> On compare cette épaisseur à la valeur annoncée, $e_\text{réf} = \pu{7,6 µm}$, en calculant l'écart normalisé&nbsp;:</p>
+<p class="oe-calc">$z = \dfrac{|e - e_\text{réf}|}{u(e)} = \dfrac{|17 - 7{,}6|}{1{,}0}$</p>
+<p class="oe-calc"><span class="oe-res">$z = 9$</span></p>
+<p>Cet écart est supérieur à 2&nbsp;: l'épaisseur mesurée n'est pas compatible avec la valeur annoncée.</p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q3.</b> Le film n'est sans doute pas parfaitement plaqué contre les feuilles d'aluminium&nbsp;: il reste de l'air entre eux. Les armatures sont alors plus éloignées que prévu, ce qui diminue la capacité. Comme on attribue toute cette distance au film, on surestime son épaisseur.</p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> La suite du sujet montre qu'une couche d'air de 4&nbsp;µm suffit à expliquer l'écart.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

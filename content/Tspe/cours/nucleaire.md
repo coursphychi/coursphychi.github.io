@@ -592,12 +592,21 @@ print(f"t1/2 théorique : {log(2)/lbda:.2f} s")</code></pre>
 </ol>
 {{< indice >}}<p>Que représente la pente de la droite dans l'encadré précédent&nbsp;? Il reste à isoler $t$ dans une exponentielle.</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>$\ce{^87_37Rb -> ^87_38Sr} + {}^{\,0}_{-1}\mathrm{e} + {}^0_0\bar{\nu}_e$&nbsp;: la charge et le nombre de nucléons se conservent. Un électron est émis, c'est une radioactivité $\beta^-$.</p></li>
-<li><p>$\lambda = \dfrac{\ln 2}{t_{1/2}} = \pu{1,42E-11}\ \text{an}^{-1}$. La pente vaut $\mathrm{e}^{\lambda t} - 1 = 0{,}0650$, donc</p>
-<p>$t = \dfrac{\ln(1{,}0650)}{\lambda} = \dfrac{0{,}0630}{1{,}42\times10^{-11}} = \pu{4,43E9}$ ans.</p>
-<p>La roche a cristallisé il y a 4,4 milliards d'années, peu après la formation du Système solaire (4,57 milliards d'années)&nbsp;: la Lune a conservé des roches bien plus anciennes que celles que l'on trouve sur Terre, où la tectonique les recycle.</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> D'après les lois de conservation, le nombre de nucléons et la charge électrique sont les mêmes avant et après la désintégration. Le nombre de protons augmente d'une unité&nbsp;: un électron est donc émis. Il s'agit d'une radioactivité $\beta^-$&nbsp;:</p>
+<p class="oe-calc"><span class="oe-res">$\ce{^87_37Rb -> ^87_38Sr} + {}^{\,0}_{-1}\mathrm{e} + {}^0_0\bar{\nu}_e$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> La pente de la droite est $p = \mathrm{e}^{\lambda t} - 1$, où $t$ est l'âge de la roche. On isole $t$ à l'aide du logarithme&nbsp;:</p>
+<p class="oe-calc">$\mathrm{e}^{\lambda t} = 1 + p\quad$ donc $\quad t = \dfrac{\ln(1 + p)}{\lambda}$</p>
+<p>Or la constante radioactive s'exprime en fonction de la demi-vie&nbsp;: $\lambda = \dfrac{\ln 2}{t_{1/2}}$. On obtient&nbsp;:</p>
+<p class="oe-calc">$t = \dfrac{\ln(1 + p)}{\ln 2}\times t_{1/2} = \dfrac{\ln(1{,}0650)}{\ln 2}\times4{,}88\times10^{10}$</p>
+<p class="oe-calc"><span class="oe-res">$t = \pu{4,43E9}$ ans</span></p>
+<p>La roche s'est formée il y a environ 4,4&nbsp;milliards d'années.</p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> C'est peu après la formation du Système solaire (4,57&nbsp;milliards d'années). Sur Terre, la tectonique des plaques a recyclé presque toutes les roches aussi anciennes.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

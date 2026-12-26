@@ -524,14 +524,23 @@ $$
 </ol>
 {{< indice >}}<p>Qui cède un ion $\ce{H+}$, qui le capte&nbsp;? L'équation dit ensuite combien d'ions $\ce{HCO3-}$ il faut pour un ion $\ce{H3O+}$.</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>L'acide $\ce{H3O+}$ cède un ion $\ce{H+}$ à la base $\ce{HCO3-}$&nbsp;:</p>
-<p class="nt-center">$\ce{H3O+ + HCO3- -> CO2,H2O + H2O}$</p></li>
-<li><p>$\ce{CO2,H2O}$ est du dioxyde de carbone dissous. Il est peu soluble dans l'eau&nbsp;: une grande partie s'échappe sous forme de bulles.</p></li>
-<li><p>Chaque molécule de $\ce{HCl}$ a donné un ion $\ce{H3O+}$, et chaque ion $\ce{H3O+}$ consomme un ion $\ce{HCO3-}$. Il en faut donc $\pu{5,0E-2 mol}$&nbsp;:</p>
-<p class="nt-center">$V = \dfrac nC = \dfrac{5{,}0\times10^{-2}}{0{,}50} = \pu{0,10 L}$, soit 100 mL.</p>
-<p>En pratique, on verse jusqu'à ce que les bulles cessent&nbsp;: c'est le signe qu'il ne reste plus d'acide.</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> L'acide $\ce{H3O+}$ cède un ion hydrogène à la base $\ce{HCO3-}$. L'équation de la réaction est&nbsp;:</p>
+<p class="oe-calc"><span class="oe-res">$\ce{H3O+(aq) + HCO3-(aq) -> CO2,H2O(aq) + H2O(l)}$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> La réaction produit $\ce{CO2,H2O}$, c'est-à-dire du dioxyde de carbone dissous. Or ce gaz est peu soluble dans l'eau&nbsp;: une grande partie s'échappe de la solution sous forme de bulles, d'où l'effervescence.</p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q3.</b> Le chlorure d'hydrogène réagit totalement avec l'eau&nbsp;: la solution contient donc $n = \pu{5,0E-2 mol}$ d'ions $\ce{H3O+}$.</p>
+<p>D'après l'équation, un ion $\ce{H3O+}$ consomme un ion $\ce{HCO3-}$. Il faut donc apporter au moins $n(\ce{HCO3-}) = n$.</p>
+<p>Le volume minimal de solution à verser est&nbsp;:</p>
+<p class="oe-calc">$V = \dfrac{n}{C} = \dfrac{5{,}0\times10^{-2}}{0{,}50}$</p>
+<p class="oe-calc"><span class="oe-res">$V = \pu{0,10 L} = \pu{100 mL}$</span></p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> En pratique, on verse jusqu'à ce que les bulles cessent&nbsp;: c'est le signe qu'il ne reste plus d'acide.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

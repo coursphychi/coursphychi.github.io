@@ -499,11 +499,21 @@ a.append(sqrt(ax[i]**2 + ay[i]**2))  # norme</code></pre>
 </ol>
 {{< indice >}}<p>«&nbsp;Linéairement&nbsp;»&nbsp;: quel quotient doit alors rester constant&nbsp;? Et dans le virage, la vitesse est constante, mais le vecteur vitesse&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>On calcule $\dfrac{a}{t}$ pour chaque colonne&nbsp;: 0,106&nbsp;; 0,107&nbsp;; 0,107&nbsp;; 0,107&nbsp;; 0,108&nbsp;; 0,106 $\pu{m*s-3}$. Le quotient est constant à 2 % près&nbsp;: $a$ est proportionnelle à $t$.</p></li>
-<li><p>Mouvement circulaire uniforme&nbsp;: $a = \dfrac{v^2}{r} = \dfrac{15{,}0^2}{75{,}0} = \pu{3,00 m*s-2}$, dirigée vers le centre du virage.</p></li>
-<li><p>Sans clothoïde, l'accélération passerait <b>brutalement</b> de 0 à $\pu{3 m*s-2}$ à l'entrée du virage&nbsp;: à-coup pour les passagers, coup de volant pour le conducteur. La clothoïde l'établit progressivement.</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> Si l'accélération est proportionnelle au temps, le quotient $\dfrac at$ est constant. On le calcule pour chaque date&nbsp;:</p>
+<div class="nt-scroll"><table class="nt-t"><tbody><tr><th>$t$ (s)</th><td>1,50</td><td>3,00</td><td>4,50</td><td>6,00</td><td>7,50</td><td>9,00</td></tr><tr><th>$\dfrac at$ ($\pu{m*s-3}$)</th><td>0,106</td><td>0,107</td><td>0,107</td><td>0,107</td><td>0,108</td><td>0,106</td></tr></tbody></table></div>
+<p>Les six valeurs sont égales à 2&nbsp;% près. L'accélération augmente donc linéairement avec le temps.</p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> Dans l'arc de cercle, le mouvement du véhicule est circulaire et uniforme. Son accélération est centripète, et sa norme vaut&nbsp;:</p>
+<p class="oe-calc">$a = \dfrac{v^2}{r} = \dfrac{15{,}0^2}{75{,}0}$</p>
+<p class="oe-calc"><span class="oe-res">$a = \pu{3,00 m*s-2}$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q3.</b> Sans la clothoïde, l'accélération passerait brutalement de $0$ à $\pu{3,00 m*s-2}$ à l'entrée du virage&nbsp;: les passagers ressentiraient un à-coup. Grâce à la clothoïde, l'accélération augmente progressivement, ce qui améliore le confort et la sécurité.</p>
+</div>
+</div>
 {{< /corrige >}}
 {{< /bac >}}
 

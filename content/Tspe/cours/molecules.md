@@ -589,10 +589,23 @@ draft = false
 <li><p>Écrire sa formule brute, et calculer sa masse molaire ($M(\ce{H}) = 1{,}0$&nbsp;; $M(\ce{C}) = 12{,}0$&nbsp;; $M(\ce{N}) = 14{,}0$&nbsp;; $M(\ce{O}) = \pu{16,0 g*mol-1}$).</p></li>
 </ol>
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>Un groupe hydroxyle $\ce{-OH}$ et un groupe amide $\ce{-NH-CO-}$. L'azote est lié à un C=O&nbsp;: ce n'est pas une amine.</p></li>
-<li><p>Carbone&nbsp;: $6 + 1 + 1 = 8$. Hydrogène&nbsp;: $1 + 4 + 1 + 3 = 9$. Azote&nbsp;: 1. Oxygène&nbsp;: 2. Formule brute $\ce{C8H9NO2}$, et $M = 8\times12{,}0 + 9\times1{,}0 + 14{,}0 + 2\times16{,}0 = \pu{151 g*mol-1}$.</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> La molécule de paracétamol possède deux groupes caractéristiques&nbsp;: un groupe hydroxyle $\ce{-OH}$ et un groupe amide $\ce{-NH-CO}-$.</p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> On compte les atomes de chaque élément dans la formule&nbsp;:</p>
+<p class="oe-calc">carbone&nbsp;: $6 + 1 + 1 = 8\qquad$ hydrogène&nbsp;: $1 + 4 + 1 + 3 = 9$</p>
+<p class="oe-calc">azote&nbsp;: $1\qquad$ oxygène&nbsp;: $1 + 1 = 2$</p>
+<p>La formule brute du paracétamol est donc&nbsp;:</p>
+<p class="oe-calc"><span class="oe-res">$\ce{C8H9NO2}$</span></p>
+<p>Sa masse molaire est la somme des masses molaires de ses atomes&nbsp;:</p>
+<p class="oe-calc">$M = 8\,M(\ce{C}) + 9\,M(\ce{H}) + M(\ce{N}) + 2\,M(\ce{O})$</p>
+<p class="oe-calc">$M = 8\times12{,}0 + 9\times1{,}0 + 14{,}0 + 2\times16{,}0$</p>
+<p class="oe-calc"><span class="oe-res">$M = \pu{151,0 g*mol-1}$</span></p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> L'atome d'azote est lié à un groupe C=O&nbsp;: c'est un amide, et non une amine.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

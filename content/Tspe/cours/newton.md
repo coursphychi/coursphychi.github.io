@@ -279,10 +279,25 @@ draft = false
 <p>Déterminer la viscosité $\eta$ de l'huile, puis dire si elle est en accord avec la référence.</p>
 {{< indice >}}<p>À la vitesse limite, que vaut l'accélération&nbsp;? Écrivez alors une relation entre les trois forces, projetée sur un axe vertical vers le bas.</p>{{< /indice >}}
 {{< corrige >}}
-<p>À la vitesse limite, le mouvement est rectiligne uniforme&nbsp;: $\vec{P} + \vec{\Pi} + \vec{f} = \vec{0}$. Sur un axe vertical vers le bas, avec $V_b = \frac43\pi r^3 = \pu{4,10E-9 m3}$&nbsp;:</p>
-<p>$\rho_b V_b\,g - \rho_h V_b\,g - \alpha\,\eta\,v_\mathrm{lim} = 0 \quad\Rightarrow\quad \eta = \dfrac{(\rho_b - \rho_h)\,V_b\,g}{\alpha\,v_\mathrm{lim}}$</p>
-<p>$\eta = \dfrac{(1060-831)\times 4{,}10\times10^{-9}\times 9{,}81}{1{,}92\times10^{-2}\times 5{,}37\times10^{-3}} = \pu{0,089 N*m-2*s}$.</p>
-<p>$z = \dfrac{|0{,}089 - 0{,}093|}{0{,}003} \approx 1{,}3 \lt 2$&nbsp;: la mesure est compatible avec la valeur de référence.</p>
+<div class="oe-page cp">
+<p>Système&nbsp;: {bille}. Référentiel terrestre, supposé galiléen.</p>
+<p>La bille est soumise à son poids $\vec P$, à la poussée d'Archimède $\vec\Pi$ et à la force de frottement $\vec f$.</p>
+<p>Quand la vitesse limite est atteinte, le mouvement est rectiligne uniforme. D'après la première loi de Newton&nbsp;:</p>
+<p class="oe-calc">$\vec P + \vec\Pi + \vec f = \vec 0$</p>
+<p>On projette cette relation sur un axe vertical orienté vers le bas&nbsp;:</p>
+<p class="oe-calc">$\rho_b\,V_b\,g - \rho_h\,V_b\,g - \alpha\,\eta\,v_\mathrm{lim} = 0$</p>
+<p>On isole la viscosité&nbsp;:</p>
+<p class="oe-calc">$\eta = \dfrac{(\rho_b - \rho_h)\,V_b\,g}{\alpha\,v_\mathrm{lim}}$</p>
+<p>Le volume de la bille est&nbsp;:</p>
+<p class="oe-calc">$V_b = \dfrac43\,\pi\,r^3 = \dfrac43\,\pi\times(0{,}993\times10^{-3})^3 = \pu{4,10E-9 m3}$</p>
+<p>On en déduit la valeur de la viscosité&nbsp;:</p>
+<p class="oe-calc">$\eta = \dfrac{(1{,}06\times10^3 - 8{,}31\times10^2)\times4{,}10\times10^{-9}\times9{,}81}{1{,}92\times10^{-2}\times5{,}37\times10^{-3}}$</p>
+<p class="oe-calc"><span class="oe-res">$\eta = \pu{0,089 N*m-2*s}$</span></p>
+<p>On compare ce résultat à la valeur de référence en calculant l'écart normalisé&nbsp;:</p>
+<p class="oe-calc">$z = \dfrac{|\eta - \eta_\mathrm{réf}|}{u(\eta)} = \dfrac{|0{,}089 - 0{,}093|}{0{,}003}$</p>
+<p class="oe-calc"><span class="oe-res">$z = 1{,}3$</span></p>
+<p>Cet écart est inférieur à 2&nbsp;: la viscosité mesurée est en accord avec la valeur de référence.</p>
+</div>
 {{< /corrige >}}
 {{< /bac >}}
 

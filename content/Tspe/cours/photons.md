@@ -447,10 +447,25 @@ draft = false
 </ol>
 {{< indice >}}<p>Comparez l'énergie d'un photon au travail d'extraction, dans la même unité. Où part la différence&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>$W_\text{ext} = 4{,}3\times1{,}60\times10^{-19} = \pu{6,9E-19 J}$. Un photon transporte $E = \dfrac{hc}{\lambda} = \dfrac{6{,}63\times10^{-34}\times3{,}00\times10^{8}}{250\times10^{-9}} = \pu{8,0E-19 J}$. Comme $E \gt W_\text{ext}$, l'effet se produit.</p></li>
-<li><p>Bilan d'énergie&nbsp;: $E = W_\text{ext} + \frac12m_ev^2$, donc $v = \sqrt{\dfrac{2(E - W_\text{ext})}{m_e}} = \pu{4,9E5 m*s-1}$. (Gardez les valeurs non arrondies dans la calculatrice&nbsp;: la différence $E - W_\text{ext}$ est petite, elle amplifie les erreurs d'arrondi.)</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> L'effet photoélectrique se produit si l'énergie d'un photon est supérieure au travail d'extraction du métal. On compare donc ces deux énergies, en joules.</p>
+<p>Le travail d'extraction du zinc est&nbsp;:</p>
+<p class="oe-calc">$W_\text{ext} = 4{,}3\times1{,}60\times10^{-19} = \pu{6,9E-19 J}$</p>
+<p>L'énergie d'un photon du rayonnement est&nbsp;:</p>
+<p class="oe-calc">$E = \dfrac{h\,c}{\lambda} = \dfrac{6{,}63\times10^{-34}\times3{,}00\times10^{8}}{250\times10^{-9}} = \pu{8,0E-19 J}$</p>
+<p>Cette énergie est supérieure au travail d'extraction&nbsp;:</p>
+<p class="oe-calc"><span class="oe-res">l'effet photoélectrique se produit</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> L'énergie du photon sert à extraire l'électron&nbsp;; le reste devient son énergie cinétique. Le bilan d'énergie s'écrit&nbsp;:</p>
+<p class="oe-calc">$E = W_\text{ext} + \dfrac12\,m_e\,v^2$</p>
+<p>On isole la vitesse&nbsp;:</p>
+<p class="oe-calc">$v = \sqrt{\dfrac{2\,(E - W_\text{ext})}{m_e}} = \sqrt{\dfrac{2\times(7{,}96\times10^{-19} - 6{,}88\times10^{-19})}{9{,}11\times10^{-31}}}$</p>
+<p class="oe-calc"><span class="oe-res">$v = \pu{4,9E5 m*s-1}$</span></p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> La différence $E - W_\text{ext}$ est petite&nbsp;: elle amplifie les erreurs d'arrondi. On a donc gardé un chiffre de plus pour les deux énergies dans le calcul de $v$.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

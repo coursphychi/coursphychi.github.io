@@ -469,12 +469,24 @@ details.nt-etape-d > summary .nt-tag { color: var(--c); }
 </ol>
 {{< indice >}}<p>Le rendement se calcule par rapport au réactif <b>limitant</b>&nbsp;: il faut donc deux quantités de matière avant de conclure.</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>Un atome de chlore est remplacé par un groupe $\ce{-OCH3}$&nbsp;: c'est une <b>substitution</b>.</p></li>
-<li><p>$n(\text{chlorure}) = \dfrac{8{,}3}{166{,}6} = \pu{5,0E-2 mol}$&nbsp;; $n(\text{méthanol}) = \dfrac{0{,}792\times4{,}0}{32{,}0} = \pu{9,9E-2 mol}$. Le chlorure de cinnamoyle est limitant.</p>
-<p>Masse maximale d'ester&nbsp;: $5{,}0\times10^{-2}\times162{,}2 = \pu{8,1 g}$. Rendement&nbsp;: $\eta = \dfrac{6{,}2}{8{,}1} = 77\ \%$.</p>
-<p>La transformation est totale&nbsp;: les 23 % manquants ont été perdus lors du lavage, du séchage, de la filtration ou des transferts. On fait tout de même bien mieux qu'avec l'acide cinnamique (40 %).</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> Au cours de la transformation, l'atome de chlore du chlorure de cinnamoyle est remplacé par un groupe $\ce{-OCH3}$. Il s'agit donc d'une réaction de <b>substitution</b>.</p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> On cherche d'abord le réactif limitant. Les quantités de matière introduites sont&nbsp;:</p>
+<p class="oe-calc">$n_1 = \dfrac{m_1}{M_1} = \dfrac{8{,}3}{166{,}6} = \pu{5,0E-2 mol}\quad$ (chlorure de cinnamoyle)</p>
+<p class="oe-calc">$n_2 = \dfrac{\rho\,V}{M_2} = \dfrac{0{,}792\times4{,}0}{32{,}0} = \pu{9,9E-2 mol}\quad$ (méthanol)</p>
+<p>Les réactifs réagissent mole à mole et $n_1 \lt n_2$&nbsp;: le chlorure de cinnamoyle est le réactif limitant.</p>
+<p>Une mole de ce réactif forme une mole d'ester. La masse maximale d'ester est donc&nbsp;:</p>
+<p class="oe-calc">$m_\mathrm{max} = n_1\,M_\text{ester} = 5{,}0\times10^{-2}\times162{,}2 = \pu{8,1 g}$</p>
+<p>Le rendement de la synthèse est&nbsp;:</p>
+<p class="oe-calc">$\eta = \dfrac{m_\text{obtenue}}{m_\mathrm{max}} = \dfrac{6{,}2}{8{,}1}$</p>
+<p class="oe-calc"><span class="oe-res">$\eta = 77\ \%$</span></p>
+<p>Le rendement est inférieur à 100&nbsp;%&nbsp;: une partie du produit a été perdue lors du lavage, de la filtration, du séchage ou des transferts d'un récipient à l'autre.</p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> La même synthèse à partir de l'acide cinnamique a un rendement de 40&nbsp;% seulement, car la transformation est alors limitée.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

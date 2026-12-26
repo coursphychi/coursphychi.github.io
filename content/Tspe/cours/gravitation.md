@@ -387,10 +387,24 @@ draft = false
 </ol>
 {{< indice >}}<p>La troisième loi de Kepler contient la masse de l'astre central. Pour la question 2, faut-il vraiment convertir&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>$\dfrac{T_2^2}{R_2^3} = \dfrac{4\pi^2}{GM}$, donc $M = \dfrac{4\pi^2R_2^3}{G\,T_2^2} = \dfrac{4\pi^2\times(1{,}08\times10^{10})^3}{6{,}67\times10^{-11}\times(11{,}4\times 86\,400)^2} = \pu{7,69E29 kg}$, soit environ 0,4 fois la masse du Soleil.</p></li>
-<li><p>$\dfrac{T_1^2}{R_1^3} = \dfrac{T_2^2}{R_2^3}$, donc $T_1 = T_2\left(\dfrac{R_1}{R_2}\right)^{3/2} = 11{,}4\times\left(\dfrac{6{,}77}{10{,}8}\right)^{3/2} = 5{,}66$ jours. Aucune conversion&nbsp;: les unités se simplifient dans le rapport.</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> D'après la troisième loi de Kepler, pour une orbite circulaire autour d'une étoile de masse $M$&nbsp;:</p>
+<p class="oe-calc">$\dfrac{T_2^2}{R_2^3} = \dfrac{4\pi^2}{G\,M}$</p>
+<p>On isole la masse de l'étoile&nbsp;:</p>
+<p class="oe-calc">$M = \dfrac{4\pi^2\,R_2^3}{G\,T_2^2}$</p>
+<p class="oe-calc">$M = \dfrac{4\pi^2\times(1{,}08\times10^{10})^3}{6{,}67\times10^{-11}\times(11{,}4\times86\,400)^2}$</p>
+<p class="oe-calc"><span class="oe-res">$M = \pu{7,69E29 kg}$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> Les deux planètes tournent autour de la même étoile. D'après la troisième loi de Kepler, le quotient $\dfrac{T^2}{R^3}$ est donc le même pour les deux&nbsp;:</p>
+<p class="oe-calc">$\dfrac{T_1^2}{R_1^3} = \dfrac{T_2^2}{R_2^3}\quad$ donc $\quad T_1 = T_2\left(\dfrac{R_1}{R_2}\right)^{3/2}$</p>
+<p class="oe-calc">$T_1 = 11{,}4\times\left(\dfrac{6{,}77\times10^6}{1{,}08\times10^7}\right)^{3/2}$</p>
+<p class="oe-calc"><span class="oe-res">$T_1 = 5{,}66$ jours</span></p>
+<p>La planète la plus proche de l'étoile a bien la période la plus courte.</p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> L'étoile a une masse d'environ 0,4 fois celle du Soleil. Pour la question 2, aucune conversion n'est utile&nbsp;: les unités se simplifient dans le quotient des rayons.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

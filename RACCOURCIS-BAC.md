@@ -67,3 +67,22 @@ Leurs outils sont dans `static/js/oral-ece.js` :
 - chronomètre : attribut `data-phases` dans la page, une liste `["étape", secondes, "conseil"]`.
 
 Questions numérotées d'un exercice : `<ol class="nt-q"><li><p>…</p></li></ol>`.
+
+## Rédiger un corrigé « S'entraîner »
+
+Le corrigé sert de modèle de copie (conseils de `/tspe/cours/ecrit/`) : une phrase annonce, la loi est nommée, l'expression littérale est isolée,
+le calcul est seul sur sa ligne, le résultat demandé est encadré avec son unité, une phrase conclut. Ce qui n'irait pas sur une copie va dans `cp-note`, dessous.
+
+```html
+{{< corrige >}}
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> D'après la conservation du débit…</p>
+<p class="oe-calc">$v_B = v_A\,\dfrac{S_A}{S_B}$</p>
+<p class="oe-calc"><span class="oe-res">$v_B = \pu{16 m*s-1}$</span></p>
+<p>La vitesse augmente dans l'étranglement.</p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> Remarque hors copie.</p>
+{{< /corrige >}}
+```

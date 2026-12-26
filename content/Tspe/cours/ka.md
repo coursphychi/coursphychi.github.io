@@ -497,8 +497,16 @@ Son acide conjugué est l'ion ammonium.</li>
 <p>{{< sujet "26-PYCJ1JA1" "1" >}} Une solution d'hydroxyde de calcium a pour concentration en ions hydroxyde $\ce{[HO-]} = \pu{3,38E-2 mol*L-1}$. Donnée&nbsp;: $K_\mathrm{e} = 1{,}0\times10^{-14}$. Calculer son pH.</p>
 {{< indice >}}<p>Le pH ne parle que de $\ce{H3O+}$. Quelle relation lie toujours $\ce{[H3O+]}$ et $\ce{[HO-]}$ dans l'eau&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>Le produit ionique de l'eau donne $\ce{[H3O+]} = \dfrac{K_\mathrm{e}\,(c°)^2}{\ce{[HO-]}} = \dfrac{1{,}0\times10^{-14}}{3{,}38\times10^{-2}} = \pu{3,0E-13 mol*L-1}$.</p>
-<p>$\mathrm{pH} = -\log(3{,}0\times10^{-13}) = 12{,}5$. La solution est bien basique ($\mathrm{pH} \gt 7$), ce qui convient pour relever le pH d'un sol trop acide.</p>
+<div class="oe-page cp">
+<p>D'après le produit ionique de l'eau&nbsp;:</p>
+<p class="oe-calc">$K_\mathrm{e} = \dfrac{\ce{[H3O+]}}{c°}\times\dfrac{\ce{[HO-]}}{c°}$</p>
+<p>La concentration en ions oxonium est donc&nbsp;:</p>
+<p class="oe-calc">$\ce{[H3O+]} = \dfrac{K_\mathrm{e}\,(c°)^2}{\ce{[HO-]}} = \dfrac{1{,}0\times10^{-14}\times1{,}0^2}{3{,}38\times10^{-2}} = \pu{3,0E-13 mol*L-1}$</p>
+<p>Le pH de la solution se calcule à partir de sa définition&nbsp;:</p>
+<p class="oe-calc">$\mathrm{pH} = -\log\left(\dfrac{\ce{[H3O+]}}{c°}\right) = -\log\left(3{,}0\times10^{-13}\right)$</p>
+<p class="oe-calc"><span class="oe-res">$\mathrm{pH} = 12{,}5$</span></p>
+<p>Ce pH est supérieur à 7&nbsp;: la solution est basique, ce qui est cohérent avec la présence d'ions hydroxyde.</p>
+</div>
 {{< /corrige >}}
 {{< /bac >}}
 
@@ -510,11 +518,24 @@ Son acide conjugué est l'ion ammonium.</li>
 </ol>
 {{< indice >}}<p>L'équation produit des ions $\ce{HO-}$, le pH donne $\ce{[H3O+]}$. Quel est le pont entre les deux&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>$\mathrm{pH} = 11 \gt \mathrm{p}K_\mathrm{A} = 9{,}5$&nbsp;: la forme basique $\ce{C2H7NO}$ prédomine.</p></li>
-<li><p>Par litre de solution, $x_\mathrm{f} = \ce{[HO-]}\,V$ et $x_\mathrm{max} = C\,V$. Donc $\tau = \dfrac{\ce{[HO-]}}{C} = \dfrac{K_\mathrm{e}\,c°}{C\times10^{-\mathrm{pH}}} = \dfrac{1{,}0\times10^{-14}}{3{,}3\times10^{-11}} = 3{,}0\times10^{-4}$.</p>
-<p>Seule une molécule sur 3 000 environ a réagi&nbsp;: $\tau \ll 1$, l'éthanolamine est une base <b>faible</b> dans l'eau. Les deux réponses sont cohérentes&nbsp;: la forme basique est restée très majoritaire.</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> Le pH de la solution vaut 11. Il est supérieur au $\mathrm{p}K_\mathrm{A}$ du couple, égal à 9,5. L'espèce prédominante est donc la forme basique du couple&nbsp;:</p>
+<p class="oe-calc"><span class="oe-res">l'éthanolamine $\ce{C2H7NO}$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> Soit $V$ le volume de la solution. D'après l'équation, l'avancement final est égal à la quantité d'ions hydroxyde formés&nbsp;: $x_f = \ce{[HO-]}\,V$. Si la transformation était totale, l'éthanolamine serait entièrement consommée&nbsp;: $x_\mathrm{max} = C\,V$.</p>
+<p>Le taux d'avancement final est donc&nbsp;:</p>
+<p class="oe-calc">$\tau = \dfrac{x_f}{x_\mathrm{max}} = \dfrac{\ce{[HO-]}}{C}$</p>
+<p>Or, d'après le produit ionique de l'eau&nbsp;:</p>
+<p class="oe-calc">$\ce{[HO-]} = \dfrac{K_\mathrm{e}\,(c°)^2}{\ce{[H3O+]}} = \dfrac{K_\mathrm{e}\,c°}{10^{-\mathrm{pH}}} = \dfrac{1{,}0\times10^{-14}}{10^{-11}} = \pu{1,0E-3 mol*L-1}$</p>
+<p>On en déduit&nbsp;:</p>
+<p class="oe-calc">$\tau = \dfrac{1{,}0\times10^{-3}}{3{,}3}$</p>
+<p class="oe-calc"><span class="oe-res">$\tau = 3{,}0\times10^{-4}$</span></p>
+<p>Ce taux est très inférieur à 1&nbsp;: la transformation est limitée, et l'éthanolamine est une base faible dans l'eau.</p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> Les deux réponses se confirment&nbsp;: une molécule sur 3&nbsp;000 environ a réagi, la forme basique est donc restée très majoritaire.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

@@ -825,12 +825,33 @@ Où on a utilisé la loi de Newton, $\Phi=hS\left(T_\mathrm{ext}-T\right)$.</p><
 </ol>
 {{< indice >}}<p>Question 4&nbsp;: sur la courbe $\theta(t)$, à quoi correspond un refroidissement qui garderait son rythme initial&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>$\Phi_0 = 10\times0{,}019\times(30-4{,}0) = \pu{4,9 W}$.</p></li>
-<li><p>Au bout d'un temps très long, le yaourt est à 4,0 °C. Sans travail échangé, le premier principe donne $Q = \Delta U = mc\,(4{,}0 - 30) = 0{,}19\times2{,}5\times10^3\times(-26) = -\pu{12 kJ}$&nbsp;: le yaourt a cédé 12 kJ.</p></li>
-<li><p>$\Delta t_0 = \dfrac{|Q|}{\Phi_0} = \dfrac{12{,}35\times10^3}{4{,}94} = \pu{2,5E3 s}$, environ 42 min. On garde des chiffres en plus dans le calcul, et on n'arrondit qu'à la fin.</p></li>
-<li><p>$\tau = \dfrac{0{,}19\times2{,}5\times10^3}{10\times0{,}019} = \pu{2,5E3 s}$&nbsp;: exactement la même durée. Ce n'est pas un hasard&nbsp;: garder le flux initial, c'est suivre la <b>tangente à l'origine</b>, qui atteint la température finale à la date $\tau$. En réalité, le flux faiblit à mesure que le yaourt refroidit, et il faut environ $5\tau$, soit 3 h 30.</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> À l'instant initial, la température du yaourt vaut $\theta_i = \pu{30 °C}$. Le flux thermique cédé est donc&nbsp;:</p>
+<p class="oe-calc">$\Phi_0 = h\,S\,(\theta_i - \theta_\text{réfri}) = 10\times0{,}019\times(30 - 4{,}0)$</p>
+<p class="oe-calc"><span class="oe-res">$\Phi_0 = \pu{4,9 W}$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> Système&nbsp;: {yaourt}. À la fin du refroidissement, sa température est celle du réfrigérateur. Il n'échange pas de travail. D'après le premier principe de la thermodynamique&nbsp;:</p>
+<p class="oe-calc">$\Delta U = Q\quad$ avec $\quad\Delta U = m\,c\,(\theta_\text{réfri} - \theta_i)$</p>
+<p class="oe-calc">$Q = 0{,}19\times2{,}5\times10^3\times(4{,}0 - 30)$</p>
+<p class="oe-calc"><span class="oe-res">$Q = -\pu{12 kJ}$</span></p>
+<p>Le signe négatif signifie que le yaourt cède cette énergie&nbsp;: il cède 12&nbsp;kJ à l'air du réfrigérateur.</p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q3.</b> Si le flux restait égal à $\Phi_0$, la durée du refroidissement serait&nbsp;:</p>
+<p class="oe-calc">$\Delta t_0 = \dfrac{|Q|}{\Phi_0} = \dfrac{12{,}35\times10^3}{4{,}94}$</p>
+<p class="oe-calc"><span class="oe-res">$\Delta t_0 = \pu{2,5E3 s}$, soit environ 42&nbsp;min</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q4.</b> Le temps caractéristique du refroidissement est&nbsp;:</p>
+<p class="oe-calc">$\tau = \dfrac{m\,c}{h\,S} = \dfrac{0{,}19\times2{,}5\times10^3}{10\times0{,}019}$</p>
+<p class="oe-calc"><span class="oe-res">$\tau = \pu{2,5E3 s}$</span></p>
+<p>Les deux durées sont égales. En effet, un refroidissement à flux constant suivrait la tangente à l'origine de la courbe $\theta(t)$, et cette tangente atteint la température finale à la date $\tau$.</p>
+<p>En réalité, le flux diminue à mesure que le yaourt refroidit. Le refroidissement est donc plus long&nbsp;: il faut environ $5\tau$, soit 3&nbsp;h&nbsp;30, pour atteindre la température du réfrigérateur.</p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> Dans la question 3, on a repris les valeurs non arrondies de $Q$ et de $\Phi_0$&nbsp;: on n'arrondit que les résultats que l'on encadre.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

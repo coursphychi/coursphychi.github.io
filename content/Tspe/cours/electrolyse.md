@@ -215,9 +215,18 @@ draft = false
 <p>Déterminer la durée nécessaire pour purifier $\pu{1,3E2 g}$ de nickel, et proposer un moyen de la réduire.</p>
 {{< indice >}}<p>Remontez la chaîne&nbsp;: masse, quantité de nickel, quantité d'électrons, charge, durée.</p>{{< /indice >}}
 {{< corrige >}}
-<p>$n(\ce{Ni}) = \dfrac{1{,}3\times10^2}{58{,}7} = \pu{2,2 mol}$. Deux électrons par ion&nbsp;: $n_e = 2\,n(\ce{Ni}) = \pu{4,4 mol}$.</p>
-<p>$Q = n_e\,\mathcal{F} = \pu{4,3E5 C}$, d'où $\Delta t = \dfrac QI = \pu{2,1E5 s}$, soit 59 h, environ deux jours et demi.</p>
-<p>C'est long. La durée est inversement proportionnelle à l'intensité&nbsp;: on peut augmenter $I$, ou faire fonctionner plusieurs cuves en parallèle.</p>
+<div class="oe-page cp">
+<p>La quantité de nickel à déposer est&nbsp;:</p>
+<p class="oe-calc">$n(\ce{Ni}) = \dfrac{m}{M(\ce{Ni})} = \dfrac{1{,}3\times10^2}{58{,}7} = \pu{2,2 mol}$</p>
+<p>D'après la demi-équation, il faut deux électrons pour former un atome de nickel&nbsp;:</p>
+<p class="oe-calc">$n(\ce{e-}) = 2\,n(\ce{Ni}) = \pu{4,4 mol}$</p>
+<p>La charge électrique échangée s'écrit de deux façons, $Q = n(\ce{e-})\,\mathcal F$ et $Q = I\,\Delta t$. On en déduit la durée de l'électrolyse&nbsp;:</p>
+<p class="oe-calc">$\Delta t = \dfrac{n(\ce{e-})\,\mathcal F}{I} = \dfrac{2\,m\,\mathcal F}{M(\ce{Ni})\,I}$</p>
+<p class="oe-calc">$\Delta t = \dfrac{2\times1{,}3\times10^2\times96\,500}{58{,}7\times2{,}0}$</p>
+<p class="oe-calc"><span class="oe-res">$\Delta t = \pu{2,1E5 s}$, soit environ 59&nbsp;h</span></p>
+<p>Il faut environ deux jours et demi. Or, pour une masse donnée, la durée est inversement proportionnelle à l'intensité du courant&nbsp;: on peut la réduire en augmentant $I$.</p>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> Autre réponse possible&nbsp;: faire fonctionner plusieurs électrolyseurs en même temps, chacun déposant une partie du nickel.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

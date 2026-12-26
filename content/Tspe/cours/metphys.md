@@ -597,10 +597,21 @@ Pourtant son nombre d'onde est bien dans l'infrarouge 🧐
 </ol>
 {{< indice >}}<p>Un pourcentage massique est un quotient de deux masses&nbsp;: laquelle manque&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>$C_5 = \dfrac{C_0V}{V_5} = \dfrac{3{,}58\times10^{-4}\times10{,}0}{50{,}0} = \pu{7,16E-5 mol*L-1}$.</p></li>
-<li><p>$m(\ce{Fe2O3}) = 0{,}80\times10^{-6}\times159{,}7 = \pu{1,3E-4 g}$, soit $\dfrac{1{,}3\times10^{-4}}{0{,}0103} = 1{,}2\ \%$ de la masse du vernis. C'est loin des 5 %&nbsp;: le pouvoir couvrant n'est pas optimal.</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> Au cours d'une dilution, la quantité de matière de soluté se conserve&nbsp;: $C_0\,V_0 = C_5\,V_5$. La concentration de la solution $S_5$ est donc&nbsp;:</p>
+<p class="oe-calc">$C_5 = \dfrac{C_0\,V_0}{V_5} = \dfrac{3{,}58\times10^{-4}\times10{,}0}{50{,}0}$</p>
+<p class="oe-calc"><span class="oe-res">$C_5 = \pu{7,16E-5 mol*L-1}$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> La masse d'oxyde de fer contenue dans l'échantillon de vernis est&nbsp;:</p>
+<p class="oe-calc">$m(\ce{Fe2O3}) = n\,M = 0{,}80\times10^{-6}\times159{,}7 = \pu{1,3E-4 g}$</p>
+<p>Le pourcentage massique correspondant est&nbsp;:</p>
+<p class="oe-calc">$p = \dfrac{m(\ce{Fe2O3})}{m} = \dfrac{1{,}3\times10^{-4}}{0{,}0103} = 0{,}012$</p>
+<p class="oe-calc"><span class="oe-res">$p = 1{,}2\ \%$</span></p>
+<p>Ce pourcentage est très inférieur à la valeur optimale de 5&nbsp;%&nbsp;: le pouvoir couvrant de ce vernis n'est pas optimal.</p>
+</div>
+</div>
 {{< /corrige >}}
 {{< /bac >}}
 

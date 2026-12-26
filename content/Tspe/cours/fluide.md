@@ -424,11 +424,25 @@ Les condensats de Bose-Einstein sont aussi superfluides, et le plasma de quarks 
 </ol>
 {{< indice >}}<p>L'aire d'un disque est proportionnelle au carré de son diamètre&nbsp;: le facteur $\pi/4$ se simplifie. Pour la question 2, quels termes de la relation de Bernoulli s'éliminent&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>L'eau est incompressible et le régime permanent&nbsp;: $S_A v_A = S_B v_B$, donc $v_B = v_A\left(\dfrac{d_A}{d_B}\right)^2 = 5{,}6\times\left(\dfrac{55}{33}\right)^2 = \pu{16 m*s-1}$.</p></li>
-<li><p>La conduite est horizontale, donc $p_A + \frac12\rho v_A^2 = p_B + \frac12\rho v_B^2$ et $\Delta p = \frac12\rho\left(v_A^2 - v_B^2\right) = -\pu{1,1E5 Pa}$.</p>
-<p>La pression en B est inférieure d'environ 1,1 bar à celle en A&nbsp;: elle devient plus faible que la pression atmosphérique, et l'air est poussé dans la conduite. C'est l'effet Venturi.</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> L'eau est un fluide incompressible et l'écoulement est permanent&nbsp;: le débit volumique se conserve.</p>
+<p class="oe-calc">$S_A\,v_A = S_B\,v_B$</p>
+<p>La section d'une conduite de diamètre $d$ vaut $S = \dfrac{\pi d^2}{4}$. On en déduit la vitesse en B&nbsp;:</p>
+<p class="oe-calc">$v_B = v_A\,\dfrac{S_A}{S_B} = v_A\left(\dfrac{d_A}{d_B}\right)^2 = 5{,}6\times\left(\dfrac{55}{33}\right)^2$</p>
+<p class="oe-calc"><span class="oe-res">$v_B = \pu{16 m*s-1}$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> On applique la relation de Bernoulli entre A et B. La conduite est horizontale, donc $z_A = z_B$ et les termes d'altitude s'éliminent&nbsp;:</p>
+<p class="oe-calc">$p_A + \dfrac12\,\rho\,v_A^2 = p_B + \dfrac12\,\rho\,v_B^2$</p>
+<p>On isole la différence de pression&nbsp;:</p>
+<p class="oe-calc">$\Delta p = p_B - p_A = \dfrac12\,\rho\left(v_A^2 - v_B^2\right)$</p>
+<p class="oe-calc">$\Delta p = \dfrac12\times1{,}00\times10^3\times\left(5{,}6^2 - 15{,}6^2\right)$</p>
+<p class="oe-calc"><span class="oe-res">$\Delta p = -\pu{1,1E5 Pa}$</span></p>
+<p>La pression en B est inférieure d'environ 1,1&nbsp;bar à la pression en A. Elle devient plus faible que la pression atmosphérique&nbsp;: l'air extérieur est donc poussé dans la conduite. C'est l'effet Venturi.</p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> Dans le calcul, on a gardé $v_B = \pu{15,6 m*s-1}$&nbsp;: on n'arrondit que les résultats que l'on encadre.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

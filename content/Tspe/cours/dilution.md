@@ -338,9 +338,26 @@ Pour ne pas confondre solution mère et solutions filles&nbsp;: <a href="../ece/
 <p>Données&nbsp;: une densité de 1,18 signifie qu'un litre de solution pèse $\pu{1,18 kg}$&nbsp;; un titre massique de 37 %, que 100 g de solution contiennent 37 g de $\ce{HCl}$ (voir <a href="../titrages/">Titrages</a>). La concentration d'un acide chlorhydrique est $C = c°\times10^{-\mathrm{pH}}$ (voir <a href="../acide/">Acide/Base</a>).</p>
 {{< indice >}}<p>Raisonnez sur un litre de solution commerciale&nbsp;: quelle masse de $\ce{HCl}$ contient-il&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>Un litre pèse $\pu{1180 g}$, dont 37 % de $\ce{HCl}$, soit $\pu{437 g}$&nbsp;: $C_0 = \dfrac{437}{36{,}5} = \pu{12 mol*L-1}$.</p>
-<p>La solution voulue a pour concentration $10^{-2{,}0} = \pu{1,0E-2 mol*L-1}$. Volume à prélever&nbsp;: $V = \dfrac{1{,}0\times10^{-2}\times200{,}0}{12} = \pu{0,17 mL}$, plus petit que la plus petite pipette disponible.</p>
-<p>On procède en deux temps&nbsp;: une première dilution au centième (par exemple 2,0 mL dans 200,0 mL), qui donne $\pu{0,12 mol*L-1}$, puis on prélève $\dfrac{1{,}0\times10^{-2}\times200{,}0}{0{,}12} \approx \pu{17 mL}$ de cette solution, à la pipette graduée ou à la burette. (La seconde partie de la question a été ajoutée.)</p>
+<div class="oe-page cp">
+<p>On cherche d'abord la concentration $C_0$ de la solution commerciale. Un litre de cette solution a une masse de $\pu{1,18 kg}$, dont 37&nbsp;% de chlorure d'hydrogène&nbsp;:</p>
+<p class="oe-calc">$m(\ce{HCl}) = 0{,}37\times1{,}18\times10^3 = \pu{437 g}$</p>
+<p>La concentration en quantité de matière est donc&nbsp;:</p>
+<p class="oe-calc">$C_0 = \dfrac{m(\ce{HCl})}{M(\ce{HCl})\times V_\text{solution}} = \dfrac{437}{36{,}5\times1{,}0} = \pu{12 mol*L-1}$</p>
+<p>La solution à préparer a pour concentration&nbsp;:</p>
+<p class="oe-calc">$C = c°\times10^{-\mathrm{pH}} = 1{,}0\times10^{-2{,}0} = \pu{1,0E-2 mol*L-1}$</p>
+<p>Au cours d'une dilution, la quantité de matière de soluté se conserve&nbsp;: $C_0V_0 = CV$. Le volume à prélever serait donc&nbsp;:</p>
+<p class="oe-calc">$V_0 = \dfrac{C\,V}{C_0} = \dfrac{1{,}0\times10^{-2}\times200{,}0}{12}$</p>
+<p class="oe-calc"><span class="oe-res">$V_0 = \pu{0,17 mL}$</span></p>
+<p>Ce volume est inférieur à celui de la plus petite pipette disponible (1,0&nbsp;mL)&nbsp;: une seule dilution ne suffit pas.</p>
+<p>On propose donc de procéder en deux temps.</p>
+<p><b>Première dilution.</b> On prélève 2,0&nbsp;mL de solution commerciale à la pipette jaugée, que l'on complète à 200,0&nbsp;mL dans une fiole jaugée. La solution est diluée cent fois&nbsp;:</p>
+<p class="oe-calc">$C_1 = \dfrac{C_0}{100} = \pu{0,12 mol*L-1}$</p>
+<p><b>Seconde dilution.</b> On prélève dans cette solution intermédiaire le volume&nbsp;:</p>
+<p class="oe-calc">$V_1 = \dfrac{C\,V}{C_1} = \dfrac{1{,}0\times10^{-2}\times200{,}0}{0{,}12}$</p>
+<p class="oe-calc"><span class="oe-res">$V_1 = \pu{17 mL}$</span></p>
+<p>On mesure ce volume à la burette, puis on le complète à 200,0&nbsp;mL dans une autre fiole jaugée.</p>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> La proposition d'un protocole en deux temps a été ajoutée à la question du sujet. Sécurité&nbsp;: on travaille sous la hotte, et l'on verse toujours l'acide dans l'eau.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

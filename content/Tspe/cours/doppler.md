@@ -370,9 +370,19 @@ C'est presque toujours le cas en pratique&nbsp;: une voiture roule à moins d'un
 <p>{{< sujet "24-PYCJ1ME1" "2" >}} Un observateur immobile enregistre le son d'un avion qui passe au-dessus de lui. Fréquence reçue à l'approche&nbsp;: $f_A = \pu{2,2 kHz}$&nbsp;; à l'éloignement&nbsp;: $f_E = \pu{1,5 kHz}$. La fréquence émise $f_0$ n'est pas connue. $c = \pu{345 m*s-1}$. Déterminer la vitesse de l'avion.</p>
 {{< indice >}}<p>Deux équations, deux inconnues ($f_0$ et $v$). Quelle opération fait disparaître $f_0$ d'un coup&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>$f_A = f_0\,\dfrac{c}{c-v}$ et $f_E = f_0\,\dfrac{c}{c+v}$. En divisant membre à membre, $f_0$ et $c$ au numérateur s'éliminent&nbsp;:</p>
-<p>$\dfrac{f_A}{f_E} = \dfrac{c+v}{c-v}\ \Rightarrow\ f_A(c - v) = f_E(c + v)\ \Rightarrow\ v = c\,\dfrac{f_A - f_E}{f_A + f_E}$</p>
-<p>$v = 345\times\dfrac{2{,}2-1{,}5}{2{,}2+1{,}5} = \pu{65 m*s-1}$, soit 235 km·h⁻¹&nbsp;: un ordre de grandeur réaliste pour un avion de ligne qui atterrit.</p>
+<div class="oe-page cp">
+<p>D'après la relation de l'effet Doppler, les fréquences reçues à l'approche et à l'éloignement sont&nbsp;:</p>
+<p class="oe-calc">$f_A = f_0\,\dfrac{c}{c - v}\qquad$ et $\qquad f_E = f_0\,\dfrac{c}{c + v}$</p>
+<p>La fréquence $f_0$ n'est pas connue. On l'élimine en divisant la première relation par la seconde&nbsp;:</p>
+<p class="oe-calc">$\dfrac{f_A}{f_E} = \dfrac{c + v}{c - v}$</p>
+<p>On isole ensuite la vitesse $v$&nbsp;:</p>
+<p class="oe-calc">$f_A\,(c - v) = f_E\,(c + v)$</p>
+<p class="oe-calc">$(f_A + f_E)\,v = (f_A - f_E)\,c$</p>
+<p class="oe-calc">$v = c\,\dfrac{f_A - f_E}{f_A + f_E} = 345\times\dfrac{2{,}2 - 1{,}5}{2{,}2 + 1{,}5}$</p>
+<p class="oe-calc"><span class="oe-res">$v = \pu{65 m*s-1}$</span></p>
+<p>La vitesse de l'avion est d'environ $\pu{235 km*h-1}$. Cette valeur est réaliste pour un avion proche du sol, au décollage ou à l'atterrissage.</p>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> Les deux fréquences sont restées en kilohertz&nbsp;: dans un quotient, il suffit qu'elles soient dans la même unité.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

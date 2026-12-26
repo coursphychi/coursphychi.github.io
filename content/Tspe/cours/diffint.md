@@ -560,9 +560,20 @@ hidden = true
 <p>Donnée&nbsp;: $u(a) = a\,\sqrt{\left(\dfrac{u(k)}{k}\right)^2 + \left(\dfrac{u(L)}{L}\right)^2}$.</p>
 {{< indice >}}<p>Trois étapes&nbsp;: la valeur, son incertitude, puis le quotient $z$. Laquelle des deux mesures pèse le plus dans l'incertitude&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>$a = \dfrac kL = \dfrac{3{,}85\times10^{-6}}{8{,}0\times10^{-3}} = \pu{4,8E-4 m} = \pu{0,48 mm}$.</p>
-<p>$u(a) = 0{,}48\times\sqrt{0{,}013^2 + 0{,}063^2} = \pu{0,03 mm}$. Presque tout vient de la mesure de $L$.</p>
-<p>$z = \dfrac{|0{,}48-0{,}45|}{0{,}03} = 1 \lt 2$&nbsp;: la valeur est compatible avec l'indication de la bobine. Le fil convient, puisqu'il ne dépasse pas l'ordre de grandeur demandé, 0,5 mm.</p>
+<div class="oe-page cp">
+<p>D'après la modélisation, $L = \dfrac ka$. Le diamètre du fil est donc&nbsp;:</p>
+<p class="oe-calc">$a = \dfrac kL = \dfrac{3{,}85\times10^{-6}}{8{,}0\times10^{-3}} = \pu{4,8E-4 m}$</p>
+<p class="oe-calc"><span class="oe-res">$a = \pu{0,48 mm}$</span></p>
+<p>L'incertitude-type sur ce diamètre se calcule avec la relation donnée&nbsp;:</p>
+<p class="oe-calc">$u(a) = a\,\sqrt{\left(\dfrac{u(k)}{k}\right)^2 + \left(\dfrac{u(L)}{L}\right)^2}$</p>
+<p class="oe-calc">$u(a) = 0{,}48\times\sqrt{\left(\dfrac{0{,}05}{3{,}85}\right)^2 + \left(\dfrac{0{,}5}{8{,}0}\right)^2}$</p>
+<p class="oe-calc">$u(a) = \pu{0,03 mm}$</p>
+<p>On compare la mesure à l'indication de la bobine en calculant l'écart normalisé&nbsp;:</p>
+<p class="oe-calc">$z = \dfrac{|a - a_\text{réf}|}{u(a)} = \dfrac{|0{,}48 - 0{,}45|}{0{,}03}$</p>
+<p class="oe-calc"><span class="oe-res">$z = 1$</span></p>
+<p>Cet écart est inférieur à 2&nbsp;: le diamètre mesuré est compatible avec celui qu'annonce la bobine.</p>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> Dans la racine carrée, le terme en $L$ vaut $0{,}063^2$ et celui en $k$ seulement $0{,}013^2$&nbsp;: presque toute l'incertitude vient de la mesure de la tache.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

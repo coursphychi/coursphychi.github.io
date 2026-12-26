@@ -484,10 +484,22 @@ $\pu{1,0 mA*h} = \pu{1E-3 A}\times\pu{3600 s} = \pu{3,6 C}$
 <p>Quel pourcentage de la quercétine a été consommé pendant cette durée&nbsp;?</p>
 {{< indice >}}<p>Commencez par équilibrer la demi-équation du couple&nbsp;: combien d'électrons par molécule de quercétine&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<p>Charge délivrée&nbsp;: $Q = I\,\Delta t = 48\times10^{-6}\times12\times60 = \pu{3,5E-2 C}$.</p>
-<p>Électrons échangés&nbsp;: $n_e = \dfrac{Q}{\mathcal F} = \dfrac{3{,}5\times10^{-2}}{96\,500} = \pu{3,6E-7 mol}$.</p>
-<p>Demi-équation&nbsp;: $\ce{C15H10O7 + 2 H+ + 2 e- -> C15H12O7}$. Il faut 2 électrons par molécule, donc $n_\text{consommé} = \dfrac{n_e}{2} = \pu{1,8E-7 mol}$.</p>
-<p>Au départ&nbsp;: $n_0 = \dfrac{0{,}60\times10^{-3}}{302{,}24} = \pu{2,0E-6 mol}$. Proportion consommée&nbsp;: $\dfrac{1{,}8\times10^{-7}}{2{,}0\times10^{-6}} = 9\ \%$. La pile est loin d'être déchargée.</p>
+<div class="oe-page cp">
+<p>La charge électrique délivrée par la pile est&nbsp;:</p>
+<p class="oe-calc">$Q = I\,\Delta t = 48\times10^{-6}\times12\times60 = \pu{3,5E-2 C}$</p>
+<p>La quantité d'électrons échangés est donc&nbsp;:</p>
+<p class="oe-calc">$n(\ce{e-}) = \dfrac{Q}{\mathcal F} = \dfrac{3{,}5\times10^{-2}}{96\,500} = \pu{3,6E-7 mol}$</p>
+<p>La demi-équation du couple est&nbsp;:</p>
+<p class="oe-calc">$\ce{C15H10O7 + 2 H+ + 2 e- <=> C15H12O7}$</p>
+<p>Une molécule de quercétine échange deux électrons. La quantité de quercétine consommée est donc&nbsp;:</p>
+<p class="oe-calc">$n = \dfrac{n(\ce{e-})}{2} = \pu{1,8E-7 mol}$</p>
+<p>Or la quantité présente au départ était&nbsp;:</p>
+<p class="oe-calc">$n_0 = \dfrac{m}{M} = \dfrac{0{,}60\times10^{-3}}{302{,}24} = \pu{2,0E-6 mol}$</p>
+<p>La proportion de quercétine consommée est&nbsp;:</p>
+<p class="oe-calc">$\dfrac{n}{n_0} = \dfrac{1{,}8\times10^{-7}}{2{,}0\times10^{-6}} = 0{,}09$</p>
+<p class="oe-calc"><span class="oe-res">9&nbsp;% de la quercétine a été consommée</span></p>
+<p>En douze minutes, la pile est loin d'être déchargée.</p>
+</div>
 {{< /corrige >}}
 {{< /bac >}}
 

@@ -546,9 +546,18 @@ draft = false
 <p>{{< sujet "26-PYCJ2AG1" "2" >}} Après un pic à $\pu{132 µmol*L-1}$, la concentration de paracétamol ($M = \pu{151 g*mol-1}$) dans le sang suit une loi d'ordre 1, avec $k = \pu{0,28 h-1}$. Le pic est atteint 30 min après la prise. L'effet disparaît en dessous de $\pu{8 mg*L-1}$. La notice impose au moins 6 h entre deux prises. Commenter.</p>
 {{< indice >}}<p>Une concentration en masse et une concentration en quantité de matière ne se comparent pas directement. Ensuite, il faudra isoler $t$ dans une exponentielle.</p>{{< /indice >}}
 {{< corrige >}}
-<p>Seuil&nbsp;: $\dfrac{8\times10^{-3}}{151} = \pu{5,3E-5 mol*L-1} = \pu{53 µmol*L-1}$.</p>
-<p>Ordre 1&nbsp;: $C(t) = C_0\,\mathrm{e}^{-kt}$, donc $t = \dfrac1k\ln\dfrac{C_0}{C} = \dfrac{1}{0{,}28}\ln\dfrac{132}{53} = \pu{3,3 h}$.</p>
-<p>Avec les 30 min précédant le pic, l'effet s'atténue environ 3 h 45 min après la prise. La notice demande pourtant d'attendre 6 h&nbsp;: ce délai ne dépend pas de l'efficacité, mais de la <b>sécurité</b>. Un produit de dégradation est toxique et doit avoir le temps d'être éliminé.</p>
+<div class="oe-page cp">
+<p>Le seuil d'efficacité est donné sous la forme d'une concentration en masse, $C_m = \pu{8 mg*L-1}$. On calcule la concentration en quantité de matière correspondante&nbsp;:</p>
+<p class="oe-calc">$C_\mathrm{seuil} = \dfrac{C_m}{M} = \dfrac{8\times10^{-3}}{151} = \pu{5,3E-5 mol*L-1} = \pu{53 µmol*L-1}$</p>
+<p>La concentration suit une loi d'ordre 1. Si l'on choisit la date du pic comme origine des temps, elle s'écrit $C(t) = C_0\,\mathrm{e}^{-kt}$, avec $C_0 = \pu{132 µmol*L-1}$.</p>
+<p>On cherche la date $t$ à laquelle $C(t) = C_\mathrm{seuil}$. On isole $t$ à l'aide du logarithme&nbsp;:</p>
+<p class="oe-calc">$\mathrm{e}^{-kt} = \dfrac{C_\mathrm{seuil}}{C_0}\quad$ donc $\quad t = \dfrac1k\,\ln\left(\dfrac{C_0}{C_\mathrm{seuil}}\right)$</p>
+<p class="oe-calc">$t = \dfrac{1}{0{,}28}\times\ln\left(\dfrac{132}{53}\right)$</p>
+<p class="oe-calc"><span class="oe-res">$t = \pu{3,3 h}$</span></p>
+<p>Le pic est lui-même atteint 30&nbsp;min après la prise. L'effet disparaît donc environ 3&nbsp;h&nbsp;45 après la prise.</p>
+<p>Or la notice impose d'attendre au moins 6&nbsp;h. Ce délai ne s'explique donc pas par l'efficacité du médicament, mais par la sécurité du patient&nbsp;: l'organisme doit avoir le temps d'éliminer le paracétamol avant la prise suivante.</p>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> Un produit de dégradation du paracétamol est toxique pour le foie&nbsp;: c'est la raison précise de ce délai.</p>
 {{< /corrige >}}
 {{< /bac >}}
 

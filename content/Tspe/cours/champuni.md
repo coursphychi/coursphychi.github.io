@@ -623,11 +623,28 @@ Une autre raison nous fait un poil surestimer la profondeur&nbsp;: le temps que 
 </ol>
 {{< indice >}}<p>La goutte touche le sol quand $z(x) = 0$&nbsp;: c'est une équation du second degré. Combien de solutions ont un sens ici&nbsp;?</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>$-\dfrac{g}{2\,v_\mathrm{B}^2\cos^2\alpha} = -\dfrac{9{,}81}{2\times 38^2\times\cos^2(44{,}7°)} = -6{,}72\times10^{-3}\ \pu{m-1}$.</p></li>
-<li><p>$z(x) = 0$&nbsp;: $\Delta = 0{,}990^2 + 4\times 6{,}72\times10^{-3}\times 1{,}30 = 1{,}015$. La solution négative est derrière la lance&nbsp;; l'autre vaut $x_\mathrm{max} = \dfrac{0{,}990+\sqrt{1{,}015}}{2\times 6{,}72\times10^{-3}} = \pu{149 m}$.</p></li>
-<li><p>C'est presque quatre fois la portée réelle. Le modèle néglige les frottements de l'air, or le jet se disperse en gouttelettes rapides et légères, très freinées&nbsp;: la chute libre ne convient pas ici.</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> En chute libre, l'équation de la trajectoire est&nbsp;:</p>
+<p class="oe-calc">$z(x) = -\dfrac{g}{2\,v_\mathrm{B}^2\cos^2\alpha}\,x^2 + (\tan\alpha)\,x + z_\mathrm{B}$</p>
+<p>Le coefficient de $x^2$ vaut donc&nbsp;:</p>
+<p class="oe-calc">$-\dfrac{g}{2\,v_\mathrm{B}^2\cos^2\alpha} = -\dfrac{9{,}81}{2\times38^2\times\cos^2(44{,}7°)}$</p>
+<p class="oe-calc"><span class="oe-res">$-6{,}72\times10^{-3}\ \pu{m-1}$</span></p>
+<p>On retrouve bien le coefficient de l'énoncé.</p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> L'eau touche le sol quand son altitude est nulle. La portée $x_\mathrm{max}$ est donc solution de $z(x) = 0$, soit&nbsp;:</p>
+<p class="oe-calc">$-6{,}72\times10^{-3}\,x^2 + 0{,}990\,x + 1{,}30 = 0$</p>
+<p>Le discriminant de cette équation du second degré est&nbsp;:</p>
+<p class="oe-calc">$\Delta = 0{,}990^2 - 4\times(-6{,}72\times10^{-3})\times1{,}30 = 1{,}015$</p>
+<p>Il est positif&nbsp;: l'équation a deux solutions. L'une est négative&nbsp;; elle correspond à un point situé derrière la lance et n'a pas de sens ici. L'autre est la portée&nbsp;:</p>
+<p class="oe-calc">$x_\mathrm{max} = \dfrac{-0{,}990 - \sqrt{1{,}015}}{2\times(-6{,}72\times10^{-3})}$</p>
+<p class="oe-calc"><span class="oe-res">$x_\mathrm{max} = \pu{149 m}$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q3.</b> La portée prévue, 149&nbsp;m, est presque quatre fois plus grande que la portée réelle, 40&nbsp;m. Le modèle de la chute libre néglige la force de frottement de l'air devant le poids. Or le jet se disperse en gouttelettes légères et rapides, que l'air freine fortement. La chute libre n'est donc pas un modèle adapté à cette situation.</p>
+</div>
+</div>
 {{< /corrige >}}
 {{< /bac >}}
 

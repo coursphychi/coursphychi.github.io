@@ -309,12 +309,27 @@ draft = false
 </ol>
 {{< indice >}}<p>Dressez le tableau d'avancement et écrivez chaque quantité finale en fonction de $n_0$ et de $\tau$, avec $x_f = \tau\,n_0$.</p>{{< /indice >}}
 {{< corrige >}}
-<ol class="nt-q">
-<li><p>Mélange stœchiométrique&nbsp;: $x_\text{max} = n_0$ et $x_f = \tau n_0$. À l'équilibre, $n_\text{ester} = n_\text{eau} = \tau n_0$ et $n_\text{acide} = n_\text{alcool} = (1-\tau)\,n_0$. D'où $K = \dfrac{(\tau n_0)^2}{\left((1-\tau)n_0\right)^2} = \dfrac{\tau^2}{(1-\tau)^2}$.</p></li>
-<li><p>Un taux d'avancement est compris entre 0 et 1&nbsp;: $\tau = 0{,}67$.</p></li>
-<li><p>$m = \tau\,n_0\,M = 0{,}67\times0{,}150\times88{,}0 = \pu{8,8 g}$, au lieu de $\pu{13,2 g}$ si la transformation était totale.</p>
-<p class="nt-note">Plus rapide que l'équation du second degré&nbsp;: prendre la racine carrée des deux membres. $\dfrac{\tau}{1-\tau} = \sqrt K = 2$, donc $\tau = \dfrac23$. (L'énoncé écrit d'ailleurs $(K-1)\tau^2 + 2K\tau + K = 0$&nbsp;: il y a une erreur de signe, il faut lire $-2K\tau$.)</p></li>
-</ol>
+<div class="oe-page cp">
+<div class="cp-q">
+<p><b class="cp-n">Q1.</b> Les deux réactifs sont introduits en quantités égales, $n_0 = \pu{0,150 mol}$, et l'équation les fait intervenir avec le même nombre stœchiométrique. L'avancement maximal est donc $x_\mathrm{max} = n_0$, et l'avancement final vaut $x_f = \tau\,n_0$.</p>
+<p>À l'équilibre, les quantités de matière sont&nbsp;:</p>
+<p class="oe-calc">$n_\text{ester} = n_\text{eau} = \tau\,n_0\qquad n_\text{acide} = n_\text{alcool} = (1 - \tau)\,n_0$</p>
+<p>Toutes les espèces sont ici dans le même mélange liquide, et le volume se simplifie dans le quotient. À l'équilibre, ce quotient est égal à la constante $K$&nbsp;:</p>
+<p class="oe-calc">$K = \dfrac{n_\text{ester}\times n_\text{eau}}{n_\text{acide}\times n_\text{alcool}} = \dfrac{(\tau\,n_0)^2}{\big((1-\tau)\,n_0\big)^2}$</p>
+<p class="oe-calc"><span class="oe-res">$K = \dfrac{\tau^2}{(1-\tau)^2}$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q2.</b> Un taux d'avancement final est toujours compris entre 0 et 1. La solution $\tau_2 = 2{,}0$ n'a donc pas de sens physique&nbsp;:</p>
+<p class="oe-calc"><span class="oe-res">$\tau = 0{,}67$</span></p>
+</div>
+<div class="cp-q">
+<p><b class="cp-n">Q3.</b> La quantité d'ester formé est $n_\text{ester} = \tau\,n_0$. Sa masse est donc&nbsp;:</p>
+<p class="oe-calc">$m = \tau\,n_0\,M = 0{,}67\times0{,}150\times88{,}0$</p>
+<p class="oe-calc"><span class="oe-res">$m = \pu{8,8 g}$</span></p>
+<p>Une transformation totale en aurait donné $\pu{13,2 g}$&nbsp;: la transformation est limitée.</p>
+</div>
+</div>
+<p class="cp-note"><i class="fa-solid fa-lightbulb"></i> Plus rapide que l'équation du second degré&nbsp;: prendre la racine carrée des deux membres. $\dfrac{\tau}{1-\tau} = \sqrt K = 2{,}0$, donc $\tau = \dfrac23$. (L'énoncé d'origine écrit $(K-1)\tau^2 + 2K\tau + K = 0$&nbsp;: il y a une erreur de signe, il faut lire $-2K\tau$.)</p>
 {{< /corrige >}}
 {{< /bac >}}
 
