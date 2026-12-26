@@ -544,6 +544,8 @@ $\ce{[Cu^2+]} = C = \pu{2,4 mol*L-1}$ &nbsp; et &nbsp; $\ce{[Cl-]} = 2 \times C 
 
 {{< youtube-plus id="8du_PjM7CE4" ratio="16x9" width="500" shadow=true rounded=true end="1:14" >}}
 
+<div class="nt-cle"><i class="fa-solid fa-hand-point-right"></i><div><b>Au laboratoire</b>&nbsp;: le matériel, les gestes et le calcul d'une <a href="../../../tspe/cours/dilution/">dilution</a>, avec la <a href="../../../tspe/cours/dilution/#utiliser-une-propipette">pipette jaugée et sa poire</a>.</div></div>
+
 <div class="nt-lab" id="lab-phet">
 <p class="nt-tag"><i class="fa-solid fa-sliders"></i>Simulation</p>
 <p class="nt-lab-title">Concentration d'une solution (PhET, université du Colorado)</p>
