@@ -696,9 +696,7 @@ draft = false
         txt(c, 't\u00bd', F.X(th) + 5, F.B - 6, CK, '700 12px system-ui, sans-serif', 'left');
       }
       var g = S2.ctx; g.clearRect(0, 0, S2.w, S2.h);
-      var lmin = Math.log(a0 * 1e-2) - k * TM - 0.3, lmax = Math.log(5e-2) + 0.2;
-      var lo = Math.floor(lmin), hi = Math.ceil(lmax);
-      var G = frame(g, S2.w, S2.h, { x0: 0, x1: TM, dx: 50, y0: lo, y1: hi, dy: 1, xl: 'temps (s)', yl: 'ln([A])', L: 46 });
+      var G = frame(g, S2.w, S2.h, { x0: 0, x1: TM, dx: 50, y0: -13, y1: -2.7, dy: 1, xl: 'temps (s)', yl: 'ln([A])', L: 46 });   /* échelle fixe : la pente se compare d'un réglage à l'autre */
       var pts = PTS.map(function (p) { return [p[0], Math.log(A(p[0]) * p[1] * 1e-2)]; });
       pts.forEach(function (p) { g.fillStyle = CR; g.beginPath(); g.arc(G.X(p[0]), G.Y(p[1]), 3.5, 0, 2 * Math.PI); g.fill(); });
       /* régression linéaire */
