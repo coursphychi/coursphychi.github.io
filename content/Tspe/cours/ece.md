@@ -323,12 +323,15 @@ Tout sur les calculs d'incertitude&nbsp;: <a href="/tspe/cours/incertitudes/">la
 <div class="nt-b nt-warn">
 <p class="nt-tag"><i class="fa-solid fa-triangle-exclamation"></i>Des réflexes, sans qu'on vous le demande</p>
 <ul>
-<li><b>Chimie</b>&nbsp;: blouse en coton fermée, cheveux attachés, lunettes sur le nez. Lire les pictogrammes, puis mettre des gants si besoin. Jeter dans le bidon indiqué, pas dans l'évier.</li>
+<li><b>Chimie</b>&nbsp;: blouse en coton boutonnée et lunettes de protection, à chaque séance&nbsp;; cheveux attachés, chaussures fermées, lentilles de contact déconseillées. Lire les pictogrammes, puis mettre des gants si la manipulation le demande. Jeter dans le bidon indiqué, pas dans l'évier.</li>
+<li><b>Déjà des lunettes de vue&nbsp;?</b> Mettre les lunettes de protection par-dessus&nbsp;: elles protègent aussi sur les côtés, par où une goutte peut passer.</li>
 <li><b>Laser</b>&nbsp;: jamais à hauteur des yeux, même assis. Pas de montre ni de bague dans le faisceau.</li>
 <li><b>Électricité</b>&nbsp;: tension nulle avant de toucher au montage. Un condensateur polarisé a un sens.</li>
 <li><b>Chaleur</b>&nbsp;: un verre chaud ressemble à un verre froid. Le signaler en le posant.</li>
 </ul>
 </div>
+
+<p class="nt-note">Sources pour la chimie&nbsp;: <a href="https://www.education.gouv.fr/media/19514/download" target="_blank" rel="noopener">La prévention du risque chimique dans les salles d'activités expérimentales</a> (Observatoire national de la sécurité et de l'accessibilité des établissements d'enseignement, 2010) et <a href="https://www.inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-1506.pdf#page=14" target="_blank" rel="noopener">Laboratoires d'enseignement en chimie</a> (INRS). Blouse et lunettes y sont obligatoires en travaux pratiques de chimie.</p>
 
 ## Se préparer {.nt-h2}
 
@@ -352,7 +355,7 @@ Tout sur les calculs d'incertitude&nbsp;: <a href="/tspe/cours/incertitudes/">la
 <div class="nt-b nt-def">
 <p class="nt-tag"><i class="fa-solid fa-flag-checkered"></i>Le jour même</p>
 <ul class="oe-liste">
-<li>Convocation, pièce d'identité, <b>blouse en coton</b>, cheveux attachés, chaussures fermées.</li>
+<li>Convocation, pièce d'identité, <b>blouse en coton</b>, cheveux attachés, chaussures fermées. Les lunettes de protection sont fournies par le lycée.</li>
 <li>Stylos, crayon, règle, calculatrice avec le mode examen.</li>
 <li>Regarder le matériel posé devant soi&nbsp;: il indique déjà une partie du protocole.</li>
 </ul>
