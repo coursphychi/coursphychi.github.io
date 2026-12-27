@@ -228,6 +228,8 @@ hidden = true
 
 {{< anim id="lab-croise" titre="Deux ondes se croisent" h="360" >}}Au moment du croisement, la corde peut monter plus haut que chaque onde seule, ou presque s'aplatir.{{< /anim >}}
 
+{{< anim id="lab-anneaux" titre="Deux ondes circulaires superposées" h="400" >}}Le motif se lit mieux de loin, ou en plissant les yeux. Quand les ondes avancent, les anneaux défilent, mais les bandes claires restent en place.{{< /anim >}}
+
 <div class="nt-b nt-prop">
 <p class="nt-tag"><i class="fa-solid fa-list-check"></i>Conditions d'observation</p>
 <ul class="nt-facts">

@@ -60,7 +60,7 @@
     if (d.b || d.anime) {
       var bs = el('div', 'nt-btns');
       (d.b || []).forEach(function (b) { var x = el('button', 'nt-btn', b.nom); x.type = 'button'; x.addEventListener('click', function () { var r = b.fn(p); if (r === 0) { t = 0; } if (b.bascule) { x.setAttribute('aria-pressed', p[b.bascule] ? 'true' : 'false'); } tout(); }); bs.appendChild(x); });
-      if (d.anime) { var pz = el('button', 'nt-btn', '<i class="fa-solid fa-pause"></i>&nbsp; Pause'); pz.type = 'button'; pz.addEventListener('click', function () { pause = !pause; pz.innerHTML = pause ? '<i class="fa-solid fa-play"></i>&nbsp; Reprendre' : '<i class="fa-solid fa-pause"></i>&nbsp; Pause'; dernier = null; if (!pause) { boucle(); } }); bs.appendChild(pz); }
+      if (d.anime) { var mv = '<i class="fa-solid fa-play"></i>&nbsp; ' + (d.arret || 'Reprendre'), pz = el('button', 'nt-btn', '<i class="fa-solid fa-pause"></i>&nbsp; Pause'); if (d.arret) { pause = true; pz.innerHTML = mv; } pz.type = 'button'; pz.addEventListener('click', function () { pause = !pause; pz.innerHTML = pause ? mv : '<i class="fa-solid fa-pause"></i>&nbsp; Pause'; dernier = null; if (!pause) { boucle(); } }); bs.appendChild(pz); }
       corps.appendChild(bs);
     }
     function taille() { var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (!w) { return; } cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); dims = { c: c, w: w, h: h }; }
@@ -68,12 +68,12 @@
     function tout() { maj.forEach(function (f) { f(); }); if (lire) { lire.innerHTML = d.sortie(p).map(function (s) { return '<span>' + s + '</span>'; }).join(''); } if (d.msg) { msg.innerHTML = d.msg(p); } tracer(); }
     function boucle(n) { if (!d.anime || pause || !vis) { dernier = null; return; } if (n && dernier) { t += Math.min(0.05, (n - dernier) / 1000); tracer(); } dernier = n || null; requestAnimationFrame(boucle); }
     if (d.glisser) {
-      var act = false, pos = function (e) { var r = cv.getBoundingClientRect(), k = cv.clientWidth / r.width; d.glisser(p, (e.clientX - r.left) * k, (e.clientY - r.top) * k, dims.w, dims.h); tout(); };
-      cv.addEventListener('pointerdown', function (e) { act = true; cv.setPointerCapture(e.pointerId); pos(e); }); cv.addEventListener('pointermove', function (e) { if (act) { pos(e); } }); cv.addEventListener('pointerup', function () { act = false; });
+      var act = false, pos = function (e, debut) { var r = cv.getBoundingClientRect(), k = cv.clientWidth / r.width; d.glisser(p, (e.clientX - r.left) * k, (e.clientY - r.top) * k, dims.w, dims.h, debut); tout(); };
+      cv.addEventListener('pointerdown', function (e) { act = true; cv.setPointerCapture(e.pointerId); pos(e, true); }); cv.addEventListener('pointermove', function (e) { if (act) { pos(e); } }); cv.addEventListener('pointerup', function () { act = false; });
     }
     var tr; window.addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(function () { taille(); tracer(); }, 150); });
     /* une animation placée dans un cadre replié n'a pas encore de dimensions : elle est tracée à son ouverture */
-    if (window.IntersectionObserver) { new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis) { taille(); tracer(); if (RM && !root._vu) { pause = false; } root._vu = 1; boucle(); } }).observe(cv); } else { vis = true; boucle(); }
+    if (window.IntersectionObserver) { new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis) { taille(); tracer(); if (RM && !root._vu && !d.arret) { pause = false; } root._vu = 1; boucle(); } }).observe(cv); } else { vis = true; boucle(); }
     taille(); tout();
   }
 
@@ -90,6 +90,45 @@
       function ligne(f, y, col, l, d) { c.save(); c.strokeStyle = col; c.lineWidth = l; c.lineJoin = 'round'; if (d) { c.setLineDash(d); } c.beginPath(); for (var i = 0; i <= 300; i++) { var x = -6 + i * 0.04; if (i) { c.lineTo(X(x), y - f(x) * k); } else { c.moveTo(X(x), y - f(x) * k); } } c.stroke(); c.restore(); }
       [[f1, 0.2, B, 'onde 1 seule', x1, 1], [f2, 0.43, R, 'onde 2 seule', x2, -1]].forEach(function (q) { ligne(q[0], h * q[1], q[2], 2.4); txt(c, q[3], 10, h * q[1] - 10, q[2], 13, 'left', 1); if (Math.abs(q[4]) < 5) { fleche(c, X(q[4]) + q[5] * 26, h * q[1] - 12, X(q[4]) + q[5] * 62, h * q[1] - 12, q[2], 2); } });
       var y = h * 0.82; ligne(f1, y, B, 1.6, [5, 4]); ligne(f2, y, R, 1.6, [5, 4]); ligne(function (x) { return f1(x) + f2(x); }, y, V, 4); txt(c, 'sur la corde : la somme', 10, y + 24, V, 13, 'left', 1);
+    }
+  });
+
+  /* ================= Deux réseaux d'anneaux concentriques superposés ================= */
+  /* positions en rayons de disque, par rapport au milieu du dessin ; l : longueur d'onde (un anneau clair + un sombre), en centièmes de rayon */
+  function anneaux(p, w, h) { var R = Math.min(h * 0.45, w * 0.36); return { R: R, l: p.l * R / 100, A: [w / 2 + p.ax * R, h / 2 + p.ay * R], B: [w / 2 + p.bx * R, h / 2 + p.by * R], d: Math.hypot(p.bx - p.ax, p.by - p.ay) * 100 / p.l }; }
+  function ecarter(p, n) { var d = Math.hypot(p.bx - p.ax, p.by - p.ay), u = d > 0.001 ? [(p.bx - p.ax) / d, (p.by - p.ay) / d] : [1, 0], m = [(p.ax + p.bx) / 2, (p.ay + p.by) / 2], e = n * p.l / 200; p.ax = m[0] - u[0] * e; p.ay = m[1] - u[1] * e; p.bx = m[0] + u[0] * e; p.by = m[1] + u[1] * e; }
+  def('lab-anneaux', {
+    anime: true, arret: 'Faire avancer les ondes', alt: 'Deux réseaux d\u2019anneaux concentriques décalés : leur superposition fait apparaître des bandes claires et sombres en forme d\u2019hyperboles',
+    r: [{ k: 'ax', v: -0.06, cache: 1 }, { k: 'ay', v: 0, cache: 1 }, { k: 'bx', v: 0.06, cache: 1 }, { k: 'by', v: 0, cache: 1 }, { k: 'l', nom: 'Longueur d\u2019onde', min: 2.4, max: 8, pas: 0.1, v: 3, libre: 1, f: function (v) { return fx(v / 2, 1) + ' cm'; } }],
+    b: [{ nom: 'Hyperboles', bascule: 'hy', fn: function (p) { p.hy = !p.hy; } }].concat([[0, 'Centres confondus'], [4, '4 λ'], [10, '10 λ']].map(function (q) { return { nom: q[1], fn: function (p) { ecarter(p, q[0]); p.ax -= (p.ax + p.bx) / 2; p.bx = -p.ax; p.ay -= (p.ay + p.by) / 2; p.by = -p.ay; } }; })),
+    glisser: function (p, x, y, w, h, debut) {
+      var g = anneaux(p, w, h); if (debut) { p.pris = Math.hypot(x - g.A[0], y - g.A[1]) < Math.hypot(x - g.B[0], y - g.B[1]) ? 'a' : 'b'; var C = p.pris === 'a' ? g.A : g.B; p.dx = x - C[0]; p.dy = y - C[1]; }
+      var X = Math.max(-0.95, Math.min(0.95, (x - p.dx - w / 2) / g.R)), Y = Math.max(-0.5, Math.min(0.5, (y - p.dy - h / 2) / g.R)); p[p.pris + 'x'] = X; p[p.pris + 'y'] = Y;
+    },
+    sortie: function (p) { return ['distance entre les centres&nbsp;: <b>' + fx(anneaux(p, 900, 420).d, 1) + ' longueurs d\u2019onde</b>']; },
+    msg: function (p) { return anneaux(p, 900, 420).d < 0.3 ? 'Les deux réseaux coïncident. <b>Faites glisser</b> l\u2019un des deux disques.' : 'Un anneau clair représente une crête, un anneau sombre un creux. Là où <b>crête et crête</b> se superposent, la bande reste <b>claire</b>&nbsp;; là où <b>crête et creux</b> se superposent, elle est <b>sombre</b>.'; },
+    dessin: function (c, w, h, p, t) {
+      var g = anneaux(p, w, h), ph = (t * 0.7) % 1, noir = /[?&]scene=sombre/.test(location.search), n, k;
+      function disque(x, S, clair) {                                                       /* anneaux clairs (ou sombres), qui s'effacent près du bord */
+        for (n = -1; n * g.l < g.R; n++) {
+          var r0 = (n + ph + (clair ? 0 : 0.5)) * g.l, r1 = Math.min(g.R, r0 + g.l / 2); r0 = Math.max(0, r0); if (r1 <= r0) { continue; }
+          x.globalAlpha = Math.max(0, Math.min(1, (g.R - r0) / (0.22 * g.R))); x.lineWidth = r1 - r0; x.beginPath(); x.arc(S[0], S[1], (r0 + r1) / 2, 0, 7); x.stroke();
+        }
+        x.globalAlpha = 1;
+      }
+      if (!noir) { c.save(); c.strokeStyle = '#111'; disque(c, g.A); disque(c, g.B); c.restore(); }
+      else {                                                                               /* sur fond sombre : ce qui reste clair est ce qu'aucun des deux réseaux ne cache */
+        var q = c.canvas; [[g.A, g.B], [g.B, g.A]].forEach(function (z) {
+          var o = document.createElement('canvas'), x = o.getContext('2d'); o.width = q.width; o.height = q.height; x.scale(q.width / w, q.height / h);
+          x.strokeStyle = '#fff'; disque(x, z[0], true); x.globalCompositeOperation = 'destination-out'; disque(x, z[1]); c.drawImage(o, 0, 0, w, h);
+        });
+      }
+      if (p.hy && g.d > 0.3) {                                                             /* d1 − d2 = k λ */
+        var e = g.d * g.l / 2, an = Math.atan2(g.B[1] - g.A[1], g.B[0] - g.A[0]); c.save(); c.beginPath(); c.arc(g.A[0], g.A[1], g.R * 0.93, 0, 7); c.clip(); c.beginPath(); c.arc(g.B[0], g.B[1], g.R * 0.93, 0, 7); c.clip(); c.translate((g.A[0] + g.B[0]) / 2, (g.A[1] + g.B[1]) / 2); c.rotate(an); c.strokeStyle = O; c.lineWidth = 3;
+        for (k = -Math.floor(g.d - 0.02); k <= g.d - 0.02; k++) { var a = k * g.l / 2, b = Math.sqrt(Math.max(0, e * e - a * a)); c.beginPath(); for (n = -60; n <= 60; n++) { var y = n / 60 * g.R * 1.1, X = a * Math.sqrt(1 + y * y / (b * b)); if (n > -60) { c.lineTo(X, y); } else { c.moveTo(X, y); } } c.stroke(); }
+        c.restore();
+      }
+      rond(c, g.A[0], g.A[1], 5.5, B, '#fff'); rond(c, g.B[0], g.B[1], 5.5, R, '#fff');
     }
   });
 
