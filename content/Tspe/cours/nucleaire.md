@@ -595,7 +595,7 @@ print(f"t1/2 théorique : {log(2)/lbda:.2f} s")</code></pre>
 <div class="oe-page cp">
 <div class="cp-q">
 <p><b class="cp-n">Q1.</b> D'après les lois de conservation, le nombre de nucléons et la charge électrique sont les mêmes avant et après la désintégration. Le nombre de protons augmente d'une unité&nbsp;: un électron est donc émis. Il s'agit d'une radioactivité $\beta^-$&nbsp;:</p>
-<p class="oe-calc"><span class="oe-res">$\ce{^87_37Rb -> ^87_38Sr} + {}^{\,0}_{-1}\mathrm{e} + {}^0_0\bar{\nu}_e$</span></p>
+<p class="oe-calc"><span class="oe-res">$\ce{^87_37Rb -> ^87_38Sr} + {}^{\;\;0}_{-1}\mathrm{e} + {}^0_0\bar{\nu}_e$</span></p>
 </div>
 <div class="cp-q">
 <p><b class="cp-n">Q2.</b> La pente de la droite est $p = \mathrm{e}^{\lambda t} - 1$, où $t$ est l'âge de la roche. On isole $t$ à l'aide du logarithme&nbsp;:</p>
