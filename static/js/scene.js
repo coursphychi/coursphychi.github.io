@@ -111,8 +111,12 @@
     if (!clair && !tel(this)) { var e = etat(this), v = F0.get.call(this); F0.set.call(this, transposer(e.f, 'texte')); if (e.f === '#fff' || e.f === '#ffffff' || e.f === 'white') { F0.set.call(this, decor(this) ? '#fff' : '#10151a'); } ft.apply(this, arguments); F0.set.call(this, v); return; }
     ft.apply(this, arguments);
   };
-  P.strokeText = function () {                                                             /* liseré clair derrière un texte → liseré sombre */
-    if (!clair && !tel(this)) { var v = S0.get.call(this), k = lire(String(etat(this).s)); if (k && oklch(k)[0] > 0.86) { S0.set.call(this, 'rgba(28,32,36,.78)'); } stx.apply(this, arguments); S0.set.call(this, v); return; }
+  /* liseré clair prévu derrière les textes : inutile sur un fond déjà sombre ; juste une ombre douce quand le texte est posé sur un objet coloré */
+  var OMBRE = /^lab-(mur|diacide|capteur|niveaux|separ|gal|react|terre|influence|pile|forcer|distrib|modes|tours)$/;
+  P.strokeText = function () {
+    if (!clair && !tel(this)) {
+      var k = lire(String(etat(this).s)); if (k && oklch(k)[0] > 0.86) { var l = this.canvas.closest('.nt-lab'); if (!l || !OMBRE.test(l.id)) { return; } var v = S0.get.call(this), w = this.lineWidth; S0.set.call(this, 'rgba(24,27,30,.45)'); this.lineWidth = 2; stx.apply(this, arguments); S0.set.call(this, v); this.lineWidth = w; return; }
+    }
     stx.apply(this, arguments);
   };
   ['createLinearGradient', 'createRadialGradient'].forEach(function (n) {
