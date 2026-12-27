@@ -316,7 +316,7 @@ draft = false
       });
       var y0b = G.by + 60, ybb = G.by - 34, x1 = G.xC + G.bw / 2 - 40, x2 = G.xA - G.bw / 2 + 40, bp = [[x1, y0b], [x1, ybb], [x2, ybb], [x2, y0b]];
       c.strokeStyle = 'rgba(244,114,182,.55)'; c.lineWidth = 26; c.lineJoin = 'round'; c.lineCap = 'butt'; c.beginPath(); bp.forEach(function (p, i) { if (i === 0) { c.moveTo(p[0], p[1]); } else { c.lineTo(p[0], p[1]); } }); c.stroke();
-      txt(c, 'pont salin (K\u207a ; Cl\u207b)', (bp[1][0] + bp[2][0]) / 2, bp[1][1] - 18, '#BE185D', '700 12px system-ui, sans-serif');
+      txt(c, 'pont salin (K\u207a ; Cl\u207b)', (bp[1][0] + bp[2][0]) / 2, bp[1][1] + 58, '#BE185D', '700 12px system-ui, sans-serif');
       c.fillStyle = '#C2410C'; c.fillRect(G.xC - 30 - G.ew / 2, G.eTop, G.ew, G.eBot - G.eTop);
       c.fillStyle = '#94A3B8'; c.fillRect(G.xA + 30 - G.ew / 2, G.eTop, G.ew, G.eBot - G.eTop);
       txt(c, 'Cu', Math.max(12, G.xC - 30 - 26), G.eTop + 22, '#C2410C', '700 14px system-ui, sans-serif'); txt(c, 'Zn', Math.min(G.w - 12, G.xA + 30 + 24), G.eTop + 22, '#475569', '700 14px system-ui, sans-serif');   /* dans le cadre */

@@ -606,7 +606,7 @@ $\pu{1,0 mA*h} = \pu{1E-3 A}\times\pu{3600 s} = \pu{3,6 C}$
       /* pont salin */
       var bp = bridgePath(G);
       c.strokeStyle = 'rgba(244,114,182,.55)'; c.lineWidth = 26; c.lineJoin = 'round'; c.lineCap = 'butt'; c.beginPath(); bp.forEach(function (p, i) { if (i === 0) { c.moveTo(p[0], p[1]); } else { c.lineTo(p[0], p[1]); } }); c.stroke();
-      txt(c, 'pont salin (K\u207a ; Cl\u207b)', (bp[1][0] + bp[2][0]) / 2, bp[1][1] - 18, '#BE185D', '700 12px system-ui, sans-serif');
+      txt(c, 'pont salin (K\u207a ; Cl\u207b)', (bp[1][0] + bp[2][0]) / 2, bp[1][1] + 34, '#BE185D', '700 12px system-ui, sans-serif');
       /* électrodes (le zinc s'amincit, le cuivre s'épaissit quand la pile débite) */
       var ewA = G.ew * (1 - 0.45 * wear), ewC = G.ew * (1 + 0.35 * wear);
       c.fillStyle = '#C2410C'; c.fillRect(G.xC - 30 - ewC / 2, G.eTop, ewC, G.eBot - G.eTop);

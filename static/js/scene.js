@@ -1,11 +1,12 @@
 /* Mode « scène » : une animation d'une page de cours posée directement sur le fond d'une présentation.
    Adresse : …/tspe/cours/cinetique/?anim=lab-ordre1&scene=sombre (ou scene=clair)   (chargé par custom-header.html, avant tout le reste)
-   - le cadre et les fonds blancs disparaissent, le dessin prend toute la place, les textes grandissent ;
+   - même présentation que les animations du site de présentations (anim-pe) : le dessin occupe tout l'écran, les réglages tiennent dans une barre
+     compacte en bas, le commentaire devient une légende discrète, le titre disparaît (sauf &titre=…) ; &k=… : agrandissement des commandes (téléphone) ;
    - les couleurs prévues pour un fond blanc sont transposées pour un fond sombre : noir → blanc, pastel → sombre,
      couleurs vives éclaircies, teinte conservée. La même règle vaut pour les canvas, la feuille de style, les SVG et les styles en ligne ;
    - canvas data-scene="tel" : dessin déjà fait pour un fond sombre (ciel, écran…), laissé tel quel ;
    - &sans=tdemi,tau : masque les éléments data-notion="tdemi" ; les scripts testent window.SANS('tdemi') ;
-   - &regle=csyst:hcl : choisit une option (bouton radio) au départ, ou coche une case (&regle=demi:oui) ; &titre=… : remplace le titre. */
+   - &regle=csyst:hcl : choisit une option (bouton radio) au départ, ou coche une case (&regle=demi:oui) ; &titre=… : affiche ce titre. */
 (function () {
   'use strict';
   var q = new URLSearchParams(location.search), sans = (q.get('sans') || '').split(',');
@@ -40,6 +41,9 @@
     }
     return o.map(function (x) { return Math.round(255 * Math.max(0, Math.min(1, gam(Math.max(0, x))))); });
   }
+  /* couleurs du cours → couleurs des présentations : bleu (position), jaune orangé (vitesse), vert (accélération), rose-rouge (forces) */
+  var DUO = {};
+  [['56C1FF', '2A6BC4 2563EB 1D4ED8 2F7FC9 458EEC'], ['FFBE3D', 'D97706 CA8A04 C2701C F59E0B'], ['6BDC45', '059669 16A34A 0F8A5F 047857'], ['FF7383', 'E11D48 DC2626 CF3F3F'], ['FF5E99', 'DB2777 D1345B EC4899']].forEach(function (q) { q[1].split(' ').forEach(function (c) { DUO[c] = q[0]; }); });
   /* genre : 'trait' (stroke, bordure), 'fond' (remplissage), 'texte' */
   function transposer(c, genre) {
     if (clair || typeof c !== 'string') { return c; }
@@ -47,6 +51,8 @@
     var x = lire(c); if (!x) { return (memo[cle] = c); }
     var a = x[3], k = oklch(x), L = k[0], C = k[1], h = k[2], N, D = C;
     if (a === 0) { return (memo[cle] = c); }
+    var u = DUO[x.slice(0, 3).map(function (v) { return ('0' + Math.round(v * 255).toString(16)).slice(-2); }).join('').toUpperCase()];
+    if (u) { return (memo[cle] = a >= 0.999 ? '#' + u : 'rgba(' + [0, 2, 4].map(function (i) { return parseInt(u.substr(i, 2), 16); }).join(',') + ',' + a.toFixed(3) + ')'); }
     if (genre === 'trait' && L > 0.86 && C < 0.05) { return (memo[cle] = 'rgba(255,255,255,' + (0.2 * a).toFixed(3) + ')'); }         /* quadrillage */
     if (C < 0.045) { N = L > 0.86 ? 0.25 : L > 0.66 ? 0.8 : L > 0.35 ? 0.88 : 0.97; if (genre === 'fond' && L > 0.6 && L <= 0.86) { N = 0.62; } if (genre === 'fond' && L > 0.86) { N = 0.25 + (1 - L) * 1.6; a *= 0.72; } }
     else if (L > 0.86 && C < 0.105) { N = genre === 'fond' ? 0.4 : 0.86; D = genre === 'fond' ? Math.max(C * 1.5, 0.06) : C; if (genre === 'fond') { a *= 0.75; } }   /* pastels */
@@ -81,7 +87,16 @@
   var sv = P.save, rs = P.restore, fr = P.fillRect, cr = P.clearRect, ft = P.fillText, stx = P.strokeText;
   P.save = function () { var e = etat(this); e.pile.push([e.f, e.s]); return sv.call(this); };
   P.restore = function () { var e = etat(this), v = e.pile.pop(); if (v) { e.f = v[0]; e.s = v[1]; } return rs.call(this); };
-  P.clearRect = function () { var e = brut.get(this); if (e && e.dyn) { e.mode = undefined; } return cr.apply(this, arguments); };
+  P.clearRect = function () { var e = brut.get(this); if (e) { e.nb = 0; if (e.dyn) { e.mode = undefined; } } return cr.apply(this, arguments); };
+  /* halo léger autour des traits épais et colorés (vecteurs, courbes) ; jamais plus de 30 par image, pour rester fluide */
+  var sk = P.stroke, vif = {};
+  P.stroke = function () {
+    var e = etat(this), v = S0.get.call(this);
+    if (clair || typeof v !== 'string' || this.lineWidth < 2.4 || this.shadowBlur || tel(this) || decor(this) || (e.nb = (e.nb || 0) + 1) > 30) { return sk.apply(this, arguments); }
+    if (vif[v] === undefined) { var k = lire(v); vif[v] = !!k && k[3] > 0.6 && oklch(k)[1] > 0.09; }
+    if (!vif[v]) { return sk.apply(this, arguments); }
+    this.shadowColor = v; this.shadowBlur = 5 * (this.getTransform().a || 1); sk.apply(this, arguments); this.shadowBlur = 0; this.shadowColor = 'rgba(0,0,0,0)';
+  };
   P.fillRect = function (x, y, w, h) {
     var c = this.canvas, m = this.getTransform(), e = etat(this);
     if (typeof e.f !== 'string' && e.f.__clair > 0.8 && !tel(this) && x * m.a + m.e <= 2 && y * m.d + m.f <= 2 && (x + w) * m.a + m.e >= c.width - 3 && (y + h) * m.d + m.f >= c.height * 0.5) { return; }
@@ -107,9 +122,9 @@
   Object.defineProperty(HTMLCanvasElement.prototype, 'width', { configurable: true, get: W0.get, set: function (v) { W0.set.call(this, v); var c = this.__c2d; if (c) { var e = etat(c); e.f = '#000000'; e.s = '#000000'; e.pile = []; if (!tel(c)) { F0.set.call(c, transposer('#000', 'fond')); S0.set.call(c, transposer('#000', 'trait')); } } } });
   var gc = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function (t) { var c = gc.apply(this, arguments); if (t === '2d' && c) { this.__c2d = c; } return c; };
-  /* petits caractères : 11 px devient 12,5 px */
+  /* écriture à empattements, comme les formules ; petits caractères : 11 px devient 12,5 px */
   var T0 = Object.getOwnPropertyDescriptor(P, 'font');
-  Object.defineProperty(P, 'font', { configurable: true, get: T0.get, set: function (v) { T0.set.call(this, String(v).replace(/([\d.]+)px/, function (m, n) { return (n < 12.5 ? 12.5 + (n - 12.5) * 0.35 : +n).toFixed(2) + 'px'; })); } });
+  Object.defineProperty(P, 'font', { configurable: true, get: T0.get, set: function (v) { T0.set.call(this, String(v).replace(/([\d.]+)px/, function (m, n) { return ((n < 12.5 ? 12.5 + (n - 12.5) * 0.35 : +n) * 1.12).toFixed(2) + 'px'; }).replace(/^(.*?px(?:\/\S+)?\s+)(?!.*(?:Awesome|mono))(.*)$/i, function (m, t) { return t.replace(/\b(?:bold|[5-9]00)\b\s*/, '') + '"Times New Roman", Times, serif'; })); } });
 
   /* ---------------- variables de couleur : les scripts lisent les valeurs d'origine ---------------- */
   var vars = {}, gp = CSSStyleDeclaration.prototype.getPropertyValue;
@@ -141,12 +156,16 @@
     }
     ['fill', 'stroke', 'stop-color'].forEach(function (p) { var v = e.getAttribute(p); if (!v || v === 'none' || v === 'currentColor' || /url|inherit|transparent/.test(v) || m['@' + p] === v) { return; } var t = /^(text|tspan)$/.test(e.tagName) || e.closest('text'), n = transposer(v, p === 'stroke' ? (t && /^#(f|F)|white/.test(v) ? 'fond' : 'trait') : t ? 'texte' : 'fond'); m['@' + p] = n; if (n !== v) { e.setAttribute(p, n); } });
   }
+  function heriter(x) {                                                                    /* schéma SVG redessiné à chaque réglage : il garde la taille du précédent */
+    var a = Array.prototype.filter.call(x.removedNodes, function (n) { return n.dataset && n.dataset.sch; })[0], b = a && x.target.querySelector('svg.nt-svg:not([data-sch])');
+    if (b) { b.dataset.sch = 1; b.style.setProperty('--sch', gp.call(a.style, '--sch')); if (natures.has(a)) { natures.set(b, natures.get(a)); } }
+  }
   function arbre(r) { element(r); if (r.querySelectorAll) { Array.prototype.forEach.call(r.querySelectorAll('[style],[fill],[stroke],[stop-color]'), element); } }
   document.addEventListener('DOMContentLoaded', function () {
     var lab = document.getElementById(q.get('anim') || ''); feuilles(); if (!lab) { return; }
-    if (q.get('titre')) { var t = lab.querySelector('.nt-lab-title'); if (t) { t.textContent = q.get('titre'); } }
+    if (q.get('titre')) { var t = lab.querySelector('.nt-lab-title'); if (t) { t.textContent = q.get('titre'); t.classList.add('nt-titre-vu'); } }
     arbre(lab);
-    new MutationObserver(function (L) { L.forEach(function (x) { if (x.type === 'childList') { x.addedNodes.forEach(arbre); } else { element(x.target); } }); }).observe(lab, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'fill', 'stroke', 'stop-color'] });
+    new MutationObserver(function (L) { L.forEach(function (x) { if (x.type === 'childList') { x.addedNodes.forEach(arbre); heriter(x); } else { element(x.target); } }); }).observe(lab, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'fill', 'stroke', 'stop-color'] });
     (q.get('regle') || '').split(',').forEach(function (x) { var k = x.split(':'), i = k[1] && (lab.querySelector('input[name="' + k[0] + '"][value="' + k[1] + '"]') || lab.querySelector('input[type="checkbox"][data-p="' + k[0] + '"]')); if (i) { window.addEventListener('load', function () { i.click(); }); } });
     window.addEventListener('load', feuilles);
   });
@@ -166,12 +185,29 @@
   })();
 
   /* ---------------- mise en page : le dessin occupe toute la hauteur laissée libre ---------------- */
-  var natures = new WeakMap();
+  var natures = new WeakMap(), K = Math.max(1, Math.min(3, parseFloat(q.get('k')) || 1));
+  /* réglages réunis dans une barre : boutons, curseurs « nom ——o—— valeur », choix, puis valeurs calculées ; le commentaire passe en légende */
+  function nommer(c) {
+    var i = c.querySelector(':scope > input[type="range"], :scope > .nt-seg'), L = [], v = null; if (!i || c.querySelector('.nt-nom')) { return; }
+    for (var n = c.firstChild; n && n !== i; n = n.nextSibling) { if (!v && n.nodeType === 1 && (n.tagName === 'B' || /\bout-/.test(n.className))) { v = []; } (v || L).push(n); }
+    var a = document.createElement('span'); a.className = 'nt-nom'; c.insertBefore(a, c.firstChild); L.forEach(function (x) { a.appendChild(x); });
+    var d = a.lastChild; if (d && d.nodeType === 3) { d.data = d.data.replace(/[\s\u00a0]*:[\s\u00a0]*$/, ''); } if (!a.textContent.trim() && !a.children.length) { a.remove(); }
+    if (v) { var b = document.createElement('span'); b.className = 'nt-val'; v.forEach(function (x) { b.appendChild(x); }); c.appendChild(b); }
+  }
+  function ranger(lab) {
+    if (lab.querySelector(':scope > .nt-barre')) { return; }
+    var barre = document.createElement('div'), corps = lab.querySelector('.tl-corps'), L = []; barre.className = 'nt-barre'; barre.setAttribute('data-prevent-swipe', '');
+    [lab, corps].forEach(function (z) { if (z) { Array.prototype.forEach.call(z.children, function (c) { if (c.matches('.nt-ctrls, .nt-ctrl, .nt-seg, .nt-btns, .nt-read, .nt-fam-btns, .nt-tr-ans')) { L.push(c); } }); } });
+    L.forEach(function (c) { barre.appendChild(c); }); if (!L.length) { return; }
+    Array.prototype.forEach.call(barre.querySelectorAll('.nt-ctrl'), nommer);
+    lab.appendChild(barre); lab.style.setProperty('--k', K);
+  }
   window.SCENE = {
     ajuster: function (lab) {
+      ranger(lab);
       var W = window.innerWidth, H = window.innerHeight, dessins = Array.prototype.filter.call(lab.querySelectorAll('canvas, svg.nt-svg'), function (c) { return c.offsetWidth !== 0 || c.getBoundingClientRect().width; });
       dessins.forEach(function (d) { if (!natures.has(d)) { natures.set(d, d.getBoundingClientRect().height / (parseFloat(lab.style.zoom) || 1)); } });
-      function poser(z, f) { lab.style.zoom = 1; lab.style.maxHeight = 'none'; lab.style.width = W / z + 'px'; lab.style.height = 'auto'; dessins.forEach(function (d) { var h = natures.get(d); d.dataset.sch = 1; d.style.setProperty('--sch', Math.round(h * f) + 'px'); if (d.style.aspectRatio) { d.style.setProperty('width', 'auto', 'important'); d.style.setProperty('max-width', '100%', 'important'); } }); return lab.offsetHeight; }
+      function poser(z, f) { lab.style.zoom = 1; lab.style.maxHeight = 'none'; lab.style.setProperty('--u', (K / z).toFixed(4) + 'px'); lab.style.width = W / z + 'px'; lab.style.height = 'auto'; dessins.forEach(function (d) { var h = natures.get(d); d.dataset.sch = 1; d.style.setProperty('--sch', Math.round(h * f) + 'px'); if (d.style.aspectRatio) { d.style.setProperty('width', 'auto', 'important'); d.style.setProperty('max-width', '100%', 'important'); } }); return lab.offsetHeight; }
       var hmax = Math.max.apply(null, dessins.map(function (d) { return natures.get(d); }).concat(1));
       var zmax = Math.max(1.75, Math.min(2.6, W / 460 * (W < H ? 1 : 0))), z, f = 1, bon = false, part = 0;
       for (z = zmax; z > 0.7; z -= 0.07) {
@@ -179,6 +215,9 @@
         var h2 = poser(z, 1.5), pente = (h2 - h1) / 0.5; if (pente < 1) { f = 1; if (h1 <= dispo) { bon = true; break; } continue; }
         f = 1 + (dispo - h1) / pente; part = pente * f / dispo;                              /* part de la hauteur occupée par le dessin */
         if (part >= (lab.id === 'lab-chrono' ? 0.42 : 0.5) && f >= Math.min(0.9, 290 / hmax)) { bon = true; break; }
+      }
+      if (!bon && dessins.length) {                                                         /* barre haute (téléphone) : dessin moins grand, mais textes lisibles */
+        for (z = Math.min(1.6, zmax); z > 0.77; z -= 0.08) { var g1 = poser(z, 1), g2 = poser(z, 1.5); pente = (g2 - g1) / 0.5; if (pente < 1) { continue; } f = 1 + (H / z - g1) / pente; if (f >= 0.55 && pente * f * z >= Math.min(H * 0.3, 260)) { bon = true; break; } }
       }
       if (!bon) { z = Math.max(z, 0.77); }
       f = Math.max(0.5, Math.min(3.2, f)); var h = poser(z, f);
