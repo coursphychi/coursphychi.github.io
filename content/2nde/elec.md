@@ -37,7 +37,7 @@ td, th {
 
 {{< documents >}}
 {{< categorie "Activités" "tp">}}
-{{< doc lien="/elecact1.pdf" titre="Caractéristique d'une thermistance" python="https://presentationssite.github.io/2nde/tpelec1 | tracer | fa-chart-line" corrige="/elecact1corr.pdf" >}}
+{{< doc lien="/elecact1.pdf" titre="Caractéristique d'une thermistance" python="https://presentationssite.github.io/2nde/tpelec1 | tracer | fa-chart-line" corrige="https://presentationssite.github.io/2nde/correc-elecact1" >}}
 {{< doc lien="/elecact2.pdf" titre="Comment fabriquer un thermomètre à partir d'une thermistance ?" python="https://presentationssite.github.io/2nde/tpelec2 | tracer | fa-chart-line" >}}
 {{< doc lien="/elecact3.pdf" titre="Circuit électrique au sein d’un bathythermographe" corrige="/bathythermographe.html" >}}
 <!-- + <a href="/elecact3corr.pdf" style="color:#ff0000"><b>Correction</b></a>-->
