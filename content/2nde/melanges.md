@@ -37,7 +37,7 @@ td, th {
 
 {{< documents >}}
 {{< categorie "TP" >}}
-{{< doc lien="/tp-introchimie.pdf" titre="Sécurité laboratoire et verrerie" >}}
+{{< doc lien="/tpintrochimie.pdf" titre="Sécurité laboratoire et verrerie" >}}
 {{< doc lien="/tpadditifs.pdf" titre="Identification d'additifs alimentaires" >}}
 {{< doc lien="/tpmassevol.pdf" titre="Identifier avec la masse volumique" >}}
 {{< /categorie >}}
