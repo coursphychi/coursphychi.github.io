@@ -1269,17 +1269,24 @@ pre .copy-to-clipboard:hover {
   border-bottom: 4px solid #9c6fb6;
 }
 
-/* icône maison : léger grossissement (avec petit rebond) au survol */
-#homelinks .fa-home {
+/* au survol du lien d'accueil, l'icône maison grossit un peu (avec petit rebond) et les symboles
+   qui l'entourent s'écartent, les flèches (à l'extérieur) plus que les chevrons */
+#homelinks a .fas {
   display: inline-block;
   transition: transform .28s cubic-bezier(.34, 1.56, .64, 1);
 }
 #homelinks a:hover .fa-home,
-#homelinks a:focus-visible .fa-home {
-  transform: scale(1.4);
-}
+#homelinks a:focus-visible .fa-home { transform: scale(1.4); }
+#homelinks a:hover .fa-chevron-right,
+#homelinks a:focus-visible .fa-chevron-right { transform: translateX(-7px); }
+#homelinks a:hover .fa-chevron-left,
+#homelinks a:focus-visible .fa-chevron-left { transform: translateX(7px); }
+#homelinks a:hover .fa-arrow-right,
+#homelinks a:focus-visible .fa-arrow-right { transform: translateX(-16px); }
+#homelinks a:hover .fa-arrow-left,
+#homelinks a:focus-visible .fa-arrow-left { transform: translateX(16px); }
 @media (prefers-reduced-motion: reduce) {
-  #homelinks .fa-home { transition: none; }
+  #homelinks a .fas { transition: none; }
 }
 
 #searchResults {
